@@ -1066,7 +1066,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1443_first-senate/toc_pdf/25S0320.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0208%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0209%22
 - bill_id: s1444
   title: Remuneration Tribunal Amendment (There For Public Service, Not Profit) Bill
     2025
@@ -1084,7 +1084,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1444_first-senate/toc_pdf/25S0220.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0208%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0209%22
 - bill_id: s1445
   title: Great Australian Bight (World Heritage Protection) Bill 2025
   status: Before Senate
@@ -1559,7 +1559,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1494_first-senate/toc_pdf/26S0920.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-13
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29219%2F0139%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29219%2F0136%22
 - bill_id: s1496
   title: Aged Care Amendment (Restoring Human Override for Aged Care Needs Assessments)
     Bill 2026
@@ -1832,7 +1832,7 @@ pending:
   introducer_division: NSW
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1515_first-senate/toc_pdf/26S3020.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0112%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0111%22
 - bill_id: s1516
   title: Environment and Other Legislation Amendment (Fast Tracking Coal, Gas and
     Oil Projects) Bill 2026
@@ -5288,6 +5288,51 @@ passed:
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1495_aspassed/toc_pdf/2608020.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-28
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29223%2F0145%22
+- bill_id: s1498
+  title: Trade and Investment Agreements (Consultation) Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Foreign Affairs and Trade
+  originating_house: Senate
+  summary: "Implements certain recommendations of the Joint Standing Committee on\
+    \ Trade and Investment Growth\u2019s inquiry into the Australian Government\u2019\
+    s approach to negotiating trade and investment agreements by establishing a framework\
+    \ for the negotiation, consultation and review of Australia\u2019s free trade\
+    \ agreements. Also establishes certain requirements relating to Australia\u2019\
+    \ bilateral investment treaty negotiations."
+  introducer_name: Tim Ayres
+  introducer_party: Labor
+  introducer_id: '10946'
+  introducer_division: NSW
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1498_aspassed/toc_pdf/2608620.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29227%2F0187%22
+- bill_id: s1529
+  title: Commonwealth Electoral Amendment Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Finance
+  originating_house: Senate
+  summary: "Amends the Commonwealth Electoral Act 1918 to refine the funding and disclosure\
+    \ framework due to come into effect on 1 January 2027 by: clarifying the amount\
+    \ permitted to be withdrawn from a federal account; providing certain entities\
+    \ and third parties with a mechanism to repurpose amounts derived from member\
+    \ dues that have been credited to a federal account; enabling an investment mechanism\
+    \ for federal accounts; clarifying that credit cards can be used to incur electoral\
+    \ expenditure; clarifying that provisions immunising gifts from state and territory\
+    \ laws apply only to gifts given for federal purposes; clarifying the treatment\
+    \ of certain federal structures; exempting expenditure on how-to-vote card material\
+    \ from certain electoral expenditure cap civil penalties; excluding certain small\
+    \ monetary gifts from gift cap and disclosure requirements; removing and amending\
+    \ certain annual return requirements; replacing references to \u2018financial\
+    \ year\u2019 with \u2018calendar year\u2019; and making technical amendments."
+  introducer_name: Anthony Chisholm
+  introducer_party: Labor
+  introducer_id: '10849'
+  introducer_division: Queensland
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1529_aspassed/toc_pdf/2614820.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29249%2F0208%22
 failed:
 - bill_id: r7346
   title: Repeal Net Zero Bill 2025
