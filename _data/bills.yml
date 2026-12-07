@@ -1066,7 +1066,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1443_first-senate/toc_pdf/25S0320.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0208%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0209%22
 - bill_id: s1444
   title: Remuneration Tribunal Amendment (There For Public Service, Not Profit) Bill
     2025
@@ -1832,7 +1832,7 @@ pending:
   introducer_division: NSW
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1515_first-senate/toc_pdf/26S3020.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0111%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0112%22
 - bill_id: s1516
   title: Environment and Other Legislation Amendment (Fast Tracking Coal, Gas and
     Oil Projects) Bill 2026
@@ -1873,7 +1873,7 @@ pending:
   introducer_division: ACT
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1517_first-senate/toc_pdf/26S3220.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0126%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0128%22
 - bill_id: s1518
   title: Military Rehabilitation and Compensation Amendment (Veterans&rsquo; Healthcare
     Without Caps) Bill 2026
@@ -1891,7 +1891,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1518_first-senate/toc_pdf/26S3120.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-17
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0132%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0133%22
 - bill_id: s1519
   title: Wearable Recording Devices (Import Control) Bill 2026
   status: Before Senate
@@ -4599,7 +4599,7 @@ passed:
   introducer_division: Kingsford Smith
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7507_aspassed/toc_pdf/26085b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-26
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0048%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0047%22
 - bill_id: r7508
   title: Therapeutic Goods (Charges) Amendment Bill 2026
   status: Assent
@@ -4616,7 +4616,28 @@ passed:
   introducer_division: Lyons
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7508_aspassed/toc_pdf/26087b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-26
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0068%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0065%22
+- bill_id: r7509
+  title: Therapeutic Goods Amendment (Medicines Shortages and Other Measures) Bill
+    2026
+  status: Assent
+  type: Government
+  portfolio: Health, Disability and Ageing
+  originating_house: House of Representatives
+  summary: 'Introduced with the Therapeutic Goods (Charges) Amendment Bill 2026, the
+    bill amends the Therapeutic Goods Act 1989 to: expand arrangements relating to
+    medicines shortages and discontinuations; enable the determination of common biological
+    groups to allow similar biologicals to share a single entry in the Australian
+    Register of Therapeutic Goods; authorise persons to enter, search and inspect
+    clinical trial sites; enable the Medicines Watch List to incorporate other documents
+    as in force from time to time; and make consequential and technical amendments'
+  introducer_name: Rebecca White
+  introducer_party: Labor
+  introducer_id: '11052'
+  introducer_division: Lyons
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7509_aspassed/toc_pdf/26088b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0061%22
 - bill_id: r7512
   title: Online Safety Amendment (Strengthening Enforcement for the Social Media Minimum
     Age) Bill 2026
@@ -4652,7 +4673,7 @@ passed:
   introducer_division: Fraser
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7513_aspassed/toc_pdf/26089b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-26
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0056%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0053%22
 - bill_id: r7514
   title: Treasury Laws Amendment (Strengthening Accountability for Tax Adviser Misconduct
     and Other Measures) Bill 2026
@@ -4684,7 +4705,7 @@ passed:
   introducer_division: Fraser
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7514_aspassed/toc_pdf/26093b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0060%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0057%22
 - bill_id: r7515
   title: Social Security and Other Legislation Amendment (Technical Changes No. 2)
     Bill 2026
@@ -4717,7 +4738,7 @@ passed:
   introducer_division: Sydney
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7515_aspassed/toc_pdf/26094b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-26
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0032%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0031%22
 - bill_id: r7517
   title: Aged Care Legislation Amendment (Aboriginal and Torres Strait Islander Aged
     Care Commissioner and Other Measures) Bill 2026
@@ -4737,7 +4758,7 @@ passed:
   introducer_division: Hawke
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7517_aspassed/toc_pdf/26101b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-26
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0044%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0043%22
 - bill_id: r7518
   title: Biosecurity Amendment (Improving Operational Efficiency) Bill 2026
   status: Act
@@ -4756,7 +4777,7 @@ passed:
   introducer_division: Franklin
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7518_aspassed/toc_pdf/26097b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0040%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0039%22
 - bill_id: r7519
   title: Wine and Other Legislation Amendment Bill 2026
   status: Act
@@ -4776,7 +4797,7 @@ passed:
   introducer_division: Franklin
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7519_aspassed/toc_pdf/26098b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0036%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0035%22
 - bill_id: r7520
   title: Interactive Gambling Amendment (Gambling Reform) Bill 2026
   status: Act
@@ -4802,7 +4823,7 @@ passed:
   introducer_division: Lilley
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7520_aspassed/toc_pdf/26099b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-26
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0028%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0027%22
 - bill_id: r7521
   title: National Self-exclusion Register (Cost Recovery Levy) Amendment Bill 2026
   status: Act
@@ -4821,7 +4842,7 @@ passed:
   introducer_division: Lilley
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7521_aspassed/toc_pdf/26100b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-26
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0032%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29171%2F0031%22
 - bill_id: r7522
   title: Cash Distribution Framework Bill 2026
   status: Act
@@ -5117,6 +5138,35 @@ passed:
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7548_aspassed/toc_pdf/26127b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-26
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29186%2F0015%22
+- bill_id: r7549
+  title: Child Support and Family Assistance Legislation Amendment (Ending Financial
+    Abuse in the Child Support Scheme No. 1) Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Social Services
+  originating_house: House of Representatives
+  summary: 'Amends the: Child Support (Assessment) Act 1989 and Child Support (Registration
+    and Collection) Act 1988 to: enable the Child Support Registrar to refuse certain
+    child support and change of assessment applications where they may cause harm,
+    and summarily dismiss certain objections; and replace mandatory document exchange
+    requirements in change of assessment and objection processes with other information
+    exchange arrangements; A New Tax System (Family Assistance) (Administration) Act
+    1999 to: make a consequential amendment in relation to summarily dismissed objections
+    concerning care percentage decisions; and allow the recovery of certain Family
+    Tax Benefit debts to be temporarily paused; and Child Support (Registration and
+    Collection) Act 1988 to: expand the collection of child support debts, arrears
+    and overpayments by the registrar, including those arising from retrospective
+    variations during periods of private collection; and enable payers to apply for
+    child support to be collected by the registrar; and Child Support (Assessment)
+    Act 1989 to enable eligible parents in specified overseas jurisdictions to apply
+    directly to Services Australia for an Australian child support assessment.'
+  introducer_name: Tanya Plibersek
+  introducer_party: Labor
+  introducer_id: '10513'
+  introducer_division: Sydney
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7549_first-reps/toc_pdf/26128b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29186%2F0023%22
 - bill_id: r7552
   title: Autonomous Sanctions Amendment (Iran and Syria) Bill 2026
   status: Act
@@ -5134,6 +5184,159 @@ passed:
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7552_aspassed/toc_pdf/26114b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-16
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29187%2F0161%22
+- bill_id: r7553
+  title: Online Safety Amendment (Digital Duty of Care) Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Infrastructure, Transport, Regional Development, Communications, Sport
+    and the Arts
+  originating_house: House of Representatives
+  summary: 'Amends the Online Safety Act 2021 to: replace the existing industry code
+    framework and Basic Online Safety Expectations with a digital duty of care which
+    requires online service providers to take measures to provide a safe online environment;
+    and expand the powers of the eSafety Commissioner to regulate online services,
+    content and conduct. Also makes consequential amendments to 5 other Acts.'
+  introducer_name: Anika Wells
+  introducer_party: Labor
+  introducer_id: '10931'
+  introducer_division: Lilley
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7553_aspassed/toc_pdf/26131b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29190%2F0019%22
+- bill_id: r7554
+  title: Treasury Laws Amendment (Tax Reform No. 3) Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Treasury
+  originating_house: House of Representatives
+  summary: 'Introduced with the Income Tax Rates Amendment (Minimum Tax on Discretionary
+    Trusts) Bill 2026, the bill amends the: Income Tax Assessment Act 1936 and Income
+    Tax Assessment Act 1997 to establish a minimum tax rate of 30 per cent on the
+    net income of discretionary trusts from 1 July 2028; Income Tax (Transitional
+    Provisions) Act 1997 to provide roll-over relief for taxpayers restructuring from
+    discretionary trusts to other entity types; Income Tax Assessment Act 1936 to
+    establish an elective regime for certain discretionary trusts; Income Tax Assessment
+    Act 1936, Income Tax Assessment Act 1997 and Taxation Administration Act 1953
+    to clarify and adjust the operation of capital gains tax adjustment provisions,
+    including their application to trusts and managed investment vehicles; and Income
+    Tax Assessment Act 1997 and Income Tax (Transitional Provisions) Act 1997 to:
+    amend negative gearing provisions in relation to new residential dwellings and
+    dwellings that support affordable housing; and provide transitional relief for
+    excess concessional superannuation contributions arising from the commencement
+    of Payday Superannuation.'
+  introducer_name: Jim Chalmers
+  introducer_party: Labor
+  introducer_id: '10809'
+  introducer_division: Rankin
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7554_aspassed/toc_pdf/26132b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0021%22
+- bill_id: r7555
+  title: Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Treasury
+  originating_house: House of Representatives
+  summary: Introduced with the Treasury Laws Amendment (Tax Reform No. 3) Bill 2026,
+    the bill amends the Income Tax Rates Act 1986 to impose a minimum tax rate of
+    30 per cent on the net income of discretionary trusts from 1 July 2028.
+  introducer_name: Jim Chalmers
+  introducer_party: Labor
+  introducer_id: '10809'
+  introducer_division: Rankin
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7555_aspassed/toc_pdf/26134b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0025%22
+- bill_id: r7559
+  title: Domestic Gas Reservation Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Industry, Science and Resources
+  originating_house: House of Representatives
+  summary: 'Introduced with the Domestic Gas Reservation Levy Bill 2026 and Domestic
+    Gas Reservation (Consequential Amendments) Bill 2026 to establish a nationally
+    consistent domestic gas reservation framework, the bill: establishes an export
+    licensing regime under which a person must hold an export licence to export liquefied
+    natural gas on and after 1 January 2028; places obligations on export licence
+    holders, including to contribute to domestic gas supply through a domestic supply
+    obligation (DSO); provides mechanisms to support compliance with the DSO in specified
+    circumstances; and provides the Australian Energy Regulator with responsibility
+    for administering and enforcing the domestic gas reservation framework.'
+  introducer_name: Madeleine King
+  introducer_party: Labor
+  introducer_id: '10884'
+  introducer_division: Brand
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7559_aspassed/toc_pdf/26136b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0009%22
+- bill_id: r7560
+  title: Domestic Gas Reservation Levy Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Industry, Science and Resources
+  originating_house: House of Representatives
+  summary: Introduced with the Domestic Gas Reservation Bill 2026 and Domestic Gas
+    Reservation (Consequential Amendments) Bill 2026 to establish a nationally consistent
+    domestic gas reservation framework, the bill imposes a levy on liquefied natural
+    gas export licence holders to recover the costs associated with the administration
+    and regulation of the framework.
+  introducer_name: Madeleine King
+  introducer_party: Labor
+  introducer_id: '10884'
+  introducer_division: Brand
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7560_aspassed/toc_pdf/26137b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0017%22
+- bill_id: r7561
+  title: Domestic Gas Reservation (Consequential Amendments) Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Industry, Science and Resources
+  originating_house: House of Representatives
+  summary: Introduced with the Domestic Gas Reservation Bill 2026 and Domestic Gas
+    Reservation Levy Bill 2026 to establish a nationally consistent domestic gas reservation
+    framework, the bill makes consequential amendments to the Competition and Consumer
+    Act 2010, Competition and Consumer (Gas Market Code) Regulations 2023 and Customs
+    (Prohibited Exports) Regulation 1958 to support the operation of the framework.
+  introducer_name: Madeleine King
+  introducer_party: Labor
+  introducer_id: '10884'
+  introducer_division: Brand
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7561_aspassed/toc_pdf/26135b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0013%22
+- bill_id: r7564
+  title: Private Health Insurance Amendment (Modernising the Private Health Insurance
+    Rebate) Bill 2026 [No. 2]
+  status: Assent
+  type: Government
+  portfolio: Health, Disability and Ageing
+  originating_house: House of Representatives
+  summary: 'Amends the: Private Health Insurance Act 2007 to provide that the private
+    health insurance rebate percentage and calculation method for people aged 65 years
+    and over are the same as those applying to people under 65 years of age; and Age
+    Discrimination Act 2004 to make a technical amendment.'
+  introducer_name: Mark Butler
+  introducer_party: Labor
+  introducer_id: '10086'
+  introducer_division: Hindmarsh
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7564_aspassed/toc_pdf/26138b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29190%2F0023%22
+- bill_id: r7569
+  title: National Health Amendment (Cheaper Medicines) Bill 2026
+  status: Assent
+  type: Government
+  portfolio: Health, Disability and Ageing
+  originating_house: House of Representatives
+  summary: null
+  introducer_name: Mark Butler
+  introducer_party: Labor
+  introducer_id: '10086'
+  introducer_division: Hindmarsh
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7569_aspassed/toc_pdf/26147b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-12-02
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29195%2F0424%22
 - bill_id: s1457
   title: Competition and Consumer Amendment (Australian Energy Regulator Separation)
     Bill 2025
