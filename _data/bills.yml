@@ -1066,7 +1066,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1443_first-senate/toc_pdf/25S0320.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0209%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0208%22
 - bill_id: s1444
   title: Remuneration Tribunal Amendment (There For Public Service, Not Profit) Bill
     2025
@@ -1838,7 +1838,7 @@ pending:
   introducer_division: NSW
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1515_first-senate/toc_pdf/26S3020.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0112%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0111%22
 - bill_id: s1516
   title: Environment and Other Legislation Amendment (Fast Tracking Coal, Gas and
     Oil Projects) Bill 2026
@@ -1897,7 +1897,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1518_first-senate/toc_pdf/26S3120.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-17
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0132%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0133%22
 - bill_id: s1519
   title: Wearable Recording Devices (Import Control) Bill 2026
   status: Before Senate
@@ -3861,7 +3861,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29144%2F0029%22
 - bill_id: r7448
   title: Anti-Money Laundering and Counter-Terrorism Financing Amendment Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Home Affairs
   originating_house: House of Representatives
@@ -4608,7 +4608,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0047%22
 - bill_id: r7508
   title: Therapeutic Goods (Charges) Amendment Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Health, Disability and Ageing
   originating_house: House of Representatives
@@ -4626,7 +4626,7 @@ passed:
 - bill_id: r7509
   title: Therapeutic Goods Amendment (Medicines Shortages and Other Measures) Bill
     2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Health, Disability and Ageing
   originating_house: House of Representatives
@@ -4715,7 +4715,7 @@ passed:
 - bill_id: r7515
   title: Social Security and Other Legislation Amendment (Technical Changes No. 2)
     Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Social Services
   originating_house: House of Representatives
@@ -4745,6 +4745,37 @@ passed:
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7515_aspassed/toc_pdf/26094b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-26
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0031%22
+- bill_id: r7516
+  title: Administrative and Judicial Review Legislation Amendment Bill 2026
+  status: Act
+  type: Government
+  portfolio: Attorney-General
+  originating_house: House of Representatives
+  summary: 'Amends the: Administrative Review Tribunal Act 2024 to: authorise registrars
+    to exercise additional powers, including the power to reinstate and dismiss applications;
+    enable the correction of obvious errors in orders issued by registrars; clarify
+    that the President is assigned to every jurisdictional area; provide for additional
+    matters to be considered when appointing non-judicial members and change the basis
+    on which non-judicial members are appointed; and expand the class of decisions
+    that are treated as intelligence and security decisions; Administrative Review
+    Tribunal Act 2024 and Child Support (Registration and Collection) Act 1988 to
+    exclude the period from 24 December to 14 January from the calculation of time
+    for an original decision-maker to provide certain documents; Taxation Administration
+    Act 1953 to prescribe a standardised timeframe for making certain applications
+    to the Administrative Review Tribunal (ART) for review; Migration Act 1958 to:
+    require applications to the ART for review of certain decisions to be made using
+    an approved form; clarify that the ART may permit the examination or cross-examination
+    of a person giving evidence before the tribunal; remove the requirement to notify
+    the secretary of dismissal decisions in certain reviews; and require identity
+    verification for certain matters; and Administrative Review Tribunal Act 2024
+    and Migration Act 1958 to enable the ART to give reasons for its decisions orally.'
+  introducer_name: Michelle Rowland
+  introducer_party: Labor
+  introducer_id: '10751'
+  introducer_division: Greenway
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7516_aspassed/toc_pdf/26095b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-11-26
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29170%2F0021%22
 - bill_id: r7517
   title: Aged Care Legislation Amendment (Aboriginal and Torres Strait Islander Aged
     Care Commissioner and Other Measures) Bill 2026
@@ -4926,7 +4957,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29174%2F0024%22
 - bill_id: r7527
   title: Counter-Terrorism Legislation Amendment Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Attorney-General
   originating_house: House of Representatives
@@ -5105,7 +5136,7 @@ passed:
 - bill_id: r7544
   title: Private Health Insurance (National Joint Replacement Register Levy) Amendment
     Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Health, Disability and Ageing
   originating_house: House of Representatives
@@ -5118,7 +5149,7 @@ passed:
   introducer_id: '10931'
   introducer_division: Lilley
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7544_aspassed/toc_pdf/26122b01.pdf;fileType=application%2Fpdf
-  last_updated: 2026-11-19
+  last_updated: 2026-11-26
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29186%2F0019%22
 - bill_id: r7548
   title: Sport Legislation Amendment (World Anti-Doping Code Implementation) Bill
@@ -5147,7 +5178,7 @@ passed:
 - bill_id: r7549
   title: Child Support and Family Assistance Legislation Amendment (Ending Financial
     Abuse in the Child Support Scheme No. 1) Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Social Services
   originating_house: House of Representatives
@@ -5192,7 +5223,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29187%2F0161%22
 - bill_id: r7553
   title: Online Safety Amendment (Digital Duty of Care) Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Infrastructure, Transport, Regional Development, Communications, Sport
     and the Arts
@@ -5211,7 +5242,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29190%2F0019%22
 - bill_id: r7554
   title: Treasury Laws Amendment (Tax Reform No. 3) Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Treasury
   originating_house: House of Representatives
@@ -5239,7 +5270,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0021%22
 - bill_id: r7555
   title: Income Tax Rates Amendment (Minimum Tax on Discretionary Trusts) Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Treasury
   originating_house: House of Representatives
@@ -5255,7 +5286,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0025%22
 - bill_id: r7559
   title: Domestic Gas Reservation Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Industry, Science and Resources
   originating_house: House of Representatives
@@ -5277,7 +5308,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0009%22
 - bill_id: r7560
   title: Domestic Gas Reservation Levy Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Industry, Science and Resources
   originating_house: House of Representatives
@@ -5295,7 +5326,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29189%2F0017%22
 - bill_id: r7561
   title: Domestic Gas Reservation (Consequential Amendments) Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Industry, Science and Resources
   originating_house: House of Representatives
@@ -5314,7 +5345,7 @@ passed:
 - bill_id: r7564
   title: Private Health Insurance Amendment (Modernising the Private Health Insurance
     Rebate) Bill 2026 [No. 2]
-  status: Assent
+  status: Act
   type: Government
   portfolio: Health, Disability and Ageing
   originating_house: House of Representatives
@@ -5329,9 +5360,34 @@ passed:
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7564_aspassed/toc_pdf/26138b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-12-02
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29190%2F0023%22
+- bill_id: r7568
+  title: Defence Legislation Amendment (Accelerating Capability and Protecting Bases)
+    Bill 2026
+  status: Act
+  type: Government
+  portfolio: Defence
+  originating_house: House of Representatives
+  summary: 'Amends the: Defence Act 1903 to: establish a framework to support defence
+    capability development and preparedness activities conducted in Australia; establish
+    a consolidated defence security zone framework to protect defence personnel, activities,
+    capabilities, assets and facilities; expand the oversight functions of the Inspector-General
+    of the Australian Defence Force and the Parliamentary Joint Committee on Defence;
+    and replace roman numerals in certain headings in the Act; and Criminal Code Act
+    1995, Marine Safety (Domestic Commercial Vessel) National Law Act 2012, Navigation
+    Act 2012 and Telecommunications (Interception and Access) Act 1979 to provide
+    for capability declarations. Also makes consequential or contingent amendments
+    to 22 Acts and 2 regulations and repeals the Control of Naval Waters Act 1918
+    and Defence (Special Undertakings) Act 1952.'
+  introducer_name: Peter Khalil
+  introducer_party: Labor
+  introducer_id: '10887'
+  introducer_division: Wills
+  pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7568_aspassed/toc_pdf/26146b01.pdf;fileType=application%2Fpdf
+  last_updated: 2026-11-26
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansardr%2F29192%2F0027%22
 - bill_id: r7569
   title: National Health Amendment (Cheaper Medicines) Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Health, Disability and Ageing
   originating_house: House of Representatives
