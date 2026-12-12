@@ -68041,3 +68041,68 @@ reports:
   slug: sydney-policy-lab
   title: Untitled
   recommendations: []
+- think_tank: Lowy Institute
+  source_url: https://cdn.sanity.io/files/5dcouzig/production/1768c2cffc450a0f9157cc672c53c9814d20468d.pdf
+  slug: lowy
+  title: Untitled
+  recommendations: []
+- think_tank: Grattan Institute
+  source_url: https://grattan.edu.au/wp-content/uploads/2026/12/Grattan-Insititute-report-2026-Buying-better.pdf
+  slug: grattan
+  title: Untitled
+  recommendations: []
+- think_tank: Grattan Institute
+  source_url: https://grattan.edu.au/wp-content/uploads/2026/12/Grattan-Institute-2026-Easy-Read-Report-Buying-better.pdf
+  slug: grattan
+  title: Untitled
+  recommendations: []
+- think_tank: People with Disability Australia
+  source_url: https://pwd.org.au/wp-content/uploads/2026/12/PWDA-Constitution-12-November-2026.pdf
+  slug: pwd
+  title: Untitled
+  recommendations: []
+- think_tank: National Aboriginal and Torres Strait Islander Legal Services
+  source_url: https://www.natsils.org.au/wp-content/uploads/2026/12/NATSILS-2612-MR-deaths-in-custody_final.pdf
+  slug: natsils
+  title: Untitled
+  recommendations: []
+- think_tank: National Aboriginal and Torres Strait Islander Legal Services
+  source_url: https://www.natsils.org.au/wp-content/uploads/2026/12/NATSILS-MR-2611-Queensland-bail-laws.pdf
+  slug: natsils
+  title: Untitled
+  recommendations: []
+- think_tank: Universities Australia
+  source_url: https://universitiesaustralia.edu.au/wp-content/uploads/2026/12/ATEC-Costing-and-Pricing-Framework-UA-response.pdf
+  slug: universities-australia
+  title: Untitled
+  recommendations: []
+- think_tank: Sydney Policy Lab
+  source_url: https://www.sydney.edu.au/content/dam/corporate/documents/sydney-policy-lab/spl_eoy_wrap_2026.pdf
+  slug: sydney-policy-lab
+  title: Untitled
+  recommendations: []
+- think_tank: Climate Council
+  source_url: https://www.climatecouncil.org.au/wp-content/uploads/2026/12/DFTC_Joint-Letter-Final.pdf
+  slug: climate-council
+  title: Untitled
+  recommendations: []
+- think_tank: Australian Housing and Urban Research Institute
+  source_url: https://www.ahuri.edu.au/sites/default/files/documents/2026-12/RS-467-How-to-convert-empty-offices-into-housing.pdf
+  slug: ahuri
+  title: Untitled
+  recommendations: []
+- think_tank: Climate Council
+  source_url: https://www.climatecouncil.org.au/wp-content/uploads/2026/12/Summer-Heat-Guide_Keeping-homes-cool_Screen.pdf
+  slug: climate-council
+  title: Untitled
+  recommendations: []
+- think_tank: Australian Housing and Urban Research Institute
+  source_url: https://www.ahuri.edu.au/sites/default/files/documents/2026-12/AHURI-Final-Report-467-New-homes-from-old-offices_a-policy-framework-for-office-to-housing%20conversion.pdf
+  slug: ahuri
+  title: Untitled
+  recommendations: []
+- think_tank: Climate Council
+  source_url: https://www.climatecouncil.org.au/wp-content/uploads/2026/12/Summer-Heat-Guide_Staying-safe-in-the-heat_Screen.pdf
+  slug: climate-council
+  title: Untitled
+  recommendations: []
