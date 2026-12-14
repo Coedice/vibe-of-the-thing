@@ -181,8 +181,25 @@
     .preference-controls {
         grid-template-columns: 1fr;
     }
+}
 
-    .node-label {
-        font-size: 11px;
+.chart-scroll-hint {
+    margin: 0 0 8px;
+}
+
+@media (width <= 768px) {
+    .large-input {
+        min-height: 160px;
+    }
+
+    .rounds-table {
+        th,
+        td {
+            min-width: 96px;
+        }
+
+        tbody th {
+            min-width: 110px;
+        }
     }
 }

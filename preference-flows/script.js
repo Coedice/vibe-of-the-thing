@@ -787,14 +787,23 @@ function drawAlluvial(simulation, candidates, options = {}) {
     ])
   );
 
-  const width = chartContainer.clientWidth;
+  // Give each round enough room for readable labels; on narrow screens the chart scrolls sideways instead of squashing
+  const containerPadding = 20;
+  const available = chartContainer.clientWidth - containerPadding;
+  const minWidth = Math.max(560, simulation.roundTallies.length * 220);
+  const width = Math.max(available, minWidth);
   const height = Math.max(460, simulation.roundTallies.length * 80 + 260);
 
-  if (!Number.isFinite(width) || width <= 40) {
+  if (!Number.isFinite(available) || available <= 40) {
     return;
   }
 
-  svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", "100%").attr("height", height);
+  svg.attr("viewBox", `0 0 ${width} ${height}`).attr("width", width).attr("height", height);
+
+  const scrollHint = document.getElementById(options.scrollHintId || "chartScrollHint");
+  if (scrollHint) {
+    scrollHint.hidden = width <= available + 1;
+  }
 
   const sankeyData = buildSankeyData(simulation);
   const linkedNodeIds = new Set();
@@ -1141,7 +1150,8 @@ function runSimulationFromUi() {
 
       drawAlluvial(aaSimulation, aaCandidateList.length > 0 ? aaCandidateList : candidates, {
         chartSvgId: "aaFlowChart",
-        chartContainerId: "aaChartContainer"
+        chartContainerId: "aaChartContainer",
+        scrollHintId: "aaChartScrollHint"
       });
     } else {
       aaChartPanel.hidden = true;
