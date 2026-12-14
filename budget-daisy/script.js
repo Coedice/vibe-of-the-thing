@@ -58,7 +58,51 @@ function getNodeColor(node, colourScale) {
   return d3.hsl(childHue, childSat, deeperLightness).toString();
 }
 
+const SHARE_PATH_SEPARATOR = "~";
+const sharedState = new URLSearchParams(window.location.search);
+
+function applySharedView() {
+  if (sharedState.get("view") !== "revenue" || !window.revenueData) return;
+  window.expenditureData = window.revenueData;
+  window.yearSliderYears = Object.keys(window.expenditureData).sort();
+  viewMode = "revenue";
+  const dataTypeSwitch = document.getElementById("data-type-switch");
+  if (dataTypeSwitch) dataTypeSwitch.value = "revenue";
+}
+
+function applySharedYear() {
+  const year = sharedState.get("year");
+  const yearDropdown = document.getElementById("year-dropdown");
+  if (!year || !window.yearSliderYears || !window.yearSliderYears.includes(year)) return;
+  currentYear = year;
+  if (yearDropdown) yearDropdown.value = year;
+}
+
+function applySharedFocus() {
+  const focus = sharedState.get("focus");
+  if (!focus || !root) return;
+  const path = [root.data.name].concat(focus.split(SHARE_PATH_SEPARATOR));
+  const node = findNodeByPath(root, path);
+  if (node && node !== root) clicked({ stopPropagation: () => {} }, node);
+}
+
+/* Keep the address bar in step with what is on screen, so the URL can be shared. */
+function updateShareUrl() {
+  const params = new URLSearchParams();
+  if (viewMode === "revenue") params.set("view", "revenue");
+  if (currentYear) params.set("year", currentYear);
+  if (currentFocus && root && currentFocus !== root) {
+    params.set("focus", getAncestryPath(currentFocus).slice(1).join(SHARE_PATH_SEPARATOR));
+  }
+  const query = params.toString();
+  const url = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+  if (url !== window.location.pathname + window.location.search + window.location.hash) {
+    history.replaceState(null, "", url);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function() {
+  applySharedView();
   if (window.expenditureData && window.yearSliderYears) {
     const yearDropdown = document.getElementById("year-dropdown");
     const years = window.yearSliderYears;
@@ -112,13 +156,14 @@ document.addEventListener("DOMContentLoaded", function() {
       let idx = fyIdx !== -1 ? fyIdx : years.length - 1;
       yearDropdown.value = years[idx];
       currentYear = years[idx] || years[years.length - 1];
+      applySharedYear();
     }
     // Ensure currentYear has a default value
     if (!currentYear) {
       currentYear = Object.keys(window.expenditureData || {})[0];
     }
   }
-  initialiseVisualisation();
+  initialiseVisualisation().then(applySharedFocus);
   setupEventListeners();
   setupDataTypeSwitch();
 });
@@ -168,7 +213,7 @@ function setupDataTypeSwitch() {
       currentYear = years[idx];
     }
     currentFocus = null;
-    initialiseVisualisation();
+    initialiseVisualisation().then(updateShareUrl);
   });
 }
 
@@ -178,7 +223,7 @@ function setupEventListeners() {
     yearDropdown.addEventListener("change", function(event) {
       const selectedYear = event.target.value;
       if (selectedYear) {
-        handleYearChange({ target: { value: selectedYear } });
+        handleYearChange({ target: { value: selectedYear } }).then(updateShareUrl);
         if (typeof root !== "undefined") {
           updateCentreInfo(root);
         }
@@ -436,12 +481,14 @@ function clicked(event, p) {
       currentFocus = p;
       updateCentreInfo(currentFocus);
       updateLegend(currentFocus);
+      updateShareUrl();
     });
   if (squishedRingCount === 0) {
     const ancestryPath = getAncestryPath(p);
     const newFocus = findNodeByPath(root, ancestryPath);
     currentFocus = newFocus || root;
     createSunburst();
+    updateShareUrl();
   }
 }
 

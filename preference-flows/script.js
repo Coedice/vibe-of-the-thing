@@ -1,4 +1,78 @@
 const EPSILON = 1e-9;
+const SHARE_HASH_KEY = "s";
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function readInputs() {
+  return {
+    c: document.getElementById("candidatesInput").value,
+    b: document.getElementById("ballotsInput").value,
+    s: document.getElementById("seatsInput").value,
+    a: document.getElementById("aaSeatsInput").value
+  };
+}
+
+function encodeShareState(state) {
+  const bytes = new TextEncoder().encode(JSON.stringify(state));
+  let binary = "";
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodeShareState(encoded) {
+  try {
+    const binary = atob(encoded.replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+    const state = JSON.parse(new TextDecoder().decode(bytes));
+    if (!state || typeof state !== "object") return null;
+    return {
+      c: typeof state.c === "string" ? state.c : "",
+      b: typeof state.b === "string" ? state.b : "",
+      s: String(state.s ?? "1"),
+      a: String(state.a ?? "0")
+    };
+  } catch {
+    return null;
+  }
+}
+
+function sharedStateFromHash() {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const encoded = params.get(SHARE_HASH_KEY);
+  return encoded ? decodeShareState(encoded) : null;
+}
+
+let defaultInputs = null;
+
+/* Put the current scenario in the URL fragment (never sent to a server), or clear it for the example. */
+function updateShareUrl() {
+  const state = readInputs();
+  const isDefault = defaultInputs
+    && state.c === defaultInputs.c && state.b === defaultInputs.b
+    && state.s === defaultInputs.s && state.a === defaultInputs.a;
+  const hash = isDefault ? "" : `#${SHARE_HASH_KEY}=${encodeShareState(state)}`;
+  if (hash !== window.location.hash) {
+    history.replaceState(null, "", window.location.pathname + window.location.search + hash);
+  }
+}
+
+async function copyShareLink() {
+  updateShareUrl();
+  const status = document.getElementById("shareStatus");
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    status.textContent = "Link copied.";
+  } catch {
+    status.textContent = "Copy the link from your address bar.";
+  }
+}
 
 function getInitialFlowData() {
   const loaded = (window.preferenceFlowDefault && typeof window.preferenceFlowDefault === "object")
@@ -999,7 +1073,7 @@ function renderSummary(simulation, seats) {
   const quotaShare = ((simulation.quota / simulation.totalVotes) * 100).toFixed(1);
 
   const electedList = simulation.elected.length > 0
-    ? simulation.elected.map((name, index) => `<li>Seat ${index + 1}: ${name}</li>`).join("")
+    ? simulation.elected.map((name, index) => `<li>Seat ${index + 1}: ${escapeHtml(name)}</li>`).join("")
     : "<li>No candidate elected</li>";
 
   const roundHeaderHtml = simulation.roundTallies
@@ -1040,11 +1114,11 @@ function renderSummary(simulation, seats) {
       return `<td>${votes === undefined ? "" : toFixedVotes(votes)}</td>`;
     }).join("");
 
-    return `<tr><th scope="row">${candidateName}</th>${valueCells}</tr>`;
+    return `<tr><th scope="row">${escapeHtml(candidateName)}</th>${valueCells}</tr>`;
   }).join("");
 
   const roundEventsRowHtml = simulation.roundTallies
-    .map((round) => `<td>${simulation.roundEvents[String(round.round)] || `Round ${round.round} tallied`}</td>`)
+    .map((round) => `<td>${escapeHtml(simulation.roundEvents[String(round.round)] || `Round ${round.round} tallied`)}</td>`)
     .join("");
 
   summary.innerHTML = `
@@ -1161,6 +1235,7 @@ function runSimulationFromUi() {
 
   renderSummary(simulation, seatsInput);
   showValidationMessage("", false);
+  updateShareUrl();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1173,6 +1248,17 @@ document.addEventListener("DOMContentLoaded", () => {
   if (initialFlowData) {
     applyFlowDataToInputs(initialFlowData, candidatesEl, ballotsEl, seatsEl, aaSeatsEl);
   }
+  defaultInputs = readInputs();
+
+  const sharedState = sharedStateFromHash();
+  if (sharedState) {
+    candidatesEl.value = sharedState.c;
+    ballotsEl.value = sharedState.b;
+    seatsEl.value = sharedState.s;
+    aaSeatsEl.value = sharedState.a;
+  }
+
+  document.getElementById("copyShareLink").addEventListener("click", copyShareLink);
 
   document.getElementById("runSimulation").addEventListener("click", runSimulationFromUi);
   runSimulationFromUi();
