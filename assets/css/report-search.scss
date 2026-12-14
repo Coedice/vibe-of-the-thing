@@ -100,7 +100,8 @@
 }
 
 // Results section
-.results {
+.results,
+.results-list {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -236,4 +237,18 @@
     .search-input {
         font-size: 16px; // Prevents zoom on iOS
     }
+}
+
+// Result count and paging
+.results-count {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.show-more {
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }

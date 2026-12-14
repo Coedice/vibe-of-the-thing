@@ -363,7 +363,19 @@ async function performSearch() {
     return;
   }
 
-  const html = sortedResults.map(({ report, recommendationId, excerpt, title }) => `
+  currentResults = sortedResults;
+  shownCount = 0;
+  resultsEl.innerHTML = `<div class="results-count" role="status">${sortedResults.length.toLocaleString("en-AU")} result${sortedResults.length === 1 ? "" : "s"}</div><div class="results-list"></div>`;
+  showMoreResults();
+}
+
+// Results render a page at a time, so common words don't build thousands of cards at once
+const RESULTS_PAGE_SIZE = 50;
+let currentResults = [];
+let shownCount = 0;
+
+function resultCardHtml({ report, recommendationId, excerpt, title }) {
+  return `
         <div class="result-card">
           <div class="result-header">
             <div>
@@ -374,9 +386,29 @@ async function performSearch() {
           <div class="result-excerpt">${excerpt}</div>
           <a href="${escapeHtml(safeUrl(report.source_url))}" target="_blank" rel="noopener" class="source-link">View Full Report →</a>
         </div>
-      `).join("");
+      `;
+}
 
-  resultsEl.innerHTML = html;
+function showMoreResults() {
+  const resultsEl = document.getElementById("results");
+  const list = resultsEl.querySelector(".results-list");
+  if (!list) {
+    return;
+  }
+  const next = currentResults.slice(shownCount, shownCount + RESULTS_PAGE_SIZE);
+  list.insertAdjacentHTML("beforeend", next.map(resultCardHtml).join(""));
+  shownCount += next.length;
+
+  resultsEl.querySelector(".show-more")?.remove();
+  const remaining = currentResults.length - shownCount;
+  if (remaining > 0) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button button-secondary show-more";
+    button.textContent = `Show ${Math.min(RESULTS_PAGE_SIZE, remaining)} more (${remaining.toLocaleString("en-AU")} left)`;
+    button.addEventListener("click", showMoreResults);
+    resultsEl.appendChild(button);
+  }
 }
 
 // Event listeners
