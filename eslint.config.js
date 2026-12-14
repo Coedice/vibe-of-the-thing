@@ -9,7 +9,7 @@ export default [
       ".jekyll-cache/**",
       "**/*.scss",
       "**/*.css",
-      "assets/vendor/**"
+      "assets/lib/**"
     ]
   },
   {
