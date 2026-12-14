@@ -1,4 +1,5 @@
-const url = "https://script.google.com/macros/s/AKfycbyf7CzUyF0ouMU2oSAuuS_jmiRdqs7fowJqr1aeeiNhX1cuk2TC4zHMZwap_7X7bMbH/exec";
+/* APH live minutes, mirrored every minute in sitting hours by mirror/fetch.py on public-things */
+const url = "https://130.162.198.184/vott/minutes.json";
 const formValues = [
   "bill",
   "speaker-list",
@@ -101,11 +102,30 @@ function parseDoc(doc, chamber) {
   return billDebates;
 }
 
+function setLiveStatus(fetchedAt) {
+  const status = document.getElementById("liveStatus");
+  if (!status) {
+    return;
+  }
+  if (!fetchedAt) {
+    status.textContent = "Live minutes are unavailable right now. Estimates may be out of date.";
+    return;
+  }
+  const when = new Date(fetchedAt);
+  const time = new Intl.DateTimeFormat("en-AU", { timeZone: PARLIAMENT_TIME_ZONE, hour: "2-digit", minute: "2-digit", hour12: false, weekday: "short" }).format(when);
+  status.textContent = `Live minutes last changed ${time} Canberra time.`;
+}
+
 function fetchLiveMinutes() {
   fetch(url)
-    .then(response => response.text())
-    .then(data => JSON.parse(data))
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      return response.json();
+    })
     .then(data => {
+      setLiveStatus(data.fetchedAt);
       const parser = new DOMParser();
       const houseDoc = parser.parseFromString(data.house, "text/html");
       const fedChamberDoc = parser.parseFromString(data.federationChamber, "text/html");
@@ -128,6 +148,7 @@ function fetchLiveMinutes() {
     })
     .catch(error => {
       console.error("Failed to fetch data:", error);
+      setLiveStatus(null);
     });
 }
 

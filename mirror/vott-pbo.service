@@ -1,0 +1,14 @@
+[Unit]
+Description=Vibe of the Thing data mirror: pbo
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=vott-fetch
+Group=vott-fetch
+ExecStart=/usr/bin/python3 /opt/vott-fetch/fetch.py pbo
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/www/vott

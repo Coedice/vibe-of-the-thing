@@ -25,6 +25,7 @@ exclude:
   - stylelint.config.cjs
   - eslint.config.js
   - vendor
+  - mirror
   - .bundle
   - .github
   - .vscode
