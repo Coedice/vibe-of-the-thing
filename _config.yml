@@ -24,3 +24,8 @@ exclude:
   - package.json
   - stylelint.config.cjs
   - eslint.config.js
+  - vendor
+  - .bundle
+  - .github
+  - .vscode
+  - "**/__pycache__"

@@ -12,18 +12,19 @@ reports:
 
 .PHONY: build
 build:
-	@docker run --rm -v "$$PWD:/srv/jekyll" -p 8080:8080 -it jekyll/jekyll:latest /bin/sh -c " \
-		rm -f Gemfile.lock; \
-		bundle install; \
-		bundle exec jekyll serve -H 0.0.0.0 -P 8080 \
-	"
+	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle install --quiet
+	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle exec jekyll serve -H 0.0.0.0 -P 8080
+
+.PHONY: lint
+lint:
+	npm install --no-audit --no-fund --silent
+	npm run lint
 
 .PHONY: format
 format:
 	isort .
 	ruff format
-	npx eslint . --fix
-	npm run lint
+	npm run lint:fix
 
 .PHONY: clean
 clean:
