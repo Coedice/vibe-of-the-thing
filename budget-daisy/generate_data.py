@@ -8,6 +8,11 @@ import pandas as pd
 import requests
 import yaml
 
+# PBO refuses connections from GitHub's runners, so CI reads the copy that
+# mirror/fetch.py keeps on public-things (refreshed every 2 hours). The source
+# file it mirrors is listed at MIRROR_SOURCE_URL.
+MIRROR_URL = "https://130.162.198.184/vott/pbo/historical-fiscal-data.xlsx"
+MIRROR_SOURCE_URL = "https://130.162.198.184/vott/pbo/source.txt"
 EXCEL_URL = "https://www.pbo.gov.au/sites/default/files/2025-04/PBO%20Historical%20fiscal%20data%20-%202025-26%20Budget%20update.xlsx"
 BUDGET_SHEET_NAME = "Table 7"
 REVENUE_SHEET_NAME = "Table 6"
@@ -275,7 +280,11 @@ if __name__ == "__main__":
     print("[INFO] Starting data generation...")
 
     # Download Excel file
-    excel_bytes = fetch_excel_bytes(EXCEL_URL)
+    try:
+        excel_bytes = fetch_excel_bytes(MIRROR_URL, max_retries=3)
+    except requests.exceptions.RequestException:
+        print("Mirror unavailable, trying PBO directly.")
+        excel_bytes = fetch_excel_bytes(EXCEL_URL)
 
     # --- Budget ---
     # Read the Excel file with pandas to extract year labels for budget
@@ -297,7 +306,7 @@ if __name__ == "__main__":
 
     # Set output file for consolidated budget data
     output_file_budget = os.path.abspath(
-        os.path.join(os.path.dirname(__file__), "..", "..", "_data", "budgets.yml")
+        os.path.join(os.path.dirname(__file__), "..", "_data", "budgets.yml")
     )
 
     # Export consolidated YAML file (budget)
@@ -367,7 +376,7 @@ if __name__ == "__main__":
 
     # Set output file for consolidated revenue data
     output_file_rev: str = os.path.abspath(
-        os.path.join(os.path.dirname(__file__), "..", "..", "_data", "revenues.yml")
+        os.path.join(os.path.dirname(__file__), "..", "_data", "revenues.yml")
     )
 
     # Export consolidated YAML file (revenue)

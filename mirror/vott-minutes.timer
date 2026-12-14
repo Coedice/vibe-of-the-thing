@@ -1,0 +1,9 @@
+[Unit]
+Description=Fetch APH live minutes every minute (the script skips outside sitting hours)
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
