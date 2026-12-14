@@ -9,7 +9,7 @@ A collection of interactive tools for exploring Australian federal government da
 | **Budget Daisy** | Interactive circular/sunburst visualisation of Australian federal budgets and revenues, inspired by DaisyDisk | • Interactive sunburst chart with drill-down<br>• Year comparison & trend analysis<br>• Search & filter across categories<br>• Budget vs actual spending |
 | **Parliament Kanban** | Kanban board view of all bills in the current parliament | • Visual bill tracking<br>• Status updates<br>• Legislative progress monitoring |
 | **When Talk** | Estimate when speakers will get their turn in Federal Parliament debates | • Live debate tracking<br>• Speaker timeline visualisation<br>• Bill matching<br>• Shareable links |
-| **Report Search** | Search across research reports from Australian think tanks | • Full-text search<br>• Filter by organization<br>• Highlighted excerpts<br>• Direct report links |
+| **Report Search** | Search the recommendations extracted from Australian think tank reports | • Keyword or regex search over recommendations<br>• Filter by organisation<br>• Highlighted matches<br>• Direct report links |
 | **Preference Flows** | Build election preference-flow scenarios with IRV/STV counting | • Custom candidates and ballot weights<br>• Adjustable seat count and Droop quota<br>• Round-by-round alluvial transfer diagram |
 
 ### Data Sources
@@ -23,11 +23,11 @@ A collection of interactive tools for exploring Australian federal government da
 
 | Target | Description |
 | - | - |
-| `make build` | Build and serve the Jekyll site locally at `http://0.0.0.0:8080/` |
+| `make build` | Build and serve the Jekyll site locally at `http://0.0.0.0:8080/` (uses the `github-pages` gem, same as the live site) |
 | `make kanban` | Generate data for Parliament Kanban |
 | `make budget` | Generate data for Budget Daisy |
-| `make wellbeing` | Generate data for Wellbeing Index |
 | `make reports` | Download and convert think tank reports to searchable YAML |
+| `make lint` | Lint every tool's script with ESLint |
 | `make format` | Format code using isort, ruff, and eslint |
 | `make clean` | Remove all generated files, caches, and dependencies |
 

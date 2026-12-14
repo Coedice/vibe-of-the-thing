@@ -1,5 +1,3 @@
----
----
 let allReports = [];
 let searchTimeout;
 let uniqueThinkTanks = new Set();
