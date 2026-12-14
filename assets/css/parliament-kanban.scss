@@ -251,8 +251,13 @@
 }
 
 // Party filters
-#filters > a {
+#filters > .pill {
     display: inline-flex;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: normal;
     align-items: center;
     gap: 6px;
     background: var(--bg-soft);
@@ -278,14 +283,14 @@
 
 // Party-specific colors
 {% for party in site.data.parties %}
-#filters > a#{{ party.name | slugify }}-filter.active-filter {
+#filters > .pill#{{ party.name | slugify }}-filter.active-filter {
     background: {{ party.color }};
     border-color: {{ party.color }};
     color: #ffffff;
     filter: brightness(0.94);
 }
 
-#filters > a#{{ party.name | slugify }}-filter.active-filter:hover {
+#filters > .pill#{{ party.name | slugify }}-filter.active-filter:hover {
     filter: brightness(0.88);
 }
 
