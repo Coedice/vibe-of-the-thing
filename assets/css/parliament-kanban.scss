@@ -149,7 +149,7 @@
         }
     }
 
-    &.active img.assigneeImage {
+    &.active .assigneeImage {
         margin-bottom: 14px;
     }
 
@@ -173,6 +173,19 @@
             border-radius: 100%;
             border: 2px solid;
             display: block;
+
+            // Initials stand in for photos: OpenAustralia blocks embedding and downloading theirs
+            &.initials {
+                display: grid;
+                place-items: center;
+                box-sizing: border-box;
+                background: var(--bg-soft);
+                color: var(--text);
+                font-weight: 600;
+                font-size: 16px;
+                letter-spacing: 0.02em;
+                user-select: none;
+            }
 
             &.house-of-representatives {
                 border-color: var(--success);

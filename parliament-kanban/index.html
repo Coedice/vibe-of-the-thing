@@ -100,7 +100,10 @@ columns:
                             {% assign billTypeSlug = bill.type | slugify %}
                             <div class="assignee">
                                 {% if bill.introducer_id %}
-                                    <img class="assigneeImage {{ bill.originating_house | slugify }}" src="https://www.openaustralia.org.au/images/mpsL/{{ bill.introducer_id }}.jpg" alt="{{ bill.introducer_name }}" title="{{ bill.introducer_name }}">
+                                    {% assign name_parts = bill.introducer_name | split: " " %}
+                                    {% assign first_initial = name_parts.first | slice: 0 %}
+                                    {% assign last_initial = name_parts.last | slice: 0 %}
+                                    <span class="assigneeImage initials {{ bill.originating_house | slugify }}" role="img" aria-label="{{ bill.introducer_name }}" title="{{ bill.introducer_name }}">{{ first_initial }}{% if name_parts.size > 1 %}{{ last_initial }}{% endif %}</span>
                                 {% endif %}
                                 {% for party in site.data.parties %}
                                     {% if bill.introducer_party == party.name and party.icon %}
