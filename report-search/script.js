@@ -8,6 +8,41 @@ function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// Scraped text is untrusted, so escape it before it goes anywhere near innerHTML
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("\"", "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+// Only allow http(s) links from scraped data
+function safeUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : "#";
+  } catch {
+    return "#";
+  }
+}
+
+// Escape the text and wrap each match in <mark>, matching against the raw text
+function highlightMatches(text, pattern) {
+  let html = "";
+  let last = 0;
+  pattern.lastIndex = 0;
+  for (const match of text.matchAll(pattern)) {
+    if (match[0] === "") {
+      continue;
+    }
+    html += escapeHtml(text.slice(last, match.index)) + "<mark>" + escapeHtml(match[0]) + "</mark>";
+    last = match.index + match[0].length;
+  }
+  return html + escapeHtml(text.slice(last));
+}
+
 function buildSearchPattern(query, useRegex) {
   if (useRegex) {
     return new RegExp(query, "gi");
@@ -53,7 +88,7 @@ async function loadReports() {
         
   } catch (error) {
     console.error("Error loading reports:", error);
-    loadingEl.innerHTML = `<div class="no-results">Error loading reports: ${error.message}</div>`;
+    loadingEl.innerHTML = `<div class="no-results">Error loading reports: ${escapeHtml(error.message)}</div>`;
   }
 }
 
@@ -176,7 +211,7 @@ function performSearch() {
   try {
     searchPattern = buildSearchPattern(query, useRegex);
   } catch (error) {
-    resultsEl.innerHTML = `<div class="no-results">Invalid regex: ${error.message}</div>`;
+    resultsEl.innerHTML = `<div class="no-results">Invalid regex: ${escapeHtml(error.message)}</div>`;
     return;
   }
     
@@ -191,9 +226,8 @@ function performSearch() {
       // Use full recommendation text
       let excerpt = rec;
             
-      // Highlight query in excerpt
-      excerpt = excerpt.replace(searchPattern, "<mark>$&</mark>");
-      searchPattern.lastIndex = 0;
+      // Highlight query in excerpt (escaped, so scraped text can't inject markup)
+      excerpt = highlightMatches(excerpt, searchPattern);
             
       searchResults.push({
         report,
@@ -223,12 +257,12 @@ function performSearch() {
         <div class="result-card">
           <div class="result-header">
             <div>
-              <div class="think-tank">${report.think_tank} <span class="rec-id">${recommendationId}</span></div>
-              <div class="report-meta">${title}</div>
+              <div class="think-tank">${escapeHtml(report.think_tank)} <span class="rec-id">${escapeHtml(recommendationId)}</span></div>
+              <div class="report-meta">${escapeHtml(title)}</div>
             </div>
           </div>
           <div class="result-excerpt">${excerpt}</div>
-          <a href="${report.source_url}" target="_blank" class="source-link">View Full Report →</a>
+          <a href="${escapeHtml(safeUrl(report.source_url))}" target="_blank" rel="noopener" class="source-link">View Full Report →</a>
         </div>
       `).join("");
     
