@@ -41,7 +41,7 @@ layout: compress
                 <img src="{{ '/assets/icons/icon.svg' | relative_url }}" alt="Electricity pylon" class="pylon-icon">
                 <a class="site-title" href="{{ '/' | relative_url }}">Vibe of the Thing</a>
             </div>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="siteNav" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -64,12 +64,23 @@ layout: compress
             menuToggle.setAttribute('aria-expanded', siteNav.classList.contains('active'));
         });
         
-        // Close menu when a link is clicked
-        siteNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                siteNav.classList.remove('active');
-                menuToggle.setAttribute('aria-expanded', 'false');
-            });
+        function closeMenu() {
+            siteNav.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        /* Close menu when a link is clicked, on Escape, or on a tap outside it */
+        siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && siteNav.classList.contains('active')) {
+                closeMenu();
+                menuToggle.focus();
+            }
+        });
+        document.addEventListener('click', (event) => {
+            if (siteNav.classList.contains('active') && !siteNav.contains(event.target) && !menuToggle.contains(event.target)) {
+                closeMenu();
+            }
         });
     </script>
     <main class="page-content">
