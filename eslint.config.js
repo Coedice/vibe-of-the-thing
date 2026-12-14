@@ -8,18 +8,33 @@ export default [
       "vendor/**",
       ".jekyll-cache/**",
       "**/*.scss",
-      "**/*.css"
-      ,
-      "parliament-kanban/script.js",
-      "report-search/script.js"
+      "**/*.css",
+      "assets/vendor/**"
     ]
   },
   {
     files: ["**/*.js"],
     languageOptions: {
       ecmaVersion: 2024,
-      sourceType: "module",
+      sourceType: "script",
       globals: {
+        window: "readonly",
+        document: "readonly",
+        history: "readonly",
+        location: "readonly",
+        navigator: "readonly",
+        fetch: "readonly",
+        URL: "readonly",
+        URLSearchParams: "readonly",
+        Blob: "readonly",
+        Worker: "readonly",
+        DOMParser: "readonly",
+        Intl: "readonly",
+        d3: "readonly",
+        clearTimeout: "readonly",
+        requestAnimationFrame: "readonly",
+        getComputedStyle: "readonly",
+        matchMedia: "readonly",
         console: "readonly",
         process: "readonly",
         Buffer: "readonly",
