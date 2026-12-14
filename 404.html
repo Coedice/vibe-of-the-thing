@@ -1,0 +1,26 @@
+---
+title: Page not found
+layout: default
+permalink: /404.html
+sitemap: false
+---
+<div class="page">
+    <section class="hero not-found">
+        <h1>Page not found</h1>
+        <p class="subtitle">There's no page here. Maybe it was the vibe of the thing.</p>
+        <p>The link may be old or mistyped. Try one of the tools instead.</p>
+    </section>
+    <section class="tools-grid">
+        {% for tool in site.data.tools %}
+            <a href="{{ tool.url | relative_url }}" class="tool-card">
+                <div class="tool-card__top">
+                    <div class="tool-icon">{{ tool.emoji }}</div>
+                    <div>
+                        <h2>{{ tool.title }}</h2>
+                        <p>{{ tool.description }}</p>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+    </section>
+</div>
