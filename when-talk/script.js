@@ -116,7 +116,7 @@ function fetchLiveMinutes() {
 
       // Combine debates from both chambers
       billDebates = [...houseDebates, ...fedChamberDebates];
-      document.getElementById("dataDump").innerHTML = JSON.stringify(billDebates);
+      document.getElementById("dataDump").textContent = JSON.stringify(billDebates, null, 2);
 
       // Auto-populate on first load if no URL params
       if (isFirstLoad) {
@@ -135,6 +135,16 @@ function parseTime(date, timeString) {
   const dateString = date.toLocaleDateString("en-US");
   const dateTime = new Date(`${dateString} ${timeString}`);
   return dateTime;
+}
+
+// Speaker names can come from a shared link, so escape them before building HTML
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("\"", "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
 function countDown(date) {
@@ -291,10 +301,10 @@ function estimateSpeakingTimes() {
     html += `
             <div class="speaker-item ${statusClass}">
                 <div class="speaker-info">
-                    <div class="speaker-name">${speakerName}</div>
-                    <div class="speaker-status">${status}</div>
+                    <div class="speaker-name">${escapeHtml(speakerName)}</div>
+                    <div class="speaker-status">${escapeHtml(status)}</div>
                 </div>
-                <div class="speaker-time">${expectedTimeText}</div>
+                <div class="speaker-time">${escapeHtml(expectedTimeText)}</div>
             </div>
         `;
   });
