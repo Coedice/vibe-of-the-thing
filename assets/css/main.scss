@@ -2,7 +2,7 @@
 ---
 // Primary colors
 $primary: #141924;
-$accent: #2d7ff9;
+$accent: #1660cc;
 $accent-secondary: #7dd3fc;
 $accent-tertiary: #a78bfa;
 
@@ -14,8 +14,8 @@ $card-dark: rgba(255, 255, 255, 0.06);
 
 // Text
 $text: #141924;
-$text-light: #6c7484;
-$text-muted: #94a3b8;
+$text-light: #56606f;
+$text-muted: #5f6b7e;
 
 // Semantic
 $success: #27ae60;
@@ -149,7 +149,7 @@ a {
     transition: color 120ms ease;
 
     &:hover {
-        color: #5b9dff;
+        color: #0f4fa8;
         text-decoration: underline;
     }
 }
@@ -329,7 +329,7 @@ button {
 }
 
 .button-primary {
-    background: linear-gradient(120deg, var(--accent), #5b9dff);
+    background: linear-gradient(120deg, var(--accent), #1d6ad8);
     color: #fff;
     border: none;
 
@@ -420,7 +420,7 @@ button {
     margin-top: 8px;
 
     &:hover {
-        background: #1e5fc9;
+        background: #0f4fa8;
         color: white;
     }
 }
@@ -779,7 +779,7 @@ footer {
 
     a {
         color: var(--accent);
-        text-decoration: none;
+        text-decoration: underline;
 
         &:hover {
             text-decoration: underline;

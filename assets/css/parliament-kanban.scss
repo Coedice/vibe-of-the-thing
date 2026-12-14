@@ -292,7 +292,7 @@
     }
 
     &.active-filter {
-        background: linear-gradient(120deg, var(--accent), #5b9dff);
+        background: linear-gradient(120deg, var(--accent), #1d6ad8);
         color: #ffffff;
         border-color: transparent;
         font-weight: 700;
@@ -394,7 +394,7 @@
             color: #fff;
 
             .tab-count {
-                background: rgba(255, 255, 255, 0.25);
+                background: rgba(0, 0, 0, 0.22);
                 color: #fff;
             }
         }
