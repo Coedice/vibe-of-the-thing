@@ -7,6 +7,11 @@
     margin-bottom: 8px;
 }
 
+// The Filters summary only exists for phones; on wider screens the filters are always open
+.filters-disclosure > .filters-toggle {
+    display: none;
+}
+
 // Date grid specific to parliament-kanban
 .date-grid {
     display: grid;
@@ -304,8 +309,90 @@
 // ============================================================
 
 @media (max-width: 768px) {
+    .filters-disclosure {
+        margin-bottom: 16px;
+
+        > .filters-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            &::after {
+                content: "";
+                margin-left: auto;
+                width: 8px;
+                height: 8px;
+                border-right: 2px solid var(--text-light);
+                border-bottom: 2px solid var(--text-light);
+                transform: rotate(45deg);
+                transition: transform 0.2s;
+            }
+        }
+
+        &[open] > .filters-toggle {
+            margin-bottom: 12px;
+
+            &::after {
+                transform: rotate(-135deg);
+            }
+        }
+    }
+
+    .filter-count:not(:empty) {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 12px;
+    }
+
     .mobile-tabs {
         display: flex;
+        position: sticky;
+        top: var(--header-height, 84px);
+        z-index: 10;
+        margin: 0 -16px 8px;
+        padding: 8px 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-tab {
+        flex: 1;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 6px;
+
+        &[aria-pressed="true"] {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+
+            .tab-count {
+                background: rgba(255, 255, 255, 0.25);
+                color: #fff;
+            }
+        }
+    }
+
+    .tab-count {
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--bg-soft);
+        color: var(--text-light);
+        font-size: 12px;
     }
 
     .row {

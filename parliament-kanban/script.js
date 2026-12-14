@@ -33,6 +33,10 @@ function updateColumnCounts() {
             }
         }
         column.getElementsByClassName("columnSize")[0].innerHTML = total;
+        const tabCount = document.querySelector(`.mobile-tab[data-column="${column.dataset.column}"] .tab-count`);
+        if (tabCount) {
+            tabCount.textContent = total;
+        }
     }
 }
 
@@ -173,6 +177,42 @@ window.onload = () => {
     setMobileColumn('pending');
 };
 
-function setMobileColumn(columnKey) {
+function setMobileColumn(columnKey, scroll = false) {
     document.body.dataset.mobileColumn = columnKey;
+
+    // If the switcher is stuck to the top, jump back to the start of the new column
+    const tabs = document.querySelector(".mobile-tabs");
+    const row = document.querySelector(".board .row");
+    if (scroll && tabs && row && row.getBoundingClientRect().top < tabs.getBoundingClientRect().bottom) {
+        window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - tabs.getBoundingClientRect().bottom - 8 });
+    }
+    for (const tab of document.getElementsByClassName("mobile-tab")) {
+        tab.setAttribute("aria-pressed", tab.dataset.column === columnKey ? "true" : "false");
+    }
 }
+
+// On phones the filters start collapsed so the bills come first; on wider screens they always show
+const phoneQuery = window.matchMedia("(max-width: 768px)");
+
+function syncFiltersDisclosure() {
+    const disclosure = document.getElementById("filtersDisclosure");
+    if (disclosure) {
+        disclosure.open = !phoneQuery.matches;
+    }
+}
+
+// The column switcher sticks just under the sticky site header
+function syncHeaderHeight() {
+    const header = document.querySelector(".site-header");
+    if (header) {
+        document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
+    }
+}
+
+// This script loads in <head>, so wait for the page before touching it
+document.addEventListener("DOMContentLoaded", () => {
+    syncFiltersDisclosure();
+    syncHeaderHeight();
+    phoneQuery.addEventListener("change", syncFiltersDisclosure);
+    window.addEventListener("resize", syncHeaderHeight);
+});
