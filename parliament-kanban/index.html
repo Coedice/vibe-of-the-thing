@@ -129,7 +129,7 @@ columns:
                                         {% if bill.originating_house == "Senate" %}Senator for {{ bill.introducer_division }},{% endif %}
                                         {{ bill.introducer_name }}
                                         {% if bill.originating_house == "House of Representatives" %}MP{% endif %}
-                                        ({{ bill.introducer_party }}){% if bill.originating_house == "House of Representatives" %}, member for <a href="http://www.aec.gov.au/{{ bill.introducer_division | downcase }}" onclick="childClick(event)" target="_blank">{{ bill.introducer_division }}</a>{% endif %}
+                                        ({{ bill.introducer_party }}){% if bill.originating_house == "House of Representatives" %}, member for <a href="https://en.wikipedia.org/wiki/Division_of_{{ bill.introducer_division | replace: ' ', '_' }}" onclick="childClick(event)" target="_blank" rel="noopener">{{ bill.introducer_division }}</a>{% endif %}
                                     </li>
                                 {% endif %}
                                 <li>Type: {% if bill.type == "Government" %}Government{% else %}Private member's{% endif %} bill</li>
