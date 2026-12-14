@@ -11,7 +11,7 @@ head_scripts:
 {% assign tool = site.data.tools | where: "id", page.nav | first %}
 <div class="page">
 {% include hero.html nav="when-talk" %}
-    <main class="layout two-column">
+    <div class="layout two-column">
         <section class="panel form-panel">
             <header class="panel-header">
                 <div>
@@ -63,8 +63,8 @@ head_scripts:
                 <a id="official-source-link" class="badge ghost" target="_blank">Official source</a>
             </header>
             <div class="iframe-shell">
-                <iframe id="live-minutes" frameborder="0"></iframe>
+                <iframe id="live-minutes" title="Live minutes from the Parliament of Australia" frameborder="0"></iframe>
             </div>
         </section>
-    </main>
+    </div>
 </div>

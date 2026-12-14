@@ -1058,7 +1058,7 @@ function renderSummary(simulation, seats) {
     </div>
     <div class="summary-bottom">
       <h3>Round-by-Round Tallies</h3>
-      <div class="rounds-table-wrap">
+      <div class="rounds-table-wrap" tabindex="0" role="region" aria-label="Round-by-round tallies">
         <table class="rounds-table">
           <thead>
             <tr><th>Candidate</th>${roundHeaderHtml}</tr>
