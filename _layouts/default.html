@@ -9,9 +9,6 @@ layout: compress
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/icons/favicon.svg' | relative_url }}">
     <title>Vibe of the Thing | {{ page.title | default: site.title }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
     {% if page.styles %}
         {% for style in page.styles %}
@@ -89,6 +86,7 @@ layout: compress
     <footer>
         <div class="container">
             <p>Copyright &copy; {{ site.time | date: '%Y' }} <a href="https://gavindou.ch" target="_blank" rel="noopener">Gavin Douch</a></p>
+            <p class="privacy-note">Visits are counted with Google Analytics.</p>
         </div>
     </footer>
     {% if page.scripts %}
