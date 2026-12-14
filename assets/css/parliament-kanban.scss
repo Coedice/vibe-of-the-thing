@@ -317,3 +317,15 @@
         display: flex;
     }
 }
+
+// Phones: a 44px tap area around the 22px star
+@media (width <= 768px) {
+    .ticket .starIcon {
+        box-sizing: border-box;
+        width: 44px;
+        height: 44px;
+        padding: 11px;
+        bottom: 3px;
+        right: 3px;
+    }
+}
