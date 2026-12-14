@@ -131,10 +131,57 @@ function fetchLiveMinutes() {
     });
 }
 
+// Parliament sits in Canberra, so minutes times are Canberra wall-clock times
+const PARLIAMENT_TIME_ZONE = "Australia/Sydney";
+
+// Offset of a time zone from UTC, in milliseconds, at a given instant
+function timeZoneOffset(instant, timeZone) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-AU", {
+      timeZone,
+      hourCycle: "h23",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric"
+    }).formatToParts(instant).map(part => [part.type, part.value])
+  );
+  const asUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+  return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
+}
+
+// The real instant for a Canberra date and a time like "10:32 AM", whatever the viewer's time zone
 function parseTime(date, timeString) {
-  const dateString = date.toLocaleDateString("en-US");
-  const dateTime = new Date(`${dateString} ${timeString}`);
-  return dateTime;
+  const match = timeString.match(/(\d{1,2})[:.](\d{2})\s*([AaPp])?/);
+  if (!match || isNaN(date)) {
+    return new Date(NaN);
+  }
+  let hours = Number(match[1]);
+  const meridiem = match[3] ? match[3].toLowerCase() : "";
+  if (meridiem === "p" && hours < 12) {
+    hours += 12;
+  } else if (meridiem === "a" && hours === 12) {
+    hours = 0;
+  }
+  const minutes = Number(match[2]);
+
+  // Start from the wall-clock time as if it were UTC, then correct by Canberra's offset (twice, for daylight saving edges)
+  const wallClock = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), hours, minutes);
+  let instant = new Date(wallClock - timeZoneOffset(new Date(wallClock), PARLIAMENT_TIME_ZONE));
+  instant = new Date(wallClock - timeZoneOffset(instant, PARLIAMENT_TIME_ZONE));
+  return instant;
+}
+
+// Show a time as Canberra time, e.g. "10:32"
+function formatParliamentTime(instant) {
+  return new Intl.DateTimeFormat("en-AU", {
+    timeZone: PARLIAMENT_TIME_ZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  }).format(instant);
 }
 
 // Speaker names can come from a shared link, so escape them before building HTML
@@ -273,7 +320,7 @@ function estimateSpeakingTimes() {
       expectedTime = estimateTimeFromPivot(index);
     }
 
-    const expectedTimeText = `${expectedTime.getHours().toString().padStart(2, "0")}:${expectedTime.getMinutes().toString().padStart(2, "0")}`;
+    const expectedTimeText = formatParliamentTime(expectedTime);
     const countdown = countDown(expectedTime);
 
     // Determine status
