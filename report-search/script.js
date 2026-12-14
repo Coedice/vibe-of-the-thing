@@ -43,6 +43,26 @@ function highlightMatches(text, pattern) {
   return html + escapeHtml(text.slice(last));
 }
 
+// Some reports have no extracted title, so name them after their file, e.g. ".../AU-after-covid.pdf" -> "AU after covid"
+function titleFromUrl(url) {
+  try {
+    const path = new URL(url).pathname;
+    const file = decodeURIComponent(path.split("/").filter(Boolean).pop() || "");
+    const name = file.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim();
+    return name || "Untitled report";
+  } catch {
+    return "Untitled report";
+  }
+}
+
+function reportTitle(report) {
+  const title = (report.title || "").trim();
+  if (!title || /^untitled\b/i.test(title) || title === "Error") {
+    return titleFromUrl(report.source_url);
+  }
+  return title;
+}
+
 function buildSearchPattern(query, useRegex) {
   if (useRegex) {
     return new RegExp(query, "gi");
@@ -234,7 +254,7 @@ function performSearch() {
         recommendationIndex: recIndex,
         recommendationId: `${report.slug}.${report.reportIndex}.${recIndex}`,
         excerpt,
-        title: report.title || `Report #${report.report_num}`
+        title: reportTitle(report)
       });
     });
   });
@@ -244,7 +264,10 @@ function performSearch() {
     if (a.report.think_tank !== b.report.think_tank) {
       return a.report.think_tank.localeCompare(b.report.think_tank);
     }
-    return a.report.report_num - b.report.report_num;
+    if (a.report.reportIndex !== b.report.reportIndex) {
+      return a.report.reportIndex - b.report.reportIndex;
+    }
+    return a.recommendationIndex - b.recommendationIndex;
   });
     
   // Display results
