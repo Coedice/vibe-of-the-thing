@@ -252,3 +252,78 @@
     justify-content: center;
     width: 100%;
 }
+
+// The collapsed "Think tanks" summary only exists for phones
+.tank-filter > .filters-toggle {
+    display: none;
+}
+
+.pill {
+    font-family: inherit;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: normal;
+    text-align: left;
+}
+
+@media (width <= 768px) {
+    .tank-filter {
+        padding-top: 4px;
+        padding-bottom: 4px;
+
+        &[open] {
+            padding-bottom: 18px;
+        }
+
+        // A closed <details> still reserves a flex gap for its hidden content
+        &:not([open]) {
+            display: block;
+        }
+
+        > .filters-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 48px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            &::after {
+                content: "";
+                margin-left: auto;
+                width: 8px;
+                height: 8px;
+                border-right: 2px solid var(--text-light);
+                border-bottom: 2px solid var(--text-light);
+                transform: rotate(45deg);
+                transition: transform 0.2s;
+            }
+        }
+
+        // The summary replaces the heading on phones
+        .control-header {
+            display: none;
+        }
+
+        &[open] > .filters-toggle {
+            margin-bottom: 8px;
+
+            &::after {
+                transform: rotate(-135deg);
+            }
+        }
+    }
+
+    .filter-count {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--bg-soft);
+        color: var(--text-light);
+        font-size: 12px;
+    }
+}

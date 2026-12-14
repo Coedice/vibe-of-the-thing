@@ -101,77 +101,53 @@ async function loadReports() {
 function initializeFilters() {
   const filterList = document.getElementById("filterList");
   const tanks = Array.from(uniqueThinkTanks).sort();
-    
-  // Add "All" pill
-  const allPill = document.createElement("a");
-  allPill.className = "pill active-filter";
-  allPill.textContent = "All";
-  allPill.onclick = (e) => {
-    e.preventDefault();
-    filterByThinkTanks([]);
-  };
-  filterList.appendChild(allPill);
-    
-  // Add individual think tank pills
-  tanks.forEach(tank => {
-    const pill = document.createElement("a");
+
+  const makePill = (label, onClick) => {
+    const pill = document.createElement("button");
+    pill.type = "button";
     pill.className = "pill";
-    pill.textContent = tank;
-    pill.onclick = (e) => {
-      e.preventDefault();
-      toggleThinkTankFilter(tank, e.target);
-    };
+    pill.textContent = label;
+    pill.dataset.tank = label;
+    pill.addEventListener("click", onClick);
     filterList.appendChild(pill);
-  });
+  };
+
+  makePill("All", () => filterByThinkTanks([]));
+  tanks.forEach(tank => makePill(tank, () => toggleThinkTankFilter(tank)));
+  syncPills();
 }
 
 // Track selected filters
 let selectedThinkTanks = [];
 
+// Reflect the selection on the pills and the collapsed summary's count
+function syncPills() {
+  document.querySelectorAll("#filterList .pill").forEach((pill, i) => {
+    const active = i === 0 ? selectedThinkTanks.length === 0 : selectedThinkTanks.includes(pill.dataset.tank);
+    pill.classList.toggle("active-filter", active);
+    pill.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  const count = document.getElementById("tankCount");
+  if (count) {
+    count.textContent = selectedThinkTanks.length === 0 ? "All" : `${selectedThinkTanks.length} selected`;
+  }
+}
+
 // Toggle think tank filter
-function toggleThinkTankFilter(tank, element) {
-  const allPill = document.querySelector(".pill-row .pill:first-child");
-    
+function toggleThinkTankFilter(tank) {
   if (selectedThinkTanks.includes(tank)) {
     selectedThinkTanks = selectedThinkTanks.filter(t => t !== tank);
   } else {
     selectedThinkTanks.push(tank);
   }
-    
-  // Update UI
-  const pills = document.querySelectorAll(".pill-row .pill");
-  if (selectedThinkTanks.length === 0) {
-    pills.forEach(p => p.classList.remove("active-filter"));
-    allPill.classList.add("active-filter");
-  } else {
-    allPill.classList.remove("active-filter");
-    pills.forEach((p, i) => {
-      if (i === 0) return; // Skip "All" pill
-      if (selectedThinkTanks.includes(p.textContent)) {
-        p.classList.add("active-filter");
-      } else {
-        p.classList.remove("active-filter");
-      }
-    });
-  }
-    
+  syncPills();
   performSearch();
 }
 
 // Filter by think tanks
 function filterByThinkTanks(tanks) {
   selectedThinkTanks = tanks;
-    
-  // Update UI
-  const pills = document.querySelectorAll(".pill-row .pill");
-  pills.forEach((p, i) => {
-    if (i === 0) {
-      p.classList.toggle("active-filter", tanks.length === 0);
-    } else {
-      p.classList.toggle("active-filter", tanks.includes(p.textContent));
-    }
-  });
-    
+  syncPills();
   performSearch();
 }
 
@@ -423,6 +399,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   regexToggle.addEventListener("change", performSearch);
+
+  // On phones the think tank list starts collapsed so results sit right under the search box
+  const phoneQuery = window.matchMedia("(max-width: 768px)");
+  const syncDisclosure = () => {
+    document.getElementById("tankDisclosure").open = !phoneQuery.matches;
+  };
+  syncDisclosure();
+  phoneQuery.addEventListener("change", syncDisclosure);
     
   // Load reports on page load
   loadReports();
