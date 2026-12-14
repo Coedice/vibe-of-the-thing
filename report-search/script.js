@@ -28,21 +28,6 @@ function safeUrl(url) {
   }
 }
 
-// Escape the text and wrap each match in <mark>, matching against the raw text
-function highlightMatches(text, pattern) {
-  let html = "";
-  let last = 0;
-  pattern.lastIndex = 0;
-  for (const match of text.matchAll(pattern)) {
-    if (match[0] === "") {
-      continue;
-    }
-    html += escapeHtml(text.slice(last, match.index)) + "<mark>" + escapeHtml(match[0]) + "</mark>";
-    last = match.index + match[0].length;
-  }
-  return html + escapeHtml(text.slice(last));
-}
-
 // Some reports have no extracted title, so name them after their file, e.g. ".../AU-after-covid.pdf" -> "AU after covid"
 function titleFromUrl(url) {
   try {
@@ -208,22 +193,106 @@ function updateStats() {
 }
 
 // Perform search
-function performSearch() {
+// Regex searches run in a worker so a slow pattern can be stopped instead of freezing the tab
+const REGEX_TIME_LIMIT_MS = 3000;
+const regexWorkerSource = `
+let recommendations = [];
+onmessage = (event) => {
+  const message = event.data;
+  if (message.type === "data") {
+    recommendations = message.recommendations;
+    return;
+  }
+  const pattern = new RegExp(message.source, message.flags);
+  const matches = [];
+  for (const reportIndex of message.reportIndices) {
+    const recs = recommendations[reportIndex] || [];
+    for (let recIndex = 0; recIndex < recs.length; recIndex++) {
+      const ranges = [];
+      for (const match of recs[recIndex].matchAll(pattern)) {
+        if (match[0] !== "") {
+          ranges.push([match.index, match.index + match[0].length]);
+        }
+      }
+      if (ranges.length > 0) {
+        matches.push([reportIndex, recIndex, ranges]);
+      }
+    }
+  }
+  postMessage({ id: message.id, matches });
+};`;
+
+let regexWorker = null;
+let searchCounter = 0;
+
+function startRegexWorker() {
+  if (regexWorker) {
+    regexWorker.terminate();
+  }
+  const blob = new Blob([regexWorkerSource], { type: "text/javascript" });
+  regexWorker = new Worker(URL.createObjectURL(blob));
+  regexWorker.postMessage({ type: "data", recommendations: allReports.map(r => r.recommendations) });
+}
+
+function runRegexSearch(pattern, reports, searchId) {
+  return new Promise((resolve) => {
+    if (!regexWorker) {
+      startRegexWorker();
+    }
+    const timer = setTimeout(() => {
+      // Too slow: kill the worker (and the runaway pattern) and start a fresh one
+      startRegexWorker();
+      resolve(null);
+    }, REGEX_TIME_LIMIT_MS);
+    regexWorker.onmessage = (event) => {
+      if (event.data.id !== searchId) {
+        return;
+      }
+      clearTimeout(timer);
+      resolve(event.data.matches);
+    };
+    regexWorker.postMessage({
+      type: "search",
+      id: searchId,
+      source: pattern.source,
+      flags: pattern.flags,
+      reportIndices: reports.map(r => allReports.indexOf(r))
+    });
+  });
+}
+
+// Escape text and wrap the given [start, end] ranges in <mark>
+function highlightRanges(text, ranges) {
+  let html = "";
+  let last = 0;
+  for (const [start, end] of ranges) {
+    html += escapeHtml(text.slice(last, start)) + "<mark>" + escapeHtml(text.slice(start, end)) + "</mark>";
+    last = end;
+  }
+  return html + escapeHtml(text.slice(last));
+}
+
+function showMessage(resultsEl, message) {
+  resultsEl.innerHTML = `<div class="no-results">${escapeHtml(message)}</div>`;
+}
+
+async function performSearch() {
   const query = document.getElementById("searchInput").value.trim();
   const regexToggle = document.getElementById("regexToggle");
   const useRegex = regexToggle ? regexToggle.checked : false;
   const resultsEl = document.getElementById("results");
   const reportsToSearch = getReportsToSearch();
-    
+  const searchId = ++searchCounter;
+
   updateStats();
-    
+
   if (!query) {
-    resultsEl.innerHTML = '<div class="no-results">Enter a search term to find reports</div>';
+    showMessage(resultsEl, "Enter a search term to find reports");
     return;
   }
-    
+
   if (!useRegex && query.length < 2) {
-    resultsEl.innerHTML = '<div class="no-results">Please enter at least 2 characters</div>';
+    showMessage(resultsEl, "Please enter at least 2 characters");
     return;
   }
 
@@ -231,34 +300,52 @@ function performSearch() {
   try {
     searchPattern = buildSearchPattern(query, useRegex);
   } catch (error) {
-    resultsEl.innerHTML = `<div class="no-results">Invalid regex: ${escapeHtml(error.message)}</div>`;
+    showMessage(resultsEl, `Invalid regex: ${error.message}`);
     return;
   }
-    
-  // Filter and search recommendations
-  const searchResults = [];
-  reportsToSearch.forEach(report => {
-    const recommendations = report.recommendations || [];
-    recommendations.forEach((rec, recIndex) => {
-      if (!searchPattern.test(rec)) return;
-      searchPattern.lastIndex = 0;
-            
-      // Use full recommendation text
-      let excerpt = rec;
-            
-      // Highlight query in excerpt (escaped, so scraped text can't inject markup)
-      excerpt = highlightMatches(excerpt, searchPattern);
-            
-      searchResults.push({
-        report,
-        recommendationIndex: recIndex,
-        recommendationId: `${report.slug}.${report.reportIndex}.${recIndex}`,
-        excerpt,
-        title: reportTitle(report)
+
+  // A pattern that matches empty text (like "x*") would match every recommendation
+  if (useRegex && new RegExp(searchPattern.source, "i").test("")) {
+    showMessage(resultsEl, "That pattern matches empty text, so it would match everything. Make it more specific.");
+    return;
+  }
+
+  // Find matches as [report, recommendation index, highlight ranges]
+  let matches;
+  if (useRegex) {
+    resultsEl.innerHTML = '<div class="no-results">Searching…</div>';
+    const raw = await runRegexSearch(searchPattern, reportsToSearch, searchId);
+    if (searchId !== searchCounter) {
+      return; // a newer search has started
+    }
+    if (raw === null) {
+      showMessage(resultsEl, `That pattern took longer than ${REGEX_TIME_LIMIT_MS / 1000} seconds, so it was stopped. Try a simpler one.`);
+      return;
+    }
+    matches = raw.map(([reportIndex, recIndex, ranges]) => [allReports[reportIndex], recIndex, ranges]);
+  } else {
+    matches = [];
+    for (const report of reportsToSearch) {
+      report.recommendations.forEach((rec, recIndex) => {
+        const ranges = [];
+        for (const match of rec.matchAll(searchPattern)) {
+          ranges.push([match.index, match.index + match[0].length]);
+        }
+        if (ranges.length > 0) {
+          matches.push([report, recIndex, ranges]);
+        }
       });
-    });
-  });
-    
+    }
+  }
+
+  const searchResults = matches.map(([report, recIndex, ranges]) => ({
+    report,
+    recommendationIndex: recIndex,
+    recommendationId: `${report.slug}.${report.reportIndex}.${recIndex}`,
+    excerpt: highlightRanges(report.recommendations[recIndex], ranges),
+    title: reportTitle(report)
+  }));
+
   // Sort by report (group similar results together)
   const sortedResults = searchResults.sort((a, b) => {
     if (a.report.think_tank !== b.report.think_tank) {
@@ -269,13 +356,13 @@ function performSearch() {
     }
     return a.recommendationIndex - b.recommendationIndex;
   });
-    
+
   // Display results
   if (sortedResults.length === 0) {
-    resultsEl.innerHTML = '<div class="no-results">No results found. Try different search terms.</div>';
+    showMessage(resultsEl, "No results found. Try different search terms.");
     return;
   }
-    
+
   const html = sortedResults.map(({ report, recommendationId, excerpt, title }) => `
         <div class="result-card">
           <div class="result-header">
@@ -288,7 +375,7 @@ function performSearch() {
           <a href="${escapeHtml(safeUrl(report.source_url))}" target="_blank" rel="noopener" class="source-link">View Full Report →</a>
         </div>
       `).join("");
-    
+
   resultsEl.innerHTML = html;
 }
 
