@@ -36,56 +36,72 @@ function updateColumnCounts() {
     }
 }
 
-function filterByParty(party) {
-    console.log(party);
-    // Update active filter
-    const previous_active_filter = document.getElementById("filters").getElementsByClassName("active-filter")[0];
-    if (previous_active_filter != undefined) {
-        previous_active_filter.classList.remove("active-filter");
+// Both filters live here and are applied together, so one never undoes the other
+const activeFilters = {
+    party: "clear-filter",
+    start: "",
+    end: ""
+};
+
+function ticketMatchesFilters(ticket) {
+    if (activeFilters.party !== "clear-filter" && !ticket.classList.contains(activeFilters.party)) {
+        return false;
     }
 
-    if (previous_active_filter == undefined || !(party + "-filter" == previous_active_filter.id)) {
-        document.getElementById(party + "-filter").classList.add("active-filter");
+    // Dates are ISO strings (YYYY-MM-DD), so string comparison orders them correctly
+    const date = ticket.dataset.date || "";
+    if (activeFilters.start && date < activeFilters.start) {
+        return false;
     }
-    else {
-        return filterByParty("clear-filter");
+    if (activeFilters.end && date > activeFilters.end) {
+        return false;
     }
+    return true;
+}
 
-    // Update tickets
-    const tickets = document.getElementsByClassName("ticket");
-    for (const ticket of tickets) {
-        if (ticket.classList.contains(party) || party == "clear-filter") {
-            ticket.style.display = "block";
-        } else {
-            ticket.style.display = "none";
-        }
+function applyFilters() {
+    for (const ticket of document.getElementsByClassName("ticket")) {
+        ticket.style.display = ticketMatchesFilters(ticket) ? "block" : "none";
     }
-
     updateColumnCounts();
+    updateFilterSummary();
+}
+
+function updateFilterSummary() {
+    const summary = document.getElementById("filter-summary");
+    if (!summary) {
+        return;
+    }
+    let count = 0;
+    if (activeFilters.party !== "clear-filter") {
+        count++;
+    }
+    if (activeFilters.start || activeFilters.end) {
+        count++;
+    }
+    summary.textContent = count === 0 ? "" : `${count} active`;
+}
+
+function filterByParty(party) {
+    // Choosing the active party again clears the party filter
+    if (party === activeFilters.party) {
+        party = "clear-filter";
+    }
+    activeFilters.party = party;
+
+    for (const pill of document.getElementById("filters").getElementsByClassName("pill")) {
+        const isActive = pill.id === party + "-filter";
+        pill.classList.toggle("active-filter", isActive);
+        pill.setAttribute("aria-pressed", isActive ? "true" : "false");
+    }
+
+    applyFilters();
 }
 
 function filterByDate(start, end) {
-    const tickets = document.getElementsByClassName("ticket");
-
-    if (end == null || end == "") {
-        end = new Date();
-    }
-
-    if (start == null || start == "") {
-        start = new Date(0);
-    }
-
-    for (const ticket of tickets) {
-        if (ticket.dataset.date < start) {
-            ticket.style.display = "none";
-        } else if (ticket.dataset.date > end) {
-            ticket.style.display = "none";
-        } else {
-            ticket.style.display = "block";
-        }
-    }
-
-    updateColumnCounts();
+    activeFilters.start = start || "";
+    activeFilters.end = end || "";
+    applyFilters();
 }
 
 function toggleStar(billId, editCookie = true) {
