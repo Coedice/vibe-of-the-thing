@@ -54,7 +54,7 @@ columns:
             </div>
             <div id="filters" class="pill-row">
                 {% for filter in filters %}
-                    <a id="{{ filter | slugify }}-filter" class="pill {% if filter == "Clear filter" %}active-filter{% endif %}" onclick="filterByParty('{{ filter | slugify }}')">{{ filter }}</a>
+                    <button type="button" id="{{ filter | slugify }}-filter" class="pill {% if filter == "Clear filter" %}active-filter{% endif %}" aria-pressed="{% if filter == "Clear filter" %}true{% else %}false{% endif %}" onclick="filterByParty('{{ filter | slugify }}')">{{ filter }}</button>
                 {% endfor %}
             </div>
         </div>
