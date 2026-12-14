@@ -305,6 +305,41 @@ function removeRoundFlows(flowMap, removedRound) {
   });
 }
 
+// Pick who to exclude. A tie for lowest is broken by countback: go back through earlier
+// rounds and exclude whoever had fewest votes at the most recent round where they differed.
+// If they were equal in every round, real counts draw lots; here the first name alphabetically
+// stands in for the draw, and the round notes say so.
+function chooseExclusion(talliesArray, roundTallies) {
+  const lowest = talliesArray[talliesArray.length - 1].votes;
+  let tied = talliesArray
+    .filter((entry) => Math.abs(entry.votes - lowest) <= EPSILON)
+    .map((entry) => entry.candidate);
+
+  if (tied.length === 1) {
+    return { candidate: tied[0], note: "" };
+  }
+
+  const tiedNames = tied.join(" and ");
+  // roundTallies already holds the current round as its last entry, so start one before it
+  for (let i = roundTallies.length - 2; i >= 0 && tied.length > 1; i--) {
+    const votesIn = new Map(roundTallies[i].tallies.map((entry) => [entry.candidate, entry.votes]));
+    if (!tied.every((candidate) => votesIn.has(candidate))) {
+      continue;
+    }
+    const fewest = Math.min(...tied.map((candidate) => votesIn.get(candidate)));
+    const narrowed = tied.filter((candidate) => votesIn.get(candidate) - fewest <= EPSILON);
+    if (narrowed.length < tied.length) {
+      tied = narrowed;
+      if (tied.length === 1) {
+        return { candidate: tied[0], note: ` (tie between ${tiedNames} broken by countback to round ${roundTallies[i].round})` };
+      }
+    }
+  }
+
+  const drawn = [...tied].sort((a, b) => a.localeCompare(b))[0];
+  return { candidate: drawn, note: ` (tie between ${tiedNames} could not be broken by countback, so chosen as if by lot)` };
+}
+
 function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
   const totalVotes = ballots.reduce((sum, ballot) => sum + ballot.count, 0);
   const quota = totalVotes / (seats + 1);
@@ -475,11 +510,11 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
         }
       }
     } else {
-      const loser = talliesArray[talliesArray.length - 1];
-      const loserName = loser.candidate;
+      const exclusion = chooseExclusion(talliesArray, roundTallies);
+      const loserName = exclusion.candidate;
       continuing.delete(loserName);
       eliminatedAtRound.set(loserName, round);
-      roundEvents.set(round, `${loserName} eliminated, transfer ballots`);
+      roundEvents.set(round, `${loserName} eliminated${exclusion.note}, transfer ballots`);
 
       const willFinalizeAfterRound = continuing.size + elected.length <= seats;
 
