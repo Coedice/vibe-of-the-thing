@@ -633,6 +633,7 @@ label {
 input[type="text"],
 input[type="email"],
 input[type="date"],
+input[type="number"],
 select,
 textarea {
     width: 100%;
@@ -902,5 +903,82 @@ footer {
 
     .card {
         padding: 12px;
+    }
+}
+
+// Phones: compact intro card so the tool starts near the top, and 44px tap targets
+@media (width <= 768px) {
+    .page-content {
+        padding: 16px 0 40px;
+    }
+
+    .hero {
+        padding: 16px;
+        gap: 8px;
+        margin-bottom: 20px;
+
+        h1 {
+            font-size: 24px;
+        }
+
+        > p {
+            font-size: 15px;
+            line-height: 1.45;
+            margin: 0;
+        }
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .hero .logo {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        font-size: 20px;
+    }
+
+    .hero-actions {
+        gap: 8px;
+        margin-top: 4px;
+    }
+
+    .feedback-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-top: 0;
+    }
+
+    .button,
+    button,
+    .badge,
+    .pill {
+        min-height: 44px;
+    }
+
+    .pill {
+        min-width: 44px;
+        justify-content: center;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="number"],
+    select {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    textarea {
+        font-size: 16px;
+    }
+
+    footer a {
+        display: inline-block;
+        padding: 12px 4px;
     }
 }
