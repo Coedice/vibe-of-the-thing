@@ -206,6 +206,16 @@ class Bill:
 
         return None
 
+    def _get_introducer_aph_id(self, name: str) -> Optional[str]:
+        if name is None:
+            return None
+
+        for mp in self._mps:
+            if mp.name.lower() == name.lower():
+                return mp.aph_id
+
+        return None
+
     def _get_pdf_url(self) -> str:
         table = self._soup.find("h3", string="Text of bill").find_next_sibling("table")
         row = table.find_all("tr")[-1]
@@ -257,6 +267,7 @@ class Bill:
                 "introducer_name": introducer_name,
                 "introducer_party": self._get_introducer_party(introducer_name),
                 "introducer_id": self._get_introducer_id(introducer_name),
+                "introducer_aph_id": self._get_introducer_aph_id(introducer_name),
                 "introducer_division": self._get_introducer_division(introducer_name),
                 "pdf_url": self._get_pdf_url(),
                 "last_updated": self._get_last_updated(),
