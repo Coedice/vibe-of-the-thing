@@ -1,7 +1,9 @@
 """Scrapes data from aph.gov.au for current bills and outputs to YAML."""
 
+import csv
+import io
 import os
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 import requests
 from Bill import Bill
@@ -28,6 +30,9 @@ SECTIONS = [
 REPRESENTATIVES_URL = "http://data.openaustralia.org.au/members/representatives.xml"
 SENATORS_URL = "http://data.openaustralia.org.au/members/senators.xml"
 PEOPLE_URL = "http://data.openaustralia.org.au/members/people.xml"
+# OpenAustralia's own map from its person ids to APH ids. It uses the APH ids to
+# fetch the official portraits, which the Kanban shows straight from APH.
+APH_IDS_URL = "https://raw.githubusercontent.com/openaustralia/openaustralia-parser/main/data/people.csv"
 
 BILLS_YAML_FILE = "_data/bills.yml"
 BILLS_YAML_FILE_TMP = "_data/bills.yml.tmp"
@@ -74,6 +79,23 @@ def get_bill_ids(
     return bill_ids
 
 
+def get_aph_ids() -> Dict[str, str]:
+    """OpenAustralia person id (like 10885) to APH id (like 86256)."""
+
+    try:
+        response = requests.get(APH_IDS_URL, timeout=30)
+        response.raise_for_status()
+    except requests.RequestException as error:
+        print(colored(f"No APH ids, so no photos: {error}", "yellow"))
+        return {}
+
+    aph_ids = {}
+    for row in csv.reader(io.StringIO(response.text)):
+        if len(row) > 1 and row[0].strip().isdigit() and row[1].strip():
+            aph_ids[str(10000 + int(row[0]))] = row[1].strip()
+    return aph_ids
+
+
 def get_mps() -> List[MP]:
     """Get a list of MPs from OpenAustralia."""
 
@@ -92,6 +114,8 @@ def get_mps() -> List[MP]:
     # Get people data
     people_response = requests.get(PEOPLE_URL)
     people = BeautifulSoup(people_response.text, "xml").find_all("person")
+
+    aph_ids = get_aph_ids()
 
     # Get MP data
     mps = []
@@ -117,12 +141,14 @@ def get_mps() -> List[MP]:
         member = [member for member in members if member["id"] == office_id][0]
 
         # Add MP
+        person_id = person["id"].split("/")[-1]
         mps.append(
             MP(
-                person["id"].split("/")[-1],
+                person_id,
                 person["latestname"],
                 member["party"],
                 member["division"],
+                aph_ids.get(person_id),
             )
         )
 

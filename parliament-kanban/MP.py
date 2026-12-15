@@ -4,8 +4,11 @@ import yaml
 class MP:
     """MP data."""
 
-    def __init__(self, id: int, name: str, party: str, division: str) -> None:
+    def __init__(
+        self, id: int, name: str, party: str, division: str, aph_id: str | None = None
+    ) -> None:
         self.id = id
+        self.aph_id = aph_id
         self.name = name
         self.party = self._abbreviated_party_name(party)
         self.division = division
