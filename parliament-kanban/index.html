@@ -103,7 +103,7 @@ columns:
                                     {% assign name_parts = bill.introducer_name | split: " " %}
                                     {% assign first_initial = name_parts.first | slice: 0 %}
                                     {% assign last_initial = name_parts.last | slice: 0 %}
-                                    <span class="assigneeImage initials {{ bill.originating_house | slugify }}" role="img" aria-label="{{ bill.introducer_name }}" title="{{ bill.introducer_name }}">{{ first_initial }}{% if name_parts.size > 1 %}{{ last_initial }}{% endif %}</span>
+                                    <span class="assigneeImage initials {{ bill.originating_house | slugify }}" role="img" aria-label="{{ bill.introducer_name }}" title="{{ bill.introducer_name }}">{{ first_initial }}{% if name_parts.size > 1 %}{{ last_initial }}{% endif %}{% if bill.introducer_aph_id %}<img class="assigneePhoto" src="https://www.aph.gov.au/api/parliamentarian/{{ bill.introducer_aph_id }}/image" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}</span>
                                 {% endif %}
                                 {% for party in site.data.parties %}
                                     {% if bill.introducer_party == party.name and party.icon %}
