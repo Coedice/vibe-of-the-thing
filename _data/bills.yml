@@ -123,7 +123,7 @@ pending:
   introducer_name: Catherine King
   introducer_party: Labor
   introducer_id: '10368'
-  introducer_aph_id: '00AMR'
+  introducer_aph_id: 00AMR
   introducer_division: Ballarat
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7470_first-reps/toc_pdf/26049b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-06-30
@@ -143,7 +143,7 @@ pending:
   introducer_name: Catherine King
   introducer_party: Labor
   introducer_id: '10368'
-  introducer_aph_id: '00AMR'
+  introducer_aph_id: 00AMR
   introducer_division: Ballarat
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7471_first-reps/toc_pdf/26050b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-06-30
@@ -163,7 +163,7 @@ pending:
   introducer_name: Catherine King
   introducer_party: Labor
   introducer_id: '10368'
-  introducer_aph_id: '00AMR'
+  introducer_aph_id: 00AMR
   introducer_division: Ballarat
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7475_first-reps/toc_pdf/26051b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-06-30
@@ -558,7 +558,7 @@ pending:
   introducer_name: Tim Wilson
   introducer_party: Liberal
   introducer_id: '10894'
-  introducer_aph_id: 'IMW'
+  introducer_aph_id: IMW
   introducer_division: Goldstein
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7557_first-reps/toc_pdf/26141b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-23
@@ -621,7 +621,7 @@ pending:
   introducer_name: Julie Collins
   introducer_party: Labor
   introducer_id: '10136'
-  introducer_aph_id: 'HWM'
+  introducer_aph_id: HWM
   introducer_division: Franklin
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7565_first-reps/toc_pdf/26139b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-26
@@ -748,7 +748,7 @@ pending:
   introducer_name: Andrew Leigh
   introducer_party: Labor
   introducer_id: '10746'
-  introducer_aph_id: 'BU8'
+  introducer_aph_id: BU8
   introducer_division: Fenner
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7575_first-reps/toc_pdf/26154b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-26
@@ -763,7 +763,7 @@ pending:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7576_first-reps/toc_pdf/26155b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-26
@@ -780,7 +780,7 @@ pending:
   introducer_name: Pauline Hanson
   introducer_party: One Nation
   introducer_id: '10280'
-  introducer_aph_id: 'BK6'
+  introducer_aph_id: BK6
   introducer_division: Queensland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1138_first-senate/toc_pdf/1815920.pdf;fileType=application%2Fpdf
   last_updated: 2025-11-26
@@ -820,7 +820,7 @@ pending:
   introducer_name: Pauline Hanson
   introducer_party: One Nation
   introducer_id: '10280'
-  introducer_aph_id: 'BK6'
+  introducer_aph_id: BK6
   introducer_division: Queensland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1254_first-senate/toc_pdf/20S0220.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
@@ -883,7 +883,7 @@ pending:
   introducer_name: Sarah Hanson-Young
   introducer_party: Greens
   introducer_id: '10711'
-  introducer_aph_id: 'I0U'
+  introducer_aph_id: I0U
   introducer_division: SA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1344_first-senate/toc_pdf/22S0820.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
@@ -976,7 +976,7 @@ pending:
   introducer_name: Nick Mckim
   introducer_party: Greens
   introducer_id: '10841'
-  introducer_aph_id: 'JKM'
+  introducer_aph_id: JKM
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1413_first-senate/toc_pdf/24S0620.pdf;fileType=application%2Fpdf
   last_updated: 2025-08-27
@@ -1010,7 +1010,7 @@ pending:
   introducer_name: Sarah Henderson
   introducer_party: Liberal
   introducer_id: '10790'
-  introducer_aph_id: 'ZN4'
+  introducer_aph_id: ZN4
   introducer_division: Victoria
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1417_first-senate/toc_pdf/24S0920.pdf;fileType=application%2Fpdf
   last_updated: 2025-09-02
@@ -1042,7 +1042,7 @@ pending:
   introducer_name: Sarah Hanson-Young
   introducer_party: Greens
   introducer_id: '10711'
-  introducer_aph_id: 'I0U'
+  introducer_aph_id: I0U
   introducer_division: SA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1432_first-senate/toc_pdf/24S2220.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
@@ -1103,7 +1103,7 @@ pending:
   introducer_name: Nick Mckim
   introducer_party: Greens
   introducer_id: '10841'
-  introducer_aph_id: 'JKM'
+  introducer_aph_id: JKM
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1442_first-senate/toc_pdf/25S0120.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
@@ -1126,7 +1126,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1443_first-senate/toc_pdf/25S0320.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0209%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0208%22
 - bill_id: s1444
   title: Remuneration Tribunal Amendment (There For Public Service, Not Profit) Bill
     2025
@@ -1158,7 +1158,7 @@ pending:
   introducer_name: Sarah Hanson-Young
   introducer_party: Greens
   introducer_id: '10711'
-  introducer_aph_id: 'I0U'
+  introducer_aph_id: I0U
   introducer_division: SA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1445_first-senate/toc_pdf/25S0520.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
@@ -1306,7 +1306,7 @@ pending:
   introducer_name: Richard Colbeck
   introducer_party: Liberal
   introducer_id: '10131'
-  introducer_aph_id: '00AOL'
+  introducer_aph_id: 00AOL
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1462_first-senate/toc_pdf/25S1620.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-30
@@ -1343,7 +1343,7 @@ pending:
   introducer_name: Barbara Pocock
   introducer_party: Greens
   introducer_id: '11008'
-  introducer_aph_id: 'BFQ'
+  introducer_aph_id: BFQ
   introducer_division: SA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1467_first-senate/toc_pdf/25S2120.pdf;fileType=application%2Fpdf
   last_updated: 2025-09-04
@@ -1452,7 +1452,7 @@ pending:
   introducer_name: Barbara Pocock
   introducer_party: Greens
   introducer_id: '11008'
-  introducer_aph_id: 'BFQ'
+  introducer_aph_id: BFQ
   introducer_division: SA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1475_first-senate/toc_pdf/25S2720.pdf;fileType=application%2Fpdf
   last_updated: 2025-11-05
@@ -1580,7 +1580,7 @@ pending:
   introducer_name: Pauline Hanson
   introducer_party: One Nation
   introducer_id: '10280'
-  introducer_aph_id: 'BK6'
+  introducer_aph_id: BK6
   introducer_division: Queensland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1489_first-senate/toc_pdf/26S0520.pdf;fileType=application%2Fpdf
   last_updated: 2026-03-10
@@ -1614,7 +1614,7 @@ pending:
   introducer_name: Sarah Hanson-Young
   introducer_party: Greens
   introducer_id: '10711'
-  introducer_aph_id: 'I0U'
+  introducer_aph_id: I0U
   introducer_division: SA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1491_first-senate/toc_pdf/26S0820.pdf;fileType=application%2Fpdf
   last_updated: 2026-04-01
@@ -1712,7 +1712,7 @@ pending:
   introducer_name: Nick Mckim
   introducer_party: Greens
   introducer_id: '10841'
-  introducer_aph_id: 'JKM'
+  introducer_aph_id: JKM
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1499_first-senate/toc_pdf/26S1220.pdf;fileType=application%2Fpdf
   last_updated: 2026-06-30
@@ -1747,7 +1747,7 @@ pending:
   introducer_name: Barbara Pocock
   introducer_party: Greens
   introducer_id: '11008'
-  introducer_aph_id: 'BFQ'
+  introducer_aph_id: BFQ
   introducer_division: SA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1502_first-senate/toc_pdf/26S1720.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-20
@@ -1783,7 +1783,7 @@ pending:
   introducer_name: Sarah Hanson-Young
   introducer_party: Greens
   introducer_id: '10711'
-  introducer_aph_id: 'I0U'
+  introducer_aph_id: I0U
   introducer_division: SA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1505_first-senate/toc_pdf/26S1820.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-13
@@ -1943,7 +1943,7 @@ pending:
   introducer_division: NSW
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1515_first-senate/toc_pdf/26S3020.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0112%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0111%22
 - bill_id: s1516
   title: Environment and Other Legislation Amendment (Fast Tracking Coal, Gas and
     Oil Projects) Bill 2026
@@ -2005,7 +2005,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1518_first-senate/toc_pdf/26S3120.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-17
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0132%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0133%22
 - bill_id: s1519
   title: Wearable Recording Devices (Import Control) Bill 2026
   status: Before Senate
@@ -2086,7 +2086,7 @@ pending:
   introducer_name: Pauline Hanson
   introducer_party: One Nation
   introducer_id: '10280'
-  introducer_aph_id: 'BK6'
+  introducer_aph_id: BK6
   introducer_division: Queensland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1523_first-senate/toc_pdf/26S3620.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-14
@@ -2286,7 +2286,7 @@ passed:
   introducer_name: Amanda Rishworth
   introducer_party: Labor
   introducer_id: '10543'
-  introducer_aph_id: 'HWA'
+  introducer_aph_id: HWA
   introducer_division: Kingston
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7335_aspassed/toc_pdf/25030b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-08-29
@@ -2309,7 +2309,7 @@ passed:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7336_aspassed/toc_pdf/25031b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-08-02
@@ -2343,7 +2343,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7338_aspassed/toc_pdf/25032b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-09-05
@@ -2367,7 +2367,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7339_aspassed/toc_pdf/25033b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-26
@@ -2425,7 +2425,7 @@ passed:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7342_aspassed/toc_pdf/25041b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-08-02
@@ -2481,7 +2481,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7345_aspassed/toc_pdf/25044b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-09-04
@@ -2498,7 +2498,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7349_aspassed/toc_pdf/25048b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-11-04
@@ -2644,7 +2644,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7360_aspassed/toc_pdf/25060b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-11-04
@@ -2683,7 +2683,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7363_aspassed/toc_pdf/25061b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-09-05
@@ -2750,7 +2750,7 @@ passed:
   introducer_name: Andrew Leigh
   introducer_party: Labor
   introducer_id: '10746'
-  introducer_aph_id: 'BU8'
+  introducer_aph_id: BU8
   introducer_division: Fenner
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7367_aspassed/toc_pdf/25067b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-04
@@ -2786,7 +2786,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7369_aspassed/toc_pdf/25068b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-11-10
@@ -2811,7 +2811,7 @@ passed:
   introducer_name: Tanya Plibersek
   introducer_party: Labor
   introducer_id: '10513'
-  introducer_aph_id: '83M'
+  introducer_aph_id: 83M
   introducer_division: Sydney
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7370_aspassed/toc_pdf/25070b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-04
@@ -2832,7 +2832,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7372_aspassed/toc_pdf/25069b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-11-10
@@ -2903,7 +2903,7 @@ passed:
   introducer_name: Amanda Rishworth
   introducer_party: Labor
   introducer_id: '10543'
-  introducer_aph_id: 'HWA'
+  introducer_aph_id: HWA
   introducer_division: Kingston
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7376_aspassed/toc_pdf/25072b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-11-06
@@ -3021,7 +3021,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7381_aspassed/toc_pdf/25079b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-01
@@ -3088,7 +3088,7 @@ passed:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7384_aspassed/toc_pdf/25083b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-04
@@ -3205,7 +3205,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7392_aspassed/toc_pdf/25091b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-01
@@ -3224,7 +3224,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7393_aspassed/toc_pdf/25094b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-01
@@ -3244,7 +3244,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7394_aspassed/toc_pdf/25095b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-01
@@ -3264,7 +3264,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7395_aspassed/toc_pdf/25096b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-01
@@ -3284,7 +3284,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7396_aspassed/toc_pdf/25092b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-01
@@ -3303,7 +3303,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7397_aspassed/toc_pdf/25093b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-01
@@ -3333,7 +3333,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7398_aspassed/toc_pdf/25097b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-01
@@ -3350,7 +3350,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7401_aspassed/toc_pdf/25099b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-04-08
@@ -3390,7 +3390,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7404_aspassed/toc_pdf/25102b01.pdf;fileType=application%2Fpdf
   last_updated: 2025-12-04
@@ -3408,7 +3408,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7406_aspassed/toc_pdf/25104b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-07-06
@@ -3427,7 +3427,7 @@ passed:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7408_aspassed/toc_pdf/25105b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-04-01
@@ -3526,7 +3526,7 @@ passed:
   introducer_name: Amanda Rishworth
   introducer_party: Labor
   introducer_id: '10543'
-  introducer_aph_id: 'HWA'
+  introducer_aph_id: HWA
   introducer_division: Kingston
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7413_aspassed/toc_pdf/25112b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-07-06
@@ -3675,7 +3675,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7421_aspassed/toc_pdf/26002b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-01-21
@@ -3745,7 +3745,7 @@ passed:
   introducer_name: Tanya Plibersek
   introducer_party: Labor
   introducer_id: '10513'
-  introducer_aph_id: '83M'
+  introducer_aph_id: 83M
   introducer_division: Sydney
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7424_aspassed/toc_pdf/26004b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-04-01
@@ -3766,7 +3766,7 @@ passed:
   introducer_name: Tanya Plibersek
   introducer_party: Labor
   introducer_id: '10513'
-  introducer_aph_id: '83M'
+  introducer_aph_id: 83M
   introducer_division: Sydney
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7425_aspassed/toc_pdf/26005b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-03-26
@@ -3785,7 +3785,7 @@ passed:
   introducer_name: Tanya Plibersek
   introducer_party: Labor
   introducer_id: '10513'
-  introducer_aph_id: '83M'
+  introducer_aph_id: 83M
   introducer_division: Sydney
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7426_aspassed/toc_pdf/26007b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-03-26
@@ -3879,7 +3879,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7434_aspassed/toc_pdf/26013b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-18
@@ -4045,7 +4045,7 @@ passed:
   introducer_name: Julie Collins
   introducer_party: Labor
   introducer_id: '10136'
-  introducer_aph_id: 'HWM'
+  introducer_aph_id: HWM
   introducer_division: Franklin
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7446_aspassed/toc_pdf/26027b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-05-20
@@ -4247,7 +4247,7 @@ passed:
   introducer_name: Amanda Rishworth
   introducer_party: Labor
   introducer_id: '10543'
-  introducer_aph_id: 'HWA'
+  introducer_aph_id: HWA
   introducer_division: Kingston
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7462_aspassed/toc_pdf/26039b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-04-01
@@ -4266,7 +4266,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7463_aspassed/toc_pdf/26041b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-05-20
@@ -4321,7 +4321,7 @@ passed:
   introducer_name: Tony Burke
   introducer_party: Labor
   introducer_id: '10081'
-  introducer_aph_id: 'DYW'
+  introducer_aph_id: DYW
   introducer_division: Watson
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7465_aspassed/toc_pdf/26042b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-05-20
@@ -4360,7 +4360,7 @@ passed:
   introducer_name: Andrew Leigh
   introducer_party: Labor
   introducer_id: '10746'
-  introducer_aph_id: 'BU8'
+  introducer_aph_id: BU8
   introducer_division: Fenner
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7468_aspassed/toc_pdf/26045b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-07-06
@@ -4381,7 +4381,7 @@ passed:
   introducer_name: Chris Bowen
   introducer_party: Labor
   introducer_id: '10060'
-  introducer_aph_id: 'DZS'
+  introducer_aph_id: DZS
   introducer_division: McMahon
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7472_aspassed/toc_pdf/26052b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-04-01
@@ -4464,7 +4464,7 @@ passed:
   introducer_name: Andrew Leigh
   introducer_party: Labor
   introducer_id: '10746'
-  introducer_aph_id: 'BU8'
+  introducer_aph_id: BU8
   introducer_division: Fenner
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7480_aspassed/toc_pdf/26056b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-06-30
@@ -4600,7 +4600,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7487_aspassed/toc_pdf/26064b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-20
@@ -4642,7 +4642,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7491_aspassed/toc_pdf/26070b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-16
@@ -4708,7 +4708,7 @@ passed:
   introducer_name: Amanda Rishworth
   introducer_party: Labor
   introducer_id: '10543'
-  introducer_aph_id: 'HWA'
+  introducer_aph_id: HWA
   introducer_division: Kingston
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7494_aspassed/toc_pdf/26073b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-07-06
@@ -4786,7 +4786,7 @@ passed:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7501_aspassed/toc_pdf/26082b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-16
@@ -4992,7 +4992,7 @@ passed:
   introducer_name: Tanya Plibersek
   introducer_party: Labor
   introducer_id: '10513'
-  introducer_aph_id: '83M'
+  introducer_aph_id: 83M
   introducer_division: Sydney
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7515_aspassed/toc_pdf/26094b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-26
@@ -5065,7 +5065,7 @@ passed:
   introducer_name: Julie Collins
   introducer_party: Labor
   introducer_id: '10136'
-  introducer_aph_id: 'HWM'
+  introducer_aph_id: HWM
   introducer_division: Franklin
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7518_aspassed/toc_pdf/26097b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
@@ -5086,7 +5086,7 @@ passed:
   introducer_name: Julie Collins
   introducer_party: Labor
   introducer_id: '10136'
-  introducer_aph_id: 'HWM'
+  introducer_aph_id: HWM
   introducer_division: Franklin
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7519_aspassed/toc_pdf/26098b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
@@ -5277,7 +5277,7 @@ passed:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7529_aspassed/toc_pdf/26107b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-18
@@ -5319,7 +5319,7 @@ passed:
   introducer_name: Steve Georganas
   introducer_party: Labor
   introducer_id: '10245'
-  introducer_aph_id: 'DZY'
+  introducer_aph_id: DZY
   introducer_division: Adelaide
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7534_aspassed/toc_pdf/26113b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-08-26
@@ -5338,7 +5338,7 @@ passed:
   introducer_name: Tanya Plibersek
   introducer_party: Labor
   introducer_id: '10513'
-  introducer_aph_id: '83M'
+  introducer_aph_id: 83M
   introducer_division: Sydney
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7539_aspassed/toc_pdf/26115b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-18
@@ -5381,7 +5381,7 @@ passed:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7541_aspassed/toc_pdf/26120b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-26
@@ -5399,7 +5399,7 @@ passed:
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
-  introducer_aph_id: 'HWL'
+  introducer_aph_id: HWL
   introducer_division: Blaxland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7542_aspassed/toc_pdf/26121b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-26
@@ -5473,7 +5473,7 @@ passed:
   introducer_name: Tanya Plibersek
   introducer_party: Labor
   introducer_id: '10513'
-  introducer_aph_id: '83M'
+  introducer_aph_id: 83M
   introducer_division: Sydney
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7549_first-reps/toc_pdf/26128b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-12-02
@@ -5637,7 +5637,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7564_aspassed/toc_pdf/26138b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-12-02
@@ -5678,7 +5678,7 @@ passed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7569_aspassed/toc_pdf/26147b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-12-02
@@ -5696,7 +5696,7 @@ passed:
   introducer_name: Katy Gallagher
   introducer_party: Labor
   introducer_id: '10838'
-  introducer_aph_id: 'ING'
+  introducer_aph_id: ING
   introducer_division: ACT
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1457_aspassed/toc_pdf/2503520.pdf;fileType=application%2Fpdf
   last_updated: 2025-11-06
@@ -5720,7 +5720,7 @@ passed:
   introducer_name: Katy Gallagher
   introducer_party: Labor
   introducer_id: '10838'
-  introducer_aph_id: 'ING'
+  introducer_aph_id: ING
   introducer_division: ACT
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1458_aspassed/toc_pdf/2503620.pdf;fileType=application%2Fpdf
   last_updated: 2025-09-04
@@ -5740,7 +5740,7 @@ passed:
   introducer_name: Katy Gallagher
   introducer_party: Labor
   introducer_id: '10838'
-  introducer_aph_id: 'ING'
+  introducer_aph_id: ING
   introducer_division: ACT
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1459_aspassed/toc_pdf/2504020.pdf;fileType=application%2Fpdf
   last_updated: 2025-08-28
@@ -5760,7 +5760,7 @@ passed:
   introducer_name: Katy Gallagher
   introducer_party: Labor
   introducer_id: '10838'
-  introducer_aph_id: 'ING'
+  introducer_aph_id: ING
   introducer_division: ACT
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1460_aspassed/toc_pdf/2503920.pdf;fileType=application%2Fpdf
   last_updated: 2025-08-28
@@ -5800,7 +5800,7 @@ passed:
   introducer_name: Katy Gallagher
   introducer_party: Labor
   introducer_id: '10838'
-  introducer_aph_id: 'ING'
+  introducer_aph_id: ING
   introducer_division: ACT
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1484_aspassed/toc_pdf/2600620.pdf;fileType=application%2Fpdf
   last_updated: 2026-04-08
@@ -5909,7 +5909,7 @@ failed:
   introducer_name: Barnaby Joyce
   introducer_party: One Nation
   introducer_id: '10350'
-  introducer_aph_id: 'E5D'
+  introducer_aph_id: E5D
   introducer_division: New England
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7346_first-reps/toc_pdf/25050b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-06-30
@@ -5969,7 +5969,7 @@ failed:
   introducer_name: Andrew Wilkie
   introducer_party: Independent
   introducer_id: '10727'
-  introducer_aph_id: 'C2T'
+  introducer_aph_id: C2T
   introducer_division: Clark
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7355_first-reps/toc_pdf/25054b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-03-24
@@ -6160,7 +6160,7 @@ failed:
   introducer_name: Andrew Wilkie
   introducer_party: Independent
   introducer_id: '10727'
-  introducer_aph_id: 'C2T'
+  introducer_aph_id: C2T
   introducer_division: Clark
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7403_first-reps/toc_pdf/25114b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-06-30
@@ -6318,7 +6318,7 @@ failed:
   introducer_name: Barnaby Joyce
   introducer_party: One Nation
   introducer_id: '10350'
-  introducer_aph_id: 'E5D'
+  introducer_aph_id: E5D
   introducer_division: New England
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7460_first-reps/toc_pdf/26048b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-27
@@ -6355,7 +6355,7 @@ failed:
   introducer_name: Andrew Wilkie
   introducer_party: Independent
   introducer_id: '10727'
-  introducer_aph_id: 'C2T'
+  introducer_aph_id: C2T
   introducer_division: Clark
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7488_first-reps/toc_pdf/26069b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-24
@@ -6374,7 +6374,7 @@ failed:
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
-  introducer_aph_id: 'HWK'
+  introducer_aph_id: HWK
   introducer_division: Hindmarsh
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/r7497_first-reps/toc_pdf/26074b01.pdf;fileType=application%2Fpdf
   last_updated: 2026-10-14
@@ -6407,7 +6407,7 @@ failed:
   introducer_name: Pauline Hanson
   introducer_party: One Nation
   introducer_id: '10280'
-  introducer_aph_id: 'BK6'
+  introducer_aph_id: BK6
   introducer_division: Queensland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1429_first-senate/toc_pdf/24S1920.pdf;fileType=application%2Fpdf
   last_updated: 2024-09-12
@@ -6424,7 +6424,7 @@ failed:
   introducer_name: Nick Mckim
   introducer_party: Greens
   introducer_id: '10841'
-  introducer_aph_id: 'JKM'
+  introducer_aph_id: JKM
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1430_first-senate/toc_pdf/24S2020.pdf;fileType=application%2Fpdf
   last_updated: 2026-02-05
@@ -6459,7 +6459,7 @@ failed:
   introducer_name: Michaelia Cash
   introducer_party: Liberal
   introducer_id: '10707'
-  introducer_aph_id: 'I0M'
+  introducer_aph_id: I0M
   introducer_division: WA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1464_first-senate/toc_pdf/S25S1820.pdf;fileType=application%2Fpdf
   last_updated: 2025-09-03
@@ -6572,7 +6572,7 @@ failed:
   introducer_name: Michaelia Cash
   introducer_party: Liberal
   introducer_id: '10707'
-  introducer_aph_id: 'I0M'
+  introducer_aph_id: I0M
   introducer_division: WA
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1500_first-senate/toc_pdf/26S1320.pdf;fileType=application%2Fpdf
   last_updated: 2026-07-01
@@ -6595,7 +6595,7 @@ failed:
   introducer_name: Pauline Hanson
   introducer_party: One Nation
   introducer_id: '10280'
-  introducer_aph_id: 'BK6'
+  introducer_aph_id: BK6
   introducer_division: Queensland
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1503_first-senate/toc_pdf/26S1620.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-10
