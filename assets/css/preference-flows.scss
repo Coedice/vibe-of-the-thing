@@ -44,10 +44,10 @@
 }
 
 .flow-link {
-    transition: stroke-opacity 0.2s ease;
+    transition: fill-opacity 0.2s ease;
 
     &:hover {
-        stroke-opacity: 0.75;
+        fill-opacity: 0.75;
     }
 }
 
@@ -113,19 +113,19 @@
 
 .has-focus {
     .flow-link {
-        stroke-opacity: 0.04;
+        fill-opacity: 0.04;
     }
 
     .flow-link.is-focus {
-        stroke-opacity: 0.8;
+        fill-opacity: 0.8;
     }
 
     .flow-link[data-self-link="true"] {
-        stroke-opacity: 0;
+        fill-opacity: 0;
     }
 
     .flow-link.is-focus[data-self-link="true"] {
-        stroke-opacity: 0.3;
+        fill-opacity: 0.3;
     }
 
     .flow-node-group {
