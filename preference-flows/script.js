@@ -1882,6 +1882,45 @@ function updateFocusOptions(candidates) {
   select.value = focusedCandidate;
 }
 
+/* Stack each column from the top, biggest first, with a fixed gap. d3-sankey otherwise spreads
+   spare height between the nodes of shorter columns, leaving big uneven gaps. */
+function stackColumns(sankey, graph, padding) {
+  const columns = new Map();
+  graph.nodes.forEach((nodeData) => {
+    if (!columns.has(nodeData.x0)) {
+      columns.set(nodeData.x0, []);
+    }
+    columns.get(nodeData.x0).push(nodeData);
+  });
+  columns.forEach((column) => {
+    let y = CHART_TOP;
+    column
+      .sort((a, b) => a.y0 - b.y0)
+      .forEach((nodeData) => {
+        const nodeHeight = nodeData.y1 - nodeData.y0;
+        nodeData.y0 = y;
+        nodeData.y1 = y + nodeHeight;
+        y = nodeData.y1 + padding;
+      });
+  });
+  sankey.update(graph);
+}
+
+/* A flow as a filled ribbon. A wide stroked curve folds over itself where it turns steeply, so the
+   band is drawn as the area between its top and bottom edges instead. */
+function ribbonPath(link) {
+  const half = Math.max(0.5, link.width / 2);
+  const x0 = link.source.x1;
+  const x1 = link.target.x0;
+  const xm = (x0 + x1) / 2;
+  const top0 = link.y0 - half;
+  const top1 = link.y1 - half;
+  const bottom0 = link.y0 + half;
+  const bottom1 = link.y1 + half;
+  return `M${x0},${top0}C${xm},${top0} ${xm},${top1} ${x1},${top1}`
+    + `L${x1},${bottom1}C${xm},${bottom1} ${xm},${bottom0} ${x0},${bottom0}Z`;
+}
+
 function drawAlluvial(simulation, candidates, options = {}) {
   const chartSvgId = options.chartSvgId || "flowChart";
   const chartContainerId = options.chartContainerId || "chartContainer";
@@ -1963,6 +2002,7 @@ function drawAlluvial(simulation, candidates, options = {}) {
     .nodeSort((a, b) => b.value - a.value || a.candidate.localeCompare(b.candidate))
     .nodeWidth(18)
     .nodePadding(14)
+    .iterations(0)
     .extent([[20, CHART_TOP], [width - 20, height - 20]]);
 
   const graph = connectedNodes.length > 0
@@ -1971,6 +2011,7 @@ function drawAlluvial(simulation, candidates, options = {}) {
       links: sankeyData.links.map((link) => ({ ...link }))
     })
     : { nodes: [], links: [] };
+  stackColumns(sankey, graph, 14);
 
   const roundNumbers = Array.from(new Set(simulation.roundTallies.map((roundData) => roundData.round))).sort((a, b) => a - b);
   const roundSpacing = roundNumbers.length > 1 ? (width - 40 - 18) / (roundNumbers.length - 1) : 0;
@@ -2041,10 +2082,9 @@ function drawAlluvial(simulation, candidates, options = {}) {
     .attr("data-source", (d) => candidateFromNodeId(d.source.id))
     .attr("data-target", (d) => candidateFromNodeId(d.target.id))
     .attr("data-self-link", (d) => (candidateFromNodeId(d.source.id) === candidateFromNodeId(d.target.id) ? "true" : "false"))
-    .attr("d", d3.sankeyLinkHorizontal())
-    .attr("stroke", (d) => colorForCandidate(candidateFromNodeId(d.source.id)))
-    .attr("stroke-width", (d) => Math.max(1, d.width))
-    .attr("stroke-opacity", (d) => (candidateFromNodeId(d.source.id) === candidateFromNodeId(d.target.id) ? 0 : 0.45))
+    .attr("d", ribbonPath)
+    .attr("fill", (d) => colorForCandidate(candidateFromNodeId(d.source.id)))
+    .attr("fill-opacity", (d) => (candidateFromNodeId(d.source.id) === candidateFromNodeId(d.target.id) ? 0 : 0.45))
     .attr("pointer-events", (d) => (candidateFromNodeId(d.source.id) === candidateFromNodeId(d.target.id) ? "none" : "auto"))
     .append("title")
     .text((d) => `${d.source.name} -> ${d.target.name}: ${toFixedVotes(d.value)} ${unitLabel(simulation)}`);
