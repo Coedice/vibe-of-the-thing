@@ -456,10 +456,10 @@ function chooseExclusion(talliesArray, roundTallies) {
 const OFFICIAL_RULES = {
   senate: { label: "Senate (Commonwealth)", surplus: "inclusive", exclusion: "value" },
   nsw: { label: "NSW Legislative Council", surplus: "random", exclusion: "all" },
-  vic: { label: "Victorian Legislative Council", surplus: "inclusive", exclusion: "firstValue" },
+  vic: { label: "VIC Legislative Council", surplus: "inclusive", exclusion: "firstValue" },
   sa: { label: "SA Legislative Council", surplus: "inclusive", exclusion: "order" },
   wa: { label: "WA Legislative Council", surplus: "weighted", exclusion: "order" },
-  tas: { label: "Tasmanian House of Assembly", surplus: "last", exclusion: "value" },
+  tas: { label: "TAS House of Assembly", surplus: "last", exclusion: "value" },
   act: { label: "ACT Legislative Assembly", surplus: "lastLive", exclusion: "value" }
 };
 
