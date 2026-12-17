@@ -257,6 +257,26 @@
     }
 }
 
+/* The "What happened" row sits in the table footer and sticks to the bottom of the scroll box,
+   so it stays in view however tall the table is. */
+.rounds-table tfoot {
+    th,
+    td {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        background: var(--bg-soft);
+        border-top: 1px solid var(--border);
+        border-bottom: 0;
+        box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    th {
+        left: 0;
+        z-index: 2;
+    }
+}
+
 .round-event-row th,
 .round-event-row td {
     color: var(--text-light);
