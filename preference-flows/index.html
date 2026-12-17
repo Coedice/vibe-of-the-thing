@@ -73,6 +73,9 @@ Independent</textarea>
                     <option value="tas">TAS House of Assembly</option>
                     <option value="act">ACT Legislative Assembly</option>
                 </optgroup>
+                <optgroup label="Party ballots">
+                    <option value="alp">VIC Labor: FEA and branch elections</option>
+                </optgroup>
             </select>
             <button id="runSimulation" class="button button-primary" type="button">Run Preference Flow</button>
             <button id="copyShareLink" class="button" type="button">Copy link to this scenario</button>
@@ -127,7 +130,7 @@ Independent</textarea>
                 <li><strong>Elect on quota:</strong> If a candidate&rsquo;s tally is (strictly) greater than the quota threshold, they are elected in that round and marked with a tick.</li>
                 <li><strong>Transfer surplus (Gregory-style):</strong> If an elected candidate has surplus, each ballot currently with that candidate transfers the same fraction: surplus / candidate total.</li>
                 <li><strong>Eliminate lowest:</strong> If nobody reaches quota, the lowest candidate is eliminated and their ballots transfer at full current value to the next continuing preference.</li>
-                <li><strong>AA tally (optional):</strong> Mark candidates with <strong>(AA)</strong> and set AA seats. Once non-AA seats are filled, an AA stage begins in a separate alluvial chart below the main chart, with only unelected AA candidates continuing from a reset AA table.</li>
+                <li><strong>AA tally (optional):</strong> Mark candidates with <strong>(AA)</strong> and set AA seats. Once non-AA seats are filled, an AA stage begins in a separate alluvial chart below the main chart, with only unelected AA candidates continuing from a reset AA table. Under the VIC Labor rules, AA follows Rule 420 instead (see below).</li>
                 <li><strong>Repeat until seats filled:</strong> Counting stops when all seats are filled, or when remaining candidates equal remaining seats.</li>
             </ol>
             <p><strong>Parties:</strong> tag candidates with a party in square brackets, such as <strong>Jane Citizen [Greens]</strong>. <em>Show by party</em> adds each round&rsquo;s bars and flows up by party, and the <strong>preference leakage</strong> table shows, for each party, how much of the vote it passed on stayed with a running mate, went to another party, or exhausted. Candidates without a tag stand alone.</p>
@@ -141,7 +144,16 @@ Independent</textarea>
                 <li><strong>ACT Legislative Assembly:</strong> last bundle, but the transfer value is surplus / papers in it that have a further preference, no higher than the value they arrived at; papers with no further preference stay with the winner. Exclusions go by transfer value, highest first. (Electoral Act 1992, Schedule 4, as described by Elections ACT)</li>
                 <li><strong>NSW Legislative Council:</strong> last bundle, but instead of passing every paper on at a reduced value, papers are drawn at random and passed on at full value: from each next-preference pile, pile size &times; (surplus / papers with a further preference) of them, never more than all. Every paper is always at full value, so an exclusion moves in one go. Here the draw uses a fixed seed, so the same input always gives the same result, but a real count&rsquo;s draw could send different papers on.</li>
             </ul>
-            <p>Lower houses (except TAS&rsquo;s) elect one member per seat, which is the one-seat case here; with one seat the options all give the same winner. QLD and the NT have a single house of parliament elected that way, so they have no STV count of their own; their Senators are elected under the Senate rules. AA seats are not part of any parliament&rsquo;s rules, so a count with AA seats uses exact fractions. Tie-breaks follow countback, then an alphabetical stand-in for drawing lots, and the Senate&rsquo;s bulk exclusions (a shortcut that does not change who wins) are not modelled.</p>
+            <p>Lower houses (except TAS&rsquo;s) elect one member per seat, which is the one-seat case here; with one seat the options all give the same winner. QLD and the NT have a single house of parliament elected that way, so they have no STV count of their own; their Senators are elected under the Senate rules. AA seats are not part of any parliament&rsquo;s rules, so a count with AA seats under those options uses exact fractions. Tie-breaks follow countback, then an alphabetical stand-in for drawing lots, and the Senate&rsquo;s bulk exclusions (a shortcut that does not change who wins) are not modelled.</p>
+            <p><strong>VIC Labor: FEA and branch elections.</strong> Victorian Labor counts every internal ballot for more than one position, including FEA Elections (Rule 549) and Local Branch Elections, by Rule 420 of the Victorian Branch Rules:</p>
+            <ul>
+                <li><strong>Points:</strong> each formal paper is worth 1,000 points, and the quota is total points / (positions + 1), taken to the next whole number.</li>
+                <li><strong>Surpluses:</strong> a surplus from first preferences is spread over all of the winner&rsquo;s papers, exhausted ones included; a later surplus comes only from the last bundle that took the winner over quota. The transfer value is the whole number of points a paper, and what is left over goes to <strong>remainders</strong>. Surpluses go in the order candidates were elected, largest first among those elected together.</li>
+                <li><strong>Exclusions:</strong> everyone on no points is defeated at once. Otherwise the lowest candidate is defeated and their papers move bundle by bundle in the order received, at the value they arrived at.</li>
+                <li><strong>Affirmative action:</strong> mark women with <strong>(AA)</strong> and set AA seats to the minimum (half the positions: a fraction over one half rounds up, one half or less rounds down). If a transfer would elect a candidate who is not marked (AA) when no non-AA place is left, it is not made: the other non-AA candidates are excluded, every paper not held by an elected candidate is taken off the table, and the AA candidates still unelected come back on zero. Undistributed surpluses go first, then exhausted papers in the order they exhausted, then the AA candidates&rsquo; papers, then everyone else&rsquo;s, each bundle at the value it had (Rule 420(i)). The AA count shows in its own chart, with the papers waiting to be re-sorted as <strong>Papers off the table</strong>. If filling the last seats would elect too many non-AA candidates, the count goes on until only as many are left as may be elected (Rule 420(h)).</li>
+                <li><strong>Not modelled:</strong> a returning officer&rsquo;s option to delay a small surplus (Rule 420(e)(x)), which does not change who wins; drawing lots, stood in for by countback and then name order; and the regional rule for National Conference delegates (Rule 420(j)).</li>
+            </ul>
+            <p>Source: Australian Labor Party Victorian Branch Rules, as at 24 May 2026, Rules 412 to 420 and 549.</p>
         </div>
     </section>
 </div>
