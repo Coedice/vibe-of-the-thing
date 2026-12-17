@@ -22,6 +22,7 @@ exclude:
   - node_modules
   - package-lock.json
   - package.json
+  - tests
   - stylelint.config.cjs
   - eslint.config.js
   - vendor

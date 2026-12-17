@@ -15,7 +15,8 @@ function readInputs() {
     c: document.getElementById("candidatesInput").value,
     b: document.getElementById("ballotsInput").value,
     s: document.getElementById("seatsInput").value,
-    a: document.getElementById("aaSeatsInput").value
+    a: document.getElementById("aaSeatsInput").value,
+    r: document.getElementById("rulesInput").value
   };
 }
 
@@ -36,7 +37,8 @@ function decodeShareState(encoded) {
       c: typeof state.c === "string" ? state.c : "",
       b: typeof state.b === "string" ? state.b : "",
       s: String(state.s ?? "1"),
-      a: String(state.a ?? "0")
+      a: String(state.a ?? "0"),
+      r: COUNTING_RULES.includes(state.r) ? state.r : "exact"
     };
   } catch {
     return null;
@@ -56,7 +58,7 @@ function updateShareUrl() {
   const state = readInputs();
   const isDefault = defaultInputs
     && state.c === defaultInputs.c && state.b === defaultInputs.b
-    && state.s === defaultInputs.s && state.a === defaultInputs.a;
+    && state.s === defaultInputs.s && state.a === defaultInputs.a && state.r === defaultInputs.r;
   const hash = isDefault ? "" : `#${SHARE_HASH_KEY}=${encodeShareState(state)}`;
   if (hash !== window.location.hash) {
     history.replaceState(null, "", window.location.pathname + window.location.search + hash);
@@ -414,9 +416,33 @@ function chooseExclusion(talliesArray, roundTallies) {
   return { candidate: drawn, note: ` (tie between ${tiedNames} could not be broken by countback, so chosen as if by lot)` };
 }
 
-function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
+const COUNTING_RULES = ["exact", "whole"];
+
+/* "exact" keeps fractional votes and elects above total / (seats + 1).
+   "whole" follows Australian official counts: the quota is that figure rounded down plus one,
+   reaching it elects, and every transfer credits each candidate a whole number of votes, so
+   fractions are lost (and reported as lost by fraction). */
+function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, options = {}) {
+  const rules = COUNTING_RULES.includes(options.rules) ? options.rules : "exact";
+  const wholeVotes = rules === "whole";
   const totalVotes = ballots.reduce((sum, ballot) => sum + ballot.count, 0);
-  const quota = totalVotes / (seats + 1);
+  const quota = wholeVotes ? Math.floor(totalVotes / (seats + 1)) + 1 : totalVotes / (seats + 1);
+  const meetsQuota = (votes) => (wholeVotes ? votes >= quota - EPSILON : votes > quota + EPSILON);
+  const roundDown = (value) => (wholeVotes ? Math.floor(value + EPSILON) : value);
+  /* Every round removes a candidate (elected or excluded), plus one restart for the AA stage,
+     so this cap is only a guard against a bug looping forever. */
+  const maxRounds = candidates.length * 2 + 5;
+  let truncated = false;
+  const credited = new Map();
+  let exhaustedVotes = 0;
+  let lostVotes = 0;
+  let pendingExhausted = 0;
+  const flushExhausted = () => {
+    const amount = roundDown(pendingExhausted);
+    exhaustedVotes += amount;
+    lostVotes += pendingExhausted - amount;
+    pendingExhausted = 0;
+  };
   const continuing = new Set(candidates);
   const elected = [];
   const roundTallies = [];
@@ -441,6 +467,7 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
 
   while (continuing.size > 0 && elected.length < seats) {
     // Allocate every active ballot to the current highest continuing preference.
+    const incoming = new Map();
     for (const state of stateBallots) {
       if (!state.active || state.current) {
         continue;
@@ -449,21 +476,25 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
       const next = findNextPreference(state.ranking, continuing);
       if (!next) {
         state.active = false;
+        pendingExhausted += state.weight;
         continue;
       }
 
       state.current = next;
+      incoming.set(next, (incoming.get(next) || 0) + state.weight);
     }
+
+    // Credit each candidate this round's arrivals, as whole votes under official rules.
+    incoming.forEach((amount, candidate) => {
+      const creditedAmount = roundDown(amount);
+      credited.set(candidate, (credited.get(candidate) || 0) + creditedAmount);
+      lostVotes += amount - creditedAmount;
+    });
+    flushExhausted();
 
     const tally = new Map();
     for (const candidate of continuing) {
-      tally.set(candidate, 0);
-    }
-
-    for (const state of stateBallots) {
-      if (state.active && state.current && continuing.has(state.current)) {
-        tally.set(state.current, tally.get(state.current) + state.weight);
-      }
+      tally.set(candidate, credited.get(candidate) || 0);
     }
 
     const talliesArray = Array.from(tally.entries())
@@ -472,10 +503,12 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
 
     roundTallies.push({
       round,
-      tallies: talliesArray
+      tallies: talliesArray,
+      exhausted: exhaustedVotes,
+      lost: lostVotes
     });
 
-    const qualifying = talliesArray.filter((entry) => entry.votes > quota + EPSILON);
+    const qualifying = talliesArray.filter((entry) => meetsQuota(entry.votes));
 
     if (!aaMode && aaSeatTarget > 0 && elected.length >= nonAaSeatTarget && qualifying.length > 0) {
       aaMode = true;
@@ -494,6 +527,7 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
       });
 
       // Reset ballot weights for the AA count and pre-allocate to find next AA preference.
+      credited.clear();
       for (const state of stateBallots) {
         if (state.weight > EPSILON) {
           state.active = true;
@@ -540,7 +574,14 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
         }
 
         if (surplus > EPSILON) {
-          const transferFraction = surplus / winnerVotes;
+          /* Spread the surplus over the winner's ballot papers by their value. Under whole-vote
+             rules the papers can be worth slightly more than the credited total, so dividing by
+             the papers keeps exactly the surplus moving on. */
+          const winnerPaperValue = stateBallots.reduce(
+            (sum, state) => (state.active && state.current === winnerName ? sum + state.weight : sum),
+            0
+          );
+          const transferFraction = winnerPaperValue > EPSILON ? surplus / winnerPaperValue : 0;
 
           for (const state of stateBallots) {
             if (!state.active || state.current !== winnerName) {
@@ -579,6 +620,7 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
                 `R${round + 1}:Exhausted`,
                 transferWeight
               );
+              pendingExhausted += transferWeight;
             }
           }
         }
@@ -628,6 +670,7 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
               `R${round + 1}:Exhausted`,
               state.weight
             );
+            pendingExhausted += state.weight;
             state.active = false;
           }
         }
@@ -643,7 +686,7 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
 
         const candidateVotes = (tally.get(candidate) || 0);
         elected.push(candidate);
-        if (candidateVotes > quota + EPSILON) {
+        if (meetsQuota(candidateVotes)) {
           electedAtRound.set(candidate, round);
         }
       });
@@ -651,10 +694,12 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
     }
 
     round += 1;
-    if (round > 40) {
+    if (round > maxRounds) {
+      truncated = true;
       break;
     }
   }
+  flushExhausted();
 
   const links = [];
   flowMap.forEach((value, key) => {
@@ -699,7 +744,11 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates) {
     roundEvents: Object.fromEntries(roundEvents),
     roundTallies,
     links,
-    aaStartRound
+    aaStartRound,
+    rules,
+    exhaustedVotes,
+    lostVotes,
+    truncated
   };
 }
 
@@ -1068,9 +1117,14 @@ function drawAlluvial(simulation, candidates, options = {}) {
 
 }
 
+function formatQuota(simulation) {
+  const share = ((simulation.quota / simulation.totalVotes) * 100).toFixed(1);
+  const value = simulation.rules === "whole" ? String(simulation.quota) : simulation.quota.toFixed(2);
+  return `${value} (${share}%)`;
+}
+
 function renderSummary(simulation, seats) {
   const summary = document.getElementById("summary");
-  const quotaShare = ((simulation.quota / simulation.totalVotes) * 100).toFixed(1);
 
   const electedList = simulation.elected.length > 0
     ? simulation.elected.map((name, index) => `<li>Seat ${index + 1}: ${escapeHtml(name)}</li>`).join("")
@@ -1127,7 +1181,10 @@ function renderSummary(simulation, seats) {
       <p>Total votes: <strong>${toFixedVotes(simulation.totalVotes)}</strong></p>
       <p>Seats: <strong>${seats}</strong></p>
       <p>AA seats: <strong>${simulation.aaSeats}</strong></p>
-      <p>Droop quota: <strong>${simulation.quota.toFixed(2)} (${quotaShare}%)</strong></p>
+      <p>Droop quota: <strong>${formatQuota(simulation)}</strong></p>
+      <p>Counting rules: <strong>${simulation.rules === "whole" ? "Whole votes (official style)" : "Exact fractions"}</strong></p>
+      <p>Exhausted votes: <strong>${formatNumber(simulation.exhaustedVotes, 0)}</strong></p>
+      ${simulation.rules === "whole" ? `<p>Lost by fraction: <strong>${formatNumber(simulation.lostVotes, 2)}</strong></p>` : ""}
       <ul>${electedList}</ul>
     </div>
     <div class="summary-bottom">
@@ -1193,7 +1250,8 @@ function runSimulationFromUi() {
     return;
   }
 
-  const simulation = runStvSimulation(candidates, ballots, seatsInput, aaSeatsInput, aaCandidates);
+  const rules = document.getElementById("rulesInput").value;
+  const simulation = runStvSimulation(candidates, ballots, seatsInput, aaSeatsInput, aaCandidates, { rules });
   const aaChartPanel = ensureAaChartPanel();
   const hasAaStage = Number.isInteger(simulation.aaStartRound)
     && simulation.roundTallies.some((roundData) => roundData.round >= simulation.aaStartRound);
@@ -1203,8 +1261,7 @@ function runSimulationFromUi() {
     : simulation;
 
   const quotaBadge = document.getElementById("quotaBadge");
-  const quotaShare = ((simulation.quota / simulation.totalVotes) * 100).toFixed(1);
-  quotaBadge.textContent = `Quota: ${simulation.quota.toFixed(2)} (${quotaShare}%)`;  
+  quotaBadge.textContent = `Quota: ${formatQuota(simulation)}`;
 
   drawAlluvial(mainSimulation, candidates, {
     chartSvgId: "flowChart",
@@ -1234,7 +1291,12 @@ function runSimulationFromUi() {
   }
 
   renderSummary(simulation, seatsInput);
-  showValidationMessage("", false);
+  showValidationMessage(
+    simulation.truncated
+      ? `The count stopped after ${simulation.roundTallies.length} rounds without filling every seat, so this result is incomplete.`
+      : "",
+    simulation.truncated
+  );
   updateShareUrl();
 }
 
@@ -1256,6 +1318,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ballotsEl.value = sharedState.b;
     seatsEl.value = sharedState.s;
     aaSeatsEl.value = sharedState.a;
+    document.getElementById("rulesInput").value = sharedState.r;
   }
 
   document.getElementById("copyShareLink").addEventListener("click", copyShareLink);
@@ -1271,4 +1334,5 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("ballotsInput").addEventListener("change", runSimulationFromUi);
   document.getElementById("seatsInput").addEventListener("change", runSimulationFromUi);
   document.getElementById("aaSeatsInput").addEventListener("change", runSimulationFromUi);
+  document.getElementById("rulesInput").addEventListener("change", runSimulationFromUi);
 });

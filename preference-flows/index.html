@@ -55,12 +55,17 @@ Independent</textarea>
         <div class="control-block settings-block">
             <div class="control-header">
                 <h2>Settings</h2>
-                <span class="hint">Choose number of seats and optional AA-reserved seats.</span>
+                <span class="hint">Choose the number of seats, optional AA-reserved seats, and how votes are counted.</span>
             </div>
             <label for="seatsInput">Seats</label>
             <input id="seatsInput" type="number" min="1" step="1" value="1">
             <label for="aaSeatsInput">AA Seats</label>
             <input id="aaSeatsInput" type="number" min="0" step="1" value="0">
+            <label for="rulesInput">Counting rules</label>
+            <select id="rulesInput">
+                <option value="exact" selected>Exact fractions</option>
+                <option value="whole">Whole votes (official style)</option>
+            </select>
             <button id="runSimulation" class="button button-primary" type="button">Run Preference Flow</button>
             <button id="copyShareLink" class="button" type="button">Copy link to this scenario</button>
             <span id="shareStatus" class="hint" role="status" aria-live="polite"></span>
@@ -101,6 +106,7 @@ Independent</textarea>
                 <li><strong>AA tally (optional):</strong> Mark candidates with <strong>(AA)</strong> and set AA seats. Once non-AA seats are filled, an AA stage begins in a separate alluvial chart below the main chart, with only unelected AA candidates continuing from a reset AA table.</li>
                 <li><strong>Repeat until seats filled:</strong> Counting stops when all seats are filled, or when remaining candidates equal remaining seats.</li>
             </ol>
+            <p><strong>Whole votes (official style)</strong> follows the conventions of Australian official counts instead: the quota is total votes / (seats + 1) rounded down, plus one, and reaching it elects. Each candidate is credited a whole number of votes from every transfer, so the leftover fractions drop out of the count and are shown as <strong>lost by fraction</strong>. Official counts also differ by jurisdiction in details this tool does not model, such as the order ballot parcels move in during an exclusion, so a real result can still differ slightly.</p>
         </div>
     </section>
 </div>

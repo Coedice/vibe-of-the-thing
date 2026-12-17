@@ -1,0 +1,110 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadScript } from "./load-script.mjs";
+
+const pf = loadScript("preference-flows/script.js");
+
+function count(candidateLines, ballotLines, seats, options = {}) {
+  const { candidates, aaCandidates } = pf.parseCandidates(candidateLines.join("\n"));
+  const { ballots, errors } = pf.parseBallots(ballotLines.join("\n"), candidates);
+  assert.equal(errors.length, 0, errors.join("; "));
+  return pf.runStvSimulation(candidates, ballots, seats, options.aaSeats || 0, aaCandidates, options);
+}
+
+/* The worked example from Wikipedia's "Single transferable vote" article: 20 voters, 3 seats. */
+const FOOD = {
+  candidates: ["Oranges", "Pears", "Chocolate", "Strawberries", "Hamburgers"],
+  ballots: [
+    "4: Oranges",
+    "2: Pears > Oranges",
+    "8: Chocolate > Strawberries",
+    "4: Chocolate > Hamburgers",
+    "1: Strawberries",
+    "1: Hamburgers"
+  ]
+};
+
+test("single seat: the default example elects Labor", () => {
+  const result = count(
+    ["Labor", "Liberal", "Greens", "Independent"],
+    [
+      "4200: Labor > Greens > Independent > Liberal",
+      "3600: Liberal > Independent > Labor > Greens",
+      "1200: Greens > Labor > Independent > Liberal",
+      "600: Greens > Independent > Labor > Liberal",
+      "420: Independent > Greens > Labor > Liberal",
+      "280: Independent > Labor > Greens > Liberal"
+    ],
+    1
+  );
+  assert.deepEqual([...result.elected], ["Labor"]);
+  assert.equal(result.truncated, false);
+});
+
+for (const rules of ["exact", "whole"]) {
+  test(`three seats (${rules}): the Wikipedia food election`, () => {
+    const result = count(FOOD.candidates, FOOD.ballots, 3, { rules });
+    assert.deepEqual([...result.elected].sort(), ["Chocolate", "Oranges", "Strawberries"]);
+  });
+}
+
+test("whole-vote rules round the quota down and add one, and tallies stay whole", () => {
+  const result = count(FOOD.candidates, FOOD.ballots, 3, { rules: "whole" });
+  assert.equal(result.quota, 6);
+  for (const round of result.roundTallies) {
+    for (const entry of round.tallies) {
+      assert.ok(Number.isInteger(entry.votes), `${entry.candidate} has ${entry.votes} in round ${round.round}`);
+    }
+  }
+});
+
+test("whole-vote rules drop the fractions of a surplus transfer", () => {
+  /* 15 votes, 2 seats, quota 6. A's surplus of 4 moves at 0.4 per paper:
+     B gets 7 x 0.4 = 2.8, credited 2, and C gets 3 x 0.4 = 1.2, credited 1, so 1 vote is lost. */
+  const result = count(["A", "B", "C", "D"], ["7: A > B", "3: A > C", "2: B", "2: C", "1: D"], 2, { rules: "whole" });
+  const round2 = Object.fromEntries(result.roundTallies[1].tallies.map((e) => [e.candidate, e.votes]));
+  assert.equal(round2.B, 4);
+  assert.equal(round2.C, 3);
+  assert.ok(Math.abs(result.lostVotes - 1) < 1e-9, String(result.lostVotes));
+});
+
+test("exact rules keep the plain Droop figure and lose nothing", () => {
+  const result = count(FOOD.candidates, FOOD.ballots, 3, { rules: "exact" });
+  assert.equal(result.quota, 5);
+  assert.equal(result.lostVotes, 0);
+});
+
+for (const rules of ["exact", "whole"]) {
+  test(`every vote is accounted for in every round (${rules})`, () => {
+    const result = count(FOOD.candidates, FOOD.ballots, 3, { rules });
+    const electedBefore = (round) => Object.values(result.electedAtRound).filter((r) => r < round).length;
+    for (const round of result.roundTallies) {
+      const held = round.tallies.reduce((sum, entry) => sum + entry.votes, 0);
+      const total = held + electedBefore(round.round) * result.quota + round.exhausted + round.lost;
+      assert.ok(Math.abs(total - result.totalVotes) < 1e-6, `round ${round.round}: ${total}`);
+    }
+  });
+}
+
+test("exhausted votes are counted", () => {
+  const result = count(["A", "B", "C"], ["5: A", "4: B", "3: C"], 1);
+  assert.deepEqual([...result.elected], ["A"]);
+  assert.equal(result.exhaustedVotes, 3);
+});
+
+test("a large field is counted to the end, with no round cap", () => {
+  const names = Array.from({ length: 60 }, (_, i) => `Candidate ${i + 1}`);
+  const ballots = names.map((name, i) => `${100 + i}: ${name}`);
+  const result = count(names, ballots, 1);
+  assert.equal(result.truncated, false);
+  assert.equal(result.elected.length, 1);
+  assert.equal(result.elected[0], "Candidate 60");
+  assert.ok(result.roundTallies.length > 40);
+});
+
+test("share links carry the counting rules, and old links default to exact", () => {
+  const encoded = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0", r: "whole" });
+  assert.equal(pf.decodeShareState(encoded).r, "whole");
+  const old = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0" });
+  assert.equal(pf.decodeShareState(old).r, "exact");
+});
