@@ -108,3 +108,70 @@ test("share links carry the counting rules, and old links default to exact", () 
   const old = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0" });
   assert.equal(pf.decodeShareState(old).r, "exact");
 });
+
+/* 100 votes, 1 seat. D (1%) and C (3%) are excluded in rounds 1 and 2, E (22%) in round 3; B wins in round 4.
+   D's ballot goes D > C > B, so when C is excluded it moves on to B, not with C's own votes to A. */
+const MINOR = {
+  candidates: ["A", "B", "C", "D", "E"],
+  ballots: ["40: A", "35: B", "2: C > A", "1: D > C > B", "22: E > B"]
+};
+
+function linkMap(links) {
+  return Object.fromEntries(links.map((link) => [`${link.source}->${link.target}`, link.value]));
+}
+
+test("grouping keeps the first and last rounds, elections, and big exclusions", () => {
+  const result = count(MINOR.candidates, MINOR.ballots, 1);
+  assert.deepEqual([...result.elected], ["B"]);
+  assert.deepEqual([...pf.keptRounds(result)], [1, 3, 4]);
+});
+
+test("grouped flows follow each ballot across the skipped rounds", () => {
+  const grouped = pf.groupMinorExclusions(count(MINOR.candidates, MINOR.ballots, 1));
+  assert.deepEqual([...grouped.roundTallies.map((r) => r.round)], [1, 3, 4]);
+  const links = linkMap(grouped.links);
+  assert.equal(links["R1:C->R3:A"], 2);
+  assert.equal(links["R1:D->R3:B"], 1);
+  assert.equal(links["R1:D->R3:A"], undefined);
+  assert.equal(links["R3:E->R4:B"], 22);
+});
+
+test("grouping changes nothing when no round is minor", () => {
+  const result = count(FOOD.candidates, FOOD.ballots, 3);
+  const kept = pf.keptRounds(result);
+  if (kept.length === result.roundTallies.length) {
+    assert.equal(pf.groupMinorExclusions(result), result);
+  }
+});
+
+for (const rules of ["exact", "whole"]) {
+  test(`grouped flows into each column add up to its tallies (${rules})`, () => {
+    const names = Array.from({ length: 12 }, (_, i) => `C${i}`);
+    const ballots = [];
+    for (let i = 0; i < 12; i++) {
+      for (let j = 0; j < 12; j++) {
+        if (i !== j) {
+          ballots.push(`${(i * 7 + j * 3) % 11 + 1}${i < 2 ? "0" : ""}: C${i} > C${j} > C${(i + j) % 12}`);
+        }
+      }
+    }
+    const result = count(names, ballots, 3, { rules });
+    const grouped = pf.groupMinorExclusions(result);
+    assert.ok(grouped.roundTallies.length < result.roundTallies.length, "some rounds are grouped");
+    grouped.roundTallies.slice(1).forEach((roundData) => {
+      roundData.tallies.forEach((entry) => {
+        const inflow = grouped.links
+          .filter((link) => link.target === `R${roundData.round}:${entry.candidate}`)
+          .reduce((sum, link) => sum + link.value, 0);
+        /* Whole-vote tallies drop fractions that the ballot papers still carry. */
+        const tolerance = rules === "whole" ? result.lostVotes + 1e-6 : 1e-6;
+        assert.ok(Math.abs(inflow - entry.votes) <= tolerance, `${entry.candidate} in round ${roundData.round}: ${inflow} vs ${entry.votes}`);
+      });
+    });
+  });
+}
+
+test("share links carry the grouping option", () => {
+  const encoded = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0", r: "exact", g: "1" });
+  assert.equal(pf.decodeShareState(encoded).g, "1");
+});

@@ -51,6 +51,92 @@
     }
 }
 
+.chart-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.chart-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    select {
+        width: auto;
+        min-width: 200px;
+    }
+}
+
+.checkbox-option input {
+    width: auto;
+}
+
+.chart-hint {
+    margin: 0 0 8px;
+}
+
+.flow-node-group {
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: none;
+
+        .flow-node {
+            stroke: var(--text);
+            stroke-width: 2;
+        }
+    }
+}
+
+.label-name .node-votes,
+.label-hidden .node-label {
+    display: none;
+}
+
+.has-focus {
+    .flow-link {
+        stroke-opacity: 0.04;
+    }
+
+    .flow-link.is-focus {
+        stroke-opacity: 0.8;
+    }
+
+    .flow-link.is-focus[data-self-link="true"] {
+        stroke-opacity: 0.3;
+    }
+
+    .flow-node-group {
+        opacity: 0.25;
+    }
+
+    .flow-node-group.is-focus {
+        opacity: 1;
+
+        .node-label,
+        .node-votes {
+            display: inline;
+        }
+    }
+}
+
+.round-header {
+    fill: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.round-header-note {
+    fill: var(--text-light);
+    font-size: 11px;
+    font-weight: 500;
+}
+
 .flow-node {
     stroke: rgba(20, 25, 36, 0.4);
     stroke-width: 1;
