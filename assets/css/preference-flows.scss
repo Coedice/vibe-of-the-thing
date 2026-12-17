@@ -318,6 +318,12 @@
     }
 }
 
+.event-text {
+    display: block;
+    width: 160px;
+    white-space: normal;
+}
+
 .leakage-table td {
     min-width: 0;
 }

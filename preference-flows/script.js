@@ -1517,7 +1517,7 @@ function renderRoundsTable(simulation) {
 
   const headerHtml = rounds.map((round) => `<th scope="col">Round ${round.round}</th>`).join("");
   const eventHtml = rounds
-    .map((round) => `<td>${escapeHtml(simulation.roundEvents[String(round.round)] || "Final count")}</td>`)
+    .map((round) => `<td><span class="event-text">${escapeHtml(simulation.roundEvents[String(round.round)] || "Final count")}</span></td>`)
     .join("");
 
   const cell = (value, previous, classes, title) => {
