@@ -1890,7 +1890,9 @@ function drawAlluvial(simulation, candidates, options = {}) {
   const available = chartContainer.clientWidth - containerPadding;
   const minWidth = Math.max(560, simulation.roundTallies.length * 220);
   const width = Math.max(available, minWidth);
-  const height = Math.max(460, simulation.roundTallies.length * 80 + 260);
+  /* Tall enough for the busiest column (its candidates plus Exhausted), however many rounds there are. */
+  const busiest = simulation.roundTallies.reduce((most, roundData) => Math.max(most, roundData.tallies.length + 1), 0);
+  const height = Math.max(460, busiest * 80 + 260);
 
   if (!Number.isFinite(available) || available <= 40) {
     return;
