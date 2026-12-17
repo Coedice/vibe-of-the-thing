@@ -460,8 +460,19 @@ const OFFICIAL_RULES = {
   sa: { label: "SA Legislative Council", surplus: "inclusive", exclusion: "order" },
   wa: { label: "WA Legislative Council", surplus: "weighted", exclusion: "order" },
   tas: { label: "TAS House of Assembly", surplus: "last", exclusion: "value" },
-  act: { label: "ACT Legislative Assembly", surplus: "lastLive", exclusion: "value" }
+  act: { label: "ACT Legislative Assembly", surplus: "lastLive", exclusion: "value" },
+  /* Victorian Labor Rule 420: every paper is worth 1,000 points, transfer values are whole points,
+     candidates on no points are defeated together, and AA is applied as part of the count. */
+  alp: { label: "VIC Labor: FEA and branch elections", surplus: "points", exclusion: "order", points: 1000, zeroBulk: true, aa: true }
 };
+
+/* Rule 420(i) takes the papers of everyone not yet elected "off the table" and deals them out again
+   to the AA candidates; this row holds them until they are re-sorted. */
+const OFF_TABLE = "Papers off the table";
+
+function unitLabel(simulation) {
+  return simulation && simulation.unit === "points" ? "points" : "votes";
+}
 
 const COUNTING_RULES = ["exact", ...Object.keys(OFFICIAL_RULES)];
 
@@ -491,9 +502,11 @@ function seededRandom(seed) {
 
 const VALUE_KEY_DIGITS = 9;
 
-function runOfficialCount(candidates, ballots, seats, rules) {
+function runOfficialCount(candidates, ballots, seats, rules, options = {}) {
   const rule = OFFICIAL_RULES[rules];
-  const totalVotes = ballots.reduce((sum, ballot) => sum + ballot.count, 0);
+  const scale = rule.points || 1;
+  const formalPapers = ballots.reduce((sum, ballot) => sum + ballot.count, 0);
+  const totalVotes = formalPapers * scale;
   const quota = Math.floor(totalVotes / (seats + 1)) + 1;
   const wholeVotes = (value) => Math.floor(value + 1e-7);
   const valueKey = (value) => value.toFixed(VALUE_KEY_DIGITS);
@@ -521,6 +534,20 @@ function runOfficialCount(candidates, ballots, seats, rules) {
   let round = 1;
   let exclusion = null;
 
+  /* Affirmative action (Victorian Labor only): at most seats - aaSeats candidates not marked (AA). */
+  const aaSet = rule.aa && options.aaCandidates instanceof Set ? options.aaCandidates : new Set();
+  const aaSeats = rule.aa ? Math.max(0, Math.min(Number(options.aaSeats) || 0, seats)) : 0;
+  let aaStartRound = null;
+  let aaStarted = false;
+  let holdForAa = false;
+  let poolBundles = [];
+  let breach = null;
+  const isAa = (candidate) => aaSet.has(candidate);
+  const aaWatching = () => aaSeats > 0 && !aaStarted;
+  const nonAaRoom = () => (seats - aaSeats) - elected.filter((candidate) => !isAa(candidate)).length;
+  const nonAaContinuing = () => Array.from(continuing).filter((candidate) => !isAa(candidate));
+  const listNames = (names) => (names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+
   const newGroup = (ranking, papers, value, holder, history, weights) => {
     const group = { ranking, papers, value, holder, history, weights, exhaustedAt: null, exhaustedValue: 0 };
     groups.push(group);
@@ -534,21 +561,27 @@ function runOfficialCount(candidates, ballots, seats, rules) {
     if (!first) {
       return;
     }
-    const group = newGroup(ballot.ranking, ballot.count, 1, first, [], []);
+    const group = newGroup(ballot.ranking, ballot.count, scale, first, [], []);
     if (!firstParcels.has(first)) {
       firstParcels.set(first, { groups: [], order: 0, first: true });
       holdings.get(first).push(firstParcels.get(first));
     }
     firstParcels.get(first).groups.push(group);
-    votes.set(first, votes.get(first) + ballot.count);
+    votes.set(first, votes.get(first) + ballot.count * scale);
   });
 
+  /* Returns the candidates who reached quota but could not be elected without breaking AA. */
   const electQualifiers = () => {
+    const blocked = [];
     const reached = Array.from(continuing)
       .filter((candidate) => votes.get(candidate) >= quota)
       .sort((a, b) => votes.get(b) - votes.get(a) || a.localeCompare(b));
     reached.forEach((candidate) => {
       if (elected.length >= seats) {
+        return;
+      }
+      if (aaWatching() && !isAa(candidate) && nonAaRoom() <= 0) {
+        blocked.push(candidate);
         return;
       }
       continuing.delete(candidate);
@@ -559,6 +592,7 @@ function runOfficialCount(candidates, ballots, seats, rules) {
         pendingSurpluses.push({ candidate, round, surplus });
       }
     });
+    return blocked;
   };
 
   const record = () => {
@@ -613,6 +647,22 @@ function runOfficialCount(candidates, ballots, seats, rules) {
       bundle.papers += group.papers;
       bundle.groups.push(group);
     });
+
+    /* Rule 420(i)(i): a transfer that would elect a candidate not marked (AA) beyond the AA limit is
+       never made ("reverse the last distribution"); the caller starts the AA count instead. */
+    if (aaWatching()) {
+      const incoming = new Map();
+      bundles.forEach((bundle) => {
+        if (bundle.next) {
+          incoming.set(bundle.next, (incoming.get(bundle.next) || 0) + wholeVotes(bundle.papers * bundle.value));
+        }
+      });
+      const over = nonAaContinuing().filter((candidate) => votes.get(candidate) + (incoming.get(candidate) || 0) >= quota);
+      if (over.length > nonAaRoom()) {
+        breach = over;
+        return null;
+      }
+    }
 
     let credited = 0;
     const received = new Map();
@@ -713,6 +763,14 @@ function runOfficialCount(candidates, ballots, seats, rules) {
       const fraction = surplus / votes.get(candidate);
       transferValue = fraction;
       moving = allGroups.map((group) => ({ group, value: fraction * group.value }));
+    } else if (rule.surplus === "points") {
+      /* Rule 420(e): all papers (exhausted ones included) for a first-preference surplus, otherwise
+         the last bundle; the transfer value is the whole number of points, the rest a remainder. */
+      const examined = lastParcelGroups(candidate);
+      const papers = examined.reduce((sum, group) => sum + group.papers, 0);
+      transferValue = papers > 0 ? Math.floor(surplus / papers) : 0;
+      transferable = transferValue * papers;
+      moving = transferValue > 0 ? examined.map((group) => ({ group, value: transferValue })) : [];
     } else if (rule.surplus === "last") {
       const examined = lastParcelGroups(candidate);
       const papers = examined.reduce((sum, group) => sum + group.papers, 0);
@@ -742,14 +800,27 @@ function runOfficialCount(candidates, ballots, seats, rules) {
       }
     }
 
-    const description = rule.surplus === "random"
-      ? `${candidate}'s surplus transferred (papers drawn at random, transfer value ${formatNumber(transferValue, 4)})`
-      : `${candidate}'s surplus transferred at value ${formatNumber(transferValue, 4)}`;
+    let description = `${candidate}'s surplus transferred at value ${formatNumber(transferValue, 4)}`;
+    if (rule.surplus === "random") {
+      description = `${candidate}'s surplus transferred (papers drawn at random, transfer value ${formatNumber(transferValue, 4)})`;
+    } else if (rule.surplus === "points") {
+      description = `${candidate}'s surplus transferred at ${transferValue.toLocaleString("en-AU")} points a paper (remainder ${(surplus - transferable).toLocaleString("en-AU")})`;
+    }
     roundEvents.set(round, description);
     roundSubjects.set(round, { kind: "surplus", candidate, votes: surplus });
     const credited = movePapers(candidate, moving, false);
-    lostVotes += transferable - credited;
-    votes.set(candidate, votes.get(candidate) - transferable);
+    if (credited === null) {
+      pendingSurpluses.unshift(entry);
+      startAaStage(breach);
+      return;
+    }
+    if (rule.surplus === "points") {
+      lostVotes += surplus - credited;
+      votes.set(candidate, quota);
+    } else {
+      lostVotes += transferable - credited;
+      votes.set(candidate, votes.get(candidate) - transferable);
+    }
     shown.delete(candidate);
     parkedVotes += votes.get(candidate);
   };
@@ -796,6 +867,10 @@ function runOfficialCount(candidates, ballots, seats, rules) {
     roundSubjects.set(round, { kind: "exclusion", candidate, votes: exclusion.votes, part: exclusion.total - exclusion.segments.length });
     const finished = exclusion.segments.length === 0;
     const credited = movePapers(candidate, segment.groups.map((group) => ({ group, value: group.value })), !finished);
+    if (credited === null) {
+      startAaStage(breach);
+      return;
+    }
     votes.set(candidate, votes.get(candidate) - credited);
     if (finished) {
       lostVotes += votes.get(candidate);
@@ -805,6 +880,98 @@ function runOfficialCount(candidates, ballots, seats, rules) {
       exclusion = null;
     }
   };
+
+  /* Rule 420(i): exclude everyone left who is not marked (AA), take every paper not held by an elected
+     candidate off the table, and bring back each unelected AA candidate on zero. Undistributed
+     surpluses go first, then exhausted papers in the order they exhausted, then the papers of the AA
+     candidates, then those of the others (candidates in name order, standing in for the lot), each
+     bundle at the value it had. */
+  const startAaStage = (blocked) => {
+    aaStarted = true;
+    holdForAa = false;
+    roundEvents.set(round, blocked.length > 0
+      ? `${listNames(blocked)} would take a seat kept for AA candidates, so that transfer is not made and the AA count begins`
+      : "The AA count begins for the remaining seats");
+    roundSubjects.set(round, { kind: "aa" });
+    nonAaContinuing().forEach((candidate) => eliminatedAtRound.set(candidate, round));
+    if (exclusion && !isAa(exclusion.candidate)) {
+      eliminatedAtRound.set(exclusion.candidate, round);
+    }
+    exclusion = null;
+
+    const bundles = [];
+    const exhaustedBundles = new Map();
+    groups.forEach((group) => {
+      if (!group.holder && group.exhaustedAt !== null && group.papers > 0) {
+        const key = `${group.exhaustedAt}|${valueKey(group.value)}`;
+        if (!exhaustedBundles.has(key)) {
+          exhaustedBundles.set(key, { at: group.exhaustedAt, value: group.value, groups: [] });
+        }
+        exhaustedBundles.get(key).groups.push(group);
+      }
+    });
+    const exhaustedList = Array.from(exhaustedBundles.values()).sort((a, b) => a.at - b.at || b.value - a.value);
+    exhaustedList.forEach((bundle, index) => bundles.push({ groups: bundle.groups, label: `exhausted papers, bundle ${index + 1} of ${exhaustedList.length}` }));
+
+    const unelected = candidates.filter((candidate) => !elected.includes(candidate));
+    const byName = (a, b) => a.localeCompare(b);
+    const heldBy = (candidate) => holdings.get(candidate)
+      .slice()
+      .sort((a, b) => (b.first ? 1 : 0) - (a.first ? 1 : 0) || a.order - b.order)
+      .map((parcel) => parcel.groups.filter((group) => group.holder === candidate))
+      .filter((groupList) => groupList.length > 0);
+    [...unelected.filter(isAa).sort(byName), ...unelected.filter((candidate) => !isAa(candidate)).sort(byName)].forEach((candidate) => {
+      const parcels = heldBy(candidate);
+      parcels.forEach((groupList, index) => bundles.push({ groups: groupList, label: `papers held by ${candidate}, bundle ${index + 1} of ${parcels.length}` }));
+    });
+
+    let poolTotal = 0;
+    bundles.forEach((bundle) => {
+      bundle.groups.forEach((group) => {
+        poolTotal += wholeVotes(group.papers * group.value);
+        group.holder = OFF_TABLE;
+        group.exhaustedAt = null;
+        group.exhaustedValue = 0;
+      });
+    });
+    const before = exhaustedVotes + unelected.reduce((sum, candidate) => sum + Math.max(0, votes.get(candidate)), 0);
+    lostVotes += before - poolTotal;
+    exhaustedVotes = 0;
+    unelected.forEach((candidate) => {
+      votes.set(candidate, 0);
+      holdings.set(candidate, []);
+      shown.delete(candidate);
+    });
+    continuing.clear();
+    unelected.filter(isAa).forEach((candidate) => {
+      continuing.add(candidate);
+      shown.add(candidate);
+      eliminatedAtRound.delete(candidate);
+    });
+    votes.set(OFF_TABLE, poolTotal);
+    if (poolTotal > 0) {
+      shown.add(OFF_TABLE);
+    }
+    poolBundles = bundles;
+    aaStartRound = round + 1;
+  };
+
+  const distributePool = () => {
+    const bundle = poolBundles.shift();
+    const finished = poolBundles.length === 0;
+    roundEvents.set(round, `Re-sorted to AA candidates: ${bundle.label}`);
+    roundSubjects.set(round, { kind: "resort" });
+    const credited = movePapers(OFF_TABLE, bundle.groups.map((group) => ({ group, value: group.value })), !finished);
+    votes.set(OFF_TABLE, votes.get(OFF_TABLE) - credited);
+    if (finished) {
+      lostVotes += votes.get(OFF_TABLE);
+      votes.set(OFF_TABLE, 0);
+      shown.delete(OFF_TABLE);
+    }
+  };
+
+  /* Electing everyone still standing is fine unless it would put too many non-AA candidates in. */
+  const canFill = () => !aaWatching() || nonAaContinuing().length <= nonAaRoom();
 
   const fillRemaining = () => {
     const remaining = Array.from(continuing).sort((a, b) => votes.get(b) - votes.get(a) || a.localeCompare(b));
@@ -818,28 +985,67 @@ function runOfficialCount(candidates, ballots, seats, rules) {
     });
   };
 
-  electQualifiers();
+  let blockedAtStart = electQualifiers();
   record();
 
   while (elected.length < seats) {
     /* Once the continuing candidates just fill the remaining seats they are elected, even part-way
-       through an exclusion (for example Commonwealth Electoral Act s 273(18), "notwithstanding"). */
+       through an exclusion (for example Commonwealth Electoral Act s 273(18), "notwithstanding").
+       Under Rule 420(h), if that would elect too many non-AA candidates, the count goes on until
+       only as many non-AA candidates are left as may be elected; they are elected and the AA
+       count fills the rest. */
     if (continuing.size <= seats - elected.length) {
-      fillRemaining();
-      break;
+      if (!canFill()) {
+        holdForAa = true;
+      } else if (!holdForAa) {
+        fillRemaining();
+        break;
+      }
     }
 
-    if (exclusion) {
+    const standing = roundTallies[roundTallies.length - 1].tallies.filter((entry) => continuing.has(entry.candidate));
+    const zeros = rule.zeroBulk && !exclusion && pendingSurpluses.length === 0 && poolBundles.length === 0
+      ? standing.filter((entry) => entry.votes <= 0).map((entry) => entry.candidate)
+      : [];
+
+    if (blockedAtStart.length > 0) {
+      startAaStage(blockedAtStart);
+      blockedAtStart = [];
+    } else if (holdForAa && !exclusion && nonAaContinuing().length <= nonAaRoom()) {
+      const promoted = nonAaContinuing().sort((a, b) => votes.get(b) - votes.get(a) || a.localeCompare(b));
+      promoted.forEach((candidate) => {
+        continuing.delete(candidate);
+        elected.push(candidate);
+        if (votes.get(candidate) >= quota) {
+          electedAtRound.set(candidate, round);
+        }
+      });
+      startAaStage([]);
+      if (promoted.length > 0) {
+        roundEvents.set(round, `${listNames(promoted)} elected; the AA count fills the remaining seats`);
+      }
+    } else if (exclusion) {
       continueExclusion();
-    } else if (pendingSurpluses.length > 0) {
+    } else if (pendingSurpluses.length > 0 && (poolBundles.length === 0 || pendingSurpluses.some((entry) => entry.round < aaStartRound))) {
       pendingSurpluses.sort((a, b) => a.round - b.round || b.surplus - a.surplus || a.candidate.localeCompare(b.candidate));
       transferSurplus(pendingSurpluses.shift());
+    } else if (poolBundles.length > 0) {
+      distributePool();
+    } else if (zeros.length > 0 && continuing.size - zeros.length >= seats - elected.length) {
+      /* Rule 420(f)(i): everyone on no points is defeated at once. */
+      zeros.forEach((candidate) => {
+        continuing.delete(candidate);
+        shown.delete(candidate);
+        eliminatedAtRound.set(candidate, round);
+      });
+      roundEvents.set(round, `${listNames(zeros)} defeated with no points`);
+      roundSubjects.set(round, { kind: "exclusion", candidate: zeros[0], votes: 0, part: 1 });
+      carryOver(null, null);
     } else {
-      const standing = roundTallies[roundTallies.length - 1].tallies.filter((entry) => continuing.has(entry.candidate));
       const choice = chooseExclusion(standing, roundTallies);
       const candidate = choice.candidate;
       continuing.delete(candidate);
-      if (continuing.size <= seats - elected.length) {
+      if (continuing.size <= seats - elected.length && canFill() && !holdForAa) {
         roundEvents.set(round, `${candidate} excluded${choice.note}`);
         eliminatedAtRound.set(candidate, round);
         fillRemaining();
@@ -852,7 +1058,7 @@ function runOfficialCount(candidates, ballots, seats, rules) {
 
     round += 1;
     retireElected();
-    electQualifiers();
+    blockedAtStart = electQualifiers();
     record();
 
     if (round > maxRounds) {
@@ -871,7 +1077,7 @@ function runOfficialCount(candidates, ballots, seats, rules) {
     totalVotes,
     quota,
     seats,
-    aaSeats: 0,
+    aaSeats,
     elected,
     electedOrder: Object.fromEntries(elected.map((candidate, index) => [candidate, index + 1])),
     electedAtRound: Object.fromEntries(electedAtRound),
@@ -880,8 +1086,10 @@ function runOfficialCount(candidates, ballots, seats, rules) {
     roundSubjects: Object.fromEntries(roundSubjects),
     roundTallies,
     links,
-    aaStartRound: null,
+    aaStartRound,
     rules,
+    unit: rule.points ? "points" : "votes",
+    formalPapers,
     exhaustedVotes,
     lostVotes,
     truncated,
@@ -898,11 +1106,12 @@ function runOfficialCount(candidates, ballots, seats, rules) {
 /* "exact" is the idealised count: fractional votes throughout, elected above total / (seats + 1),
    every surplus spread over all of the winner's papers by value, and an excluded candidate's papers
    moved in one go. The official rules run through runOfficialCount. AA seats are not part of any
-   parliament's rules, so a count with AA seats always uses this engine. */
+   parliament's rules, so a count with AA seats uses this engine unless the rules apply AA themselves
+   (Victorian Labor). */
 function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, options = {}) {
   const requested = normaliseRules(options.rules);
-  if (OFFICIAL_RULES[requested] && !(aaSeats > 0)) {
-    return runOfficialCount(candidates, ballots, seats, requested);
+  if (OFFICIAL_RULES[requested] && (!(aaSeats > 0) || OFFICIAL_RULES[requested].aa)) {
+    return runOfficialCount(candidates, ballots, seats, requested, { aaSeats, aaCandidates });
   }
   const rules = "exact";
   const totalVotes = ballots.reduce((sum, ballot) => sum + ballot.count, 0);
@@ -1438,7 +1647,7 @@ function keyResults(simulation) {
   const finalRound = rounds[rounds.length - 1];
   const electedSet = new Set(simulation.elected);
   const electedInFinal = finalRound.tallies.filter((entry) => electedSet.has(entry.candidate));
-  const unelectedInFinal = finalRound.tallies.filter((entry) => !electedSet.has(entry.candidate));
+  const unelectedInFinal = finalRound.tallies.filter((entry) => !electedSet.has(entry.candidate) && entry.candidate !== OFF_TABLE);
   let lastSeat = null;
   if (electedInFinal.length > 0 && unelectedInFinal.length > 0) {
     const winner = electedInFinal.reduce((low, entry) => (entry.votes < low.votes ? entry : low));
@@ -1573,7 +1782,12 @@ function buildSimulationSlice(simulation, options = {}) {
     roundTallies,
     links,
     aaStartRound: null,
-    ballotTrace: simulation.ballotTrace
+    ballotTrace: simulation.ballotTrace,
+    rules: simulation.rules,
+    unit: simulation.unit,
+    roundSubjects: simulation.roundSubjects
+      ? Object.fromEntries(Object.entries(simulation.roundSubjects).filter(([round]) => roundInRange(Number(round))))
+      : undefined
   };
 }
 
@@ -1718,6 +1932,9 @@ function drawAlluvial(simulation, candidates, options = {}) {
     if (candidate === "Exhausted") {
       return "#adb5bd";
     }
+    if (candidate === OFF_TABLE) {
+      return "#dee2e6";
+    }
 
     const key = normalizeName(String(candidate)).toLowerCase();
     return partyColorLookup.get(key) || fallbackColorScale(candidate);
@@ -1813,7 +2030,7 @@ function drawAlluvial(simulation, candidates, options = {}) {
     .attr("stroke-opacity", (d) => (candidateFromNodeId(d.source.id) === candidateFromNodeId(d.target.id) ? 0 : 0.45))
     .attr("pointer-events", (d) => (candidateFromNodeId(d.source.id) === candidateFromNodeId(d.target.id) ? "none" : "auto"))
     .append("title")
-    .text((d) => `${d.source.name} -> ${d.target.name}: ${toFixedVotes(d.value)} votes`);
+    .text((d) => `${d.source.name} -> ${d.target.name}: ${toFixedVotes(d.value)} ${unitLabel(simulation)}`);
 
   const node = svg
     .append("g")
@@ -1856,7 +2073,7 @@ function drawAlluvial(simulation, candidates, options = {}) {
     .attr("rx", 4)
     .attr("ry", 4)
     .append("title")
-    .text((d) => `${d.name}\n${toFixedVotes(d.value)} votes`);
+    .text((d) => `${d.name}\n${toFixedVotes(d.value)} ${unitLabel(simulation)}`);
 
   const labels = node
     .append("text")
@@ -1949,6 +2166,9 @@ function drawRoundHeaders(svg, simulation, renderedNodes, width) {
 
 function formatQuota(simulation) {
   const share = ((simulation.quota / simulation.totalVotes) * 100).toFixed(1);
+  if (simulation.unit === "points") {
+    return `${simulation.quota.toLocaleString("en-AU")} points (${share}%)`;
+  }
   const value = simulation.rules === "exact" ? simulation.quota.toFixed(2) : String(simulation.quota);
   return `${value} (${share}%)`;
 }
@@ -1965,12 +2185,12 @@ function renderKeyResults(simulation) {
   const items = [];
   if (results.lastSeat) {
     const { winner, runnerUp, margin, round } = results.lastSeat;
-    items.push(`<li><strong>Closest contest:</strong> ${escapeHtml(winner)} beat ${escapeHtml(runnerUp)} for the last seat by ${formatVotes(margin)} ${Math.round(margin) === 1 ? "vote" : "votes"} (${percent(margin, simulation.totalVotes)} of formal votes) at the final count, round ${round}.</li>`);
+    items.push(`<li><strong>Closest contest:</strong> ${escapeHtml(winner)} beat ${escapeHtml(runnerUp)} for the last seat by ${formatVotes(margin)} ${unitLabel(simulation) === "points" ? "points" : (Math.round(margin) === 1 ? "vote" : "votes")} (${percent(margin, simulation.totalVotes)} of formal votes) at the final count, round ${round}.</li>`);
   }
   results.comebacks.forEach(({ candidate, rank }) => {
     items.push(`<li><strong>Won from behind:</strong> ${escapeHtml(candidate)} was ${ordinalSuffix(rank)} on first preferences and won on preferences.</li>`);
   });
-  items.push(`<li><strong>Exhausted:</strong> ${formatVotes(simulation.exhaustedVotes)} votes (${percent(simulation.exhaustedVotes, simulation.totalVotes)}) ran out of preferences before the count ended.</li>`);
+  items.push(`<li><strong>Exhausted:</strong> ${formatVotes(simulation.exhaustedVotes)} ${unitLabel(simulation)} (${percent(simulation.exhaustedVotes, simulation.totalVotes)}) ran out of preferences before the count ended.</li>`);
   return `<div class="key-results"><h3>Key results</h3><ul>${items.join("")}</ul></div>`;
 }
 
@@ -2040,7 +2260,7 @@ function renderRoundsTable(simulation) {
         <tbody>
           ${rowsHtml}
           ${totalsRow("Exhausted", "exhausted")}
-          ${simulation.rules === "exact" ? "" : totalsRow("Lost by fraction", "lost")}
+          ${simulation.rules === "exact" ? "" : totalsRow(simulation.unit === "points" ? "Remainders" : "Lost by fraction", "lost")}
         </tbody>
         <tfoot>
           <tr class="round-event-row"><th scope="row">What happened</th>${eventHtml}</tr>
@@ -2088,17 +2308,21 @@ function renderSummary(simulation, seats, parties) {
     }).join("")
     : "<li>No candidate elected</li>";
 
+  const totalLine = simulation.unit === "points"
+    ? `<p>Formal votes: <strong>${formatVotes(simulation.formalPapers)}</strong> (${formatVotes(simulation.totalVotes)} points)</p>`
+    : `<p>Total votes: <strong>${formatVotes(simulation.totalVotes)}</strong></p>`;
+
   summary.innerHTML = `
     ${renderKeyResults(simulation)}
     <div class="summary-top">
       <h3>Outcome</h3>
-      <p>Total votes: <strong>${formatVotes(simulation.totalVotes)}</strong></p>
+      ${totalLine}
       <p>Seats: <strong>${seats}</strong></p>
       <p>AA seats: <strong>${simulation.aaSeats}</strong></p>
       <p>Droop quota: <strong>${formatQuota(simulation)}</strong></p>
       <p>Counting rules: <strong>${escapeHtml(rulesLabel(simulation.rules))}</strong></p>
-      <p>Exhausted votes: <strong>${formatVotes(simulation.exhaustedVotes)}</strong></p>
-      ${simulation.rules !== "exact" ? `<p>Lost by fraction: <strong>${formatNumber(simulation.lostVotes, 2)}</strong></p>` : ""}
+      <p>Exhausted ${unitLabel(simulation)}: <strong>${formatVotes(simulation.exhaustedVotes)}</strong></p>
+      ${simulation.rules !== "exact" ? `<p>${simulation.unit === "points" ? "Remainders" : "Lost by fraction"}: <strong>${simulation.unit === "points" ? formatVotes(simulation.lostVotes) : formatNumber(simulation.lostVotes, 2)}</strong></p>` : ""}
       <ul>${electedList}</ul>
     </div>
     <div class="summary-bottom">
