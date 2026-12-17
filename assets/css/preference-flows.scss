@@ -83,8 +83,11 @@
 .flow-node-group {
     cursor: pointer;
 
-    &:focus-visible {
+    &:focus {
         outline: none;
+    }
+
+    &:focus-visible {
 
         .flow-node {
             stroke: var(--text);
@@ -105,6 +108,10 @@
 
     .flow-link.is-focus {
         stroke-opacity: 0.8;
+    }
+
+    .flow-link[data-self-link="true"] {
+        stroke-opacity: 0;
     }
 
     .flow-link.is-focus[data-self-link="true"] {
