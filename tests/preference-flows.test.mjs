@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { loadScript } from "./load-script.mjs";
 
 const pf = loadScript("preference-flows/script.js");
-const OFFICIAL = ["senate", "nsw", "vic", "sa", "wa", "tas", "act"];
+const OFFICIAL = ["senate", "nsw", "vic", "sa", "wa", "tas", "act", "alp"];
 const ALL_RULES = ["exact", ...OFFICIAL];
 
 function count(candidateLines, ballotLines, seats, options = {}) {
@@ -50,7 +50,8 @@ for (const rules of ALL_RULES) {
   });
 }
 
-for (const rules of OFFICIAL) {
+/* Parliaments count whole votes; Victorian Labor counts points and has its own tests below. */
+for (const rules of OFFICIAL.filter((name) => name !== "alp")) {
   test(`${rules}: the quota is rounded down plus one, and tallies stay whole`, () => {
     const result = count(FOOD.candidates, FOOD.ballots, 3, { rules });
     assert.equal(result.quota, 6);
@@ -320,4 +321,92 @@ test("AA seats fall back to the exact count, and say so", () => {
   const result = pf.runStvSimulation(candidates, ballots, 2, 1, aaCandidates, { rules: "senate" });
   assert.equal(result.rules, "exact");
   assert.equal(result.requestedRules, "senate");
+});
+
+/* Victorian Labor Rule 420. */
+test("alp: Rule 420(b)'s own example, 150 votes for six positions, gives a quota of 21,429 points", () => {
+  const names = ["A", "B", "C", "D", "E", "F", "G"];
+  const result = count(names, names.map((name) => `${name === "A" ? 144 : 1}: ${name}`), 6, { rules: "alp" });
+  assert.equal(result.quota, 21429);
+  assert.equal(result.totalVotes, 150000);
+  assert.equal(result.unit, "points");
+});
+
+test("alp: whole-point transfer values, last bundle only, remainders kept aside", () => {
+  /* 20 votes, 3 positions: quota 20,000 / 4 + 1 = 5,001 points. A's 9 papers carry a surplus of
+     3,999: 444 points a paper (remainder 3). B reaches 4,000 + 3,996 = 7,996, and B's surplus of 2,995
+     comes only from the 9 papers received from A: 332 points a paper (remainder 7), all exhausted. */
+  const result = count(["A", "B", "C", "D"], ["9: A > B", "4: B", "4: C", "3: D > C"], 3, { rules: "alp" });
+  assert.equal(result.quota, 5001);
+  const round2 = Object.fromEntries(result.roundTallies[1].tallies.map((e) => [e.candidate, e.votes]));
+  assert.equal(round2.B, 7996);
+  assert.ok(String(result.roundEvents[1]).includes("444 points a paper (remainder 3)"), result.roundEvents[1]);
+  assert.ok(String(result.roundEvents[2]).includes("332 points a paper (remainder 7)"), result.roundEvents[2]);
+  assert.equal(result.exhaustedVotes, 9 * 332);
+  assert.deepEqual([...result.elected], ["A", "B", "C"]);
+});
+
+test("alp: candidates on no points are defeated together", () => {
+  const result = count(["A", "B", "C", "D", "E"], ["5: A > B", "3: B", "2: C"], 1, { rules: "alp" });
+  const events = Object.values(result.roundEvents);
+  assert.ok(events.some((event) => event === "D and E defeated with no points"), events.join(" | "));
+});
+
+test("alp: AA stops a non-AA candidate taking a seat kept for women and re-sorts the papers", () => {
+  /* 21 votes, 2 positions, 1 for AA: quota 7,001. A is elected (10,000). A's surplus of 2,999 at 299
+     a paper would elect B, a second non-AA candidate, so it is not made. The AA count brings back
+     W1 and W2 on zero: A's surplus goes to W2 (A > B > W2, 2,990), then W1's papers (3,000), W2's
+     (2,000 to W2), then B's six papers to W1, who reaches 9,000. */
+  const result = count(
+    ["A", "B", "W1 (AA)", "W2 (AA)"],
+    ["10: A > B > W2", "6: B > W1", "3: W1", "2: W2 > W1"],
+    2,
+    { rules: "alp", aaSeats: 1 }
+  );
+  assert.deepEqual([...result.elected], ["A", "W1"]);
+  assert.ok(Number.isInteger(result.aaStartRound));
+  const final = Object.fromEntries(result.roundTallies[result.roundTallies.length - 1].tallies.map((e) => [e.candidate, e.votes]));
+  assert.equal(final.W1, 9000);
+  assert.equal(final.W2, 4990);
+  assert.ok(Object.values(result.roundEvents).some((event) => event.startsWith("B would take a seat kept for AA candidates")));
+});
+
+test("alp: without AA seats the same ballots elect A and B", () => {
+  const result = count(["A", "B", "W1", "W2"], ["10: A > B > W2", "6: B > W1", "3: W1", "2: W2 > W1"], 2, { rules: "alp" });
+  assert.deepEqual([...result.elected], ["A", "B"]);
+});
+
+test("alp: Rule 420(h), filling the last seats cannot elect too many non-AA candidates", () => {
+  /* 3 positions, 1 for AA, quota 6,001. A is elected; W1 and W2 (AA) are excluded, leaving B and C
+     for the last two seats, but only one more non-AA candidate may be elected. The count goes on:
+     B is excluded, C is elected, and the AA count brings W1 and W2 back. W2 gets her own 3 papers
+     and B's 5 (B > W2) and takes the third seat. */
+  const result = count(
+    ["A", "B", "C", "W1 (AA)", "W2 (AA)"],
+    ["10: A", "5: B > W2", "4: C", "2: W1 > C", "3: W2"],
+    3,
+    { rules: "alp", aaSeats: 1 }
+  );
+  assert.deepEqual([...result.elected], ["A", "C", "W2"]);
+  const final = Object.fromEntries(result.roundTallies[result.roundTallies.length - 1].tallies.map((e) => [e.candidate, e.votes]));
+  assert.equal(final.W2, 8000);
+});
+
+test("alp: AA seats no longer fall back to exact fractions", () => {
+  const result = count(["A", "B (AA)"], ["3: A", "2: B"], 1, { rules: "alp", aaSeats: 1 });
+  assert.equal(result.rules, "alp");
+  assert.deepEqual([...result.elected], ["B"]);
+});
+
+test("alp: the chart shows the AA re-sort as one step, the table keeps every bundle", () => {
+  const result = count(
+    ["A", "B", "W1 (AA)", "W2 (AA)"],
+    ["10: A > B > W2", "6: B > W1", "3: W1", "2: W2 > W1"],
+    2,
+    { rules: "alp", aaSeats: 1 }
+  );
+  const resorts = Object.values(result.roundSubjects).filter((subject) => subject.kind === "resort").length;
+  assert.equal(resorts, 3);
+  const view = pf.groupMinorExclusions(result, pf.resortRounds);
+  assert.equal(view.roundTallies.length, result.roundTallies.length - resorts);
 });
