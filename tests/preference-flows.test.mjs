@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { loadScript } from "./load-script.mjs";
 
 const pf = loadScript("preference-flows/script.js");
+const OFFICIAL = ["senate", "nsw", "vic", "sa", "wa", "tas", "act"];
+const ALL_RULES = ["exact", ...OFFICIAL];
 
 function count(candidateLines, ballotLines, seats, options = {}) {
   const { candidates, aaCandidates } = pf.parseCandidates(candidateLines.join("\n"));
@@ -41,32 +43,34 @@ test("single seat: the default example elects Labor", () => {
   assert.equal(result.truncated, false);
 });
 
-for (const rules of ["exact", "whole"]) {
+for (const rules of ALL_RULES) {
   test(`three seats (${rules}): the Wikipedia food election`, () => {
     const result = count(FOOD.candidates, FOOD.ballots, 3, { rules });
     assert.deepEqual([...result.elected].sort(), ["Chocolate", "Oranges", "Strawberries"]);
   });
 }
 
-test("whole-vote rules round the quota down and add one, and tallies stay whole", () => {
-  const result = count(FOOD.candidates, FOOD.ballots, 3, { rules: "whole" });
-  assert.equal(result.quota, 6);
-  for (const round of result.roundTallies) {
-    for (const entry of round.tallies) {
-      assert.ok(Number.isInteger(entry.votes), `${entry.candidate} has ${entry.votes} in round ${round.round}`);
+for (const rules of OFFICIAL) {
+  test(`${rules}: the quota is rounded down plus one, and tallies stay whole`, () => {
+    const result = count(FOOD.candidates, FOOD.ballots, 3, { rules });
+    assert.equal(result.quota, 6);
+    for (const round of result.roundTallies) {
+      for (const entry of round.tallies) {
+        assert.ok(Number.isInteger(entry.votes), `${entry.candidate} has ${entry.votes} in round ${round.round}`);
+      }
     }
-  }
-});
+  });
 
-test("whole-vote rules drop the fractions of a surplus transfer", () => {
-  /* 15 votes, 2 seats, quota 6. A's surplus of 4 moves at 0.4 per paper:
-     B gets 7 x 0.4 = 2.8, credited 2, and C gets 3 x 0.4 = 1.2, credited 1, so 1 vote is lost. */
-  const result = count(["A", "B", "C", "D"], ["7: A > B", "3: A > C", "2: B", "2: C", "1: D"], 2, { rules: "whole" });
-  const round2 = Object.fromEntries(result.roundTallies[1].tallies.map((e) => [e.candidate, e.votes]));
-  assert.equal(round2.B, 4);
-  assert.equal(round2.C, 3);
-  assert.ok(Math.abs(result.lostVotes - 1) < 1e-9, String(result.lostVotes));
-});
+  test(`${rules}: the fractions of a surplus transfer are dropped`, () => {
+    /* 15 votes, 2 seats, quota 6. A's surplus of 4 is worth 0.4 a paper (NSW draws that share of papers):
+       B gets 7 x 0.4 = 2.8, credited 2, and C gets 3 x 0.4 = 1.2, credited 1, so 1 vote is lost. */
+    const result = count(["A", "B", "C", "D"], ["7: A > B", "3: A > C", "2: B", "2: C", "1: D"], 2, { rules });
+    const round2 = Object.fromEntries(result.roundTallies[1].tallies.map((e) => [e.candidate, e.votes]));
+    assert.equal(round2.B, 4);
+    assert.equal(round2.C, 3);
+    assert.ok(Math.abs(result.lostVotes - 1) < 1e-9, String(result.lostVotes));
+  });
+}
 
 test("exact rules keep the plain Droop figure and lose nothing", () => {
   const result = count(FOOD.candidates, FOOD.ballots, 3, { rules: "exact" });
@@ -74,13 +78,14 @@ test("exact rules keep the plain Droop figure and lose nothing", () => {
   assert.equal(result.lostVotes, 0);
 });
 
-for (const rules of ["exact", "whole"]) {
+for (const rules of ALL_RULES) {
   test(`every vote is accounted for in every round (${rules})`, () => {
     const result = count(FOOD.candidates, FOOD.ballots, 3, { rules });
     const electedBefore = (round) => Object.values(result.electedAtRound).filter((r) => r < round).length;
     for (const round of result.roundTallies) {
       const held = round.tallies.reduce((sum, entry) => sum + entry.votes, 0);
-      const total = held + electedBefore(round.round) * result.quota + round.exhausted + round.lost;
+      const parked = round.parked !== undefined ? round.parked : electedBefore(round.round) * result.quota;
+      const total = held + parked + round.exhausted + round.lost;
       assert.ok(Math.abs(total - result.totalVotes) < 1e-6, `round ${round.round}: ${total}`);
     }
   });
@@ -103,8 +108,10 @@ test("a large field is counted to the end, with no round cap", () => {
 });
 
 test("share links carry the counting rules, and old links default to exact", () => {
-  const encoded = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0", r: "whole" });
-  assert.equal(pf.decodeShareState(encoded).r, "whole");
+  const encoded = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0", r: "tas" });
+  assert.equal(pf.decodeShareState(encoded).r, "tas");
+  const whole = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0", r: "whole" });
+  assert.equal(pf.decodeShareState(whole).r, "senate");
   const old = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0" });
   assert.equal(pf.decodeShareState(old).r, "exact");
 });
@@ -144,7 +151,7 @@ test("grouping changes nothing when no round is minor", () => {
   }
 });
 
-for (const rules of ["exact", "whole"]) {
+for (const rules of ALL_RULES) {
   test(`grouped flows into each column add up to its tallies (${rules})`, () => {
     const names = Array.from({ length: 12 }, (_, i) => `C${i}`);
     const ballots = [];
@@ -164,7 +171,7 @@ for (const rules of ["exact", "whole"]) {
           .filter((link) => link.target === `R${roundData.round}:${entry.candidate}`)
           .reduce((sum, link) => sum + link.value, 0);
         /* Whole-vote tallies drop fractions that the ballot papers still carry. */
-        const tolerance = rules === "whole" ? result.lostVotes + 1e-6 : 1e-6;
+        const tolerance = rules === "exact" ? 1e-6 : Math.abs(result.lostVotes) + 1e-6;
         assert.ok(Math.abs(inflow - entry.votes) <= tolerance, `${entry.candidate} in round ${roundData.round}: ${inflow} vs ${entry.votes}`);
       });
     });
@@ -245,4 +252,72 @@ test("key results flag a winner who came from behind on first preferences", () =
 test("share links carry the party view option", () => {
   const encoded = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0", r: "exact", g: "0", p: "1" });
   assert.equal(pf.decodeShareState(encoded).p, "1");
+});
+
+/* Antony Green's worked example (submission to the NSW Legislative Council, 2017): quota 100,000,
+   party A has 2.3 quotas and its 30,000 surplus puts party B (90,000) over quota with 20,000 to spare.
+   B's surplus is made up very differently depending on the method:
+     inclusive Gregory: TV 20,000 / 320,000 papers = 0.0625, so 5,625 from B voters and 14,375 from A voters
+     weighted inclusive Gregory: 15,000 from B voters and 5,000 from A voters
+     last bundle: only the 230,000 papers from A, so all 20,000 from A voters
+   Here B voters go on to D and A voters to C. Four seats; G and H keep the count going. */
+const GREEN = {
+  candidates: ["A1", "A2", "B", "C", "D", "G", "H"],
+  ballots: ["230000: A1 > A2 > B > C", "90000: B > D", "40000: C", "39996: D", "50000: G", "50000: H"]
+};
+
+function surplusFlows(result, candidate) {
+  const round = Number(Object.keys(result.roundSubjects).find((r) => {
+    const subject = result.roundSubjects[r];
+    return subject.kind === "surplus" && subject.candidate === candidate;
+  }));
+  const flows = {};
+  result.links
+    .filter((link) => link.source === `R${round}:${candidate}` && link.target !== `R${round + 1}:${candidate}`)
+    .forEach((link) => { flows[link.target.split(":")[1]] = link.value; });
+  return flows;
+}
+
+const GREEN_SPLITS = {
+  senate: { C: 14375, D: 5625 },
+  vic: { C: 14375, D: 5625 },
+  sa: { C: 14375, D: 5625 },
+  wa: { C: 5000, D: 15000 },
+  tas: { C: 20000 },
+  act: { C: 20000 },
+  nsw: { C: 20000 }
+};
+
+for (const [rules, expected] of Object.entries(GREEN_SPLITS)) {
+  test(`${rules}: B's surplus in Antony Green's example`, () => {
+    const result = count(GREEN.candidates, GREEN.ballots, 4, { rules });
+    assert.equal(result.quota, 100000);
+    assert.deepEqual([...result.elected].slice(0, 3), ["A1", "A2", "B"]);
+    assert.deepEqual({ ...surplusFlows(result, "B") }, expected);
+  });
+}
+
+test("exclusions are split into transfers the way each parliament does it", () => {
+  /* D is excluded next, holding 39,996 first preferences and 90,000 papers from B's surplus at 0.0625. */
+  const parts = (rules) => {
+    const result = count(GREEN.candidates, GREEN.ballots, 4, { rules });
+    return Object.values(result.roundEvents).filter((event) => event.startsWith("D excluded"));
+  };
+  assert.deepEqual([...parts("senate")], ["D excluded (part 1 of 2: papers at value 1)", "D excluded (part 2 of 2: papers at value 0.0625)"]);
+  assert.deepEqual([...parts("vic")], ["D excluded (part 1 of 2: first preferences)", "D excluded (part 2 of 2: papers at value 0.0625)"]);
+  assert.deepEqual([...parts("sa")], ["D excluded (part 1 of 2: first preferences)", "D excluded (part 2 of 2: parcel 1 received)"]);
+});
+
+test("the NSW random draw gives the same result every time", () => {
+  const first = count(FOOD.candidates, FOOD.ballots, 3, { rules: "nsw" });
+  const second = count(FOOD.candidates, FOOD.ballots, 3, { rules: "nsw" });
+  assert.deepEqual(JSON.parse(JSON.stringify(first.roundTallies)), JSON.parse(JSON.stringify(second.roundTallies)));
+});
+
+test("AA seats fall back to the exact count, and say so", () => {
+  const { candidates, aaCandidates } = pf.parseCandidates("A (AA)\nB\nC (AA)");
+  const { ballots } = pf.parseBallots("5: A\n4: B\n3: C", candidates);
+  const result = pf.runStvSimulation(candidates, ballots, 2, 1, aaCandidates, { rules: "senate" });
+  assert.equal(result.rules, "exact");
+  assert.equal(result.requestedRules, "senate");
 });
