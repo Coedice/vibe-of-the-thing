@@ -254,6 +254,74 @@
     font-weight: 600;
 }
 
+.chart-option[hidden] {
+    display: none;
+}
+
+.key-results {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary, #2563eb);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+
+    h3 {
+        margin: 0 0 6px;
+    }
+
+    ul {
+        margin: 0;
+        display: grid;
+        gap: 4px;
+    }
+}
+
+.rounds-table {
+    td {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .vote-change {
+        display: block;
+        color: var(--text-light);
+        font-size: 0.78rem;
+    }
+
+    .cell-elected {
+        background: rgb(22 163 74 / 12%);
+        font-weight: 700;
+    }
+
+    .cell-elected::after {
+        content: " elected";
+        color: #15803d;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .cell-excluded {
+        background: rgb(220 38 38 / 8%);
+        color: var(--text-light);
+    }
+
+    .cell-excluded::after {
+        content: " excluded";
+        color: #b91c1c;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .totals-row th,
+    .totals-row td {
+        color: var(--text-light);
+        font-style: italic;
+    }
+}
+
+.leakage-table td {
+    min-width: 0;
+}
+
 .methodology-content {
     display: grid;
     gap: 10px;
