@@ -63,8 +63,16 @@ Independent</textarea>
             <input id="aaSeatsInput" type="number" min="0" step="1" value="0">
             <label for="rulesInput">Counting rules</label>
             <select id="rulesInput">
-                <option value="exact" selected>Exact fractions</option>
-                <option value="whole">Whole votes (official style)</option>
+                <option value="exact" selected>Exact fractions (idealised)</option>
+                <optgroup label="Australian parliaments">
+                    <option value="senate">Senate (Commonwealth)</option>
+                    <option value="nsw">NSW Legislative Council</option>
+                    <option value="vic">Victorian Legislative Council</option>
+                    <option value="sa">SA Legislative Council</option>
+                    <option value="wa">WA Legislative Council</option>
+                    <option value="tas">Tasmanian House of Assembly</option>
+                    <option value="act">ACT Legislative Assembly</option>
+                </optgroup>
             </select>
             <button id="runSimulation" class="button button-primary" type="button">Run Preference Flow</button>
             <button id="copyShareLink" class="button" type="button">Copy link to this scenario</button>
@@ -122,7 +130,17 @@ Independent</textarea>
                 <li><strong>Repeat until seats filled:</strong> Counting stops when all seats are filled, or when remaining candidates equal remaining seats.</li>
             </ol>
             <p><strong>Parties:</strong> tag candidates with a party in square brackets, such as <strong>Jane Citizen [Greens]</strong>. <em>Show by party</em> adds each round&rsquo;s bars and flows up by party, and the <strong>preference leakage</strong> table shows, for each party, how much of the vote it passed on stayed with a running mate, went to another party, or exhausted. Candidates without a tag stand alone.</p>
-            <p><strong>Whole votes (official style)</strong> follows the conventions of Australian official counts instead: the quota is total votes / (seats + 1) rounded down, plus one, and reaching it elects. Each candidate is credited a whole number of votes from every transfer, so the leftover fractions drop out of the count and are shown as <strong>lost by fraction</strong>. Official counts also differ by jurisdiction in details this tool does not model, such as the order ballot parcels move in during an exclusion, so a real result can still differ slightly.</p>
+            <p><strong>Australian parliaments.</strong> Each option follows that parliament&rsquo;s own counting rules, as set out in its Electoral Act. They share a lot: the quota is total votes / (seats + 1) rounded down, plus one, and reaching it elects; each transfer credits every candidate a whole number of votes, so the leftover fractions drop out and are shown as <strong>lost by fraction</strong>; a candidate elected part-way through a transfer gets no more papers, and their surplus waits until that exclusion is finished. Every transfer is its own count, so the diagram has more rounds than the exact count. No two parliaments use exactly the same rules, so each has its own option:</p>
+            <ul>
+                <li><strong>Senate:</strong> a surplus is taken from all of the winner&rsquo;s papers at surplus / number of papers (&ldquo;inclusive Gregory&rdquo;). An excluded candidate&rsquo;s full-value papers move first, then one transfer per transfer value, highest first. (Commonwealth Electoral Act 1918, s 273)</li>
+                <li><strong>Victorian Legislative Council:</strong> as for the Senate, except that an excluded candidate&rsquo;s first preferences move on their own before the full-value papers they received. (Electoral Act 2002, s 114A)</li>
+                <li><strong>SA Legislative Council:</strong> surpluses as for the Senate, but an excluded candidate&rsquo;s papers move parcel by parcel in the order they were received. (Electoral Act 1985, s 95)</li>
+                <li><strong>WA Legislative Council:</strong> a surplus is taken from all of the winner&rsquo;s papers, each at surplus / votes times the value it arrived at (&ldquo;weighted inclusive Gregory&rdquo;), so papers keep their relative weight. Exclusions go parcel by parcel in the order received. (Electoral Act 1907, Schedule 1)</li>
+                <li><strong>Tasmanian House of Assembly:</strong> only the parcel that took the winner over quota is passed on (&ldquo;last bundle&rdquo;), at surplus / papers in that parcel. Exclusions go one transfer per transfer value, highest first. (Electoral Act 2004, Schedule 4)</li>
+                <li><strong>ACT Legislative Assembly:</strong> last bundle, but the transfer value is surplus / papers in it that have a further preference, no higher than the value they arrived at; papers with no further preference stay with the winner. Exclusions go by transfer value, highest first. (Electoral Act 1992, Schedule 4, as described by Elections ACT)</li>
+                <li><strong>NSW Legislative Council:</strong> last bundle, but instead of passing every paper on at a reduced value, papers are drawn at random and passed on at full value: from each next-preference pile, pile size &times; (surplus / papers with a further preference) of them, never more than all. Every paper is always at full value, so an exclusion moves in one go. Here the draw uses a fixed seed, so the same input always gives the same result, but a real count&rsquo;s draw could send different papers on.</li>
+            </ul>
+            <p>Lower houses (except Tasmania&rsquo;s) elect one member per seat, which is the one-seat case here; with one seat the options all give the same winner. AA seats are not part of any parliament&rsquo;s rules, so a count with AA seats uses exact fractions. Tie-breaks follow countback, then an alphabetical stand-in for drawing lots, and the Senate&rsquo;s bulk exclusions (a shortcut that does not change who wins) are not modelled.</p>
         </div>
     </section>
 </div>
