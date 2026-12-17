@@ -52,19 +52,17 @@
 }
 
 .chart-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    align-items: center;
-    margin-bottom: 6px;
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
 }
 
-.chart-option {
+.chart-option-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     font-size: 0.9rem;
-    font-weight: 600;
 
     select {
         width: auto;
@@ -72,12 +70,21 @@
     }
 }
 
-.checkbox-option input {
-    width: auto;
+.chart-option {
+    font-weight: 600;
 }
 
-.chart-hint {
-    margin: 0 0 8px;
+.checkbox-option {
+    cursor: pointer;
+
+    input {
+        width: auto;
+        margin: 0;
+    }
+}
+
+.chart-option-row[hidden] {
+    display: none;
 }
 
 .flow-node-group {
@@ -252,10 +259,6 @@
     color: var(--text-light);
     font-size: 0.85rem;
     font-weight: 600;
-}
-
-.chart-option[hidden] {
-    display: none;
 }
 
 .key-results {
