@@ -1580,10 +1580,11 @@ function renderLeakage(simulation, parties) {
   if (rows.length === 0) {
     return "";
   }
+  const partyNames = new Set(parties.values());
   const body = rows.map((row) => `<tr>
       <th scope="row">${escapeHtml(row.party)}</th>
       <td>${formatVotes(row.transferred)}</td>
-      <td>${percent(row.kept, row.transferred)}</td>
+      <td>${partyNames.has(row.party) ? percent(row.kept, row.transferred) : "n/a"}</td>
       <td>${row.topParty ? `${escapeHtml(row.topParty)} (${percent(row.topVotes, row.transferred)})` : "None"}</td>
       <td>${percent(row.exhausted, row.transferred)}</td>
     </tr>`).join("");
