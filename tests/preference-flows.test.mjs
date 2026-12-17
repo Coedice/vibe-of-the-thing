@@ -397,3 +397,16 @@ test("alp: AA seats no longer fall back to exact fractions", () => {
   assert.equal(result.rules, "alp");
   assert.deepEqual([...result.elected], ["B"]);
 });
+
+test("alp: the chart shows the AA re-sort as one step, the table keeps every bundle", () => {
+  const result = count(
+    ["A", "B", "W1 (AA)", "W2 (AA)"],
+    ["10: A > B > W2", "6: B > W1", "3: W1", "2: W2 > W1"],
+    2,
+    { rules: "alp", aaSeats: 1 }
+  );
+  const resorts = Object.values(result.roundSubjects).filter((subject) => subject.kind === "resort").length;
+  assert.equal(resorts, 3);
+  const view = pf.groupMinorExclusions(result, pf.resortRounds);
+  assert.equal(view.roundTallies.length, result.roundTallies.length - resorts);
+});

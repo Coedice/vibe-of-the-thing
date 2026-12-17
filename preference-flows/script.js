@@ -1487,8 +1487,13 @@ function keptRounds(simulation) {
     return rounds.filter((round) => {
       const subject = simulation.roundSubjects[round];
       /* An official exclusion can take many transfers; a big one keeps only the column where it starts. */
-      return round === firstRound || round === lastRound || electedRounds.has(round) || !subject
-        || subject.kind !== "exclusion" || (subject.part === 1 && subject.votes / simulation.totalVotes >= MINOR_EXCLUSION_SHARE);
+      if (round === firstRound || round === lastRound || electedRounds.has(round) || !subject) {
+        return true;
+      }
+      if (subject.kind === "resort") {
+        return false;
+      }
+      return subject.kind !== "exclusion" || (subject.part === 1 && subject.votes / simulation.totalVotes >= MINOR_EXCLUSION_SHARE);
     });
   }
   const excludedIn = new Map(Object.entries(simulation.eliminatedAtRound || {}).map(([name, r]) => [Number(r), name]));
@@ -1510,8 +1515,18 @@ function keptRounds(simulation) {
 
 /* Collapse runs of minor exclusions into one step. Flows between the kept rounds follow each
    ballot from its holder in one kept round to its holder in the next, so they are exact. */
-function groupMinorExclusions(simulation) {
-  const kept = keptRounds(simulation);
+/* The AA count re-sorts papers off the table one bundle at a time; the chart shows that as one step
+   (between elections) even when minor exclusions are not grouped. The table keeps every bundle. */
+function resortRounds(simulation) {
+  const rounds = simulation.roundTallies.map((roundData) => roundData.round);
+  const electedRounds = new Set(Object.values(simulation.electedAtRound || {}).map(Number));
+  const subjects = simulation.roundSubjects || {};
+  return rounds.filter((round, index) => index === 0 || index === rounds.length - 1 || electedRounds.has(round)
+    || !subjects[round] || subjects[round].kind !== "resort");
+}
+
+function groupMinorExclusions(simulation, keep = keptRounds) {
+  const kept = keep(simulation);
   if (kept.length === simulation.roundTallies.length || !Array.isArray(simulation.ballotTrace)) {
     return simulation;
   }
@@ -2399,7 +2414,7 @@ function runSimulationFromUi() {
   partyToggle.hidden = parties.size === 0;
   const byParty = parties.size > 0 && document.getElementById("partyInput").checked;
   const chartView = (slice) => {
-    const view = grouped ? groupMinorExclusions(slice) : slice;
+    const view = groupMinorExclusions(slice, grouped ? keptRounds : resortRounds);
     return byParty ? partyView(view, parties) : view;
   };
   const chartNames = (names) => (byParty ? Array.from(new Set(names.map((name) => partyOf(name, parties)))) : names);
