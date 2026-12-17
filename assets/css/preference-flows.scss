@@ -259,6 +259,12 @@
 
 /* The "What happened" row sits in the table footer and sticks to the bottom of the scroll box,
    so it stays in view however tall the table is. */
+/* The top-left "Candidate" cell sticks both ways and sits above the scrolling first column. */
+.rounds-table thead th:first-child {
+    left: 0;
+    z-index: 3;
+}
+
 .rounds-table tfoot {
     th,
     td {
