@@ -31,7 +31,7 @@ scripts:
         <div class="control-block">
             <div class="control-header">
                 <h2>Candidates</h2>
-                <span class="hint">One candidate per line. Put "(AA)" after the name to mark them as an AA candidate.</span>
+                <span class="hint">One candidate per line. Add a party in square brackets, like "Jane Citizen [Greens]", to unlock the party view. Put "(AA)" at the end to mark an AA candidate.</span>
             </div>
             <textarea id="candidatesInput" class="large-input" aria-label="Candidates list">Labor
 Liberal
@@ -83,6 +83,10 @@ Independent</textarea>
                 <input id="groupInput" type="checkbox">
                 Group minor exclusions (candidates under 5% of the vote)
             </label>
+            <label id="partyOption" class="chart-option checkbox-option" hidden>
+                <input id="partyInput" type="checkbox">
+                Show by party
+            </label>
             <label class="chart-option" for="focusInput">
                 Follow a candidate
                 <select id="focusInput"><option value="">Nobody</option></select>
@@ -117,6 +121,7 @@ Independent</textarea>
                 <li><strong>AA tally (optional):</strong> Mark candidates with <strong>(AA)</strong> and set AA seats. Once non-AA seats are filled, an AA stage begins in a separate alluvial chart below the main chart, with only unelected AA candidates continuing from a reset AA table.</li>
                 <li><strong>Repeat until seats filled:</strong> Counting stops when all seats are filled, or when remaining candidates equal remaining seats.</li>
             </ol>
+            <p><strong>Parties:</strong> tag candidates with a party in square brackets, such as <strong>Jane Citizen [Greens]</strong>. <em>Show by party</em> adds each round&rsquo;s bars and flows up by party, and the <strong>preference leakage</strong> table shows, for each party, how much of the vote it passed on stayed with a running mate, went to another party, or exhausted. Candidates without a tag stand alone.</p>
             <p><strong>Whole votes (official style)</strong> follows the conventions of Australian official counts instead: the quota is total votes / (seats + 1) rounded down, plus one, and reaching it elects. Each candidate is credited a whole number of votes from every transfer, so the leftover fractions drop out of the count and are shown as <strong>lost by fraction</strong>. Official counts also differ by jurisdiction in details this tool does not model, such as the order ballot parcels move in during an exclusion, so a real result can still differ slightly.</p>
         </div>
     </section>

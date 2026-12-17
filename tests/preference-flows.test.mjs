@@ -175,3 +175,74 @@ test("share links carry the grouping option", () => {
   const encoded = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0", r: "exact", g: "1" });
   assert.equal(pf.decodeShareState(encoded).g, "1");
 });
+
+/* Red runs two candidates and Blue one; Eve has no party tag. Eve goes first (5 to Cat, 3 exhaust),
+   then Bob (8 to his running mate Ann, 6 to Cat), leaving Ann 48, Cat 46. */
+const PARTY = {
+  candidates: ["Ann [Red]", "Bob [Red]", "Cat [Blue]", "Eve"],
+  ballots: ["40: Ann", "8: Bob [Red] > Ann", "6: Bob > Cat", "35: Cat", "5: Eve > Cat", "3: Eve"]
+};
+
+function partyCount() {
+  const { candidates, aaCandidates, parties } = pf.parseCandidates(PARTY.candidates.join("\n"));
+  const { ballots, errors } = pf.parseBallots(PARTY.ballots.join("\n"), candidates);
+  assert.equal(errors.length, 0, errors.join("; "));
+  return { parties, result: pf.runStvSimulation(candidates, ballots, 1, 0, aaCandidates, {}) };
+}
+
+test("party tags are read from candidate lines and ignored in ballots", () => {
+  const parsed = pf.parseCandidates("Ann [Red]\nBob [Red] (AA)\nEve");
+  assert.deepEqual([...parsed.candidates], ["Ann", "Bob", "Eve"]);
+  assert.equal(parsed.parties.get("Ann"), "Red");
+  assert.equal(parsed.parties.get("Bob"), "Red");
+  assert.equal(parsed.parties.has("Eve"), false);
+  assert.ok(parsed.aaCandidates.has("Bob"));
+});
+
+test("the party view adds up bars and flows by party", () => {
+  const { parties, result } = partyCount();
+  assert.deepEqual([...result.elected], ["Ann"]);
+  const view = pf.partyView(result, parties);
+  const round1 = Object.fromEntries(view.roundTallies[0].tallies.map((entry) => [entry.candidate, entry.votes]));
+  assert.deepEqual({ ...round1 }, { Red: 54, Blue: 35, Eve: 8 });
+  const links = linkMap(view.links);
+  assert.equal(links["R2:Red->R3:Red"], 48);
+  assert.equal(links["R2:Red->R3:Blue"], 6);
+  assert.equal(links["R1:Eve->R2:Blue"], 5);
+});
+
+test("preference leakage splits each party's transfers into kept, other parties and exhausted", () => {
+  const { parties, result } = partyCount();
+  const rows = Object.fromEntries(pf.preferenceLeakage(result, parties).map((row) => [row.party, row]));
+  assert.equal(rows.Red.transferred, 14);
+  assert.equal(rows.Red.kept, 8);
+  assert.equal(rows.Red.topParty, "Blue");
+  assert.equal(rows.Red.topVotes, 6);
+  assert.equal(rows.Eve.transferred, 8);
+  assert.equal(rows.Eve.kept, 0);
+  assert.equal(rows.Eve.exhausted, 3);
+});
+
+test("key results name the closest contest and the exhausted share", () => {
+  const { result } = partyCount();
+  const key = pf.keyResults(result);
+  assert.equal(key.lastSeat.winner, "Ann");
+  assert.equal(key.lastSeat.runnerUp, "Cat");
+  assert.equal(key.lastSeat.margin, 2);
+  assert.ok(Math.abs(key.exhaustedShare - 3 / 97) < 1e-9);
+  assert.equal(key.comebacks.length, 0);
+});
+
+test("key results flag a winner who came from behind on first preferences", () => {
+  const result = count(["A", "B", "C"], ["40: A", "35: B > C", "30: C > B"], 1);
+  assert.deepEqual([...result.elected], ["B"]);
+  const key = pf.keyResults(result);
+  assert.equal(key.comebacks.length, 1);
+  assert.equal(key.comebacks[0].candidate, "B");
+  assert.equal(key.comebacks[0].rank, 2);
+});
+
+test("share links carry the party view option", () => {
+  const encoded = pf.encodeShareState({ c: "A\nB", b: "1: A", s: "1", a: "0", r: "exact", g: "0", p: "1" });
+  assert.equal(pf.decodeShareState(encoded).p, "1");
+});

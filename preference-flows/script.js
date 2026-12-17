@@ -17,7 +17,8 @@ function readInputs() {
     s: document.getElementById("seatsInput").value,
     a: document.getElementById("aaSeatsInput").value,
     r: document.getElementById("rulesInput").value,
-    g: document.getElementById("groupInput").checked ? "1" : "0"
+    g: document.getElementById("groupInput").checked ? "1" : "0",
+    p: document.getElementById("partyInput").checked ? "1" : "0"
   };
 }
 
@@ -40,7 +41,8 @@ function decodeShareState(encoded) {
       s: String(state.s ?? "1"),
       a: String(state.a ?? "0"),
       r: COUNTING_RULES.includes(state.r) ? state.r : "exact",
-      g: state.g === "1" ? "1" : "0"
+      g: state.g === "1" ? "1" : "0",
+      p: state.p === "1" ? "1" : "0"
     };
   } catch {
     return null;
@@ -60,7 +62,7 @@ function updateShareUrl() {
   const state = readInputs();
   const isDefault = defaultInputs
     && state.c === defaultInputs.c && state.b === defaultInputs.b
-    && state.s === defaultInputs.s && state.a === defaultInputs.a && state.r === defaultInputs.r && state.g === defaultInputs.g;
+    && state.s === defaultInputs.s && state.a === defaultInputs.a && state.r === defaultInputs.r && state.g === defaultInputs.g && state.p === defaultInputs.p;
   const hash = isDefault ? "" : `#${SHARE_HASH_KEY}=${encodeShareState(state)}`;
   if (hash !== window.location.hash) {
     history.replaceState(null, "", window.location.pathname + window.location.search + hash);
@@ -154,11 +156,19 @@ function normalizeName(value) {
   return value.trim().replace(/\s+/g, " ");
 }
 
+const PARTY_TAG = /\s*\[([^\]]*)\]\s*/;
+
+/* A candidate line is "Name", optionally with a party in square brackets and "(AA)" at the end,
+   for example "Jane Foreman [Labor] (AA)". */
 function parseCandidateLine(line) {
-  const normalized = normalizeName(line);
+  let normalized = normalizeName(line);
   if (!normalized) {
     return null;
   }
+
+  const partyMatch = PARTY_TAG.exec(normalized);
+  const party = partyMatch ? normalizeName(partyMatch[1]) : "";
+  normalized = normalizeName(normalized.replace(PARTY_TAG, " "));
 
   const isAA = /\(AA\)$/i.test(normalized);
   const name = normalizeName(normalized.replace(/\(AA\)$/i, ""));
@@ -170,7 +180,8 @@ function parseCandidateLine(line) {
   return {
     name,
     displayName: isAA ? `${name} (AA)` : name,
-    isAA
+    isAA,
+    party
   };
 }
 
@@ -178,6 +189,7 @@ function parseCandidates(raw) {
   const seen = new Set();
   const candidates = [];
   const aaCandidates = new Set();
+  const parties = new Map();
 
   raw
     .split(/\r?\n/)
@@ -193,11 +205,16 @@ function parseCandidates(raw) {
       if (candidateEntry.isAA) {
         aaCandidates.add(candidateEntry.name);
       }
+
+      if (candidateEntry.party && !parties.has(candidateEntry.name)) {
+        parties.set(candidateEntry.name, candidateEntry.party);
+      }
     });
 
   return {
     candidates,
-    aaCandidates
+    aaCandidates,
+    parties
   };
 }
 
@@ -223,7 +240,7 @@ function parseBallotLine(line) {
 
   const preferences = match[2]
     .split(/>|,|\|/)
-    .map((part) => normalizeName(part))
+    .map((part) => normalizeName(part.replace(PARTY_TAG, " ")))
     .filter(Boolean);
 
   if (preferences.length === 0) {
@@ -853,6 +870,125 @@ function groupMinorExclusions(simulation) {
   };
 }
 
+function partyOf(candidate, parties) {
+  if (candidate === "Exhausted") {
+    return candidate;
+  }
+  return (parties && parties.get(candidate)) || candidate;
+}
+
+/* The same count with each round's bars and flows added up by party. A candidate with no party
+   tag stands alone under their own name. */
+function partyView(simulation, parties) {
+  const roundTallies = simulation.roundTallies.map((roundData) => {
+    const byParty = new Map();
+    roundData.tallies.forEach((entry) => {
+      const party = partyOf(entry.candidate, parties);
+      byParty.set(party, (byParty.get(party) || 0) + entry.votes);
+    });
+    return {
+      ...roundData,
+      tallies: Array.from(byParty, ([candidate, votes]) => ({ candidate, votes }))
+        .sort((a, b) => b.votes - a.votes || a.candidate.localeCompare(b.candidate))
+    };
+  });
+
+  const flowMap = new Map();
+  simulation.links.forEach((link) => {
+    const source = parseRoundNode(link.source);
+    const target = parseRoundNode(link.target);
+    aggregateFlow(
+      flowMap,
+      makeRoundNode(source.round, partyOf(source.candidate, parties)),
+      makeRoundNode(target.round, partyOf(target.candidate, parties)),
+      link.value
+    );
+  });
+  const links = Array.from(flowMap, ([key, value]) => {
+    const [source, target] = key.split("->");
+    return { source, target, value };
+  });
+
+  return {
+    ...simulation,
+    roundTallies,
+    links,
+    electedAtRound: {},
+    eliminatedAtRound: {},
+    electedOrder: {},
+    partyMode: true
+  };
+}
+
+/* For each party, where the votes went when its candidates were excluded or passed on a surplus:
+   kept by a running mate, sent to another party, or exhausted. */
+function preferenceLeakage(simulation, parties) {
+  const rows = new Map();
+  simulation.links.forEach((link) => {
+    const sourceCandidate = candidateFromNodeId(link.source);
+    const targetCandidate = candidateFromNodeId(link.target);
+    if (sourceCandidate === targetCandidate) {
+      return;
+    }
+    const party = partyOf(sourceCandidate, parties);
+    const destination = partyOf(targetCandidate, parties);
+    const row = rows.get(party) || { party, transferred: 0, kept: 0, exhausted: 0, others: new Map() };
+    row.transferred += link.value;
+    if (targetCandidate === "Exhausted") {
+      row.exhausted += link.value;
+    } else if (destination === party) {
+      row.kept += link.value;
+    } else {
+      row.others.set(destination, (row.others.get(destination) || 0) + link.value);
+    }
+    rows.set(party, row);
+  });
+
+  return Array.from(rows.values())
+    .map((row) => {
+      const [topParty, topVotes] = Array.from(row.others).sort((a, b) => b[1] - a[1])[0] || ["", 0];
+      return { party: row.party, transferred: row.transferred, kept: row.kept, exhausted: row.exhausted, topParty, topVotes };
+    })
+    .sort((a, b) => b.transferred - a.transferred);
+}
+
+/* The headline facts: who took the last seat from whom and by how much, how many votes exhausted,
+   and who won from outside the top places on first preferences. */
+function keyResults(simulation) {
+  const rounds = simulation.roundTallies;
+  if (rounds.length === 0) {
+    return null;
+  }
+
+  const finalRound = rounds[rounds.length - 1];
+  const electedSet = new Set(simulation.elected);
+  const electedInFinal = finalRound.tallies.filter((entry) => electedSet.has(entry.candidate));
+  const unelectedInFinal = finalRound.tallies.filter((entry) => !electedSet.has(entry.candidate));
+  let lastSeat = null;
+  if (electedInFinal.length > 0 && unelectedInFinal.length > 0) {
+    const winner = electedInFinal.reduce((low, entry) => (entry.votes < low.votes ? entry : low));
+    const runnerUp = unelectedInFinal[0];
+    lastSeat = {
+      winner: winner.candidate,
+      runnerUp: runnerUp.candidate,
+      margin: winner.votes - runnerUp.votes,
+      round: finalRound.round
+    };
+  }
+
+  const firstPreferences = rounds[0].tallies;
+  const firstPreferenceRank = new Map(firstPreferences.map((entry, index) => [entry.candidate, index + 1]));
+  const comebacks = simulation.elected
+    .map((candidate) => ({ candidate, rank: firstPreferenceRank.get(candidate) }))
+    .filter((entry) => entry.rank > simulation.seats);
+
+  return {
+    lastSeat,
+    exhaustedShare: simulation.totalVotes > EPSILON ? simulation.exhaustedVotes / simulation.totalVotes : 0,
+    comebacks
+  };
+}
+
 function candidateFromNodeId(nodeId) {
   const parts = nodeId.split(":");
   return parts[1] || nodeId;
@@ -1342,84 +1478,157 @@ function formatQuota(simulation) {
   return `${value} (${share}%)`;
 }
 
-function renderSummary(simulation, seats) {
-  const summary = document.getElementById("summary");
+function percent(value, total) {
+  return total > EPSILON ? `${((value / total) * 100).toFixed(1)}%` : "0%";
+}
 
-  const electedList = simulation.elected.length > 0
-    ? simulation.elected.map((name, index) => `<li>Seat ${index + 1}: ${escapeHtml(name)}</li>`).join("")
-    : "<li>No candidate elected</li>";
+function renderKeyResults(simulation) {
+  const results = keyResults(simulation);
+  if (!results) {
+    return "";
+  }
+  const items = [];
+  if (results.lastSeat) {
+    const { winner, runnerUp, margin, round } = results.lastSeat;
+    items.push(`<li><strong>Closest contest:</strong> ${escapeHtml(winner)} beat ${escapeHtml(runnerUp)} for the last seat by ${formatVotes(margin)} ${Math.round(margin) === 1 ? "vote" : "votes"} (${percent(margin, simulation.totalVotes)} of formal votes) at the final count, round ${round}.</li>`);
+  }
+  results.comebacks.forEach(({ candidate, rank }) => {
+    items.push(`<li><strong>Won from behind:</strong> ${escapeHtml(candidate)} was ${ordinalSuffix(rank)} on first preferences and won on preferences.</li>`);
+  });
+  items.push(`<li><strong>Exhausted:</strong> ${formatVotes(simulation.exhaustedVotes)} votes (${percent(simulation.exhaustedVotes, simulation.totalVotes)}) ran out of preferences before the count ended.</li>`);
+  return `<div class="key-results"><h3>Key results</h3><ul>${items.join("")}</ul></div>`;
+}
 
-  const roundHeaderHtml = simulation.roundTallies
-    .map((round) => `<th>Round ${round.round}</th>`)
+/* Elected candidates first in the order they won, then the rest by how long they lasted. */
+function candidateRowOrder(simulation, names) {
+  const electedOrder = new Map(simulation.elected.map((name, index) => [name, index]));
+  const lastRound = (name) => Number(simulation.eliminatedAtRound[name]) || Number.POSITIVE_INFINITY;
+  return [...names].sort((a, b) => {
+    const ea = electedOrder.has(a) ? electedOrder.get(a) : Number.POSITIVE_INFINITY;
+    const eb = electedOrder.has(b) ? electedOrder.get(b) : Number.POSITIVE_INFINITY;
+    return ea - eb || lastRound(b) - lastRound(a) || a.localeCompare(b);
+  });
+}
+
+function renderRoundsTable(simulation) {
+  const rounds = simulation.roundTallies;
+  const votesByRound = rounds.map((round) => new Map(round.tallies.map((entry) => [entry.candidate, entry.votes])));
+  const names = candidateRowOrder(simulation, Array.from(new Set(rounds.flatMap((round) => round.tallies.map((entry) => entry.candidate)))));
+
+  const headerHtml = rounds.map((round) => `<th scope="col">Round ${round.round}</th>`).join("");
+  const eventHtml = rounds
+    .map((round) => `<td><span class="event-text">${escapeHtml(simulation.roundEvents[String(round.round)] || "Final count")}</span></td>`)
     .join("");
 
-  const allCandidateNames = Array.from(new Set(
-    simulation.roundTallies.flatMap((round) => round.tallies.map((entry) => entry.candidate))
-  )).sort((a, b) => a.localeCompare(b));
+  const cell = (value, previous, classes, title) => {
+    const change = previous === undefined ? 0 : value - previous;
+    const changeHtml = Math.abs(change) >= 0.5
+      ? `<span class="vote-change">${change > 0 ? "+" : "\u2212"}${formatVotes(Math.abs(change))}</span>`
+      : "";
+    return `<td class="${classes}" title="${escapeHtml(title)}">${formatVotes(value)}${changeHtml}</td>`;
+  };
 
-  const roundVoteMaps = simulation.roundTallies.map((round) => {
-    const votesByCandidate = new Map();
-    round.tallies.forEach((entry) => {
-      votesByCandidate.set(entry.candidate, entry.votes);
-    });
-
-    return {
-      roundNumber: round.round,
-      votesByCandidate
-    };
-  });
-
-  const roundTableRowsHtml = allCandidateNames.map((candidateName) => {
-    const electedRound = Number(simulation.electedAtRound[candidateName]);
-    const eliminatedRound = Number(simulation.eliminatedAtRound[candidateName]);
-
-    const valueCells = roundVoteMaps.map((roundData) => {
-      const roundNumber = roundData.roundNumber;
-      const goneInPreviousRound =
-        (Number.isFinite(electedRound) && electedRound < roundNumber) ||
-        (Number.isFinite(eliminatedRound) && eliminatedRound < roundNumber);
-
-      if (goneInPreviousRound) {
+  const rowsHtml = names.map((name) => {
+    const electedRound = Number(simulation.electedAtRound[name]);
+    const excludedRound = Number(simulation.eliminatedAtRound[name]);
+    const cells = rounds.map((round, index) => {
+      const votes = votesByRound[index].get(name);
+      if (votes === undefined) {
         return "<td></td>";
       }
-
-      const votes = roundData.votesByCandidate.get(candidateName);
-      return `<td>${votes === undefined ? "" : toFixedVotes(votes)}</td>`;
+      const classes = [];
+      let status = "";
+      if (electedRound === round.round) {
+        classes.push("cell-elected");
+        status = ", elected";
+      } else if (excludedRound === round.round) {
+        classes.push("cell-excluded");
+        status = ", excluded";
+      }
+      const previous = index > 0 ? votesByRound[index - 1].get(name) : undefined;
+      return cell(votes, previous, classes.join(" "), `${name}, round ${round.round}: ${toFixedVotes(votes)} votes${status}`);
     }).join("");
-
-    return `<tr><th scope="row">${escapeHtml(candidateName)}</th>${valueCells}</tr>`;
+    const tick = simulation.elected.includes(name) ? ' <span class="node-tick">\u2713</span>' : "";
+    return `<tr><th scope="row">${escapeHtml(name)}${tick}</th>${cells}</tr>`;
   }).join("");
 
-  const roundEventsRowHtml = simulation.roundTallies
-    .map((round) => `<td>${escapeHtml(simulation.roundEvents[String(round.round)] || `Round ${round.round} tallied`)}</td>`)
-    .join("");
+  const totalsRow = (label, key) => `<tr class="totals-row"><th scope="row">${label}</th>${rounds
+    .map((round, index) => cell(round[key] || 0, index > 0 ? rounds[index - 1][key] || 0 : undefined, "", `${label}, round ${round.round}: ${toFixedVotes(round[key] || 0)}`))
+    .join("")}</tr>`;
+
+  return `
+    <div class="rounds-table-wrap" tabindex="0" role="region" aria-label="Round-by-round tallies">
+      <table class="rounds-table">
+        <thead>
+          <tr><th scope="col">Candidate</th>${headerHtml}</tr>
+        </thead>
+        <tbody>
+          <tr class="round-event-row"><th scope="row">What happened</th>${eventHtml}</tr>
+          ${rowsHtml}
+          ${totalsRow("Exhausted", "exhausted")}
+          ${simulation.rules === "whole" ? totalsRow("Lost by fraction", "lost") : ""}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderLeakage(simulation, parties) {
+  if (!parties || parties.size === 0) {
+    return "";
+  }
+  const rows = preferenceLeakage(simulation, parties);
+  if (rows.length === 0) {
+    return "";
+  }
+  const partyNames = new Set(parties.values());
+  const body = rows.map((row) => `<tr>
+      <th scope="row">${escapeHtml(row.party)}</th>
+      <td>${formatVotes(row.transferred)}</td>
+      <td>${partyNames.has(row.party) ? percent(row.kept, row.transferred) : "n/a"}</td>
+      <td>${row.topParty ? `${escapeHtml(row.topParty)} (${percent(row.topVotes, row.transferred)})` : "None"}</td>
+      <td>${percent(row.exhausted, row.transferred)}</td>
+    </tr>`).join("");
+  return `
+    <div class="summary-bottom">
+      <h3>Preference leakage by party</h3>
+      <p class="hint">When a party&rsquo;s candidates were excluded or passed on a surplus, where their votes went.</p>
+      <div class="rounds-table-wrap" tabindex="0" role="region" aria-label="Preference leakage by party">
+        <table class="rounds-table leakage-table">
+          <thead><tr><th scope="col">Party</th><th scope="col">Votes passed on</th><th scope="col">Kept in party</th><th scope="col">Biggest other destination</th><th scope="col">Exhausted</th></tr></thead>
+          <tbody>${body}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function renderSummary(simulation, seats, parties) {
+  const summary = document.getElementById("summary");
+  const electedList = simulation.elected.length > 0
+    ? simulation.elected.map((name, index) => {
+      const round = simulation.electedAtRound[name];
+      const how = round ? `reached quota in round ${round}` : "filled a remaining seat at the end";
+      return `<li>Seat ${index + 1}: ${escapeHtml(name)} <span class="hint">(${how})</span></li>`;
+    }).join("")
+    : "<li>No candidate elected</li>";
 
   summary.innerHTML = `
+    ${renderKeyResults(simulation)}
     <div class="summary-top">
       <h3>Outcome</h3>
-      <p>Total votes: <strong>${toFixedVotes(simulation.totalVotes)}</strong></p>
+      <p>Total votes: <strong>${formatVotes(simulation.totalVotes)}</strong></p>
       <p>Seats: <strong>${seats}</strong></p>
       <p>AA seats: <strong>${simulation.aaSeats}</strong></p>
       <p>Droop quota: <strong>${formatQuota(simulation)}</strong></p>
       <p>Counting rules: <strong>${simulation.rules === "whole" ? "Whole votes (official style)" : "Exact fractions"}</strong></p>
-      <p>Exhausted votes: <strong>${formatNumber(simulation.exhaustedVotes, 0)}</strong></p>
+      <p>Exhausted votes: <strong>${formatVotes(simulation.exhaustedVotes)}</strong></p>
       ${simulation.rules === "whole" ? `<p>Lost by fraction: <strong>${formatNumber(simulation.lostVotes, 2)}</strong></p>` : ""}
       <ul>${electedList}</ul>
     </div>
     <div class="summary-bottom">
       <h3>Round-by-Round Tallies</h3>
-      <div class="rounds-table-wrap" tabindex="0" role="region" aria-label="Round-by-round tallies">
-        <table class="rounds-table">
-          <thead>
-            <tr><th>Candidate</th>${roundHeaderHtml}</tr>
-          </thead>
-          <tbody>
-            ${roundTableRowsHtml}
-            <tr class="round-event-row"><th scope="row">Event</th>${roundEventsRowHtml}</tr>
-          </tbody>
-        </table>
-      </div>
+      ${renderRoundsTable(simulation)}
     </div>
+    ${renderLeakage(simulation, parties)}
   `;
 }
 
@@ -1438,6 +1647,7 @@ function runSimulationFromUi() {
   const parsedCandidates = parseCandidates(candidatesInput);
   const candidates = parsedCandidates.candidates;
   const aaCandidates = parsedCandidates.aaCandidates;
+  const parties = parsedCandidates.parties;
   if (candidates.length < 2) {
     showValidationMessage("Add at least two candidates.", true);
     return;
@@ -1482,10 +1692,17 @@ function runSimulationFromUi() {
   const quotaBadge = document.getElementById("quotaBadge");
   quotaBadge.textContent = `Quota: ${formatQuota(simulation)}`;
   const grouped = document.getElementById("groupInput").checked;
-  const chartView = (slice) => (grouped ? groupMinorExclusions(slice) : slice);
-  updateFocusOptions(candidates);
+  const partyToggle = document.getElementById("partyOption");
+  partyToggle.hidden = parties.size === 0;
+  const byParty = parties.size > 0 && document.getElementById("partyInput").checked;
+  const chartView = (slice) => {
+    const view = grouped ? groupMinorExclusions(slice) : slice;
+    return byParty ? partyView(view, parties) : view;
+  };
+  const chartNames = (names) => (byParty ? Array.from(new Set(names.map((name) => partyOf(name, parties)))) : names);
+  updateFocusOptions(chartNames(candidates));
 
-  drawAlluvial(chartView(mainSimulation), candidates, {
+  drawAlluvial(chartView(mainSimulation), chartNames(candidates), {
     chartSvgId: "flowChart",
     chartContainerId: "chartContainer"
   });
@@ -1501,7 +1718,7 @@ function runSimulationFromUi() {
       });
       const aaCandidateList = candidates.filter((candidate) => aaCandidates.has(candidate));
 
-      drawAlluvial(chartView(aaSimulation), aaCandidateList.length > 0 ? aaCandidateList : candidates, {
+      drawAlluvial(chartView(aaSimulation), chartNames(aaCandidateList.length > 0 ? aaCandidateList : candidates), {
         chartSvgId: "aaFlowChart",
         chartContainerId: "aaChartContainer",
         scrollHintId: "aaChartScrollHint"
@@ -1512,7 +1729,7 @@ function runSimulationFromUi() {
     }
   }
 
-  renderSummary(simulation, seatsInput);
+  renderSummary(simulation, seatsInput, parties);
   showValidationMessage(
     simulation.truncated
       ? `The count stopped after ${simulation.roundTallies.length} rounds without filling every seat, so this result is incomplete.`
@@ -1542,6 +1759,7 @@ document.addEventListener("DOMContentLoaded", () => {
     aaSeatsEl.value = sharedState.a;
     document.getElementById("rulesInput").value = sharedState.r;
     document.getElementById("groupInput").checked = sharedState.g === "1";
+    document.getElementById("partyInput").checked = sharedState.p === "1";
   }
 
   document.getElementById("copyShareLink").addEventListener("click", copyShareLink);
@@ -1559,6 +1777,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("aaSeatsInput").addEventListener("change", runSimulationFromUi);
   document.getElementById("rulesInput").addEventListener("change", runSimulationFromUi);
   document.getElementById("groupInput").addEventListener("change", runSimulationFromUi);
+  document.getElementById("partyInput").addEventListener("change", runSimulationFromUi);
   document.getElementById("focusInput").addEventListener("change", (event) => setFocus(event.target.value));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && focusedCandidate) {
