@@ -288,7 +288,7 @@
     }
 
     .cell-elected {
-        background: rgb(22 163 74 / 12%);
+        background: rgba(22, 163, 74, 0.12);
         font-weight: 700;
     }
 
@@ -300,7 +300,7 @@
     }
 
     .cell-excluded {
-        background: rgb(220 38 38 / 8%);
+        background: rgba(220, 38, 38, 0.08);
         color: var(--text-light);
     }
 
