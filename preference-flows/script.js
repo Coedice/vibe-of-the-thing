@@ -1942,7 +1942,7 @@ function drawRoundHeaders(svg, simulation, renderedNodes, width) {
         .attr("class", "round-header-note")
         .attr("x", x)
         .attr("dy", "1.3em")
-        .text(`${skipped} minor ${skipped === 1 ? "exclusion" : "exclusions"} grouped`);
+        .text(`${skipped} ${skipped === 1 ? "round" : "rounds"} grouped`);
     }
   });
 }
