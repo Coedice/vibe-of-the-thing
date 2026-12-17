@@ -16,7 +16,8 @@ function readInputs() {
     b: document.getElementById("ballotsInput").value,
     s: document.getElementById("seatsInput").value,
     a: document.getElementById("aaSeatsInput").value,
-    r: document.getElementById("rulesInput").value
+    r: document.getElementById("rulesInput").value,
+    g: document.getElementById("groupInput").checked ? "1" : "0"
   };
 }
 
@@ -38,7 +39,8 @@ function decodeShareState(encoded) {
       b: typeof state.b === "string" ? state.b : "",
       s: String(state.s ?? "1"),
       a: String(state.a ?? "0"),
-      r: COUNTING_RULES.includes(state.r) ? state.r : "exact"
+      r: COUNTING_RULES.includes(state.r) ? state.r : "exact",
+      g: state.g === "1" ? "1" : "0"
     };
   } catch {
     return null;
@@ -58,7 +60,7 @@ function updateShareUrl() {
   const state = readInputs();
   const isDefault = defaultInputs
     && state.c === defaultInputs.c && state.b === defaultInputs.b
-    && state.s === defaultInputs.s && state.a === defaultInputs.a && state.r === defaultInputs.r;
+    && state.s === defaultInputs.s && state.a === defaultInputs.a && state.r === defaultInputs.r && state.g === defaultInputs.g;
   const hash = isDefault ? "" : `#${SHARE_HASH_KEY}=${encodeShareState(state)}`;
   if (hash !== window.location.hash) {
     history.replaceState(null, "", window.location.pathname + window.location.search + hash);
@@ -460,7 +462,11 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, opt
     ranking: ballot.ranking,
     weight: ballot.count,
     current: null,
-    active: true
+    active: true,
+    /* history[round] is who held this ballot in that round; exhaustedAt is the round its
+       Exhausted node appears in. Grouped diagrams follow ballots across skipped rounds with them. */
+    history: [],
+    exhaustedAt: null
   }));
 
   let round = 1;
@@ -476,6 +482,7 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, opt
       const next = findNextPreference(state.ranking, continuing);
       if (!next) {
         state.active = false;
+        state.exhaustedAt = round;
         pendingExhausted += state.weight;
         continue;
       }
@@ -495,6 +502,12 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, opt
     const tally = new Map();
     for (const candidate of continuing) {
       tally.set(candidate, credited.get(candidate) || 0);
+    }
+
+    for (const state of stateBallots) {
+      if (state.active && state.current && continuing.has(state.current)) {
+        state.history[round] = state.current;
+      }
     }
 
     const talliesArray = Array.from(tally.entries())
@@ -529,6 +542,7 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, opt
       // Reset ballot weights for the AA count and pre-allocate to find next AA preference.
       credited.clear();
       for (const state of stateBallots) {
+        delete state.history[round];
         if (state.weight > EPSILON) {
           state.active = true;
         }
@@ -611,7 +625,9 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, opt
                 ranking: state.ranking,
                 weight: transferWeight,
                 current: null,
-                active: true
+                active: true,
+                history: state.history.slice(),
+                exhaustedAt: null
               });
             } else {
               aggregateFlow(
@@ -621,6 +637,14 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, opt
                 transferWeight
               );
               pendingExhausted += transferWeight;
+              stateBallots.push({
+                ranking: state.ranking,
+                weight: transferWeight,
+                current: null,
+                active: false,
+                history: state.history.slice(),
+                exhaustedAt: round + 1
+              });
             }
           }
         }
@@ -671,6 +695,7 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, opt
               state.weight
             );
             pendingExhausted += state.weight;
+            state.exhaustedAt = round + 1;
             state.active = false;
           }
         }
@@ -748,7 +773,83 @@ function runStvSimulation(candidates, ballots, seats, aaSeats, aaCandidates, opt
     rules,
     exhaustedVotes,
     lostVotes,
-    truncated
+    truncated,
+    ballotTrace: stateBallots.map((state) => ({
+      weight: state.weight,
+      history: state.history,
+      exhaustedAt: state.exhaustedAt
+    }))
+  };
+}
+
+const MINOR_EXCLUSION_SHARE = 0.05;
+
+/* Rounds that keep their own column when minor exclusions are grouped: the first and last,
+   any round that elects someone, and any exclusion of a candidate holding 5% or more of all formal votes. */
+function keptRounds(simulation) {
+  const rounds = simulation.roundTallies.map((roundData) => roundData.round);
+  if (rounds.length <= 2) {
+    return rounds;
+  }
+
+  const electedRounds = new Set(Object.values(simulation.electedAtRound || {}).map(Number));
+  const excludedIn = new Map(Object.entries(simulation.eliminatedAtRound || {}).map(([name, r]) => [Number(r), name]));
+  const first = rounds[0];
+  const last = rounds[rounds.length - 1];
+
+  return simulation.roundTallies
+    .filter((roundData) => {
+      const round = roundData.round;
+      if (round === first || round === last || electedRounds.has(round) || !excludedIn.has(round)) {
+        return true;
+      }
+      const total = simulation.totalVotes;
+      const excluded = roundData.tallies.find((entry) => entry.candidate === excludedIn.get(round));
+      return total <= EPSILON || (excluded ? excluded.votes : 0) / total >= MINOR_EXCLUSION_SHARE;
+    })
+    .map((roundData) => roundData.round);
+}
+
+/* Collapse runs of minor exclusions into one step. Flows between the kept rounds follow each
+   ballot from its holder in one kept round to its holder in the next, so they are exact. */
+function groupMinorExclusions(simulation) {
+  const kept = keptRounds(simulation);
+  if (kept.length === simulation.roundTallies.length || !Array.isArray(simulation.ballotTrace)) {
+    return simulation;
+  }
+
+  const flowMap = new Map();
+  for (let i = 0; i < kept.length - 1; i++) {
+    const from = kept[i];
+    const to = kept[i + 1];
+    simulation.ballotTrace.forEach((entry) => {
+      const source = entry.history[from];
+      if (!source) {
+        return;
+      }
+      let target = entry.history[to];
+      if (!target) {
+        if (!(entry.exhaustedAt > from && entry.exhaustedAt <= to)) {
+          return;
+        }
+        target = "Exhausted";
+      }
+      aggregateFlow(flowMap, makeRoundNode(from, source), makeRoundNode(to, target), entry.weight);
+    });
+  }
+
+  const keptSet = new Set(kept);
+  const links = [];
+  flowMap.forEach((value, key) => {
+    const [source, target] = key.split("->");
+    links.push({ source, target, value });
+  });
+
+  return {
+    ...simulation,
+    roundTallies: simulation.roundTallies.filter((roundData) => keptSet.has(roundData.round)),
+    links,
+    groupedRounds: true
   };
 }
 
@@ -860,7 +961,8 @@ function buildSimulationSlice(simulation, options = {}) {
     roundEvents,
     roundTallies,
     links,
-    aaStartRound: null
+    aaStartRound: null,
+    ballotTrace: simulation.ballotTrace
   };
 }
 
@@ -890,6 +992,54 @@ function ensureAaChartPanel() {
 
   chartPanel.insertAdjacentElement("afterend", panel);
   return panel;
+}
+
+const CHART_TOP = 52;
+const LABEL_FULL_HEIGHT = 28;
+const LABEL_NAME_HEIGHT = 14;
+let focusedCandidate = "";
+
+/* Fade everything except the focused candidate's own bars and the flows into and out of them. */
+function applyFocus() {
+  ["#flowChart", "#aaFlowChart"].forEach((selector) => {
+    const svg = d3.select(selector);
+    if (svg.empty()) {
+      return;
+    }
+    svg.classed("has-focus", Boolean(focusedCandidate));
+    svg.selectAll(".flow-link").classed("is-focus", function isFocusLink() {
+      return Boolean(focusedCandidate)
+        && (this.dataset.source === focusedCandidate || this.dataset.target === focusedCandidate);
+    });
+    svg.selectAll(".flow-node-group")
+      .classed("is-focus", function isFocusNode() { return this.dataset.candidate === focusedCandidate; })
+      .attr("aria-pressed", function pressed() { return String(this.dataset.candidate === focusedCandidate); });
+  });
+
+  const select = document.getElementById("focusInput");
+  if (select && select.value !== focusedCandidate) {
+    select.value = focusedCandidate;
+  }
+}
+
+function setFocus(candidate) {
+  focusedCandidate = candidate || "";
+  applyFocus();
+}
+
+function updateFocusOptions(candidates) {
+  const select = document.getElementById("focusInput");
+  if (!select) {
+    return;
+  }
+  if (focusedCandidate && !candidates.includes(focusedCandidate)) {
+    focusedCandidate = "";
+  }
+  const names = [...candidates].sort((a, b) => a.localeCompare(b));
+  select.innerHTML = `<option value="">Nobody</option>${names
+    .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
+    .join("")}`;
+  select.value = focusedCandidate;
 }
 
 function drawAlluvial(simulation, candidates, options = {}) {
@@ -968,7 +1118,7 @@ function drawAlluvial(simulation, candidates, options = {}) {
     .nodeSort((a, b) => b.value - a.value || a.candidate.localeCompare(b.candidate))
     .nodeWidth(18)
     .nodePadding(14)
-    .extent([[20, 20], [width - 20, height - 20]]);
+    .extent([[20, CHART_TOP], [width - 20, height - 20]]);
 
   const graph = connectedNodes.length > 0
     ? sankey({
@@ -1010,9 +1160,9 @@ function drawAlluvial(simulation, candidates, options = {}) {
       };
       const totalVotes = nodesInRound.reduce((sum, nodeData) => sum + (nodeData.value || 0), 0);
       const padding = 14;
-      const availableHeight = Math.max(40, height - 40 - Math.max(0, nodesInRound.length - 1) * padding);
+      const availableHeight = Math.max(40, height - CHART_TOP - 20 - Math.max(0, nodesInRound.length - 1) * padding);
       const scale = totalVotes > EPSILON ? availableHeight / totalVotes : 0;
-      let currentY = 20;
+      let currentY = CHART_TOP;
 
       nodesInRound
         .sort((a, b) => b.value - a.value || a.candidate.localeCompare(b.candidate))
@@ -1043,6 +1193,8 @@ function drawAlluvial(simulation, candidates, options = {}) {
     .data(graph.links)
     .join("path")
     .attr("class", "flow-link")
+    .attr("data-source", (d) => candidateFromNodeId(d.source.id))
+    .attr("data-target", (d) => candidateFromNodeId(d.target.id))
     .attr("data-self-link", (d) => (candidateFromNodeId(d.source.id) === candidateFromNodeId(d.target.id) ? "true" : "false"))
     .attr("d", d3.sankeyLinkHorizontal())
     .attr("stroke", (d) => colorForCandidate(candidateFromNodeId(d.source.id)))
@@ -1056,7 +1208,31 @@ function drawAlluvial(simulation, candidates, options = {}) {
     .append("g")
     .selectAll("g")
     .data(renderedNodes)
-    .join("g");
+    .join("g")
+    .attr("class", (d) => {
+      const nodeHeight = d.y1 - d.y0;
+      const labelSize = nodeHeight >= LABEL_FULL_HEIGHT ? "label-full" : (nodeHeight >= LABEL_NAME_HEIGHT ? "label-name" : "label-hidden");
+      return `flow-node-group ${labelSize}`;
+    })
+    .attr("data-candidate", (d) => d.candidate);
+
+  node
+    .filter((d) => d.candidate !== "Exhausted")
+    .attr("tabindex", 0)
+    .attr("role", "button")
+    .attr("aria-label", (d) => `Follow ${d.candidate}'s votes`)
+    .on("click", (event, d) => {
+      event.stopPropagation();
+      setFocus(focusedCandidate === d.candidate ? "" : d.candidate);
+    })
+    .on("keydown", (event, d) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setFocus(focusedCandidate === d.candidate ? "" : d.candidate);
+      }
+    });
+
+  svg.on("click", () => setFocus(""));
 
   node
     .append("rect")
@@ -1074,7 +1250,7 @@ function drawAlluvial(simulation, candidates, options = {}) {
   const labels = node
     .append("text")
     .attr("x", (d) => (d.x0 < width / 2 ? d.x1 + 8 : d.x0 - 8))
-    .attr("y", (d) => (d.y1 + d.y0) / 2 - 8)
+    .attr("y", (d) => ((d.y1 - d.y0) >= LABEL_FULL_HEIGHT ? (d.y1 + d.y0) / 2 - 8 : (d.y1 + d.y0) / 2 + 4))
     .attr("text-anchor", (d) => (d.x0 < width / 2 ? "start" : "end"))
     .attr("class", "node-label");
 
@@ -1107,14 +1283,57 @@ function drawAlluvial(simulation, candidates, options = {}) {
         const roundTotal = roundNumber ? roundTotals.get(roundNumber) : null;
 
         if (!roundTotal || roundTotal <= EPSILON) {
-          return `${toFixedVotes(d.value)}`;
+          return formatVotes(d.value);
         }
 
         const share = ((d.value / roundTotal) * 100).toFixed(1);
-        return `${toFixedVotes(d.value)} (${share}%)`;
+        return `${formatVotes(d.value)} (${share}%)`;
       });
   });
 
+  drawRoundHeaders(svg, simulation, renderedNodes, width);
+  applyFocus();
+}
+
+function formatVotes(value) {
+  return Math.round(Number(value) || 0).toLocaleString("en-AU");
+}
+
+/* "Round N" above each column; a grouped column also says how many minor exclusions it skips. */
+function drawRoundHeaders(svg, simulation, renderedNodes, width) {
+  const columnX = new Map();
+  renderedNodes.forEach((nodeData) => {
+    const parsed = parseRoundNode(nodeData.id);
+    if (parsed && (!columnX.has(parsed.round) || nodeData.x0 < columnX.get(parsed.round).x0)) {
+      columnX.set(parsed.round, { x0: nodeData.x0, x1: nodeData.x1 });
+    }
+  });
+
+  const rounds = simulation.roundTallies.map((roundData) => roundData.round);
+  const headers = svg.append("g").attr("class", "round-headers");
+  rounds.forEach((round, index) => {
+    const position = columnX.get(round);
+    if (!position) {
+      return;
+    }
+    const atRightEdge = position.x1 > width - 120;
+    const x = atRightEdge ? position.x1 : position.x0;
+    const text = headers.append("text")
+      .attr("class", "round-header")
+      .attr("x", x)
+      .attr("y", 18)
+      .attr("text-anchor", atRightEdge ? "end" : "start");
+    text.append("tspan").text(`Round ${round}`);
+
+    const skipped = index > 0 ? round - rounds[index - 1] - 1 : 0;
+    if (skipped > 0) {
+      text.append("tspan")
+        .attr("class", "round-header-note")
+        .attr("x", x)
+        .attr("dy", "1.3em")
+        .text(`${skipped} minor ${skipped === 1 ? "exclusion" : "exclusions"} grouped`);
+    }
+  });
 }
 
 function formatQuota(simulation) {
@@ -1262,8 +1481,11 @@ function runSimulationFromUi() {
 
   const quotaBadge = document.getElementById("quotaBadge");
   quotaBadge.textContent = `Quota: ${formatQuota(simulation)}`;
+  const grouped = document.getElementById("groupInput").checked;
+  const chartView = (slice) => (grouped ? groupMinorExclusions(slice) : slice);
+  updateFocusOptions(candidates);
 
-  drawAlluvial(mainSimulation, candidates, {
+  drawAlluvial(chartView(mainSimulation), candidates, {
     chartSvgId: "flowChart",
     chartContainerId: "chartContainer"
   });
@@ -1279,7 +1501,7 @@ function runSimulationFromUi() {
       });
       const aaCandidateList = candidates.filter((candidate) => aaCandidates.has(candidate));
 
-      drawAlluvial(aaSimulation, aaCandidateList.length > 0 ? aaCandidateList : candidates, {
+      drawAlluvial(chartView(aaSimulation), aaCandidateList.length > 0 ? aaCandidateList : candidates, {
         chartSvgId: "aaFlowChart",
         chartContainerId: "aaChartContainer",
         scrollHintId: "aaChartScrollHint"
@@ -1319,6 +1541,7 @@ document.addEventListener("DOMContentLoaded", () => {
     seatsEl.value = sharedState.s;
     aaSeatsEl.value = sharedState.a;
     document.getElementById("rulesInput").value = sharedState.r;
+    document.getElementById("groupInput").checked = sharedState.g === "1";
   }
 
   document.getElementById("copyShareLink").addEventListener("click", copyShareLink);
@@ -1335,4 +1558,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("seatsInput").addEventListener("change", runSimulationFromUi);
   document.getElementById("aaSeatsInput").addEventListener("change", runSimulationFromUi);
   document.getElementById("rulesInput").addEventListener("change", runSimulationFromUi);
+  document.getElementById("groupInput").addEventListener("change", runSimulationFromUi);
+  document.getElementById("focusInput").addEventListener("change", (event) => setFocus(event.target.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && focusedCandidate) {
+      setFocus("");
+    }
+  });
 });

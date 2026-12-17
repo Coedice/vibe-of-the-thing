@@ -78,6 +78,17 @@ Independent</textarea>
             <h2>Alluvial Diagram</h2>
             <span id="quotaBadge" class="badge ghost">Quota: -</span>
         </div>
+        <div class="chart-options">
+            <label class="chart-option checkbox-option">
+                <input id="groupInput" type="checkbox">
+                Group minor exclusions (candidates under 5% of the vote)
+            </label>
+            <label class="chart-option" for="focusInput">
+                Follow a candidate
+                <select id="focusInput"><option value="">Nobody</option></select>
+            </label>
+        </div>
+        <p class="hint chart-hint">Click a candidate&rsquo;s bar to follow their votes through the count. Click again, or press Escape, to show everyone.</p>
         <p id="chartScrollHint" class="hint chart-scroll-hint" hidden>Swipe sideways to see every round.</p>
         <div id="chartContainer" class="chart-container" tabindex="0" aria-label="Alluvial diagram, scrolls sideways">
             <svg id="flowChart" aria-label="Preference flow alluvial diagram"></svg>
