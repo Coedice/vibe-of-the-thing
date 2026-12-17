@@ -75,9 +75,12 @@
 }
 
 .checkbox-option {
+    flex-wrap: nowrap;
+    align-items: baseline;
     cursor: pointer;
 
     input {
+        flex: none;
         width: auto;
         margin: 0;
     }
