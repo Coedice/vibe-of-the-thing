@@ -793,7 +793,7 @@ function runOfficialCount(candidates, ballots, seats, rules) {
     const candidate = exclusion.candidate;
     const part = exclusion.total > 1 ? ` (part ${exclusion.total - exclusion.segments.length} of ${exclusion.total}: ${segment.label})` : "";
     roundEvents.set(round, `${candidate} excluded${exclusion.note}${part}`);
-    roundSubjects.set(round, { kind: "exclusion", candidate, votes: exclusion.votes });
+    roundSubjects.set(round, { kind: "exclusion", candidate, votes: exclusion.votes, part: exclusion.total - exclusion.segments.length });
     const finished = exclusion.segments.length === 0;
     const credited = movePapers(candidate, segment.groups.map((group) => ({ group, value: group.value })), !finished);
     votes.set(candidate, votes.get(candidate) - credited);
@@ -1277,8 +1277,9 @@ function keptRounds(simulation) {
     const lastRound = rounds[rounds.length - 1];
     return rounds.filter((round) => {
       const subject = simulation.roundSubjects[round];
+      /* An official exclusion can take many transfers; a big one keeps only the column where it starts. */
       return round === firstRound || round === lastRound || electedRounds.has(round) || !subject
-        || subject.kind !== "exclusion" || subject.votes / simulation.totalVotes >= MINOR_EXCLUSION_SHARE;
+        || subject.kind !== "exclusion" || (subject.part === 1 && subject.votes / simulation.totalVotes >= MINOR_EXCLUSION_SHARE);
     });
   }
   const excludedIn = new Map(Object.entries(simulation.eliminatedAtRound || {}).map(([name, r]) => [Number(r), name]));
