@@ -1563,11 +1563,13 @@ function renderRoundsTable(simulation) {
           <tr><th scope="col">Candidate</th>${headerHtml}</tr>
         </thead>
         <tbody>
-          <tr class="round-event-row"><th scope="row">What happened</th>${eventHtml}</tr>
           ${rowsHtml}
           ${totalsRow("Exhausted", "exhausted")}
           ${simulation.rules === "whole" ? totalsRow("Lost by fraction", "lost") : ""}
         </tbody>
+        <tfoot>
+          <tr class="round-event-row"><th scope="row">What happened</th>${eventHtml}</tr>
+        </tfoot>
       </table>
     </div>`;
 }
