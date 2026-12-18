@@ -11,12 +11,15 @@ A collection of interactive tools for exploring Australian federal government da
 | **When Talk** | Estimate when speakers will get their turn in Federal Parliament debates | • Live debate tracking<br>• Speaker timeline visualisation<br>• Bill matching<br>• Shareable links |
 | **Report Search** | Search the recommendations extracted from Australian think tank reports | • Keyword or regex search over recommendations<br>• Filter by organisation<br>• Highlighted matches<br>• Direct report links |
 | **Preference Flows** | Build election preference-flow scenarios with IRV/STV counting | • Custom candidates and ballot weights<br>• Adjustable seat count and Droop quota<br>• Round-by-round alluvial transfer diagram |
+| **History Chart** | Australian history on one time axis | • Lanes for monarchs, Governors-General, PMs and premiers in their parties' colours, numbered federal elections, wars and events, with dates and details on hover<br>• Graphs of population, health, the economy and the budget<br>• Deep time, First Fleet or Federation views, zoom, share links, SVG and PNG export |
 
 ### Data Sources
 
 - [Parliamentary Budget Office Historical Fiscal Data](https://www.pbo.gov.au/publications-and-data/data-and-tools/data-portal/historical-fiscal-data)
 - [Parliament of Australia](https://www.aph.gov.au)
 - [Open Australia](https://openaustralia.org.au)
+- [Australian Bureau of Statistics](https://www.abs.gov.au) (Data API and Historical Population, 2021)
+- Wikipedia lists of prime ministers, Governors-General, premiers and federal elections
 - Think tank websites (Grattan Institute, Lowy Institute, Per Capita, Superpower Institute, etc.)
 
 ## Make Targets
@@ -26,6 +29,7 @@ A collection of interactive tools for exploring Australian federal government da
 | `make build` | Build and serve the Jekyll site locally at `http://0.0.0.0:8080/` (uses the `github-pages` gem, same as the live site) |
 | `make kanban` | Generate data for Parliament Kanban |
 | `make budget` | Generate data for Budget Daisy |
+| `make history-chart` | Rebuild History Chart's office, election and statistics data (events in `history-chart/data/history.json` are written by hand) |
 | `make reports` | Download and convert think tank reports to searchable YAML |
 | `make lint` | Lint every tool's script with ESLint |
 | `make format` | Format code using isort, ruff, and eslint |

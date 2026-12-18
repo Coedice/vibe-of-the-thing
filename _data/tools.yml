@@ -29,3 +29,8 @@
   url: /preference-flows/
   emoji: "🗳️"
   description: "Model election preference flows with IRV/STV counting. Add your own candidates, ballots, and seats to see round-by-round vote transfers."
+- id: history-chart
+  title: History Chart
+  url: /history-chart/
+  emoji: "🕰️"
+  description: "Australian history on one chart: prime ministers and their parties, premiers, elections, wars and key events, with graphs of the economy and population lined up underneath."

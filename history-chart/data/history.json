@@ -1,0 +1,800 @@
+{
+ "categories": [
+  {
+   "id": "first-nations",
+   "name": "First Nations"
+  },
+  {
+   "id": "colonies",
+   "name": "Exploration and colonies"
+  },
+  {
+   "id": "democracy",
+   "name": "Democracy and law"
+  },
+  {
+   "id": "rights",
+   "name": "Rights and society"
+  },
+  {
+   "id": "economy",
+   "name": "Economy and work"
+  },
+  {
+   "id": "disasters",
+   "name": "Disasters and disease"
+  },
+  {
+   "id": "culture",
+   "name": "Culture and sport"
+  }
+ ],
+ "events": [
+  {
+   "title": "People reach Australia",
+   "date": "-63000",
+   "when": "At least 65,000 years ago",
+   "category": "first-nations",
+   "text": "Archaeological dates from Madjedbebe in Arnhem Land show people living in Australia at least 65,000 years ago. Aboriginal and Torres Strait Islander cultures are among the oldest continuing cultures in the world.",
+   "source": "Madjedbebe"
+  },
+  {
+   "title": "Mungo Lady and Mungo Man",
+   "date": "-40000",
+   "when": "About 42,000 years ago",
+   "category": "first-nations",
+   "text": "Burials at Lake Mungo in south-west New South Wales include the oldest known ritual cremation in the world.",
+   "source": "Lake Mungo remains"
+  },
+  {
+   "title": "Rising seas make Tasmania an island",
+   "date": "-8000",
+   "when": "About 10,000 years ago",
+   "category": "first-nations",
+   "text": "As the last ice age ended, rising seas flooded the land that joined Tasmania to the mainland, separating the people of Tasmania for thousands of years.",
+   "source": "Bass Strait"
+  },
+  {
+   "title": "Budj Bim eel traps",
+   "date": "-4600",
+   "when": "At least 6,600 years ago",
+   "category": "first-nations",
+   "text": "The Gunditjmara people built channels, weirs and ponds in western Victoria to trap and farm eels. It is now a World Heritage site.",
+   "source": "Budj Bim"
+  },
+  {
+   "title": "Dingoes arrive",
+   "date": "-1500",
+   "when": "At least 3,500 years ago",
+   "category": "first-nations",
+   "text": "Dingoes came to Australia from South-East Asia, most likely with seafarers.",
+   "source": "Dingo"
+  },
+  {
+   "title": "Dutch ship Duyfken lands",
+   "date": "1606",
+   "when": "1606",
+   "category": "colonies",
+   "text": "Willem Janszoon's crew made the first recorded European landing in Australia, on the west coast of Cape York.",
+   "source": "Duyfken"
+  },
+  {
+   "title": "Dirk Hartog at Shark Bay",
+   "date": "1616-10-25",
+   "category": "colonies",
+   "text": "Dirk Hartog left an inscribed pewter plate on an island in Shark Bay, Western Australia.",
+   "source": "Dirk Hartog"
+  },
+  {
+   "title": "Abel Tasman reaches Tasmania",
+   "date": "1642-11-24",
+   "category": "colonies",
+   "text": "Tasman named the island Van Diemen's Land.",
+   "source": "Abel Tasman"
+  },
+  {
+   "title": "Makassan trepang voyages",
+   "date": "1720",
+   "when": "From about the 1700s",
+   "category": "first-nations",
+   "text": "Makassan sailors from Sulawesi came each year to the north coast to gather trepang (sea cucumber), trading with Yolngu and other peoples.",
+   "source": "Makassan contact with Australia"
+  },
+  {
+   "title": "Cook lands at Botany Bay",
+   "date": "1770-04-29",
+   "category": "colonies",
+   "text": "James Cook's Endeavour charted the east coast. In August he claimed it for Britain.",
+   "source": "James Cook"
+  },
+  {
+   "title": "First Fleet arrives",
+   "date": "1788-01-26",
+   "category": "colonies",
+   "text": "Arthur Phillip founded a British penal colony at Sydney Cove on Gadigal land.",
+   "source": "First Fleet"
+  },
+  {
+   "title": "Smallpox epidemic",
+   "date": "1789-04",
+   "when": "1789",
+   "category": "disasters",
+   "text": "An outbreak killed perhaps half of the Aboriginal people around Sydney, while sparing the British.",
+   "source": "Smallpox in Australia"
+  },
+  {
+   "title": "Rum Rebellion",
+   "date": "1808-01-26",
+   "category": "democracy",
+   "text": "Officers of the New South Wales Corps deposed Governor William Bligh, the only successful armed takeover of government in Australia.",
+   "source": "Rum Rebellion"
+  },
+  {
+   "title": "Crossing the Blue Mountains",
+   "date": "1813-05",
+   "when": "1813",
+   "category": "colonies",
+   "text": "Blaxland, Lawson and Wentworth found a way west from Sydney, opening inland New South Wales to settlement.",
+   "source": "1813 crossing of the Blue Mountains"
+  },
+  {
+   "title": "Swan River Colony founded",
+   "date": "1829-06-18",
+   "when": "1829",
+   "category": "colonies",
+   "text": "Britain founded a free settlement in Western Australia, which became Perth.",
+   "source": "Swan River Colony"
+  },
+  {
+   "title": "Batman's treaty",
+   "date": "1835-06-06",
+   "category": "first-nations",
+   "text": "John Batman claimed to buy land around Port Phillip from Wurundjeri elders. The governor declared it void, which helped set the legal fiction of terra nullius.",
+   "source": "Batman's Treaty"
+  },
+  {
+   "title": "South Australia founded",
+   "date": "1836-12-28",
+   "category": "colonies",
+   "text": "South Australia was proclaimed as a planned colony of free settlers.",
+   "source": "History of South Australia"
+  },
+  {
+   "title": "Myall Creek massacre",
+   "date": "1838-06-10",
+   "category": "first-nations",
+   "text": "Stockmen killed at least 28 Wirrayaraay people in northern New South Wales. Seven of the killers were hanged, a rare outcome in the frontier wars.",
+   "source": "Myall Creek massacre"
+  },
+  {
+   "title": "Victoria separates from New South Wales",
+   "date": "1851-07-01",
+   "category": "colonies",
+   "text": "Port Phillip became the separate colony of Victoria.",
+   "source": "History of Victoria"
+  },
+  {
+   "title": "Gold rushes begin",
+   "date": "1851-05",
+   "when": "1851",
+   "category": "economy",
+   "text": "Gold finds in New South Wales and then Victoria brought a flood of migrants. Australia's population tripled in about twenty years.",
+   "source": "Australian gold rushes"
+  },
+  {
+   "title": "Eureka Stockade",
+   "date": "1854-12-03",
+   "category": "democracy",
+   "text": "Soldiers and police stormed a stockade built by miners at Ballarat protesting over licence fees and the lack of a vote. Over 20 people died.",
+   "source": "Eureka Rebellion"
+  },
+  {
+   "title": "The secret ballot",
+   "date": "1856-03-19",
+   "when": "1856",
+   "category": "democracy",
+   "text": "Victoria and South Australia introduced the secret ballot, later known around the world as the Australian ballot.",
+   "source": "Secret ballot"
+  },
+  {
+   "title": "Eight-hour day",
+   "date": "1856-04-21",
+   "category": "economy",
+   "text": "Melbourne stonemasons won an eight-hour working day, one of the first in the world.",
+   "source": "Eight-hour day movement"
+  },
+  {
+   "title": "Queensland separates",
+   "date": "1859-06-06",
+   "category": "colonies",
+   "text": "Queensland became a separate colony from New South Wales.",
+   "source": "Colony of Queensland"
+  },
+  {
+   "title": "Burke and Wills set out",
+   "date": "1860-08-20",
+   "category": "colonies",
+   "text": "The expedition left Melbourne to cross the continent. Burke, Wills and five others died.",
+   "source": "Burke and Wills expedition"
+  },
+  {
+   "title": "Last convict ship",
+   "date": "1868-01-10",
+   "when": "1868",
+   "category": "colonies",
+   "text": "The Hougoumont reached Western Australia, ending transportation. About 164,000 convicts had been sent to Australia.",
+   "source": "Convicts in Australia"
+  },
+  {
+   "title": "Ned Kelly captured",
+   "date": "1880-06-28",
+   "category": "culture",
+   "text": "The Kelly Gang's last stand at Glenrowan, Victoria, in home-made armour.",
+   "source": "Ned Kelly"
+  },
+  {
+   "title": "Ned Kelly hanged",
+   "date": "1880-11-11",
+   "category": "culture",
+   "text": "Kelly was hanged at Melbourne Gaol, aged 25.",
+   "source": "Ned Kelly"
+  },
+  {
+   "title": "Labor parties form",
+   "date": "1891-06",
+   "when": "1891",
+   "category": "democracy",
+   "text": "After the great strikes, unions formed labour parties. Labor won 35 seats at the 1891 New South Wales election.",
+   "source": "History of the Australian Labor Party"
+  },
+  {
+   "title": "Bank crash and depression",
+   "date": "1893-04",
+   "when": "1893",
+   "category": "economy",
+   "text": "Many banks closed their doors in the depression of the 1890s, one of the worst in Australia's history.",
+   "source": "Australian banking crisis of 1893"
+  },
+  {
+   "title": "Women win the vote in South Australia",
+   "date": "1894-12",
+   "category": "rights",
+   "text": "South Australia's Parliament gave women the right to vote and, a world first, to stand for parliament. The law took effect in 1895.",
+   "source": "Women's suffrage in Australia",
+   "when": "1894"
+  },
+  {
+   "title": "World's first Labor government",
+   "date": "1899-12-01",
+   "category": "democracy",
+   "text": "Anderson Dawson became Premier of Queensland. His government lasted a week.",
+   "source": "Anderson Dawson"
+  },
+  {
+   "title": "Federation",
+   "date": "1901-01-01",
+   "category": "democracy",
+   "text": "The six colonies joined as the Commonwealth of Australia, with Edmund Barton as the first prime minister.",
+   "source": "Federation of Australia"
+  },
+  {
+   "title": "White Australia policy",
+   "date": "1901-12",
+   "category": "rights",
+   "text": "The Immigration Restriction Act used a dictation test to keep out non-European migrants. The policy was relaxed after the Second World War and abolished in 1973.",
+   "source": "White Australia policy",
+   "when": "1901"
+  },
+  {
+   "title": "Women's vote federally",
+   "date": "1902-06",
+   "category": "rights",
+   "text": "Most women won the vote and the right to stand in federal elections. The same Act shut out most Aboriginal people.",
+   "source": "Commonwealth Franchise Act 1902",
+   "when": "1902"
+  },
+  {
+   "title": "Harvester judgment",
+   "date": "1907-11-08",
+   "category": "economy",
+   "text": "Justice Higgins set a basic wage based on the needs of a worker and his family.",
+   "source": "Harvester case"
+  },
+  {
+   "title": "Canberra named",
+   "date": "1913-03-12",
+   "category": "democracy",
+   "text": "The national capital was named at a ceremony on its site.",
+   "source": "Canberra"
+  },
+  {
+   "title": "Gallipoli landing",
+   "date": "1915-04-25",
+   "category": "culture",
+   "text": "Australian and New Zealand troops landed at Gallipoli. Anzac Day marks the date.",
+   "source": "Gallipoli campaign"
+  },
+  {
+   "title": "First conscription referendum",
+   "date": "1916-10-28",
+   "category": "democracy",
+   "text": "Voters narrowly rejected conscription for overseas service. The fight split Labor.",
+   "source": "1916 Australian conscription referendum"
+  },
+  {
+   "title": "Second conscription referendum",
+   "date": "1917-12-20",
+   "category": "democracy",
+   "text": "Voters rejected conscription again, by a wider margin.",
+   "source": "1917 Australian conscription referendum"
+  },
+  {
+   "title": "Spanish flu",
+   "date": "1919-01",
+   "when": "1919",
+   "category": "disasters",
+   "text": "The influenza pandemic reached Australia despite quarantine and killed about 15,000 people.",
+   "source": "Spanish flu"
+  },
+  {
+   "title": "Compulsory voting",
+   "date": "1924-07",
+   "when": "1924",
+   "category": "democracy",
+   "text": "Parliament made voting compulsory in federal elections, first used in 1925.",
+   "source": "Electoral system of Australia"
+  },
+  {
+   "title": "Parliament moves to Canberra",
+   "date": "1927-05-09",
+   "category": "democracy",
+   "text": "The provisional Parliament House opened in Canberra. Parliament had sat in Melbourne since 1901.",
+   "source": "Old Parliament House, Canberra"
+  },
+  {
+   "title": "Great Depression",
+   "date": "1930-01",
+   "when": "1929 to 1932",
+   "category": "economy",
+   "text": "Unemployment rose to around 30 per cent of union members in 1932.",
+   "source": "Great Depression in Australia"
+  },
+  {
+   "title": "Sydney Harbour Bridge opens",
+   "date": "1932-03-19",
+   "category": "culture",
+   "text": "Francis de Groot cut the ribbon on horseback before the Premier could.",
+   "source": "Sydney Harbour Bridge"
+  },
+  {
+   "title": "Day of Mourning",
+   "date": "1938-01-26",
+   "category": "rights",
+   "text": "Aboriginal activists marked 150 years since the First Fleet with a protest for full citizen rights.",
+   "source": "Day of Mourning (Australia)"
+  },
+  {
+   "title": "Black Friday bushfires",
+   "date": "1939-01-13",
+   "category": "disasters",
+   "text": "Fires burned about 2 million hectares of Victoria and killed 71 people.",
+   "source": "Black Friday bushfires"
+  },
+  {
+   "title": "Fall of Singapore",
+   "date": "1942-02-15",
+   "category": "culture",
+   "text": "About 15,000 Australians became prisoners of war. Four days later Japanese planes bombed Darwin.",
+   "source": "Fall of Singapore"
+  },
+  {
+   "title": "Post-war migration program",
+   "date": "1945-07",
+   "category": "economy",
+   "text": "The government began a large migration program, first from Britain and Europe. Since 1945 more than 7 million people have settled in Australia.",
+   "source": "Immigration to Australia",
+   "when": "1945"
+  },
+  {
+   "title": "The first Holden",
+   "date": "1948-11-29",
+   "category": "culture",
+   "text": "Ben Chifley launched the Holden 48-215, the first car mass produced in Australia.",
+   "source": "Holden 48-215"
+  },
+  {
+   "title": "Snowy Mountains Scheme begins",
+   "date": "1949-10-17",
+   "category": "economy",
+   "text": "Work began on the hydro-electric and irrigation scheme. More than 100,000 people from over 30 countries worked on it.",
+   "source": "Snowy Mountains Scheme"
+  },
+  {
+   "title": "Television arrives",
+   "date": "1956-09-16",
+   "category": "culture",
+   "text": "TCN-9 in Sydney started Australia's first regular television broadcasts.",
+   "source": "Television in Australia"
+  },
+  {
+   "title": "Melbourne Olympics",
+   "date": "1956-11-22",
+   "category": "culture",
+   "text": "The first Olympic Games held in the southern hemisphere.",
+   "source": "1956 Summer Olympics"
+  },
+  {
+   "title": "Aboriginal people get the federal vote",
+   "date": "1962-05",
+   "when": "1962",
+   "category": "rights",
+   "text": "All Aboriginal and Torres Strait Islander people won the right to enrol and vote in federal elections.",
+   "source": "Voting rights of Indigenous Australians"
+  },
+  {
+   "title": "Freedom Ride",
+   "date": "1965-02-12",
+   "category": "rights",
+   "text": "Charles Perkins led students on a bus tour of country New South Wales exposing racial segregation.",
+   "source": "Freedom Ride (Australia)"
+  },
+  {
+   "title": "Decimal currency",
+   "date": "1966-02-14",
+   "category": "economy",
+   "text": "Dollars and cents replaced pounds, shillings and pence.",
+   "source": "Australian dollar"
+  },
+  {
+   "title": "Wave Hill walk-off",
+   "date": "1966-08-23",
+   "category": "rights",
+   "text": "Gurindji stockmen led by Vincent Lingiari walked off a cattle station over pay and conditions, starting the land rights movement.",
+   "source": "Gurindji strike"
+  },
+  {
+   "title": "1967 referendum",
+   "date": "1967-05-27",
+   "category": "rights",
+   "text": "Over 90 per cent voted to count Aboriginal people in the census and let the Commonwealth make laws for them.",
+   "source": "1967 Australian referendum (Aboriginals)"
+  },
+  {
+   "title": "Aboriginal Tent Embassy",
+   "date": "1972-01-26",
+   "category": "rights",
+   "text": "Activists set up a beach umbrella embassy on the lawns of Parliament House. It is still there.",
+   "source": "Aboriginal Tent Embassy"
+  },
+  {
+   "title": "Sydney Opera House opens",
+   "date": "1973-10-20",
+   "category": "culture",
+   "text": "Queen Elizabeth II opened Jørn Utzon's building.",
+   "source": "Sydney Opera House"
+  },
+  {
+   "title": "Cyclone Tracy",
+   "date": "1974-12-25",
+   "category": "disasters",
+   "text": "The cyclone destroyed most of Darwin and killed 66 people.",
+   "source": "Cyclone Tracy"
+  },
+  {
+   "title": "Medibank begins",
+   "date": "1975-07",
+   "category": "economy",
+   "text": "The Whitlam government started universal public health insurance as Medibank. The Fraser government wound it back.",
+   "source": "Medicare (Australia)",
+   "when": "1975"
+  },
+  {
+   "title": "The Dismissal",
+   "date": "1975-11-11",
+   "category": "democracy",
+   "text": "Governor-General John Kerr sacked Gough Whitlam's government and made Malcolm Fraser caretaker prime minister.",
+   "source": "1975 Australian constitutional crisis"
+  },
+  {
+   "title": "Aboriginal Land Rights Act",
+   "date": "1976-12-16",
+   "when": "1976",
+   "category": "rights",
+   "text": "The first law to let Aboriginal people claim land based on traditional occupation, in the Northern Territory.",
+   "source": "Aboriginal Land Rights Act 1976"
+  },
+  {
+   "title": "Ash Wednesday bushfires",
+   "date": "1983-02-16",
+   "category": "disasters",
+   "text": "Fires in Victoria and South Australia killed 75 people.",
+   "source": "Ash Wednesday bushfires"
+  },
+  {
+   "title": "The dollar floats",
+   "date": "1983-12",
+   "category": "economy",
+   "text": "The Hawke government ended the managed exchange rate and let the market set the dollar's value.",
+   "source": "Australian dollar",
+   "when": "December 1983"
+  },
+  {
+   "title": "Medicare begins",
+   "date": "1984-02",
+   "category": "economy",
+   "text": "The Hawke government restored universal public health insurance as Medicare.",
+   "source": "Medicare (Australia)",
+   "when": "1984"
+  },
+  {
+   "title": "Uluru handed back",
+   "date": "1985-10-26",
+   "category": "rights",
+   "text": "Title to Uluru-Kata Tjuta was returned to the Anangu traditional owners, who leased it back as a national park.",
+   "source": "Uluru"
+  },
+  {
+   "title": "Australia Act",
+   "date": "1986-03-03",
+   "category": "democracy",
+   "text": "The last legal links that let the British Parliament make laws for Australia were cut.",
+   "source": "Australia Act 1986"
+  },
+  {
+   "title": "New Parliament House opens",
+   "date": "1988-05-09",
+   "category": "democracy",
+   "text": "Opened in the bicentennial year, which First Nations protesters marked as a year of mourning.",
+   "source": "Parliament House, Canberra"
+  },
+  {
+   "title": "Newcastle earthquake",
+   "date": "1989-12-28",
+   "category": "disasters",
+   "text": "Australia's deadliest recorded earthquake killed 13 people.",
+   "source": "1989 Newcastle earthquake"
+  },
+  {
+   "title": "Mabo decision",
+   "date": "1992-06-03",
+   "category": "rights",
+   "text": "The High Court rejected terra nullius and recognised native title.",
+   "source": "Mabo v Queensland (No 2)"
+  },
+  {
+   "title": "National Firearms Agreement",
+   "date": "1996-05-10",
+   "category": "democracy",
+   "text": "After the Port Arthur massacre, governments agreed to ban rapid-fire guns and buy back more than 650,000 of them.",
+   "source": "National Firearms Agreement"
+  },
+  {
+   "title": "Bringing Them Home report",
+   "date": "1997-05-26",
+   "category": "rights",
+   "text": "The national inquiry into the Stolen Generations reported on children removed from their families.",
+   "source": "Bringing Them Home"
+  },
+  {
+   "title": "Republic referendum",
+   "date": "1999-11-06",
+   "category": "democracy",
+   "text": "Voters rejected a republic with a president chosen by Parliament.",
+   "source": "1999 Australian republic referendum"
+  },
+  {
+   "title": "GST begins",
+   "date": "2000-07-01",
+   "category": "economy",
+   "text": "A 10 per cent goods and services tax started.",
+   "source": "Goods and services tax (Australia)"
+  },
+  {
+   "title": "Sydney Olympics",
+   "date": "2000-09-15",
+   "category": "culture",
+   "text": "Cathy Freeman lit the cauldron and later won the 400 metres.",
+   "source": "2000 Summer Olympics"
+  },
+  {
+   "title": "Northern Territory Intervention",
+   "date": "2007-06-21",
+   "category": "rights",
+   "text": "The Commonwealth took control of many aspects of life in remote Aboriginal communities, suspending the Racial Discrimination Act to do it.",
+   "source": "Northern Territory National Emergency Response"
+  },
+  {
+   "title": "National Apology",
+   "date": "2008-02-13",
+   "category": "rights",
+   "text": "Kevin Rudd apologised to the Stolen Generations on behalf of Parliament.",
+   "source": "Apology to Australia's Indigenous peoples"
+  },
+  {
+   "title": "Black Saturday bushfires",
+   "date": "2009-02-07",
+   "category": "disasters",
+   "text": "Fires in Victoria killed 173 people, the deadliest in Australia's history.",
+   "source": "Black Saturday bushfires"
+  },
+  {
+   "title": "Same-sex marriage",
+   "date": "2017-12-09",
+   "category": "rights",
+   "text": "Same-sex marriage became legal after 61.6 per cent voted yes in a national postal survey.",
+   "source": "Same-sex marriage in Australia"
+  },
+  {
+   "title": "Black Summer bushfires",
+   "date": "2019-12-31",
+   "when": "2019 to 2020",
+   "category": "disasters",
+   "text": "Fires burned more than 24 million hectares across the south and east.",
+   "source": "2019–20 Australian bushfire season"
+  },
+  {
+   "title": "COVID-19 pandemic",
+   "date": "2020-03-20",
+   "category": "disasters",
+   "text": "Australia closed its borders. Lockdowns followed, longest in Melbourne.",
+   "source": "COVID-19 pandemic in Australia"
+  },
+  {
+   "title": "Voice referendum",
+   "date": "2023-10-14",
+   "category": "rights",
+   "text": "Voters rejected an Aboriginal and Torres Strait Islander Voice to Parliament in the Constitution.",
+   "source": "2023 Australian Indigenous Voice referendum"
+  }
+ ],
+ "wars": [
+  {
+   "title": "Frontier wars",
+   "start": "1788",
+   "end": "1934",
+   "when": "1788 to the 1930s",
+   "text": "Conflict between colonists and Aboriginal and Torres Strait Islander peoples as settlement spread, including many massacres.",
+   "source": "Australian frontier wars"
+  },
+  {
+   "title": "Sudan",
+   "start": "1885-03-03",
+   "end": "1885-06-19",
+   "text": "New South Wales sent a contingent to Sudan, the first colonial force to fight overseas.",
+   "source": "New South Wales Contingent"
+  },
+  {
+   "title": "Boer War",
+   "start": "1899-10-11",
+   "end": "1902-05-31",
+   "text": "Colonial and then Commonwealth troops fought in South Africa.",
+   "source": "Australia in the Second Boer War"
+  },
+  {
+   "title": "First World War",
+   "start": "1914-08-04",
+   "end": "1918-11-11",
+   "text": "More than 60,000 Australians died.",
+   "source": "Australia in World War I"
+  },
+  {
+   "title": "Second World War",
+   "start": "1939-09-03",
+   "end": "1945-09-02",
+   "text": "Almost a million Australians served and nearly 40,000 died.",
+   "source": "Australia in World War II"
+  },
+  {
+   "title": "Korean War",
+   "start": "1950-06-25",
+   "end": "1953-07-27",
+   "text": "Australia was among the first countries to send forces.",
+   "source": "Australia in the Korean War"
+  },
+  {
+   "title": "Malayan Emergency",
+   "start": "1950",
+   "end": "1960",
+   "text": "Australian air and later ground forces fought communist insurgents in Malaya.",
+   "source": "Malayan Emergency",
+   "when": "1950 to 1960"
+  },
+  {
+   "title": "Indonesian Confrontation",
+   "start": "1963-01-20",
+   "end": "1966-08-11",
+   "text": "Australian troops defended Malaysia in Borneo.",
+   "source": "Konfrontasi"
+  },
+  {
+   "title": "Vietnam War",
+   "start": "1962",
+   "end": "1973",
+   "text": "Almost 60,000 Australians served, many of them conscripted.",
+   "source": "Australia in the Vietnam War",
+   "when": "1962 to 1973"
+  },
+  {
+   "title": "Gulf War",
+   "start": "1990-08-02",
+   "end": "1991-02-28",
+   "text": "Australian ships and medical teams joined the coalition against Iraq's invasion of Kuwait.",
+   "source": "Gulf War"
+  },
+  {
+   "title": "East Timor",
+   "start": "1999-09-20",
+   "end": "2000-02-23",
+   "text": "Australia led the INTERFET peacekeeping force after East Timor voted for independence.",
+   "source": "International Force East Timor"
+  },
+  {
+   "title": "Afghanistan",
+   "start": "2001-10-07",
+   "end": "2021",
+   "text": "Australia's longest war.",
+   "source": "War in Afghanistan (2001–2021)",
+   "when": "2001 to 2021"
+  },
+  {
+   "title": "Iraq War",
+   "start": "2003-03-20",
+   "end": "2009",
+   "text": "Australia joined the 2003 invasion of Iraq.",
+   "source": "Iraq War",
+   "when": "2003 to 2009"
+  }
+ ],
+ "monarchs": [
+  {
+   "name": "George III",
+   "start": "1788-01-26",
+   "end": "1820-01-29"
+  },
+  {
+   "name": "George IV",
+   "start": "1820-01-29",
+   "end": "1830-06-26"
+  },
+  {
+   "name": "William IV",
+   "start": "1830-06-26",
+   "end": "1837-06-20"
+  },
+  {
+   "name": "Victoria",
+   "start": "1837-06-20",
+   "end": "1901-01-22"
+  },
+  {
+   "name": "Edward VII",
+   "start": "1901-01-22",
+   "end": "1910-05-06"
+  },
+  {
+   "name": "George V",
+   "start": "1910-05-06",
+   "end": "1936-01-20"
+  },
+  {
+   "name": "Edward VIII",
+   "start": "1936-01-20",
+   "end": "1936-12-11"
+  },
+  {
+   "name": "George VI",
+   "start": "1936-12-11",
+   "end": "1952-02-06"
+  },
+  {
+   "name": "Elizabeth II",
+   "start": "1952-02-06",
+   "end": "2022-09-08"
+  },
+  {
+   "name": "Charles III",
+   "start": "2022-09-08",
+   "end": null
+  }
+ ]
+}
