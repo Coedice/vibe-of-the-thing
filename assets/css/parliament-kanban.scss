@@ -195,7 +195,9 @@
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-                object-position: center top;
+                // APH portraits are head and shoulders, 150 x ~224; a quarter of
+                // the way down centres the whole face in the circle.
+                object-position: 50% 25%;
             }
 
             &.house-of-representatives {
