@@ -1,0 +1,85 @@
+---
+title: History Chart
+layout: default
+nav: history-chart
+body_class: history-chart
+styles:
+  - /assets/css/history-chart.css
+head_scripts:
+  - /assets/lib/d3-7.9.2.min.js
+scripts:
+  - /history-chart/script.js
+---
+{% assign tool = site.data.tools | where: "id", page.nav | first %}
+<div class="page">
+    <header class="hero">
+        <div class="brand">
+            <div class="logo">{{ tool.emoji }}</div>
+            <div>
+                <h1>{{ tool.title }}</h1>
+            </div>
+        </div>
+        <p>{{ tool.description }}</p>
+    </header>
+
+    <section class="controls-card timeline-controls" aria-label="Timeline settings">
+        <div class="control-block">
+            <div class="control-header">
+                <h2>Time span</h2>
+                <span class="hint">Or drag along the top axis of the chart to zoom in.</span>
+            </div>
+            <div class="preset-row" role="group" aria-label="Start the timeline">
+                <button type="button" class="button button-secondary" data-preset="deep">From deep time</button>
+                <button type="button" class="button button-secondary" data-preset="colonial">From First Fleet</button>
+                <button type="button" class="button button-secondary" data-preset="federal">From Federation</button>
+            </div>
+            <div class="range-row">
+                <label>From <input id="fromYear" type="number" step="1" min="-65000"></label>
+                <label>To <input id="toYear" type="number" step="1"></label>
+            </div>
+            <span class="hint">Years before 1500 are drawn on a compressed scale. Use negative years for BCE, like -40000.</span>
+        </div>
+
+        <div class="control-block">
+            <div class="control-header">
+                <h2>Lanes</h2>
+            </div>
+            <div id="laneOptions" class="chip-row"></div>
+            <div id="premierRow" hidden>
+                <span class="hint">Premiers and chief ministers</span>
+                <div id="stateOptions" class="chip-row"></div>
+            </div>
+            <div id="categoryRow" hidden>
+                <span class="hint">Events to show</span>
+                <div id="categoryOptions" class="chip-row"></div>
+            </div>
+            <p id="removedRow" class="hint" hidden><span id="removedCount"></span> <button id="restoreRemoved" type="button" class="button button-ghost">Put them all back</button></p>
+        </div>
+
+        <div class="control-block">
+            <div class="control-header">
+                <h2>Graphs</h2>
+                <span class="hint">Each graph has its own scale. Pick as many as you like.</span>
+            </div>
+            <div id="metricOptions"></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Timeline</h2>
+            <div class="export-row">
+                <button id="exportSvg" type="button" class="button button-secondary">Download SVG</button>
+                <button id="exportPng" type="button" class="button button-secondary">Download PNG</button>
+                <button id="copyLink" type="button" class="button button-secondary">Copy link</button>
+                <span id="copyStatus" class="hint" role="status" aria-live="polite"></span>
+            </div>
+        </div>
+        <div id="partyLegend" class="party-legend" aria-label="Party colours"></div>
+        <div id="timelineChart" class="timeline-chart" data-base="{{ '/history-chart/' | relative_url }}">
+            <svg id="timelineSvg" role="img" aria-label="Timeline of Australian history"></svg>
+            <div id="timelineTooltip" class="timeline-tooltip" hidden></div>
+            <button id="removeMark" type="button" class="remove-mark" title="Remove from chart" hidden><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 1 7 7M7 1 1 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,2508 @@
+{
+ "groups": [
+  {
+   "id": "first-nations",
+   "name": "First Nations"
+  },
+  {
+   "id": "settlement",
+   "name": "Exploration and settlement"
+  },
+  {
+   "id": "democracy",
+   "name": "Democracy and law"
+  },
+  {
+   "id": "war",
+   "name": "War and defence"
+  },
+  {
+   "id": "economy",
+   "name": "Economy and work"
+  },
+  {
+   "id": "disasters",
+   "name": "Disasters and disease"
+  },
+  {
+   "id": "culture",
+   "name": "Culture and sport"
+  }
+ ],
+ "categories": [
+  {
+   "id": "deep-time",
+   "name": "Deep time",
+   "group": "first-nations"
+  },
+  {
+   "id": "first-nations",
+   "name": "First Nations rights and the frontier",
+   "group": "first-nations"
+  },
+  {
+   "id": "exploration",
+   "name": "Exploration",
+   "group": "settlement"
+  },
+  {
+   "id": "colonies",
+   "name": "Colonies and convicts",
+   "group": "settlement"
+  },
+  {
+   "id": "migration",
+   "name": "Migration",
+   "group": "settlement"
+  },
+  {
+   "id": "nationhood",
+   "name": "Nationhood and government",
+   "group": "democracy"
+  },
+  {
+   "id": "voting",
+   "name": "Voting and referendums",
+   "group": "democracy"
+  },
+  {
+   "id": "law",
+   "name": "Law and society",
+   "group": "democracy"
+  },
+  {
+   "id": "war",
+   "name": "War and defence",
+   "group": "war"
+  },
+  {
+   "id": "economy",
+   "name": "Economy and money",
+   "group": "economy"
+  },
+  {
+   "id": "work",
+   "name": "Work and welfare",
+   "group": "economy"
+  },
+  {
+   "id": "building",
+   "name": "Building and industry",
+   "group": "economy"
+  },
+  {
+   "id": "disasters",
+   "name": "Natural disasters",
+   "group": "disasters"
+  },
+  {
+   "id": "disease",
+   "name": "Epidemics",
+   "group": "disasters"
+  },
+  {
+   "id": "culture",
+   "name": "Culture and sport",
+   "group": "culture"
+  }
+ ],
+ "events": [
+  {
+   "title": "People reach Australia",
+   "date": "-63000",
+   "when": "At least 65,000 years ago",
+   "category": "deep-time",
+   "text": "Archaeological dates from Madjedbebe in Arnhem Land show people living in Australia at least 65,000 years ago. Aboriginal and Torres Strait Islander cultures are among the oldest continuing cultures in the world.",
+   "source": "Madjedbebe"
+  },
+  {
+   "title": "Mungo Lady and Mungo Man",
+   "date": "-40000",
+   "when": "About 42,000 years ago",
+   "category": "deep-time",
+   "text": "Burials at Lake Mungo in south-west New South Wales include the oldest known ritual cremation in the world.",
+   "source": "Lake Mungo remains"
+  },
+  {
+   "title": "Rising seas make Tasmania an island",
+   "date": "-8000",
+   "when": "About 10,000 years ago",
+   "category": "deep-time",
+   "text": "As the last ice age ended, rising seas flooded the land that joined Tasmania to the mainland, separating the people of Tasmania for thousands of years.",
+   "source": "Bass Strait"
+  },
+  {
+   "title": "Budj Bim eel traps",
+   "date": "-4600",
+   "when": "At least 6,600 years ago",
+   "category": "deep-time",
+   "text": "The Gunditjmara people built channels, weirs and ponds in western Victoria to trap and farm eels. It is now a World Heritage site.",
+   "source": "Budj Bim"
+  },
+  {
+   "title": "Dingoes arrive",
+   "date": "-1500",
+   "when": "At least 3,500 years ago",
+   "category": "deep-time",
+   "text": "Dingoes came to Australia from South-East Asia, most likely with seafarers.",
+   "source": "Dingo"
+  },
+  {
+   "title": "Dutch ship Duyfken lands",
+   "date": "1606",
+   "when": "1606",
+   "category": "exploration",
+   "text": "Willem Janszoon's crew made the first recorded European landing in Australia, on the west coast of Cape York.",
+   "source": "Duyfken"
+  },
+  {
+   "title": "Dirk Hartog at Shark Bay",
+   "date": "1616-10-25",
+   "category": "exploration",
+   "text": "Dirk Hartog left an inscribed pewter plate on an island in Shark Bay, Western Australia.",
+   "source": "Dirk Hartog"
+  },
+  {
+   "title": "Abel Tasman reaches Tasmania",
+   "date": "1642-11-24",
+   "category": "exploration",
+   "text": "Tasman named the island Van Diemen's Land.",
+   "source": "Abel Tasman"
+  },
+  {
+   "title": "Makassan trepang voyages",
+   "date": "1720",
+   "when": "From about the 1700s",
+   "category": "exploration",
+   "text": "Makassan sailors from Sulawesi came each year to the north coast to gather trepang (sea cucumber), trading with Yolngu and other peoples.",
+   "source": "Makassan contact with Australia"
+  },
+  {
+   "title": "Cook lands at Botany Bay",
+   "date": "1770-04-29",
+   "category": "exploration",
+   "text": "James Cook's Endeavour charted the east coast. In August he claimed it for Britain.",
+   "source": "James Cook"
+  },
+  {
+   "title": "First Fleet arrives",
+   "date": "1788-01-26",
+   "category": "colonies",
+   "text": "Arthur Phillip founded a British penal colony at Sydney Cove on Gadigal land.",
+   "source": "First Fleet"
+  },
+  {
+   "title": "Smallpox epidemic",
+   "date": "1789-04",
+   "when": "1789",
+   "category": "disease",
+   "text": "An outbreak killed perhaps half of the Aboriginal people around Sydney, while sparing the British.",
+   "source": "Smallpox in Australia"
+  },
+  {
+   "title": "Rum Rebellion",
+   "date": "1808-01-26",
+   "category": "colonies",
+   "text": "Officers of the New South Wales Corps deposed Governor William Bligh, the only successful armed takeover of government in Australia.",
+   "source": "Rum Rebellion"
+  },
+  {
+   "title": "Crossing the Blue Mountains",
+   "date": "1813-05",
+   "when": "1813",
+   "category": "exploration",
+   "text": "Blaxland, Lawson and Wentworth found a way west from Sydney, opening inland New South Wales to settlement.",
+   "source": "1813 crossing of the Blue Mountains"
+  },
+  {
+   "title": "Swan River Colony founded",
+   "date": "1829-06-18",
+   "when": "1829",
+   "category": "colonies",
+   "text": "Britain founded a free settlement in Western Australia, which became Perth.",
+   "source": "Swan River Colony"
+  },
+  {
+   "title": "Batman's treaty",
+   "date": "1835-06-06",
+   "category": "first-nations",
+   "text": "John Batman claimed to buy land around Port Phillip from Wurundjeri elders. The governor declared it void, which helped set the legal fiction of terra nullius.",
+   "source": "Batman's Treaty"
+  },
+  {
+   "title": "South Australia founded",
+   "date": "1836-12-28",
+   "category": "colonies",
+   "text": "South Australia was proclaimed as a planned colony of free settlers.",
+   "source": "History of South Australia"
+  },
+  {
+   "title": "Myall Creek massacre",
+   "date": "1838-06-10",
+   "category": "first-nations",
+   "text": "Stockmen killed at least 28 Wirrayaraay people in northern New South Wales. Seven of the killers were hanged, a rare outcome in the frontier wars.",
+   "source": "Myall Creek massacre"
+  },
+  {
+   "title": "Victoria separates from New South Wales",
+   "date": "1851-07-01",
+   "category": "colonies",
+   "text": "Port Phillip became the separate colony of Victoria.",
+   "source": "History of Victoria"
+  },
+  {
+   "title": "Gold rushes begin",
+   "date": "1851-05",
+   "when": "1851",
+   "category": "economy",
+   "text": "Gold finds in New South Wales and then Victoria brought a flood of migrants. Australia's population tripled in about twenty years.",
+   "source": "Australian gold rushes"
+  },
+  {
+   "title": "Eureka Stockade",
+   "date": "1854-12-03",
+   "category": "nationhood",
+   "text": "Soldiers and police stormed a stockade built by miners at Ballarat protesting over licence fees and the lack of a vote. Over 20 people died.",
+   "source": "Eureka Rebellion"
+  },
+  {
+   "title": "The secret ballot",
+   "date": "1856-03-19",
+   "when": "1856",
+   "category": "voting",
+   "text": "Victoria and South Australia introduced the secret ballot, later known around the world as the Australian ballot.",
+   "source": "Secret ballot"
+  },
+  {
+   "title": "Eight-hour day",
+   "date": "1856-04-21",
+   "category": "work",
+   "text": "Melbourne stonemasons won an eight-hour working day, one of the first in the world.",
+   "source": "Eight-hour day movement"
+  },
+  {
+   "title": "Queensland separates",
+   "date": "1859-06-06",
+   "category": "colonies",
+   "text": "Queensland became a separate colony from New South Wales.",
+   "source": "Colony of Queensland"
+  },
+  {
+   "title": "Burke and Wills set out",
+   "date": "1860-08-20",
+   "category": "exploration",
+   "text": "The expedition left Melbourne to cross the continent. Burke, Wills and five others died.",
+   "source": "Burke and Wills expedition"
+  },
+  {
+   "title": "Last convict ship",
+   "date": "1868-01-10",
+   "when": "1868",
+   "category": "colonies",
+   "text": "The Hougoumont reached Western Australia, ending transportation. About 164,000 convicts had been sent to Australia.",
+   "source": "Convicts in Australia"
+  },
+  {
+   "title": "Ned Kelly hanged",
+   "date": "1880-11-11",
+   "category": "law",
+   "text": "Kelly was hanged at Melbourne Gaol, aged 25.",
+   "source": "Ned Kelly"
+  },
+  {
+   "title": "Labor parties form",
+   "date": "1891-06",
+   "when": "1891",
+   "category": "nationhood",
+   "text": "After the great strikes, unions formed labour parties. Labor won 35 seats at the 1891 New South Wales election.",
+   "source": "History of the Australian Labor Party"
+  },
+  {
+   "title": "Bank crash and depression",
+   "date": "1893-04",
+   "when": "1893",
+   "category": "economy",
+   "text": "Many banks closed their doors in the depression of the 1890s, one of the worst in Australia's history.",
+   "source": "Australian banking crisis of 1893"
+  },
+  {
+   "title": "Women win the vote in South Australia",
+   "date": "1894-12",
+   "category": "voting",
+   "text": "South Australia's Parliament gave women the right to vote and, a world first, to stand for parliament. The law took effect in 1895.",
+   "source": "Women's suffrage in Australia",
+   "when": "1894"
+  },
+  {
+   "title": "World's first Labor government",
+   "date": "1899-12-01",
+   "category": "nationhood",
+   "text": "Anderson Dawson became Premier of Queensland. His government lasted a week.",
+   "source": "Anderson Dawson"
+  },
+  {
+   "title": "Federation",
+   "date": "1901-01-01",
+   "category": "nationhood",
+   "text": "The six colonies joined as the Commonwealth of Australia, with Edmund Barton as the first prime minister.",
+   "source": "Federation of Australia"
+  },
+  {
+   "title": "White Australia policy",
+   "date": "1901-12",
+   "category": "migration",
+   "text": "The Immigration Restriction Act used a dictation test to keep out non-European migrants. The policy was relaxed after the Second World War and abolished in 1973.",
+   "source": "White Australia policy",
+   "when": "1901"
+  },
+  {
+   "title": "Women's vote federally",
+   "date": "1902-06",
+   "category": "voting",
+   "text": "Most women won the vote and the right to stand in federal elections. The same Act shut out most Aboriginal people.",
+   "source": "Commonwealth Franchise Act 1902",
+   "when": "1902"
+  },
+  {
+   "title": "Harvester judgment",
+   "date": "1907-11-08",
+   "category": "work",
+   "text": "Justice Higgins set a basic wage based on the needs of a worker and his family.",
+   "source": "Harvester case"
+  },
+  {
+   "title": "Gallipoli landing",
+   "date": "1915-04-25",
+   "category": "war",
+   "text": "Australian and New Zealand troops landed at Gallipoli. Anzac Day marks the date.",
+   "source": "Gallipoli campaign"
+  },
+  {
+   "title": "First conscription referendum",
+   "date": "1916-10-28",
+   "category": "voting",
+   "text": "Voters narrowly rejected conscription for overseas service. The fight split Labor.",
+   "source": "1916 Australian conscription referendum"
+  },
+  {
+   "title": "Second conscription referendum",
+   "date": "1917-12-20",
+   "category": "voting",
+   "text": "Voters rejected conscription again, by a wider margin.",
+   "source": "1917 Australian conscription referendum"
+  },
+  {
+   "title": "Spanish flu",
+   "date": "1919-01",
+   "when": "1919",
+   "category": "disease",
+   "text": "The influenza pandemic reached Australia despite quarantine and killed about 15,000 people.",
+   "source": "Spanish flu"
+  },
+  {
+   "title": "Engineers' case",
+   "date": "1920-08-31",
+   "category": "nationhood",
+   "text": "The High Court read the Constitution's federal powers broadly, starting a long shift of power from the states to the Commonwealth.",
+   "source": "Amalgamated Society of Engineers v Adelaide Steamship Co Ltd"
+  },
+  {
+   "title": "Compulsory voting",
+   "date": "1924-07",
+   "when": "1924",
+   "category": "voting",
+   "text": "Parliament made voting compulsory in federal elections, first used in 1925.",
+   "source": "Electoral system of Australia"
+  },
+  {
+   "title": "Parliament moves to Canberra",
+   "date": "1927-05-09",
+   "category": "nationhood",
+   "text": "The provisional Parliament House opened in Canberra. Parliament had sat in Melbourne since 1901.",
+   "source": "Old Parliament House, Canberra"
+  },
+  {
+   "title": "Great Depression",
+   "date": "1930-01",
+   "when": "1929 to 1932",
+   "category": "economy",
+   "text": "Unemployment rose to around 30 per cent of union members in 1932.",
+   "source": "Great Depression in Australia"
+  },
+  {
+   "title": "Sydney Harbour Bridge opens",
+   "date": "1932-03-19",
+   "category": "building",
+   "text": "Francis de Groot cut the ribbon on horseback before the Premier could.",
+   "source": "Sydney Harbour Bridge"
+  },
+  {
+   "title": "Day of Mourning",
+   "date": "1938-01-26",
+   "category": "first-nations",
+   "text": "Aboriginal activists marked 150 years since the First Fleet with a protest for full citizen rights.",
+   "source": "Day of Mourning (Australia)"
+  },
+  {
+   "title": "Black Friday bushfires",
+   "date": "1939-01-13",
+   "category": "disasters",
+   "text": "Fires burned about 2 million hectares of Victoria and killed 71 people.",
+   "source": "Black Friday bushfires"
+  },
+  {
+   "title": "Fall of Singapore",
+   "date": "1942-02-15",
+   "category": "war",
+   "text": "About 15,000 Australians became prisoners of war. Four days later Japanese planes bombed Darwin.",
+   "source": "Fall of Singapore"
+  },
+  {
+   "title": "Post-war migration program",
+   "date": "1945-07",
+   "category": "migration",
+   "text": "The government began a large migration program, first from Britain and Europe. Since 1945 more than 7 million people have settled in Australia.",
+   "source": "Immigration to Australia",
+   "when": "1945"
+  },
+  {
+   "title": "The first Holden",
+   "date": "1948-11-29",
+   "category": "building",
+   "text": "Ben Chifley launched the Holden 48-215, the first car mass produced in Australia.",
+   "source": "Holden 48-215"
+  },
+  {
+   "title": "Snowy Mountains Scheme begins",
+   "date": "1949-10-17",
+   "category": "building",
+   "text": "Work began on the hydro-electric and irrigation scheme. More than 100,000 people from over 30 countries worked on it.",
+   "source": "Snowy Mountains Scheme"
+  },
+  {
+   "title": "Television arrives",
+   "date": "1956-09-16",
+   "category": "culture",
+   "text": "TCN-9 in Sydney started Australia's first regular television broadcasts.",
+   "source": "Television in Australia"
+  },
+  {
+   "title": "Melbourne Olympics",
+   "date": "1956-11-22",
+   "category": "culture",
+   "text": "The first Olympic Games held in the southern hemisphere.",
+   "source": "1956 Summer Olympics"
+  },
+  {
+   "title": "Aboriginal people get the federal vote",
+   "date": "1962-05",
+   "when": "1962",
+   "category": "first-nations",
+   "text": "All Aboriginal and Torres Strait Islander people won the right to enrol and vote in federal elections.",
+   "source": "Voting rights of Indigenous Australians"
+  },
+  {
+   "title": "Freedom Ride",
+   "date": "1965-02-12",
+   "category": "first-nations",
+   "text": "Charles Perkins led students on a bus tour of country New South Wales exposing racial segregation.",
+   "source": "Freedom Ride (Australia)"
+  },
+  {
+   "title": "Decimal currency",
+   "date": "1966-02-14",
+   "category": "economy",
+   "text": "Dollars and cents replaced pounds, shillings and pence.",
+   "source": "Australian dollar"
+  },
+  {
+   "title": "Wave Hill walk-off",
+   "date": "1966-08-23",
+   "category": "first-nations",
+   "text": "Gurindji stockmen led by Vincent Lingiari walked off a cattle station over pay and conditions, starting the land rights movement.",
+   "source": "Wave Hill walk-off"
+  },
+  {
+   "title": "1967 referendum",
+   "date": "1967-05-27",
+   "category": "first-nations",
+   "text": "Over 90 per cent voted to count Aboriginal people in the census and let the Commonwealth make laws for them.",
+   "source": "1967 Australian referendum (Aboriginals)"
+  },
+  {
+   "title": "Aboriginal Tent Embassy",
+   "date": "1972-01-26",
+   "category": "first-nations",
+   "text": "Activists set up a beach umbrella embassy on the lawns of Parliament House. It is still there.",
+   "source": "Aboriginal Tent Embassy"
+  },
+  {
+   "title": "Sydney Opera House opens",
+   "date": "1973-10-20",
+   "category": "building",
+   "text": "Queen Elizabeth II opened Jørn Utzon's building.",
+   "source": "Sydney Opera House"
+  },
+  {
+   "title": "Cyclone Tracy",
+   "date": "1974-12-25",
+   "category": "disasters",
+   "text": "The cyclone destroyed most of Darwin and killed 66 people.",
+   "source": "Cyclone Tracy"
+  },
+  {
+   "title": "Medibank begins",
+   "date": "1975-07",
+   "category": "work",
+   "text": "The Whitlam government started universal public health insurance as Medibank. The Fraser government wound it back.",
+   "source": "Medicare (Australia)",
+   "when": "1975"
+  },
+  {
+   "title": "Whitlam dismissal",
+   "date": "1975-11-11",
+   "category": "nationhood",
+   "text": "Governor-General John Kerr sacked Gough Whitlam's government and made Malcolm Fraser caretaker prime minister.",
+   "source": "1975 Australian constitutional crisis"
+  },
+  {
+   "title": "Aboriginal Land Rights Act",
+   "date": "1976-12-16",
+   "when": "1976",
+   "category": "first-nations",
+   "text": "The first law to let Aboriginal people claim land based on traditional occupation, in the Northern Territory.",
+   "source": "Aboriginal Land Rights Act 1976"
+  },
+  {
+   "title": "Ash Wednesday bushfires",
+   "date": "1983-02-16",
+   "category": "disasters",
+   "text": "Fires in Victoria and South Australia killed 75 people.",
+   "source": "Ash Wednesday bushfires"
+  },
+  {
+   "title": "The dollar floats",
+   "date": "1983-12",
+   "category": "economy",
+   "text": "The Hawke government ended the managed exchange rate and let the market set the dollar's value.",
+   "source": "Australian dollar",
+   "when": "December 1983"
+  },
+  {
+   "title": "Medicare begins",
+   "date": "1984-02",
+   "category": "work",
+   "text": "The Hawke government restored universal public health insurance as Medicare.",
+   "source": "Medicare (Australia)",
+   "when": "1984"
+  },
+  {
+   "title": "Uluru handed back",
+   "date": "1985-10-26",
+   "category": "first-nations",
+   "text": "Title to Uluru-Kata Tjuta was returned to the Anangu traditional owners, who leased it back as a national park.",
+   "source": "Uluru"
+  },
+  {
+   "title": "Australia Act",
+   "date": "1986-03-03",
+   "category": "nationhood",
+   "text": "The last legal links that let the British Parliament make laws for Australia were cut.",
+   "source": "Australia Act 1986"
+  },
+  {
+   "title": "New Parliament House opens",
+   "date": "1988-05-09",
+   "category": "nationhood",
+   "text": "Opened in the bicentennial year, which First Nations protesters marked as a year of mourning.",
+   "source": "Parliament House, Canberra"
+  },
+  {
+   "title": "Newcastle earthquake",
+   "date": "1989-12-28",
+   "category": "disasters",
+   "text": "Australia's deadliest recorded earthquake killed 13 people.",
+   "source": "1989 Newcastle earthquake"
+  },
+  {
+   "title": "Mabo decision",
+   "date": "1992-06-03",
+   "category": "first-nations",
+   "text": "The High Court rejected terra nullius and recognised native title.",
+   "source": "Mabo v Queensland (No 2)"
+  },
+  {
+   "title": "National Firearms Agreement",
+   "date": "1996-05-10",
+   "category": "law",
+   "text": "After the Port Arthur massacre, governments agreed to ban rapid-fire guns and buy back more than 650,000 of them.",
+   "source": "National Firearms Agreement"
+  },
+  {
+   "title": "Bringing Them Home report",
+   "date": "1997-05-26",
+   "category": "first-nations",
+   "text": "The national inquiry into the Stolen Generations reported on children removed from their families.",
+   "source": "Bringing Them Home"
+  },
+  {
+   "title": "Republic referendum",
+   "date": "1999-11-06",
+   "category": "voting",
+   "text": "Voters rejected a republic with a president chosen by Parliament.",
+   "source": "1999 Australian republic referendum"
+  },
+  {
+   "title": "GST begins",
+   "date": "2000-07-01",
+   "category": "economy",
+   "text": "A 10 per cent goods and services tax started.",
+   "source": "Goods and services tax (Australia)"
+  },
+  {
+   "title": "Sydney Olympics",
+   "date": "2000-09-15",
+   "category": "culture",
+   "text": "Cathy Freeman lit the cauldron and later won the 400 metres.",
+   "source": "2000 Summer Olympics"
+  },
+  {
+   "title": "Northern Territory Intervention",
+   "date": "2007-06-21",
+   "category": "first-nations",
+   "text": "The Commonwealth took control of many aspects of life in remote Aboriginal communities, suspending the Racial Discrimination Act to do it.",
+   "source": "Northern Territory National Emergency Response"
+  },
+  {
+   "title": "National Apology",
+   "date": "2008-02-13",
+   "category": "first-nations",
+   "text": "Kevin Rudd apologised to the Stolen Generations on behalf of Parliament.",
+   "source": "Apology to Australia's Indigenous peoples"
+  },
+  {
+   "title": "Black Saturday bushfires",
+   "date": "2009-02-07",
+   "category": "disasters",
+   "text": "Fires in Victoria killed 173 people, the deadliest in Australia's history.",
+   "source": "Black Saturday bushfires"
+  },
+  {
+   "title": "Same-sex marriage",
+   "date": "2017-12-09",
+   "category": "law",
+   "text": "Same-sex marriage became legal after 61.6 per cent voted yes in a national postal survey.",
+   "source": "Same-sex marriage in Australia"
+  },
+  {
+   "title": "Black Summer bushfires",
+   "date": "2019-12-31",
+   "when": "2019 to 2020",
+   "category": "disasters",
+   "text": "Fires burned more than 24 million hectares across the south and east.",
+   "source": "2019–20 Australian bushfire season"
+  },
+  {
+   "title": "COVID-19 pandemic",
+   "date": "2020-03-20",
+   "category": "disease",
+   "text": "Australia closed its borders. Lockdowns followed.",
+   "source": "COVID-19 pandemic in Australia"
+  },
+  {
+   "title": "Voice referendum",
+   "date": "2023-10-14",
+   "category": "first-nations",
+   "text": "Voters rejected an Aboriginal and Torres Strait Islander Voice to Parliament in the Constitution.",
+   "source": "2023 Australian Indigenous Voice referendum"
+  }
+ ],
+ "wars": [
+  {
+   "title": "Frontier wars",
+   "start": "1788",
+   "end": "1934",
+   "when": "1788 to the 1930s",
+   "text": "Conflict between colonists and Aboriginal and Torres Strait Islander peoples as settlement spread, including many massacres.",
+   "source": "Australian frontier wars",
+   "deaths": null,
+   "shade": 10745,
+   "casualties": "At least 10,585 Aboriginal and Torres Strait Islander people and 160 colonists were killed in massacres alone. No full count of frontier deaths exists.",
+   "casualty_sources": [
+    "newcastle"
+   ]
+  },
+  {
+   "title": "Sudan",
+   "start": "1885-03-03",
+   "end": "1885-06-19",
+   "text": "New South Wales sent a contingent to Sudan, the first colonial force to fight overseas.",
+   "source": "New South Wales Contingent",
+   "deaths": 9,
+   "wounded": 3,
+   "casualty_sources": [
+    "awm",
+    "yearbook"
+   ]
+  },
+  {
+   "title": "Boer War",
+   "start": "1899-10-11",
+   "end": "1902-05-31",
+   "text": "Colonial and then Commonwealth troops fought in South Africa.",
+   "source": "Australia in the Second Boer War",
+   "deaths": 594,
+   "wounded": 538,
+   "casualty_sources": [
+    "awm",
+    "yearbook"
+   ]
+  },
+  {
+   "title": "First World War",
+   "start": "1914-08-04",
+   "end": "1918-11-11",
+   "text": "More than 60,000 Australians died.",
+   "source": "Australia in World War I",
+   "deaths": 61732,
+   "wounded": 155000,
+   "casualty_sources": [
+    "awm",
+    "yearbook"
+   ]
+  },
+  {
+   "title": "Second World War",
+   "start": "1939-09-03",
+   "end": "1945-09-02",
+   "text": "Almost a million Australians served and nearly 40,000 died.",
+   "source": "Australia in World War II",
+   "deaths": 39658,
+   "wounded": 66553,
+   "casualty_sources": [
+    "awm",
+    "yearbook"
+   ]
+  },
+  {
+   "title": "Korean War",
+   "start": "1950-06-25",
+   "end": "1953-07-27",
+   "text": "Australia was among the first countries to send forces.",
+   "source": "Australia in the Korean War",
+   "deaths": 340,
+   "wounded": 1216,
+   "casualty_sources": [
+    "awm",
+    "yearbook"
+   ]
+  },
+  {
+   "title": "Malayan Emergency",
+   "start": "1950",
+   "end": "1960",
+   "text": "Australian air and later ground forces fought communist insurgents in Malaya.",
+   "source": "Malayan Emergency",
+   "when": "1950 to 1960",
+   "deaths": 39,
+   "wounded": 20,
+   "casualty_sources": [
+    "awm",
+    "yearbook"
+   ]
+  },
+  {
+   "title": "Indonesian Confrontation",
+   "start": "1963-01-20",
+   "end": "1966-08-11",
+   "text": "Australian troops defended Malaysia in Borneo.",
+   "source": "Konfrontasi",
+   "deaths": 22,
+   "wounded": 9,
+   "casualty_sources": [
+    "awm",
+    "yearbook"
+   ]
+  },
+  {
+   "title": "Vietnam War",
+   "start": "1962",
+   "end": "1973",
+   "text": "Almost 60,000 Australians served, many of them conscripted.",
+   "source": "Australia in the Vietnam War",
+   "when": "1962 to 1973",
+   "deaths": 524,
+   "wounded": 2398,
+   "casualty_sources": [
+    "awm",
+    "yearbook"
+   ]
+  },
+  {
+   "title": "Gulf War",
+   "start": "1990-08-02",
+   "end": "1991-02-28",
+   "text": "Australian ships and medical teams joined the coalition against Iraq's invasion of Kuwait.",
+   "source": "Gulf War",
+   "deaths": 0,
+   "casualty_sources": [
+    "dva"
+   ]
+  },
+  {
+   "title": "East Timor",
+   "start": "1999-09-20",
+   "end": "2000-02-23",
+   "text": "Australia led the INTERFET peacekeeping force after East Timor voted for independence.",
+   "source": "International Force East Timor",
+   "deaths": 3,
+   "casualty_sources": [
+    "awm"
+   ]
+  },
+  {
+   "title": "Afghanistan",
+   "start": "2001-10-07",
+   "end": "2021",
+   "text": "Australia's longest war.",
+   "source": "War in Afghanistan (2001–2021)",
+   "when": "2001 to 2021",
+   "deaths": 47,
+   "casualty_sources": [
+    "awm"
+   ]
+  },
+  {
+   "title": "Iraq War",
+   "start": "2003-03-20",
+   "end": "2009",
+   "text": "Australia joined the 2003 invasion of Iraq.",
+   "source": "Iraq War",
+   "when": "2003 to 2009",
+   "deaths": 5,
+   "casualty_sources": [
+    "awm"
+   ]
+  }
+ ],
+ "monarchs": [
+  {
+   "name": "George III",
+   "start": "1788-01-26",
+   "end": "1820-01-29"
+  },
+  {
+   "name": "George IV",
+   "start": "1820-01-29",
+   "end": "1830-06-26"
+  },
+  {
+   "name": "William IV",
+   "start": "1830-06-26",
+   "end": "1837-06-20"
+  },
+  {
+   "name": "Victoria",
+   "start": "1837-06-20",
+   "end": "1901-01-22"
+  },
+  {
+   "name": "Edward VII",
+   "start": "1901-01-22",
+   "end": "1910-05-06"
+  },
+  {
+   "name": "George V",
+   "start": "1910-05-06",
+   "end": "1936-01-20"
+  },
+  {
+   "name": "Edward VIII",
+   "start": "1936-01-20",
+   "end": "1936-12-11"
+  },
+  {
+   "name": "George VI",
+   "start": "1936-12-11",
+   "end": "1952-02-06"
+  },
+  {
+   "name": "Elizabeth II",
+   "start": "1952-02-06",
+   "end": "2022-09-08"
+  },
+  {
+   "name": "Charles III",
+   "start": "2022-09-08",
+   "end": null
+  }
+ ],
+ "parties": [
+  {
+   "id": "labor",
+   "name": "Labor",
+   "start": "1891",
+   "end": null,
+   "colour": "#E03A40",
+   "family": "labor",
+   "source": "Australian Labor Party",
+   "text": "Grew out of the colonial labour parties of the 1890s; the federal caucus first met in May 1901."
+  },
+  {
+   "id": "national-labor",
+   "name": "National Labor",
+   "start": "1916-11-14",
+   "end": "1917-02-17",
+   "colour": "#8B0000",
+   "family": "labor",
+   "source": "National Labor Party",
+   "text": "Billy Hughes and his supporters, expelled from Labor over conscription."
+  },
+  {
+   "id": "lang-1931",
+   "name": "Lang Labor",
+   "start": "1931-03",
+   "end": "1936-02",
+   "colour": "#E2725B",
+   "family": "labor",
+   "source": "Lang Labor",
+   "text": "The New South Wales branch under Jack Lang, expelled by the federal executive in March 1931. Readmitted after the 1936 unity conferences."
+  },
+  {
+   "id": "industrial-labor",
+   "name": "Industrial Labor",
+   "start": "1936-09",
+   "end": "1939-08-26",
+   "colour": "#F08080",
+   "family": "labor",
+   "source": "Industrial Labor Party",
+   "text": "Bob Heffron's New South Wales breakaway from Lang's leadership, readmitted at a 1939 unity conference."
+  },
+  {
+   "id": "non-communist-labor",
+   "name": "Non-Communist Labor",
+   "start": "1940",
+   "end": "1941-05",
+   "colour": "#E2725B",
+   "family": "labor",
+   "source": "Lang Labor",
+   "text": "Lang's second break with Labor. Nearly all of it rejoined before the May 1941 New South Wales election."
+  },
+  {
+   "id": "lang-1943",
+   "name": "Lang Labor",
+   "start": "1943",
+   "end": "1950",
+   "colour": "#E2725B",
+   "family": "labor",
+   "source": "Lang Labor",
+   "text": "Lang, expelled again in 1943, revived the Non-Communist Labor party. It ran candidates until 1950."
+  },
+  {
+   "id": "alp-ac",
+   "name": "Labor (Anti-Communist)",
+   "start": "1955-03-30",
+   "end": "1957",
+   "colour": "#008080",
+   "family": "labor",
+   "source": "Democratic Labor Party (Australia, 1955)",
+   "text": "Formed by Labor members expelled in the 1955 split."
+  },
+  {
+   "id": "qlp",
+   "name": "Queensland Labor",
+   "start": "1957-04-24",
+   "end": "1962",
+   "colour": "#4DA6A6",
+   "family": "labor",
+   "source": "Queensland Labor Party (1957)",
+   "text": "Premier Vince Gair's party, after Labor expelled him. It became the Queensland branch of the DLP in 1962."
+  },
+  {
+   "id": "dlp",
+   "name": "Democratic Labor",
+   "start": "1957",
+   "end": "1978-03",
+   "colour": "#008080",
+   "family": "labor",
+   "source": "Democratic Labor Party (Australia, 1955)",
+   "text": "Its preferences helped keep Labor out of federal government until 1972. After Whitlam went in 1977 many members rejoined Labor, and in March 1978 the party voted to dissolve."
+  },
+  {
+   "id": "dlp-1978",
+   "name": "Democratic Labour",
+   "start": "1978-03",
+   "end": null,
+   "colour": "#008080",
+   "family": "labor",
+   "source": "Democratic Labour Party (Australia, 1978)",
+   "text": "Formed by members who refused to accept the vote to dissolve the old DLP."
+  },
+  {
+   "id": "protectionist",
+   "name": "Protectionist",
+   "start": "1887-10",
+   "end": "1909-05-26",
+   "colour": "#3198FF",
+   "family": "nonlabor",
+   "source": "Protectionist Party",
+   "text": "Barton's and Deakin's party, for tariffs to protect local industry."
+  },
+  {
+   "id": "free-trade",
+   "name": "Free Trade",
+   "start": "1889-04",
+   "end": "1906",
+   "colour": "#FFD425",
+   "family": "nonlabor",
+   "source": "Free Trade Party",
+   "text": "George Reid's party, against tariffs."
+  },
+  {
+   "id": "anti-socialist",
+   "name": "Anti-Socialist",
+   "start": "1906",
+   "end": "1909-05-26",
+   "colour": "#FFD425",
+   "family": "nonlabor",
+   "source": "Free Trade Party",
+   "text": "Reid renamed the Free Traders before the 1906 election, to fight Labor rather than tariffs."
+  },
+  {
+   "id": "liberal-1909",
+   "name": "Liberal",
+   "start": "1909-05-26",
+   "end": "1917-02-17",
+   "colour": "#8CB4D2",
+   "family": "nonlabor",
+   "source": "Liberal Party (Australia, 1909)",
+   "text": "The Fusion of Protectionists and Anti-Socialists against Labor."
+  },
+  {
+   "id": "nationalist",
+   "name": "Nationalist",
+   "start": "1917-02-17",
+   "end": "1931-05-07",
+   "colour": "#6495ED",
+   "family": "nonlabor",
+   "source": "Nationalist Party (Australia)",
+   "text": "The 1909 Liberals and Hughes's National Labor, merged."
+  },
+  {
+   "id": "australian-party-1929",
+   "name": "Australian Party",
+   "start": "1929-12-02",
+   "end": "1931-05-07",
+   "colour": "#FB607F",
+   "family": "nonlabor",
+   "source": "Australian Party",
+   "text": "Billy Hughes's party, formed after the Nationalists expelled him and he helped bring down the Bruce government in 1929."
+  },
+  {
+   "id": "all-for-australia",
+   "name": "All for Australia League",
+   "start": "1931-01-28",
+   "end": "1931-05-07",
+   "colour": "#2A2A80",
+   "family": "nonlabor",
+   "source": "All for Australia League",
+   "text": "A Depression-era citizens' movement."
+  },
+  {
+   "id": "uap-1931",
+   "name": "United Australia",
+   "start": "1931-05-07",
+   "end": "1945-08-31",
+   "colour": "#2A2A80",
+   "family": "nonlabor",
+   "source": "United Australia Party",
+   "text": "The Nationalists, Hughes's Australian Party, the All for Australia League and Joseph Lyons's Labor defectors."
+  },
+  {
+   "id": "ldp-1943",
+   "name": "Liberal Democratic",
+   "start": "1943-04-16",
+   "end": "1945-01-16",
+   "colour": "#6482BF",
+   "family": "nonlabor",
+   "source": "Liberal Democratic Party (1943–1945)",
+   "text": "A New South Wales breakaway from the UAP, replaced by the Liberal Party's state division."
+  },
+  {
+   "id": "democratic-1943",
+   "name": "Democratic",
+   "start": "1943-11",
+   "end": "1945-01-16",
+   "colour": "#6482BF",
+   "family": "nonlabor",
+   "source": "Democratic Party (1943)",
+   "text": "The New South Wales UAP joined with the Commonwealth Party, then folded into the Liberals."
+  },
+  {
+   "id": "liberal",
+   "name": "Liberal",
+   "start": "1944-10-13",
+   "end": null,
+   "colour": "#1C4F9C",
+   "family": "nonlabor",
+   "source": "Liberal Party of Australia",
+   "text": "Robert Menzies's new party, founded at conferences in Canberra and Albury in 1944."
+  },
+  {
+   "id": "liberal-reform-group",
+   "name": "Liberal Reform Group",
+   "start": "1966-11",
+   "end": "1969-07-20",
+   "colour": "#FFCD00",
+   "family": "nonlabor",
+   "source": "Liberal Reform Group",
+   "text": "Liberals against the Vietnam War, later the Australian Reform Movement."
+  },
+  {
+   "id": "liberal-movement",
+   "name": "Liberal Movement",
+   "start": "1973-04-02",
+   "end": "1976-05",
+   "colour": "#8B008B",
+   "family": "nonlabor",
+   "source": "Liberal Movement (Australia)",
+   "text": "Steele Hall's breakaway from South Australia's Liberal and Country League. Most of it rejoined the Liberals in 1976."
+  },
+  {
+   "id": "new-lm",
+   "name": "New Liberal Movement",
+   "start": "1976-05-06",
+   "end": "1977-05-09",
+   "colour": "#8B008B",
+   "family": "nonlabor",
+   "source": "New Liberal Movement",
+   "text": "The part of the Liberal Movement that didn't rejoin the Liberals."
+  },
+  {
+   "id": "family-first",
+   "name": "Family First",
+   "start": "2002",
+   "end": "2017-04-26",
+   "colour": "#00CCFF",
+   "family": "nonlabor",
+   "source": "Family First Party",
+   "text": "A Christian-values party from South Australia."
+  },
+  {
+   "id": "family-first-2021",
+   "name": "Family First",
+   "start": "2021-07-28",
+   "end": null,
+   "colour": "#5A58A6",
+   "family": "nonlabor",
+   "source": "Family First Party (2021)",
+   "text": "A new party under the old name."
+  },
+  {
+   "id": "conservatives",
+   "name": "Australian Conservatives",
+   "start": "2017-02-07",
+   "end": "2019-06-27",
+   "colour": "#00B9FB",
+   "family": "nonlabor",
+   "source": "Australian Conservatives",
+   "text": "Cory Bernardi's breakaway from the Liberals."
+  },
+  {
+   "id": "lnp",
+   "name": "Liberal National (Qld)",
+   "start": "2008-07-26",
+   "end": null,
+   "colour": "#1456F1",
+   "family": "nonlabor",
+   "source": "Liberal National Party of Queensland",
+   "text": "The Queensland Liberals and Nationals as one party."
+  },
+  {
+   "id": "queensland-party",
+   "name": "Queensland Party",
+   "start": "2010-05",
+   "end": "2011-08-09",
+   "colour": "#9E1B32",
+   "family": "country",
+   "source": "The Queensland Party",
+   "text": "Aidan McLindon's party, after he left the LNP. It merged into Katter's Australian Party."
+  },
+  {
+   "id": "country",
+   "name": "Country",
+   "start": "1920-01-22",
+   "end": "1975-05-02",
+   "colour": "#008000",
+   "family": "country",
+   "source": "National Party of Australia",
+   "text": "The party of farmers and the bush, formed nationally from state farmers' parties."
+  },
+  {
+   "id": "national-country",
+   "name": "National Country",
+   "start": "1975-05-02",
+   "end": "1982",
+   "colour": "#008000",
+   "family": "country",
+   "source": "National Party of Australia",
+   "text": "The Country Party renamed to reach city voters."
+  },
+  {
+   "id": "national",
+   "name": "National",
+   "start": "1982",
+   "end": null,
+   "colour": "#008000",
+   "family": "country",
+   "source": "National Party of Australia",
+   "text": "Today's Nationals."
+  },
+  {
+   "id": "clp",
+   "name": "Country Liberal (NT)",
+   "start": "1974-07-20",
+   "end": null,
+   "colour": "#FF7F00",
+   "family": "country",
+   "source": "Country Liberal Party",
+   "text": "The Northern Territory's Country Party branch, renamed to draw Liberal voters."
+  },
+  {
+   "id": "kap",
+   "name": "Katter's Australian",
+   "start": "2011-06-05",
+   "end": null,
+   "colour": "#B50204",
+   "family": "country",
+   "source": "Katter's Australian Party",
+   "text": "Bob Katter's party. He left the Nationals in 2001 and sat as an independent first."
+  },
+  {
+   "id": "country-alliance",
+   "name": "Country Alliance",
+   "start": "2004",
+   "end": "2015",
+   "colour": "#538A2E",
+   "family": "country",
+   "source": "Australian Federation Party",
+   "text": "A Victorian rural party. Katter's Victorian branch joined it in 2014."
+  },
+  {
+   "id": "australian-country",
+   "name": "Australian Country",
+   "start": "2015",
+   "end": "2020-01",
+   "colour": "#538A2E",
+   "family": "country",
+   "source": "Australian Federation Party",
+   "text": "Country Alliance renamed."
+  },
+  {
+   "id": "afp",
+   "name": "Australian Federation",
+   "start": "2020-01",
+   "end": "2024-12-03",
+   "colour": "#538A2E",
+   "family": "country",
+   "source": "Australian Federation Party",
+   "text": "The Australian Country Party renamed."
+  },
+  {
+   "id": "top-2021",
+   "name": "Trumpet of Patriots",
+   "start": "2021-08-23",
+   "end": "2024-12-03",
+   "colour": "#D4AF37",
+   "family": "country",
+   "source": "Australian Federation Party",
+   "text": "Formed in South Australia but couldn't win registration on its own."
+  },
+  {
+   "id": "top",
+   "name": "Trumpet of Patriots",
+   "start": "2024-12-03",
+   "end": "2026-03-16",
+   "colour": "#D4AF37",
+   "family": "country",
+   "source": "Australian Federation Party",
+   "text": "The Australian Federation Party renamed itself Trumpet of Patriots when the two merged. Clive Palmer funded its 2025 campaign."
+  },
+  {
+   "id": "afp-2026",
+   "name": "Australian Federation",
+   "start": "2026-03-16",
+   "end": null,
+   "colour": "#538A2E",
+   "family": "country",
+   "source": "Australian Federation Party",
+   "text": "Back to its earlier name."
+  },
+  {
+   "id": "communist",
+   "name": "Communist Party of Australia",
+   "start": "1920-10-30",
+   "end": "1944",
+   "colour": "#CD2027",
+   "family": "minor",
+   "source": "Communist Party of Australia",
+   "text": "Founded in Sydney by socialists inspired by the Russian Revolution."
+  },
+  {
+   "id": "acp",
+   "name": "Australian Communist Party",
+   "start": "1944",
+   "end": "1951",
+   "colour": "#CD2027",
+   "family": "minor",
+   "source": "Communist Party of Australia",
+   "text": "The Communist Party's name from 1944 to 1951."
+  },
+  {
+   "id": "communist-1951",
+   "name": "Communist Party of Australia",
+   "start": "1951",
+   "end": "1991-03-03",
+   "colour": "#CD2027",
+   "family": "minor",
+   "source": "Communist Party of Australia",
+   "text": "Dissolved itself in 1991."
+  },
+  {
+   "id": "cpa-ml",
+   "name": "Communist (Marxist–Leninist)",
+   "start": "1964-03-15",
+   "end": null,
+   "colour": "#CD2027",
+   "family": "minor",
+   "source": "Communist Party of Australia (Marxist–Leninist)",
+   "text": "The pro-China faction, after the Sino-Soviet split."
+  },
+  {
+   "id": "spa",
+   "name": "Socialist Party",
+   "start": "1971-12-05",
+   "end": "1996-10",
+   "colour": "#CD2027",
+   "family": "minor",
+   "source": "Communist Party of Australia (1971)",
+   "text": "Pro-Soviet members who left over the party's criticism of the invasion of Czechoslovakia."
+  },
+  {
+   "id": "cpa-1996",
+   "name": "Communist Party of Australia",
+   "start": "1996-10",
+   "end": null,
+   "colour": "#CD2027",
+   "family": "minor",
+   "source": "Communist Party of Australia (1971)",
+   "text": "The Socialist Party took the Communist name, as the old party's successor."
+  },
+  {
+   "id": "australia-party",
+   "name": "Australia Party",
+   "start": "1969-07-20",
+   "end": "1986-12",
+   "colour": "#FFCD00",
+   "family": "nonlabor",
+   "source": "Australia Party",
+   "text": "The Australian Reform Movement and Senator Reg Turnbull's supporters. Much of it went into the Democrats in 1977."
+  },
+  {
+   "id": "unite-australia",
+   "name": "Unite Australia",
+   "start": "1986-12",
+   "end": "1990-05-25",
+   "colour": "#FFCD00",
+   "family": "nonlabor",
+   "source": "Unite Australia Party",
+   "text": "The rest of the Australia Party, deregistered in 1990."
+  },
+  {
+   "id": "democrats",
+   "name": "Australian Democrats",
+   "start": "1977-05-09",
+   "end": null,
+   "colour": "#FFCD00",
+   "family": "nonlabor",
+   "source": "Australian Democrats",
+   "text": "Don Chipp's party to \"keep the bastards honest\". Deregistered federally in 2016."
+  },
+  {
+   "id": "apa",
+   "name": "Australian Progressive Alliance",
+   "start": "2003-04-03",
+   "end": "2005-06-30",
+   "colour": "#FFA500",
+   "family": "nonlabor",
+   "source": "Australian Progressive Alliance",
+   "text": "Meg Lees's party, after she left the Democrats."
+  },
+  {
+   "id": "countryminded",
+   "name": "CountryMinded",
+   "start": "2014-12",
+   "end": "2018-05-08",
+   "colour": "#7CB342",
+   "family": "nonlabor",
+   "source": "CountryMinded",
+   "text": "A small agrarian party that merged into the Democrats."
+  },
+  {
+   "id": "ndp",
+   "name": "Nuclear Disarmament",
+   "start": "1984-06",
+   "end": "1992-04-23",
+   "colour": "#B0B0B0",
+   "family": "minor",
+   "source": "Nuclear Disarmament Party",
+   "text": "Won a Senate seat in 1984, then split in 1985."
+  },
+  {
+   "id": "ndp-1998",
+   "name": "Nuclear Disarmament",
+   "start": "1998-05-07",
+   "end": "2009-12",
+   "colour": "#B0B0B0",
+   "family": "minor",
+   "source": "Nuclear Disarmament Party",
+   "text": "Re-registered in 1998."
+  },
+  {
+   "id": "greens",
+   "name": "Greens",
+   "start": "1992",
+   "end": null,
+   "colour": "#10C25B",
+   "family": "minor",
+   "source": "Australian Greens",
+   "text": "A confederation of eight state and territory green parties."
+  },
+  {
+   "id": "one-nation-1997",
+   "name": "Pauline Hanson's One Nation",
+   "start": "1997-04-11",
+   "end": "2002-01",
+   "colour": "#F36C21",
+   "family": "nonlabor",
+   "source": "Pauline Hanson's One Nation",
+   "text": "Founded by Pauline Hanson, after the Liberals disendorsed her before the 1996 election, with David Oldfield and David Ettridge."
+  },
+  {
+   "id": "one-nation-2002",
+   "name": "One Nation",
+   "start": "2002-01",
+   "end": "2015-07",
+   "colour": "#F36C21",
+   "family": "nonlabor",
+   "source": "Pauline Hanson's One Nation",
+   "text": "Known simply as One Nation after Hanson left in January 2002. She rejoined in 2013."
+  },
+  {
+   "id": "one-nation",
+   "name": "Pauline Hanson's One Nation",
+   "start": "2015-07",
+   "end": null,
+   "colour": "#F36C21",
+   "family": "nonlabor",
+   "source": "Pauline Hanson's One Nation",
+   "text": "Back to its original name under Hanson."
+  },
+  {
+   "id": "cca",
+   "name": "City Country Alliance",
+   "start": "1999-12",
+   "end": "2003-04-22",
+   "colour": "#F9A66C",
+   "family": "nonlabor",
+   "source": "City Country Alliance",
+   "text": "Formed by five of One Nation's Queensland MPs."
+  },
+  {
+   "id": "puap",
+   "name": "Pauline's United Australia",
+   "start": "2007-05-24",
+   "end": "2010-03-17",
+   "colour": "#F9A66C",
+   "family": "nonlabor",
+   "source": "Pauline's United Australia Party",
+   "text": "Hanson's own party while she was out of One Nation."
+  },
+  {
+   "id": "ldp",
+   "name": "Liberal Democratic",
+   "start": "2001",
+   "end": "2023-07-16",
+   "colour": "#FEC327",
+   "family": "minor",
+   "source": "Libertarian Party (Australia)",
+   "text": "A libertarian party founded in Canberra."
+  },
+  {
+   "id": "libertarian",
+   "name": "Libertarian",
+   "start": "2023-07-16",
+   "end": null,
+   "colour": "#FEC327",
+   "family": "minor",
+   "source": "Libertarian Party (Australia)",
+   "text": "The Liberal Democrats under a new name."
+  },
+  {
+   "id": "palmer-united",
+   "name": "Palmer United",
+   "start": "2013-04",
+   "end": "2017-05-05",
+   "colour": "#FFED00",
+   "family": "nonlabor",
+   "source": "United Australia Party (2013)",
+   "text": "Clive Palmer's party, after he quit the LNP in 2012. Deregistered in 2017."
+  },
+  {
+   "id": "uap-2018",
+   "name": "United Australia",
+   "start": "2018-12-12",
+   "end": "2020-01-31",
+   "colour": "#FFED00",
+   "family": "nonlabor",
+   "source": "United Australia Party (2013)",
+   "text": "Palmer revived his party under the old UAP name."
+  },
+  {
+   "id": "cpuap",
+   "name": "Clive Palmer's United Australia",
+   "start": "2020-01-31",
+   "end": "2022-09-08",
+   "colour": "#FFED00",
+   "family": "nonlabor",
+   "source": "United Australia Party (2013)",
+   "text": "Renamed in 2020. Deregistered at its own request in 2022."
+  },
+  {
+   "id": "uap-2013",
+   "name": "United Australia",
+   "start": "2026-03-18",
+   "end": null,
+   "colour": "#FFED00",
+   "family": "nonlabor",
+   "source": "United Australia Party (2013)",
+   "text": "Registered again in 2026."
+  },
+  {
+   "id": "jln",
+   "name": "Jacqui Lambie Network",
+   "start": "2015-05-14",
+   "end": null,
+   "colour": "#FFCB08",
+   "family": "nonlabor",
+   "source": "Jacqui Lambie Network",
+   "text": "Jacqui Lambie's party. She left Palmer United in November 2014."
+  },
+  {
+   "id": "no-pokies",
+   "name": "No Pokies",
+   "start": "1997",
+   "end": "2014",
+   "colour": "#FF944D",
+   "family": "minor",
+   "source": "No Pokies",
+   "text": "Nick Xenophon's anti-gambling ticket in South Australia."
+  },
+  {
+   "id": "nxt",
+   "name": "Nick Xenophon Team",
+   "start": "2013-07-01",
+   "end": "2018",
+   "colour": "#FF6300",
+   "family": "minor",
+   "source": "Centre Alliance",
+   "text": "Nick Xenophon's party."
+  },
+  {
+   "id": "centre-alliance",
+   "name": "Centre Alliance",
+   "start": "2018",
+   "end": null,
+   "colour": "#FF944D",
+   "family": "minor",
+   "source": "Centre Alliance",
+   "text": "The Nick Xenophon Team renamed after Xenophon left politics."
+  },
+  {
+   "id": "sa-best",
+   "name": "SA-Best",
+   "start": "2017-03",
+   "end": "2026-09-24",
+   "colour": "#FF6300",
+   "family": "minor",
+   "source": "SA Best",
+   "text": "Xenophon's South Australian state party."
+  },
+  {
+   "id": "australias-voice",
+   "name": "Australia's Voice",
+   "start": "2024-10-09",
+   "end": null,
+   "colour": "#AA0746",
+   "family": "labor",
+   "source": "Australia's Voice",
+   "text": "Senator Fatima Payman's party. She quit Labor in July 2024 after crossing the floor on recognising Palestine."
+  },
+  {
+   "id": "australia-first",
+   "name": "Australia First",
+   "start": "1996-06",
+   "end": "2004-08-13",
+   "colour": "#5D8AA5",
+   "family": "labor",
+   "source": "Australia First Party",
+   "text": "Graeme Campbell's party, after Labor expelled him. Deregistered in 2004."
+  },
+  {
+   "id": "australia-first-2016",
+   "name": "Australia First",
+   "start": "2016-03-01",
+   "end": null,
+   "colour": "#5D8AA5",
+   "family": "labor",
+   "source": "Australia First Party",
+   "text": "Registered again in 2016."
+  },
+  {
+   "id": "madigan",
+   "name": "Manufacturing and Farming",
+   "start": "2015",
+   "end": "2016-09-13",
+   "colour": "#556B2F",
+   "family": "labor",
+   "source": "John Madigan (Australian politician)",
+   "text": "Senator John Madigan's party, after he left the DLP in September 2014."
+  },
+  {
+   "id": "rex-patrick",
+   "name": "Rex Patrick Team",
+   "start": "2020-10-26",
+   "end": "2022-10-24",
+   "colour": "#16B7CD",
+   "family": "minor",
+   "source": "Rex Patrick",
+   "text": "Senator Rex Patrick's party, after he left Centre Alliance in August 2020."
+  },
+  {
+   "id": "cnp",
+   "name": "Conservative National",
+   "start": "2019-04-02",
+   "end": "2020-09-23",
+   "colour": "#4169E1",
+   "family": "country",
+   "source": "Fraser Anning's Conservative National Party",
+   "text": "Senator Fraser Anning's party. Elected for One Nation, he went to Katter's party and was expelled in 2018."
+  },
+  {
+   "id": "hinch",
+   "name": "Derryn Hinch's Justice",
+   "start": "2015-10-12",
+   "end": "2023-03-02",
+   "colour": "#002F5D",
+   "family": "minor",
+   "source": "Derryn Hinch's Justice Party",
+   "text": "Broadcaster Derryn Hinch's party, for tougher sentencing."
+  },
+  {
+   "id": "sex-party",
+   "name": "Sex Party",
+   "start": "2009",
+   "end": "2017-08-22",
+   "colour": "#FFBF00",
+   "family": "minor",
+   "source": "Australian Sex Party",
+   "text": "A civil liberties party, renamed Reason in 2017."
+  },
+  {
+   "id": "cyclists",
+   "name": "Cyclists Party",
+   "start": "2013",
+   "end": "2017-09-04",
+   "colour": "#7CB342",
+   "family": "minor",
+   "source": "Australian Cyclists Party",
+   "text": "A small party that merged into Reason."
+  },
+  {
+   "id": "vep",
+   "name": "Voluntary Euthanasia",
+   "start": "2013-06-01",
+   "end": "2021-03",
+   "colour": "#201B5B",
+   "family": "minor",
+   "source": "Voluntary Euthanasia Party",
+   "text": "A single-issue party that merged into Reason."
+  },
+  {
+   "id": "reason",
+   "name": "Reason",
+   "start": "2017-08-22",
+   "end": "2024-03-07",
+   "colour": "#4BB8B3",
+   "family": "minor",
+   "source": "Reason Party (Australia)",
+   "text": "Fiona Patten's party, formed from the Sex Party."
+  },
+  {
+   "id": "call-to-australia",
+   "name": "Call to Australia",
+   "start": "1977",
+   "end": "1998",
+   "colour": "#7F007F",
+   "family": "minor",
+   "source": "Christian Democratic Party (Australia)",
+   "text": "Founded by Christian ministers in New South Wales, with Fred Nile as its candidate."
+  },
+  {
+   "id": "cdp",
+   "name": "Christian Democratic",
+   "start": "1998",
+   "end": "2022-03-29",
+   "colour": "#7F007F",
+   "family": "minor",
+   "source": "Christian Democratic Party (Australia)",
+   "text": "Call to Australia renamed. Dissolved by the NSW Supreme Court in 2022."
+  },
+  {
+   "id": "shooters",
+   "name": "Shooters",
+   "start": "1992-05-02",
+   "end": "2009-07",
+   "colour": "#E52B50",
+   "family": "minor",
+   "source": "Shooters, Fishers and Farmers Party",
+   "text": "John Tingle's party, against tighter gun laws in New South Wales."
+  },
+  {
+   "id": "shooters-fishers",
+   "name": "Shooters and Fishers",
+   "start": "2009-07",
+   "end": "2016-04-12",
+   "colour": "#E52B50",
+   "family": "minor",
+   "source": "Shooters, Fishers and Farmers Party",
+   "text": "The Shooters Party renamed."
+  },
+  {
+   "id": "sff",
+   "name": "Shooters, Fishers and Farmers",
+   "start": "2016-04-12",
+   "end": null,
+   "colour": "#E52B50",
+   "family": "minor",
+   "source": "Shooters, Fishers and Farmers Party",
+   "text": "Added Farmers to its name in 2016."
+  },
+  {
+   "id": "hemp",
+   "name": "HEMP",
+   "start": "1993",
+   "end": "2021-09-11",
+   "colour": "#6FC442",
+   "family": "minor",
+   "source": "Legalise Cannabis Australia",
+   "text": "Help End Marijuana Prohibition."
+  },
+  {
+   "id": "legalise-cannabis",
+   "name": "Legalise Cannabis",
+   "start": "2021-09-11",
+   "end": null,
+   "colour": "#6FC442",
+   "family": "minor",
+   "source": "Legalise Cannabis Australia",
+   "text": "HEMP renamed in 2021."
+  }
+ ],
+ "party_links": [
+  {
+   "source": "labor",
+   "target": "national-labor",
+   "date": "1916-11-14",
+   "type": "split"
+  },
+  {
+   "source": "national-labor",
+   "target": "nationalist",
+   "date": "1917-02-17",
+   "type": "merger"
+  },
+  {
+   "source": "liberal-1909",
+   "target": "nationalist",
+   "date": "1917-02-17",
+   "type": "merger"
+  },
+  {
+   "source": "protectionist",
+   "target": "liberal-1909",
+   "date": "1909-05-26",
+   "type": "merger"
+  },
+  {
+   "source": "anti-socialist",
+   "target": "liberal-1909",
+   "date": "1909-05-26",
+   "type": "merger"
+  },
+  {
+   "source": "free-trade",
+   "target": "anti-socialist",
+   "date": "1906",
+   "type": "rename"
+  },
+  {
+   "source": "nationalist",
+   "target": "australian-party-1929",
+   "date": "1929-12-02",
+   "type": "split"
+  },
+  {
+   "source": "labor",
+   "target": "lang-1931",
+   "date": "1931-03",
+   "type": "split"
+  },
+  {
+   "source": "lang-1931",
+   "target": "labor",
+   "date": "1936-02",
+   "type": "rejoin"
+  },
+  {
+   "source": "labor",
+   "target": "uap-1931",
+   "date": "1931-05-07",
+   "type": "split"
+  },
+  {
+   "source": "nationalist",
+   "target": "uap-1931",
+   "date": "1931-05-07",
+   "type": "merger"
+  },
+  {
+   "source": "australian-party-1929",
+   "target": "uap-1931",
+   "date": "1931-05-07",
+   "type": "merger"
+  },
+  {
+   "source": "all-for-australia",
+   "target": "uap-1931",
+   "date": "1931-05-07",
+   "type": "merger"
+  },
+  {
+   "source": "labor",
+   "target": "industrial-labor",
+   "date": "1936-09",
+   "type": "split"
+  },
+  {
+   "source": "industrial-labor",
+   "target": "labor",
+   "date": "1939-08-26",
+   "type": "rejoin"
+  },
+  {
+   "source": "labor",
+   "target": "non-communist-labor",
+   "date": "1940",
+   "type": "split"
+  },
+  {
+   "source": "non-communist-labor",
+   "target": "labor",
+   "date": "1941-05",
+   "type": "rejoin"
+  },
+  {
+   "source": "labor",
+   "target": "lang-1943",
+   "date": "1943",
+   "type": "split"
+  },
+  {
+   "source": "uap-1931",
+   "target": "ldp-1943",
+   "date": "1943-04-16",
+   "type": "split"
+  },
+  {
+   "source": "uap-1931",
+   "target": "democratic-1943",
+   "date": "1943-11",
+   "type": "split"
+  },
+  {
+   "source": "uap-1931",
+   "target": "liberal",
+   "date": "1944-10-13",
+   "type": "merger"
+  },
+  {
+   "source": "ldp-1943",
+   "target": "liberal",
+   "date": "1945-01-16",
+   "type": "merger"
+  },
+  {
+   "source": "democratic-1943",
+   "target": "liberal",
+   "date": "1945-01-16",
+   "type": "merger"
+  },
+  {
+   "source": "labor",
+   "target": "alp-ac",
+   "date": "1955-03-30",
+   "type": "split"
+  },
+  {
+   "source": "alp-ac",
+   "target": "dlp",
+   "date": "1957",
+   "type": "rename"
+  },
+  {
+   "source": "labor",
+   "target": "qlp",
+   "date": "1957-04-24",
+   "type": "split"
+  },
+  {
+   "source": "qlp",
+   "target": "dlp",
+   "date": "1962",
+   "type": "merger"
+  },
+  {
+   "source": "dlp",
+   "target": "labor",
+   "date": "1978-03",
+   "type": "rejoin"
+  },
+  {
+   "source": "dlp",
+   "target": "dlp-1978",
+   "date": "1978-03",
+   "type": "split"
+  },
+  {
+   "source": "country",
+   "target": "national-country",
+   "date": "1975-05-02",
+   "type": "rename"
+  },
+  {
+   "source": "national-country",
+   "target": "national",
+   "date": "1982",
+   "type": "rename"
+  },
+  {
+   "source": "country",
+   "target": "clp",
+   "date": "1974-07-20",
+   "type": "split"
+  },
+  {
+   "source": "liberal",
+   "target": "liberal-movement",
+   "date": "1973-04-02",
+   "type": "split"
+  },
+  {
+   "source": "liberal-movement",
+   "target": "liberal",
+   "date": "1976-05",
+   "type": "rejoin"
+  },
+  {
+   "source": "liberal-movement",
+   "target": "new-lm",
+   "date": "1976-05-06",
+   "type": "split"
+  },
+  {
+   "source": "new-lm",
+   "target": "democrats",
+   "date": "1977-05-09",
+   "type": "merger"
+  },
+  {
+   "source": "australia-party",
+   "target": "democrats",
+   "date": "1977-05-09",
+   "type": "merger"
+  },
+  {
+   "source": "liberal-reform-group",
+   "target": "australia-party",
+   "date": "1969-07-20",
+   "type": "merger"
+  },
+  {
+   "source": "australia-party",
+   "target": "unite-australia",
+   "date": "1986-12",
+   "type": "merger"
+  },
+  {
+   "source": "democrats",
+   "target": "apa",
+   "date": "2003-04-03",
+   "type": "split"
+  },
+  {
+   "source": "countryminded",
+   "target": "democrats",
+   "date": "2018-05-08",
+   "type": "merger"
+  },
+  {
+   "source": "liberal",
+   "target": "lnp",
+   "date": "2008-07-26",
+   "type": "merger"
+  },
+  {
+   "source": "national",
+   "target": "lnp",
+   "date": "2008-07-26",
+   "type": "merger"
+  },
+  {
+   "source": "lnp",
+   "target": "queensland-party",
+   "date": "2010-05",
+   "type": "split"
+  },
+  {
+   "source": "queensland-party",
+   "target": "kap",
+   "date": "2011-08-09",
+   "type": "merger"
+  },
+  {
+   "source": "liberal",
+   "target": "conservatives",
+   "date": "2017-02-07",
+   "type": "split"
+  },
+  {
+   "source": "family-first",
+   "target": "conservatives",
+   "date": "2017-04-26",
+   "type": "merger"
+  },
+  {
+   "source": "family-first",
+   "target": "family-first-2021",
+   "date": "2021-07-28",
+   "type": "successor"
+  },
+  {
+   "source": "country-alliance",
+   "target": "australian-country",
+   "date": "2015",
+   "type": "rename"
+  },
+  {
+   "source": "australian-country",
+   "target": "afp",
+   "date": "2020-01",
+   "type": "rename"
+  },
+  {
+   "source": "afp",
+   "target": "top",
+   "date": "2024-12-03",
+   "type": "rename"
+  },
+  {
+   "source": "top-2021",
+   "target": "top",
+   "date": "2024-12-03",
+   "type": "merger"
+  },
+  {
+   "source": "top",
+   "target": "afp-2026",
+   "date": "2026-03-16",
+   "type": "rename"
+  },
+  {
+   "source": "communist",
+   "target": "acp",
+   "date": "1944",
+   "type": "rename"
+  },
+  {
+   "source": "acp",
+   "target": "communist-1951",
+   "date": "1951",
+   "type": "rename"
+  },
+  {
+   "source": "communist-1951",
+   "target": "cpa-ml",
+   "date": "1964-03-15",
+   "type": "split"
+  },
+  {
+   "source": "communist-1951",
+   "target": "spa",
+   "date": "1971-12-05",
+   "type": "split"
+  },
+  {
+   "source": "spa",
+   "target": "cpa-1996",
+   "date": "1996-10",
+   "type": "rename"
+  },
+  {
+   "source": "ndp",
+   "target": "ndp-1998",
+   "date": "1998-05-07",
+   "type": "revival"
+  },
+  {
+   "source": "one-nation-1997",
+   "target": "one-nation-2002",
+   "date": "2002-01",
+   "type": "rename"
+  },
+  {
+   "source": "one-nation-2002",
+   "target": "one-nation",
+   "date": "2015-07",
+   "type": "rename"
+  },
+  {
+   "source": "one-nation-1997",
+   "target": "cca",
+   "date": "1999-12",
+   "type": "split"
+  },
+  {
+   "source": "ldp",
+   "target": "libertarian",
+   "date": "2023-07-16",
+   "type": "rename"
+  },
+  {
+   "source": "palmer-united",
+   "target": "uap-2018",
+   "date": "2018-12-12",
+   "type": "revival"
+  },
+  {
+   "source": "uap-2018",
+   "target": "cpuap",
+   "date": "2020-01-31",
+   "type": "rename"
+  },
+  {
+   "source": "cpuap",
+   "target": "uap-2013",
+   "date": "2026-03-18",
+   "type": "revival"
+  },
+  {
+   "source": "no-pokies",
+   "target": "nxt",
+   "date": "2013-07-01",
+   "type": "successor"
+  },
+  {
+   "source": "nxt",
+   "target": "centre-alliance",
+   "date": "2018",
+   "type": "rename"
+  },
+  {
+   "source": "nxt",
+   "target": "sa-best",
+   "date": "2017-03",
+   "type": "split"
+  },
+  {
+   "source": "labor",
+   "target": "australias-voice",
+   "date": "2024-10-09",
+   "type": "split"
+  },
+  {
+   "source": "labor",
+   "target": "australia-first",
+   "date": "1996-06",
+   "type": "split"
+  },
+  {
+   "source": "australia-first",
+   "target": "australia-first-2016",
+   "date": "2016-03-01",
+   "type": "revival"
+  },
+  {
+   "source": "dlp-1978",
+   "target": "madigan",
+   "date": "2015",
+   "type": "split"
+  },
+  {
+   "source": "centre-alliance",
+   "target": "rex-patrick",
+   "date": "2020-10-26",
+   "type": "split"
+  },
+  {
+   "source": "kap",
+   "target": "cnp",
+   "date": "2019-04-02",
+   "type": "split"
+  },
+  {
+   "source": "sex-party",
+   "target": "reason",
+   "date": "2017-08-22",
+   "type": "merger"
+  },
+  {
+   "source": "cyclists",
+   "target": "reason",
+   "date": "2017-09-04",
+   "type": "merger"
+  },
+  {
+   "source": "vep",
+   "target": "reason",
+   "date": "2021-03",
+   "type": "merger"
+  },
+  {
+   "source": "call-to-australia",
+   "target": "cdp",
+   "date": "1998",
+   "type": "rename"
+  },
+  {
+   "source": "shooters",
+   "target": "shooters-fishers",
+   "date": "2009-07",
+   "type": "rename"
+  },
+  {
+   "source": "shooters-fishers",
+   "target": "sff",
+   "date": "2016-04-12",
+   "type": "rename"
+  },
+  {
+   "source": "hemp",
+   "target": "legalise-cannabis",
+   "date": "2021-09-11",
+   "type": "rename"
+  },
+  {
+   "source": "national",
+   "target": "kap",
+   "date": "2011-06-05",
+   "type": "split"
+  },
+  {
+   "source": "palmer-united",
+   "target": "jln",
+   "date": "2015-05-14",
+   "type": "split"
+  },
+  {
+   "source": "liberal",
+   "target": "one-nation-1997",
+   "date": "1997-04-11",
+   "type": "split"
+  },
+  {
+   "source": "lnp",
+   "target": "palmer-united",
+   "date": "2013-04",
+   "type": "split"
+  }
+ ],
+ "pm_paths": {
+  "1901-01-01": [
+   "first",
+   "Appointed as the first prime minister, before the first election"
+  ],
+  "1903-09-24": [
+   "resigned",
+   "Took over when Barton resigned to join the High Court"
+  ],
+  "1904-04-27": [
+   "house",
+   "Labor withdrew its support and Deakin's government fell in the House"
+  ],
+  "1904-08-18": [
+   "house",
+   "Watson's minority government lost the House's support"
+  ],
+  "1905-07-05": [
+   "house",
+   "Deakin and Labor brought down Reid's government in the House"
+  ],
+  "1908-11-13": [
+   "house",
+   "Labor withdrew its support and Deakin resigned"
+  ],
+  "1909-06-02": [
+   "house",
+   "The Fusion brought down Fisher's minority government in the House"
+  ],
+  "1910-04-29": [
+   "election",
+   "Won the 1910 election"
+  ],
+  "1913-06-24": [
+   "election",
+   "Won the 1913 election"
+  ],
+  "1914-09-17": [
+   "election",
+   "Won the 1914 double dissolution election"
+  ],
+  "1915-10-27": [
+   "resigned",
+   "Took over when Fisher retired through ill health"
+  ],
+  "1923-02-09": [
+   "resigned",
+   "Replaced Hughes after the 1922 election, when the Country Party would not serve under him"
+  ],
+  "1929-10-22": [
+   "election",
+   "Won the 1929 election"
+  ],
+  "1932-01-06": [
+   "election",
+   "Won the 1931 election"
+  ],
+  "1939-04-07": [
+   "caretaker",
+   "Caretaker after Lyons died in office"
+  ],
+  "1939-04-26": [
+   "death",
+   "Elected UAP leader after Lyons died"
+  ],
+  "1941-08-29": [
+   "resigned",
+   "Chosen to lead the Coalition when Menzies resigned, having lost his ministry's confidence"
+  ],
+  "1941-10-07": [
+   "house",
+   "Fadden's government lost a confidence vote in the House"
+  ],
+  "1945-07-06": [
+   "caretaker",
+   "Caretaker after Curtin died in office"
+  ],
+  "1945-07-13": [
+   "death",
+   "Elected Labor leader after Curtin died"
+  ],
+  "1949-12-19": [
+   "election",
+   "Won the 1949 election"
+  ],
+  "1966-01-26": [
+   "resigned",
+   "Elected unopposed as Liberal leader when Menzies retired"
+  ],
+  "1967-12-19": [
+   "caretaker",
+   "Caretaker after Holt disappeared"
+  ],
+  "1968-01-10": [
+   "death",
+   "Elected Liberal leader after Holt's death"
+  ],
+  "1971-03-10": [
+   "spill",
+   "Replaced Gorton in a party-room vote"
+  ],
+  "1972-12-05": [
+   "election",
+   "Won the 1972 election"
+  ],
+  "1975-11-11": [
+   "caretaker",
+   "Appointed caretaker when the Governor-General dismissed Whitlam, then won the 1975 election"
+  ],
+  "1983-03-11": [
+   "election",
+   "Won the 1983 election"
+  ],
+  "1991-12-20": [
+   "spill",
+   "Replaced Hawke in a party-room spill"
+  ],
+  "1996-03-11": [
+   "election",
+   "Won the 1996 election"
+  ],
+  "2007-12-03": [
+   "election",
+   "Won the 2007 election"
+  ],
+  "2010-06-24": [
+   "spill",
+   "Replaced Rudd in a party-room spill"
+  ],
+  "2013-06-27": [
+   "spill",
+   "Replaced Gillard in a party-room spill"
+  ],
+  "2013-09-18": [
+   "election",
+   "Won the 2013 election"
+  ],
+  "2015-09-15": [
+   "spill",
+   "Replaced Abbott in a party-room spill"
+  ],
+  "2018-08-24": [
+   "spill",
+   "Won the party-room ballot after a spill against Turnbull"
+  ],
+  "2022-05-23": [
+   "election",
+   "Won the 2022 election"
+  ]
+ },
+ "war_sources": {
+  "awm": [
+   "Deaths: Australian War Memorial",
+   "https://www.awm.gov.au/articles/encyclopedia/war_casualties"
+  ],
+  "yearbook": [
+   "Wounded: Australian War Memorial, in Year Book Australia 1988",
+   "https://www.abs.gov.au/ausstats/abs@.nsf/Previousproducts/1301.0Feature%20Article61988"
+  ],
+  "newcastle": [
+   "Frontier wars: University of Newcastle, Colonial Frontier Massacres",
+   "https://c21ch.newcastle.edu.au/colonialmassacres/statistics.php"
+  ],
+  "dva": [
+   "Gulf War: Department of Veterans' Affairs",
+   "https://anzacportal.dva.gov.au/wars-and-missions/gulf-war"
+  ]
+ }
+}
