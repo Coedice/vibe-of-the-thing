@@ -554,7 +554,8 @@ pending:
   type: Private
   portfolio: null
   originating_house: House of Representatives
-  summary: null
+  summary: Amends the Housing Australia Act 2018 to restrict eligibility for the First
+    Home Guarantee scheme to Australian citizens.
   introducer_name: Tim Wilson
   introducer_party: Liberal
   introducer_id: '10894'
@@ -569,7 +570,9 @@ pending:
   type: Private
   portfolio: null
   originating_house: House of Representatives
-  summary: null
+  summary: "Amends the Commonwealth Electoral Act 1918 to: prohibit political donations\
+    \ from the fossil fuel industry; and extend the definition of \u2018gift\u2019\
+    \ to include certain annual and subscription fees."
   introducer_name: Elizabeth Watson-Brown
   introducer_party: Greens
   introducer_id: '10997'
@@ -584,7 +587,19 @@ pending:
   type: Private
   portfolio: null
   originating_house: House of Representatives
-  summary: null
+  summary: 'Repeals the Climate Change Act 2022, New Vehicle Efficiency Standard Act
+    2024 and 4 declarations. Also amends: the Australian Renewable Energy Agency Act
+    2011 and Clean Energy Finance Corporation Act 2012 to establish a Renewable Energy
+    Code of Conduct for recipients of financial assistance from the Australian Renewable
+    Energy Agency or the Clean Energy Finance Corporation; the National Greenhouse
+    and Energy Reporting Act 2007 to remove the emissions reduction safeguard mechanism;
+    the Federal Financial Relations Act 2009 to make grants of financial assistance
+    to states for electricity infrastructure conditional on prioritising electricity
+    affordability and reliability over greenhouse gas emissions reduction; the Competition
+    and Consumer Act 2010 to require the Australian Energy Regulator to have primary
+    regard to electricity affordability and reliability rather than greenhouse gas
+    emissions reduction; and 4 Acts to remove certain prohibitions relating to nuclear
+    energy.'
   introducer_name: Dan Tehan
   introducer_party: Liberal
   introducer_id: '10742'
@@ -599,7 +614,10 @@ pending:
   type: Private
   portfolio: null
   originating_house: House of Representatives
-  summary: null
+  summary: "Amends the Cash Distribution Framework Act 2026 to require specified businesses\
+    \ and Commonwealth entities to accept cash for certain transactions. Also repeals\
+    \ the Competition and Consumer (Industry Codes\u2014Cash Acceptance) Regulations\
+    \ 2025."
   introducer_name: Kevin Hogan
   introducer_party: Nationals
   introducer_id: '10806'
@@ -682,7 +700,10 @@ pending:
   type: Private
   portfolio: null
   originating_house: House of Representatives
-  summary: null
+  summary: Amends the Banking Act 1959 to prohibit a major authorised deposit-taking
+    institution from refusing, restricting or withdrawing banking services to individuals
+    or businesses on the basis of their involvement in a lawful industry or business
+    activity.
   introducer_name: Kevin Hogan
   introducer_party: Nationals
   introducer_id: '10806'
@@ -697,7 +718,8 @@ pending:
   type: Private
   portfolio: null
   originating_house: House of Representatives
-  summary: null
+  summary: Establishes a scheme in relation to dealings between lobbyists and Government
+    representatives.
   introducer_name: Monique Ryan
   introducer_party: Independent
   introducer_id: '10987'
@@ -712,7 +734,9 @@ pending:
   type: Private
   portfolio: null
   originating_house: House of Representatives
-  summary: null
+  summary: Amends the Competition and Consumer Act 2010 to enable the Minister to
+    impose temporary price controls on unleaded petrol and diesel during periods of
+    war or similar crises that cause fuel price increases.
   introducer_name: Andrew Gee
   introducer_party: Independent
   introducer_id: '10883'
@@ -728,7 +752,11 @@ pending:
   type: Government
   portfolio: Attorney-General
   originating_house: House of Representatives
-  summary: null
+  summary: "Implements provisions aligned with the United Nations Commission on International\
+    \ Trade Law\u2019s Model Law on Electronic Transferable Records by amending the\
+    \ Electronic Transactions Act 1999 to provide legal recognition for electronic\
+    \ transferable records and establish rules to ensure their functional equivalence\
+    \ with paper-based transferable documents."
   introducer_name: Michelle Rowland
   introducer_party: Labor
   introducer_id: '10751'
@@ -744,7 +772,17 @@ pending:
   type: Government
   portfolio: Treasury
   originating_house: House of Representatives
-  summary: null
+  summary: "Amends the: Superannuation Industry (Supervision) Act 1993 to modify financial\
+    \ advice rules in relation to the provision of advice through superannuation;\
+    \ Bankruptcy Act 1966 and Bankruptcy Regulations 2021 to: increase the threshold\
+    \ for involuntary bankruptcies from $10,000 to $20,000 and provide for its indexation;\
+    \ increase the timeframe that a debtor has to respond to a bankruptcy notice;\
+    \ and provide that the proposal and acceptance of a debt agreement no longer constitutes\
+    \ an \u2018act of bankruptcy\u2019; Income Tax Assessment Act 1997 to update the\
+    \ list of deductible gift recipients; Taxation Administration Act 1953 to require\
+    \ the reporting of tax information in relation to crypto-asset transactions; and\
+    \ Corporations Act 2001, Income Tax Assessment Act 1997 and Commonwealth Inscribed\
+    \ Stock Act 1911 to make minor and technical amendments."
   introducer_name: Andrew Leigh
   introducer_party: Labor
   introducer_id: '10746'
@@ -759,7 +797,23 @@ pending:
   type: Government
   portfolio: Education
   originating_house: House of Representatives
-  summary: null
+  summary: "Amends the: Tertiary Education Quality and Standards Agency Act 2011 to\
+    \ strengthen regulatory oversight of higher education providers by: making ongoing\
+    \ compliance with the threshold standards a condition of registration; increasing\
+    \ penalties for non-compliance; enabling the Tertiary Education Quality and Standards\
+    \ Agency (TEQSA) to direct providers to rectify non-compliance; requiring TEQSA\
+    \ to consider the impact of regulatory decisions on students, including Aboriginal\
+    \ and Torres Strait Islander students; expanding TEQSA\u2019s powers to conduct\
+    \ thematic assessments and identify systemic issues in higher education; removing\
+    \ course re accreditation requirements for non-self-accrediting providers; enabling\
+    \ TEQSA to publish information about compliance action and thematic assessments;\
+    \ modifying TEQSA\u2019s organisational structure; and making minor technical\
+    \ amendments; National Anti-Corruption Commission Act 2022 and Ombudsman Act 1976\
+    \ to make consequential amendments; and Australian National University Act 1991\
+    \ to amend the governance arrangements of the Australian National University (ANU)\
+    \ by: changing the composition, appointment processes and responsibilities of\
+    \ the ANU Council; recognising Aboriginal and Torres Strait Islander peoples;\
+    \ and establishing the Academic Board."
   introducer_name: Jason Clare
   introducer_party: Labor
   introducer_id: '10123'
@@ -1126,7 +1180,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1443_first-senate/toc_pdf/25S0320.pdf;fileType=application%2Fpdf
   last_updated: 2025-07-23
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0208%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F28690%2F0209%22
 - bill_id: s1444
   title: Remuneration Tribunal Amendment (There For Public Service, Not Profit) Bill
     2025
@@ -1943,7 +1997,7 @@ pending:
   introducer_division: NSW
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1515_first-senate/toc_pdf/26S3020.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0111%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0112%22
 - bill_id: s1516
   title: Environment and Other Legislation Amendment (Fast Tracking Coal, Gas and
     Oil Projects) Bill 2026
@@ -1986,7 +2040,7 @@ pending:
   introducer_division: ACT
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1517_first-senate/toc_pdf/26S3220.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-15
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0126%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0128%22
 - bill_id: s1518
   title: Military Rehabilitation and Compensation Amendment (Veterans&rsquo; Healthcare
     Without Caps) Bill 2026
@@ -2005,7 +2059,7 @@ pending:
   introducer_division: Tasmania
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1518_first-senate/toc_pdf/26S3120.pdf;fileType=application%2Fpdf
   last_updated: 2026-09-17
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0132%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29241%2F0133%22
 - bill_id: s1519
   title: Wearable Recording Devices (Import Control) Bill 2026
   status: Before Senate
@@ -2137,7 +2191,9 @@ pending:
   type: Private
   portfolio: null
   originating_house: Senate
-  summary: null
+  summary: Amends the Taxation Administration Act 1953 to require the Commissioner
+    of Taxation to make arrangements to accept credit card payments for Commonwealth
+    tax liabilities.
   introducer_name: Jane Hume
   introducer_party: Liberal
   introducer_id: '10853'
@@ -2145,7 +2201,7 @@ pending:
   introducer_division: Victoria
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1526_first-senate/toc_pdf/26S4120.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-16
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29248%2F0138%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29248%2F0139%22
 - bill_id: s1528
   title: Fair Work and Other Legislation Amendment (Value for Taxpayers&rsquo; Money)
     Bill 2026
@@ -2153,7 +2209,10 @@ pending:
   type: Private
   portfolio: null
   originating_house: Senate
-  summary: null
+  summary: 'Amends the: Fair Work Act 2009 to remove certain exemptions from general
+    protections relating to Commonwealth procurement, grants and related activities;
+    and Public Governance, Performance and Accountability Act 2013 to establish an
+    overarching objective for Commonwealth procurement.'
   introducer_name: Jane Hume
   introducer_party: Liberal
   introducer_id: '10853'
@@ -2161,7 +2220,7 @@ pending:
   introducer_division: Victoria
   pdf_url: https://parlinfo.aph.gov.au/parlInfo/download/legislation/bills/s1528_first-senate/toc_pdf/26S4020.pdf;fileType=application%2Fpdf
   last_updated: 2026-11-25
-  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29248%2F0143%22
+  second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29248%2F0144%22
 - bill_id: s1530
   title: Australian Education Amendment (Accountability and Transparency for Private
     Schools) Bill 2026
@@ -2169,7 +2228,11 @@ pending:
   type: Private
   portfolio: null
   originating_house: Senate
-  summary: null
+  summary: 'Amends the Australian Education Act 2013 to establish a public register
+    of information relating to investigations into non-government schools for non-compliance
+    with the Act and regulations; and Australian Education Regulations 2023 to: amend
+    the fit and proper person test applying to school authorities; and include additional
+    reporting requirements for non-government schools relating to governance and administration.'
   introducer_name: Penny Allman-Payne
   introducer_party: Greens
   introducer_id: '11002'
@@ -2184,7 +2247,9 @@ pending:
   type: Private
   portfolio: null
   originating_house: Senate
-  summary: null
+  summary: Establishes a commission of inquiry into the arrest, investigation, sentencing
+    and trial of Lieutenant Harry Morant, Lieutenant Peter Handcock and Lieutenant
+    George Witton for offences committed during the Anglo-Boer War.
   introducer_name: Ralph Babet
   introducer_party: United Australia Party
   introducer_id: '11003'
@@ -2199,7 +2264,13 @@ pending:
   type: Private
   portfolio: null
   originating_house: Senate
-  summary: null
+  summary: Responds to recommendations of the Joint Standing Committee on Electoral
+    Matters' reports into the conduct of the 2013, 2016 and 2019 elections by amending
+    the Commonwealth Electoral Act 1918 and Referendum (Machinery Provisions) Act
+    1984 to require voters to provide an acceptable form of identification, or an
+    attestation from another enrolled voter who has an acceptable form of identification,
+    in order to cast an ordinary pre-poll or polling day vote in federal elections
+    and referendums.
   introducer_name: James Mcgrath
   introducer_party: Liberal National Party
   introducer_id: '10833'
@@ -5674,7 +5745,8 @@ passed:
   type: Government
   portfolio: Health, Disability and Ageing
   originating_house: House of Representatives
-  summary: null
+  summary: Amends the National Health Act 1953 to freeze the Pharmaceutical Benefits
+    Scheme general patient charge at $25.00 from 1 January 2027 to 31 December 2029.
   introducer_name: Mark Butler
   introducer_party: Labor
   introducer_id: '10086'
@@ -5847,7 +5919,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29223%2F0147%22
 - bill_id: s1498
   title: Trade and Investment Agreements (Consultation) Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Foreign Affairs and Trade
   originating_house: Senate
@@ -5867,7 +5939,7 @@ passed:
   second_reading_hansard_url: https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22chamber%2Fhansards%2F29227%2F0186%22
 - bill_id: s1529
   title: Commonwealth Electoral Amendment Bill 2026
-  status: Assent
+  status: Act
   type: Government
   portfolio: Finance
   originating_house: Senate
