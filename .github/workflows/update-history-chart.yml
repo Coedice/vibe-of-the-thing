@@ -1,0 +1,33 @@
+name: Update History Chart data
+
+on:
+  schedule:
+    - cron: '0 7 2 * *' # Second day of each month at 07:00 UTC
+  workflow_dispatch:
+
+jobs:
+  update-history-chart-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Set up Git
+      uses: actions4git/setup-git@v1
+    - name: "Set up Python"
+      uses: actions/setup-python@v5
+      with:
+        python-version-file: "pyproject.toml"
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
+      with:
+        version: "0.8.8"
+        enable-cache: true
+    - name: Update History Chart data
+      # A part that fails keeps its old file and fails the job, so commit what did update.
+      run: make history-chart || echo "failed=1" >> "$GITHUB_ENV"
+    - name: Add, commit, and push any changes
+      run: git add history-chart/data history-chart/portraits; git diff-index --quiet HEAD || git commit -m "Update History Chart data"; git push
+    - name: Report a failed part
+      if: env.failed == '1'
+      run: exit 1

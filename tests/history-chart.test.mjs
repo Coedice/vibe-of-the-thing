@@ -1,0 +1,484 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { loadScript } from "./load-script.mjs";
+
+const at = loadScript("history-chart/script.js");
+const read = (name) => JSON.parse(readFileSync(new URL(`../history-chart/data/${name}.json`, import.meta.url), "utf8"));
+const offices = read("offices");
+const elections = read("elections");
+const metrics = read("metrics");
+const history = read("history");
+const portraits = read("portraits");
+const handbook = read("handbook");
+
+test("toYear reads days, months, years and years before the common era", () => {
+  assert.equal(at.toYear("1901-01-01"), 1901);
+  assert.ok(Math.abs(at.toYear("1901-07-02") - 1901.5) < 0.01);
+  assert.ok(Math.abs(at.toYear("1851-05") - (1851 + 4.5 / 12)) < 1e-9);
+  assert.equal(at.toYear("1606"), 1606.5);
+  assert.equal(at.toYear("-63000"), -63000);
+  assert.throws(() => at.toYear("May 1851"));
+});
+
+test("formatDate and formatYear", () => {
+  assert.equal(at.formatDate("1975-11-11"), "11 November 1975");
+  assert.equal(at.formatDate("1851-05"), "May 1851");
+  assert.equal(at.formatDate(null), "now");
+  assert.equal(at.formatYear(-63000), "65,000 years ago");
+  assert.equal(at.formatYear(1901.4), "1901");
+});
+
+test("termAt finds who was in office", () => {
+  const pms = offices.prime_ministers.terms;
+  assert.equal(at.termAt(pms, at.toYear("1975-11-10")).name, "Gough Whitlam");
+  assert.equal(at.termAt(pms, at.toYear("1975-11-12")).name, "Malcolm Fraser");
+  assert.equal(at.termAt(pms, 1900), null);
+  /* Hughes's party changed during his term. */
+  assert.equal(at.termAt(pms, at.toYear("1916-06-01")).party, "Labor");
+  assert.equal(at.termAt(pms, at.toYear("1920-06-01")).party, "Nationalist");
+});
+
+test("valueAt leaves gaps as gaps", () => {
+  const data = [[2000, 1], [2001, 2], [2010, 3]];
+  assert.deepEqual([...at.valueAt(data, 2001.4)], [2001, 2]);
+  assert.equal(at.valueAt(data, 2005), null);
+  assert.equal(at.valueAt(data, 1999), null);
+});
+
+test("segments break the line at gaps in the data", () => {
+  const decades = [[1886, 47], [1896, 51], [1906, 55], [1921.5, 59], [1960, 67], [1961, 67.5], [1962, 67.8]];
+  const parts = at.segments(decades);
+  assert.ok(parts.length >= 2);
+  assert.equal(parts.flat().length, decades.length);
+});
+
+test("duration and ordinal describe terms and parliaments", () => {
+  assert.equal(at.duration({ start: "1975-11-11", end: "1983-03-11" }), "7 years, 120 days");
+  assert.equal(at.duration({ start: "1921-12-20", end: "1921-12-20" }), "0 days");
+  assert.equal(at.duration({ start: "2000-01-01", end: "2001-01-01" }), "1 year");
+  assert.deepEqual([1, 2, 3, 11, 12, 13, 21, 22, 23, 48].map(at.ordinal),
+    ["1st", "2nd", "3rd", "11th", "12th", "13th", "21st", "22nd", "23rd", "48th"]);
+});
+
+test("partiesIn lists each party once and tells reused names apart", () => {
+  const parties = at.partiesIn([
+    { party: "Liberal", colour: "#8CB4D2", start: "1909-06-02" },
+    { party: "Labor", colour: "#E03A40", start: "1910-04-29" },
+    { party: "Liberal", colour: "#8CB4D2", start: "1913-06-24" },
+    { party: "Liberal", colour: "#1C4F9C", start: "1949-12-19" }
+  ]);
+  assert.deepEqual([...parties.map((p) => p.label)], ["1909 Liberal", "Labor", "Liberal"],
+    "today's party keeps the name, an older one gets its year in front");
+});
+
+test("wrapWords breaks long labels at spaces", () => {
+  assert.deepEqual([...at.wrapWords("Life expectancy at birth", 18)], ["Life expectancy at", "birth"]);
+  assert.deepEqual([...at.wrapWords("Inflation", 18)], ["Inflation"]);
+});
+
+test("packRows puts overlapping spans on separate rows", () => {
+  assert.deepEqual([...at.packRows([[0, 10], [5, 15], [12, 18], [20, 30]], 1)], [0, 1, 0, 0]);
+  assert.deepEqual([...at.packRows([[0, 10], [2, 4], [3, 6]], 0)], [0, 1, 2]);
+});
+
+test("share state round-trips and rejects nonsense", () => {
+  const defaults = { from: 1895, to: 2027, lanes: ["pm"], metrics: ["unemployment"] };
+  const state = {
+    from: -65000, to: 2000, lanes: ["pm", "events", "premier"], metrics: ["inflation", "population"],
+    premierStates: ["NSW", "QLD"], removed: ["eureka-stockade"], categories: ["culture", "war"]
+  };
+  const back = at.decodeState(`#${at.encodeState(state)}`, defaults);
+  assert.equal(back.from, -65000);
+  assert.equal(back.to, 2000);
+  assert.deepEqual([...back.lanes], state.lanes);
+  assert.deepEqual([...back.metrics], state.metrics);
+  assert.deepEqual([...back.premierStates], ["NSW", "QLD"]);
+  assert.deepEqual([...back.removed], ["eureka-stockade"]);
+  assert.deepEqual([...back.categories], ["culture", "war"]);
+  assert.ok(!("shade" in back), "graph shading is gone");
+  const bad = at.decodeState("#from=3000&to=1000&lanes=pm,bogus&state=XX", defaults);
+  assert.equal(bad.from, 1895);
+  assert.deepEqual([...bad.lanes], ["pm"]);
+  assert.deepEqual([...bad.premierStates], [], "nonsense states mean none picked");
+  const old = at.decodeState("#lanes=pm,premier&state=WA", defaults);
+  assert.deepEqual([...old.premierStates], ["WA"], "older links named one state");
+  assert.equal(at.decodeState("", defaults).from, 1895);
+});
+
+test("panelsFor groups men's and women's life expectancy on one panel", () => {
+  const panels = at.panelsFor(metrics.metrics, ["life-expectancy", "inflation"]);
+  assert.deepEqual([...panels.map((p) => p.id)], ["life-expectancy", "inflation"]);
+  assert.deepEqual([...panels[0].series.map((s) => s.series)], ["Men", "Women"]);
+});
+
+test("party colours come from the data, with readable text on each", () => {
+  assert.equal(at.partyColour({ colour: "#E03A40" }), "#E03A40");
+  assert.equal(at.partyColour({}), "#7b8494");
+  assert.equal(at.textOn("#FFD425"), "#1d2433", "dark text on Free Trade yellow");
+  assert.equal(at.textOn("#1C4F9C"), "#ffffff", "white text on Liberal blue");
+});
+
+/* Data checks: the build script validates as it writes, and these keep hand edits honest. */
+
+function checkTerms(terms, label) {
+  for (const term of terms) {
+    assert.ok(term.name, `${label}: unnamed term`);
+    assert.ok(!term.end || term.end >= term.start, `${label}: ${term.name} ends before it starts`);
+  }
+  for (let i = 1; i < terms.length; i += 1) {
+    assert.ok(terms[i].start >= terms[i - 1].end, `${label}: ${terms[i].name} overlaps ${terms[i - 1].name}`);
+  }
+  assert.equal(terms[terms.length - 1].end, null, `${label}: nobody in office now`);
+}
+
+test("office terms run in order without overlapping", () => {
+  checkTerms(offices.prime_ministers.terms, "PMs");
+  checkTerms(offices.governors_general.terms, "G-Gs");
+  checkTerms(history.monarchs, "Monarchs");
+  for (const [state, premiers] of Object.entries(offices.premiers)) checkTerms(premiers.terms, state);
+  assert.equal(offices.prime_ministers.terms[0].name, "Edmund Barton");
+  assert.deepEqual(Object.keys(offices.premiers).sort(), ["ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"]);
+  assert.equal(offices.premiers.ACT.terms[0].name, "Rosemary Follett");
+  assert.equal(offices.premiers.NT.terms[0].party, "Country Liberal");
+  assert.equal(at.leaderTitle("NT"), "Chief minister");
+  assert.equal(at.leaderTitle("VIC"), "Premier");
+});
+
+test("every prime minister and premier has a party and a colour", () => {
+  const terms = [offices.prime_ministers, ...Object.values(offices.premiers)].flatMap((o) => o.terms);
+  for (const term of terms) {
+    assert.ok(term.party, `${term.name} has no party`);
+    assert.match(term.colour, /^#[0-9A-F]{6}$/, `${term.name} has no colour`);
+  }
+  const pm = (name) => offices.prime_ministers.terms.find((t) => t.name === name);
+  assert.equal(pm("Anthony Albanese").colour, "#E03A40");
+  assert.equal(pm("Edmund Barton").colour, "#3198FF", "Protectionist");
+  assert.equal(pm("George Reid").colour, "#FFD425", "Free Trade");
+});
+
+test("elections are in order and their seats add up", () => {
+  const list = elections.elections;
+  assert.ok(list.length >= 48);
+  assert.equal(list[0].date, "1901-03-30");
+  for (let i = 1; i < list.length; i += 1) assert.ok(list[i].date > list[i - 1].date);
+  list.forEach((e, i) => assert.equal(e.parliament, i + 1, `${e.date} is parliament ${i + 1}`));
+  for (const e of list) {
+    assert.ok(e.winner.name && e.winner.party);
+    if (e.seats) {
+      assert.equal(e.seats.Labor + e.seats.Coalition + e.seats.Other, e.total_seats, e.date);
+    }
+  }
+});
+
+test("events and wars are well formed", () => {
+  const categories = new Set(history.categories.map((c) => c.id));
+  const groups = new Set(history.groups.map((g) => g.id));
+  for (const c of history.categories) assert.ok(groups.has(c.group), `${c.name}: unknown group`);
+  for (const c of categories) assert.ok(history.events.some((e) => e.category === c), `${c} has no events`);
+  const titles = new Set();
+  for (const e of history.events) {
+    assert.ok(categories.has(e.category), `${e.title}: unknown category`);
+    assert.ok(Number.isFinite(at.toYear(e.date)), `${e.title}: bad date`);
+    assert.ok(e.text && e.source, `${e.title}: needs text and a source`);
+    assert.ok(!e.text.includes("—"), `${e.title}: no em dashes`);
+    assert.ok(!titles.has(e.title), `${e.title}: duplicate`);
+    titles.add(e.title);
+  }
+  const required = ["Federation", "Eureka Stockade", "Ned Kelly hanged", "Gold rushes begin", "First Fleet arrives"];
+  for (const title of required) assert.ok(titles.has(title), `missing ${title}`);
+  for (const w of history.wars) assert.ok(at.toYear(w.end) > at.toYear(w.start), w.title);
+});
+
+test("metrics are sorted, finite and sourced", () => {
+  const ids = new Set();
+  for (const m of metrics.metrics) {
+    assert.ok(!ids.has(m.id), `${m.id}: duplicate`);
+    ids.add(m.id);
+    assert.ok(m.source && m.source_url.startsWith("https://") && m.unit, m.id);
+    assert.ok(m.data.length >= 10, m.id);
+    for (let i = 0; i < m.data.length; i += 1) {
+      assert.ok(Number.isFinite(m.data[i][0]) && Number.isFinite(m.data[i][1]), `${m.id}: bad point ${i}`);
+      if (i) assert.ok(m.data[i][0] > m.data[i - 1][0], `${m.id}: out of order at ${i}`);
+    }
+  }
+  const population = metrics.metrics.find((m) => m.id === "population");
+  assert.ok(population.data[0][0] < 1790, "population starts in 1788");
+});
+
+test("itemId and portraitFor", () => {
+  assert.equal(at.itemId({ title: "Ned Kelly hanged" }), "ned-kelly-hanged");
+  assert.equal(at.portraitFor(portraits, "No Such Person"), null);
+  const pic = at.portraitFor(portraits, "Edmund Barton");
+  assert.match(pic.src, /^portraits\/edmund-barton\./);
+  assert.ok(pic.credit.includes("Public domain"));
+});
+
+test("every PM and monarch has a credited portrait that exists", () => {
+  const pages = [...offices.prime_ministers.terms.map((t) => t.wiki), ...Object.values(portraits.monarchs)];
+  for (const page of pages) {
+    const person = portraits.pages[page];
+    assert.ok(person, `${page} has no portrait`);
+    assert.ok(person.licence && person.author, `${page} has no credit`);
+    readFileSync(new URL(`../history-chart/${person.src}`, import.meta.url));
+  }
+  for (const m of history.monarchs) assert.ok(portraits.monarchs[m.name], `${m.name} has no page`);
+  const premiers = Object.values(offices.premiers).flatMap((p) => p.terms);
+  const pictured = premiers.filter((t) => portraits.pages[t.wiki]).length;
+  assert.ok(pictured / premiers.length > 0.9, `only ${pictured} of ${premiers.length} premier terms pictured`);
+});
+
+test("Governors-General, wars and most events have pictures", () => {
+  for (const t of offices.governors_general.terms) assert.ok(portraits.pages[t.wiki], `${t.name} has no picture`);
+  for (const w of history.wars.filter((w) => !["Frontier wars", "Gulf War", "Afghanistan", "Iraq War"].includes(w.title))) {
+    assert.ok(portraits.pages[w.source], `${w.title} has no picture`);
+  }
+  const pictured = history.events.filter((e) => portraits.pages[e.source]).length;
+  assert.ok(pictured >= 40, `only ${pictured} events pictured`);
+  assert.ok(!portraits.pages["Myall Creek massacre"], "no massacre picture");
+});
+
+test("event and war ids are unique, so removing one removes only it", () => {
+  const ids = [...history.events, ...history.wars].map(at.itemId);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test("1909 Liberals and National Labor are named and coloured as asked", () => {
+  const pm = (name) => offices.prime_ministers.terms.filter((t) => t.name === name);
+  assert.equal(pm("Alfred Deakin").at(-1).party, "1909 Liberal");
+  assert.equal(pm("Joseph Cook")[0].party, "1909 Liberal");
+  assert.equal(pm("Billy Hughes").find((t) => t.party === "National Labor").colour, "#8B0000");
+  assert.equal(pm("Robert Menzies").at(-1).party, "Liberal");
+  assert.equal(pm("Joseph Lyons")[0].party, "1931 United Australia", "not Palmer's later party");
+});
+
+test("fitLabel shrinks, shortens and squeezes names to fit", () => {
+  const measure = (text, size) => text.length * size * 0.5;
+  const fit = (w) => ({ ...at.fitLabel("Robert Menzies", w, measure) });
+  assert.deepEqual(fit(200), { text: "Robert Menzies", size: 11, squeeze: null, width: 77 });
+  assert.equal(fit(50).text, "Menzies");
+  assert.equal(fit(50).size, 11);
+  assert.equal(fit(30).size, 7, "7px surname");
+  assert.equal(fit(24).squeeze, 20, "squeezed into the room left");
+  assert.equal(at.fitLabel("Robert Menzies", 12, measure), null);
+  const up = at.fitLabel("Tony Abbott", 14, measure, true, 32);
+  assert.equal(up.vertical, true, "narrow boxes get the surname running up");
+  assert.equal(up.text, "Abbott");
+  assert.equal(at.fitLabel("John Cain Sr.", 40, measure).text, "Cain", "suffixes aren't surnames");
+  assert.equal(at.fitLabel("Tony Abbott", 5, measure, true, 32), null, "too thin even for vertical text");
+  assert.equal(at.fitLabel("Charles III", 40, measure, false).text, "Charles III", "monarchs keep their whole name");
+});
+
+test("party history links real parties, in date order, and renames keep their row", () => {
+  const ids = new Set(history.parties.map((p) => p.id));
+  assert.equal(ids.size, history.parties.length, "party ids are unique");
+  history.parties.forEach((p) => {
+    assert.ok(["labor", "nonlabor", "country", "minor"].includes(p.family), p.id);
+    assert.match(p.colour, /^#[0-9A-Fa-f]{6}$/, p.id);
+    if (p.end) assert.ok(at.toYear(p.end) > at.toYear(p.start), p.id);
+  });
+  history.party_links.forEach((l) => {
+    assert.ok(ids.has(l.source) && ids.has(l.target), `${l.source} -> ${l.target}`);
+    assert.ok(["split", "merger", "rename", "successor", "rejoin", "revival"].includes(l.type));
+    /* The line is drawn at the link's date, so both parties must exist then. */
+    const when = at.toYear(l.date);
+    const gone = history.parties.find((q) => q.id === l.source).end;
+    if (l.type === "revival" || (l.type === "successor" && gone && at.toYear(gone) < when)) {
+      /* A revival bridges a gap: the old party had ended, the new one starts then. */
+      const before = history.parties.find((q) => q.id === l.source);
+      const after = history.parties.find((q) => q.id === l.target);
+      assert.ok(at.toYear(before.end) <= when, `${l.source} ended before its revival`);
+      assert.equal(at.toYear(after.start), when, `${l.target} starts on its revival`);
+      return;
+    }
+    [l.source, l.target].forEach((id) => {
+      const p = history.parties.find((q) => q.id === id);
+      const start = at.toYear(p.start);
+      const end = p.end ? at.toYear(p.end) : Infinity;
+      assert.ok(when >= start - 1e-6 && when <= end + 1e-6, `${l.source} -> ${l.target} on ${l.date} misses ${id}`);
+    });
+  });
+  const { row, rows } = at.layoutParties(history.parties, history.party_links);
+  assert.equal(row.get("free-trade"), row.get("anti-socialist"));
+  assert.equal(row.get("country"), row.get("national"));
+  assert.equal(row.get("ldp"), row.get("libertarian"));
+  assert.ok(rows < history.parties.length, "rows are shared");
+  const story = at.partyStory(history.parties.find((p) => p.id === "nationalist"), history.parties, history.party_links);
+  assert.equal(story[0], "Formed by the merger of National Labor and 1909 Liberal");
+  assert.ok(story.includes("Merged into 1931 United Australia in 1931"));
+  const names = at.partyNames(history.parties, history.party_links);
+  assert.equal(names.get("australian-party-1929"), "Australian Party", "no later party shares the name, so no year");
+  assert.equal(names.get("liberal-1909"), "1909 Liberal");
+  assert.equal(names.get("liberal"), "Liberal");
+  assert.equal(names.get("uap-1931"), "1931 United Australia");
+  assert.equal(names.get("uap-2013"), "United Australia", "a revival is the same party");
+  assert.equal(names.get("dlp"), "1957 Democratic Labor", "Labor and Labour are the same name; it took the name in 1957");
+  assert.equal(names.get("communist-1951"), "1920 Communist Party of Australia", "the year is the party's founding");
+  assert.equal(names.get("cpa-1996"), "Communist Party of Australia");
+  assert.equal(names.get("one-nation-1997"), "Pauline Hanson's One Nation", "renamed back, still one party");
+  assert.equal(names.get("ldp-1943"), "1943 Liberal Democratic");
+  assert.equal(names.get("ldp"), "Liberal Democratic");
+  assert.equal(names.get("lang-1931"), "1931 Lang Labor");
+  assert.equal(names.get("democratic-1943"), "Democratic");
+  assert.equal(names.get("top-2021"), "2021 Trumpet of Patriots");
+  assert.equal(names.get("top"), "Trumpet of Patriots", "the year is when a party took the name, not when it began");
+  [...names.values()].forEach((n) => assert.doesNotMatch(n, /\(\d{4}\)/, `${n}: the year goes first`));
+  assert.equal(row.get("palmer-united"), row.get("uap-2018"), "a revival stays on its row");
+  const portraits = read("portraits");
+  const party = (id) => history.parties.find((p) => p.id === id);
+  assert.ok(at.logoFor(portraits, party("national"), history.parties), "today's Nationals get the logo");
+  assert.equal(at.logoFor(portraits, party("country"), history.parties), null, "the 1920 Country Party doesn't");
+  Object.values(portraits.logos).forEach((logo) => {
+    readFileSync(new URL(`../history-chart/${logo.src}`, import.meta.url));
+    assert.ok(logo.licence, logo.src);
+  });
+  assert.deepEqual([...at.partyStory(history.parties.find((p) => p.id === "palmer-united"), history.parties, history.party_links)],
+    ["Split from Liberal National (Qld)", "Revived as United Australia in 2018", "Jacqui Lambie Network split off in 2015"]);
+});
+
+test("defaults: population graph and a short list of event categories", () => {
+  const source = readFileSync(new URL("../history-chart/script.js", import.meta.url), "utf8");
+  assert.match(source, /const DEFAULT_METRICS = \["population"\];/);
+  assert.ok(metrics.metrics.some((m) => m.id === "population"));
+  const defaults = [...at.decodeState("", { from: 1901, to: 2026, lanes: [], metrics: [] }).categories];
+  const categories = history.categories.map((c) => c.id);
+  defaults.forEach((id) => assert.ok(categories.includes(id), id));
+  assert.ok(defaults.length < categories.length, "not every category");
+  assert.ok(defaults.includes("law") && defaults.includes("work"));
+  assert.deepEqual(defaults, categories.filter((id) => defaults.includes(id)),
+    "defaults keep the checkbox order, so an untouched list stays out of the link");
+  assert.equal(at.encodeState({ from: 1901, to: 2026, lanes: [], metrics: [], premierStates: ["VIC"], removed: [],
+    categories: defaults }).includes("events="), false);
+});
+
+test("elections say what kind they were; PMs say how they came to office", () => {
+  const byYear = (y) => elections.elections.find((e) => e.date.startsWith(y));
+  assert.equal(at.electionKind(byYear("1975")).label, "Double dissolution");
+  assert.equal(at.electionKind(byYear("1929")).label, "Snap election");
+  assert.equal(at.electionKind(byYear("2022")).label, "Normal election");
+  assert.equal(at.electionKind(byYear("1901")).label, "First election");
+  elections.elections.slice(1).forEach((e) => assert.ok(e.called, e.date));
+  const terms = offices.prime_ministers.terms;
+  const term = (name, year) => terms.find((t) => t.name === name && t.start.startsWith(year));
+  assert.equal(at.howBecamePM(terms, term("Paul Keating", "1991"), history.pm_paths), "Replaced Hawke in a party-room spill");
+  assert.equal(at.howBecamePM(terms, term("Anthony Albanese", "2022"), history.pm_paths), "Won the 2022 election");
+  assert.equal(at.howBecamePM(terms, term("Billy Hughes", "1917"), history.pm_paths),
+    "Took over when Fisher retired through ill health", "a new party is the same time in office");
+  terms.forEach((t) => assert.ok(at.howBecamePM(terms, t, history.pm_paths), `${t.name} ${t.start}`));
+});
+
+test("the chart's sources follow what's on it", () => {
+  const portraits = read("portraits");
+  const data = { offices, elections, metrics, history, portraits };
+  const base = { from: 1901, to: 2026, premierStates: ["VIC"], removed: [], categories: [] };
+  const labels = (lanes, chosen) => at.chartSources(data, { ...base, lanes, metrics: chosen }).map(([label]) => label);
+  const pmOnly = labels(["pm"], []);
+  assert.ok(pmOnly.includes("Prime ministers: Parliamentary Handbook"));
+  assert.ok(!pmOnly.some((l) => l.startsWith("Elections")), "no elections lane, no elections source");
+  assert.ok(labels(["elections"], []).includes("Parliament dates: Parliamentary Handbook"));
+  assert.ok(labels(["monarch", "gg"], []).includes("Monarchs and Governors-General: Parliamentary Handbook"));
+  const wars = labels(["wars"], []);
+  assert.ok(wars.includes("Wars: Australian War Memorial"));
+  assert.ok(wars.some((l) => l.startsWith("Frontier wars: University of Newcastle")));
+  assert.ok(!wars.some((l) => /Wikipedia$/.test(l) && !l.startsWith("Pictures")), "wars cite no encyclopedia");
+  const removed = at.chartSources(data, { ...base, lanes: ["wars"], metrics: [],
+    removed: [at.itemId(history.wars.find((w) => w.title === "Frontier wars"))] }).map(([l]) => l);
+  assert.ok(!removed.some((l) => l.startsWith("Frontier wars")), "a removed war's source goes too");
+  assert.ok(labels(["premier"], []).includes("Premiers of Victoria: Wikipedia"));
+  assert.ok(labels([], ["population"]).some((l) => l.startsWith("Population: ABS")));
+  assert.equal(labels([], []).length, 0);
+  at.chartSources(data, { ...base, lanes: ["monarch", "gg", "pm", "premier", "elections", "parties", "wars", "commissions", "events"],
+    metrics: ["population", "hdi"] })
+    .forEach(([label, url]) => assert.match(url, /^https:\/\//, label));
+});
+
+test("the hover readout only lists what's on the chart", () => {
+  const data = { offices, elections, metrics, history };
+  const base = { from: 1901, to: 2026, premierStates: ["VIC"], removed: [], categories: [], metrics: [] };
+  const keys = (lanes, extra = {}) => [...at.snapshot(data, { ...base, lanes, ...extra }, 1942.5).map(([k]) => k)];
+  assert.deepEqual(keys(["monarch", "gg", "pm", "wars"]), ["Monarch", "Governor-General", "Prime minister", "At war"]);
+  assert.deepEqual(keys(["pm"]), ["Prime minister"], "monarchs, GGs and wars off");
+  assert.deepEqual(keys([]), []);
+  const war = history.wars.find((w) => w.title === "Second World War");
+  assert.ok(!at.snapshot(data, { ...base, lanes: ["wars"], removed: [at.itemId(war)] }, 1942.5)
+    .some(([, v]) => v.includes("Second World War")), "a removed war stays out");
+});
+
+test("axis ticks use the smallest round step that fits", () => {
+  const step = (from, to, width) => {
+    const ticks = [...at.axisTicks(from, to, width)].filter((y) => y >= 1788);
+    return ticks[1] - ticks[0];
+  };
+  assert.equal(step(1901, 2027, 1150), 10, "from Federation: every decade");
+  assert.equal(step(1788, 2027, 1150), 20, "from First Fleet: two decades");
+  assert.equal(step(1960, 2000, 1150), 5);
+  assert.equal(step(1980, 2000, 1150), 2, "zoomed right in: every couple of years");
+  assert.equal(step(1901, 2027, 400), 20, "a narrow screen steps up rather than crowding");
+  [[1901, 2027, 1150], [1788, 2027, 700], [1990, 2027, 1150]].forEach(([f, t2, w]) => {
+    assert.ok([1, 2, 5, 10, 20, 50, 100].includes(step(f, t2, w)), `${f}-${t2} at ${w}px`);
+  });
+});
+
+test("graphs reach the present and life expectancy is one joined line", () => {
+  const byId = Object.fromEntries(metrics.metrics.map((m) => [m.id, m]));
+  ["net-migration", "infant-mortality", "life-expectancy-men", "life-expectancy-women"].forEach((id) => {
+    assert.ok(byId[id].data.at(-1)[0] >= 2024, `${id} ends ${byId[id].data.at(-1)[0]}`);
+  });
+  assert.equal(at.segments(byId["life-expectancy-men"].data, true).length, 1);
+});
+
+test("Parliamentary Handbook facts: PM numbers, seats, royal commissions", () => {
+  const terms = offices.prime_ministers.terms;
+  const term = (name, year) => terms.find((t) => t.name === name && t.start.startsWith(year));
+  assert.equal(at.pmNumber(terms, term("Edmund Barton", "1901"), handbook.pm_numbers), "1st prime minister");
+  assert.equal(at.pmNumber(terms, term("Anthony Albanese", "2022"), handbook.pm_numbers), "31st prime minister");
+  assert.equal(at.pmNumber(terms, term("Billy Hughes", "1917"), handbook.pm_numbers), "7th prime minister",
+    "a party change mid-term keeps the number");
+  assert.equal(at.pmNumber(terms, term("Robert Menzies", "1949"), handbook.pm_numbers), "12th prime minister",
+    "a second time in office keeps the first number");
+  terms.forEach((t) => assert.ok(at.pmNumber(terms, t, handbook.pm_numbers), `${t.name} ${t.start}`));
+  const bars = [...at.seatBars(handbook, 48)];
+  assert.deepEqual(bars.map((b) => b.label), ["House of Representatives", "Senate"]);
+  assert.equal(bars[0].total, 150);
+  assert.equal(bars[1].total, 76);
+  assert.equal(bars[0].parties[0].name, "Labor");
+  assert.equal(bars[0].parties[0].count, 94);
+  elections.elections.forEach((e) => assert.equal(at.seatBars(handbook, e.parliament).length, 2, e.date));
+  const commissions = handbook.royal_commissions;
+  assert.ok(commissions.length > 100);
+  assert.ok(commissions.some((c) => c.name === "Aboriginal Deaths in Custody"));
+  assert.ok(commissions.some((c) => /Robodebt/.test(c.name)), "newer than the Handbook's list");
+  commissions.forEach((c) => {
+    assert.ok(c.start >= "1901" && (!c.end || c.end >= c.start), c.title);
+    assert.ok(c.name.length && !/^Royal Commission/i.test(c.name), c.name);
+  });
+});
+
+test("wars carry their Australian dead and wounded, and darker means more died", () => {
+  history.wars.forEach((w) => {
+    assert.ok(w.casualty_sources.length, w.title);
+    w.casualty_sources.forEach((k) => assert.ok(history.war_sources[k], k));
+    assert.ok(w.deaths !== undefined, w.title);
+  });
+  const byTitle = (t) => history.wars.find((w) => w.title === t);
+  const lightness = (c) => { const m = c.match(/\d+/g).map(Number); return m[0] + m[1] + m[2]; };
+  assert.ok(lightness(at.warShade(byTitle("First World War"))) < lightness(at.warShade(byTitle("Vietnam War"))));
+  assert.ok(lightness(at.warShade(byTitle("Vietnam War"))) < lightness(at.warShade(byTitle("Gulf War"))));
+  assert.deepEqual([...at.warCasualties(byTitle("Korean War"))].map((r) => [...r]),
+    [["Australians killed", "340"], ["Wounded", "1,216"]]);
+  assert.equal(at.warCasualties(byTitle("Frontier wars"))[0][0], "Deaths");
+});
+
+test("rows can be put in any order, and the order survives a link", () => {
+  const panels = [{ id: "population" }, { id: "hdi" }];
+  const state = { lanes: ["pm", "wars", "events"], premierStates: [], order: [] };
+  assert.deepEqual([...at.rowKeys(state, panels)], ["pm", "wars", "events", "metric-population", "metric-hdi"]);
+  const moved = [...at.moveRow([...at.rowKeys(state, panels)], "metric-population", "wars")];
+  assert.deepEqual(moved, ["pm", "metric-population", "wars", "events", "metric-hdi"]);
+  assert.deepEqual([...at.rowKeys({ ...state, order: moved }, panels)], moved);
+  assert.deepEqual([...at.rowKeys({ ...state, lanes: ["pm", "events", "gg"], order: moved }, panels)],
+    ["pm", "metric-population", "events", "metric-hdi", "gg"], "new rows go after the ordered ones");
+  const back = at.decodeState(`#${at.encodeState({ from: 1901, to: 2026, lanes: state.lanes, metrics: [],
+    premierStates: [], removed: [], categories: [], order: moved })}`, { from: 1901, to: 2026, lanes: [], metrics: [] });
+  assert.deepEqual([...back.order], moved);
+});

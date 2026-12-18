@@ -22,3 +22,4 @@ npm-debug.log*
 .DS_Store
 *.tmp
 .bundle/
+history-chart/data/.cache/

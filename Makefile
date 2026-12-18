@@ -10,6 +10,10 @@ budget:
 reports:
 	cd report-search && uv run python download_reports.py -w 4 --scrape-workers 8
 
+.PHONY: history-chart
+history-chart:
+	uv run python history-chart/build_data.py
+
 .PHONY: build
 build:
 	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle install --quiet
