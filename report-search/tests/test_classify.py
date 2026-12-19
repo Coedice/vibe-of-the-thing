@@ -6,7 +6,9 @@ Run from report-search/: uv run python -m unittest discover tests
 import unittest
 from datetime import date
 
-from harvest.classify import date_in, kind_of, parse_iso, tidy_title
+from harvest.__main__ import accept
+from harvest.classify import date_in, kind_of, parse_iso, tidy_title, upload_month
+from harvest.sources import Candidate
 
 
 class Kinds(unittest.TestCase):
@@ -95,6 +97,12 @@ class Dates(unittest.TestCase):
             date(2026, 6, 1),
         )
 
+    def test_drupal_upload_month(self):
+        url = "https://crawford.anu.edu.au/sites/default/files/2026-06/WP%2014-2026%20Family.pdf"
+        self.assertEqual(upload_month(url), date(2026, 6, 1))
+        self.assertIsNone(date_in(url))
+        self.assertIsNone(upload_month("https://x/wp-content/uploads/2026/06/a.pdf"))
+
     def test_numbers_that_are_not_dates(self):
         self.assertIsNone(date_in("AHURI Report 360"))
         self.assertIsNone(date_in("1210640525 document review"))
@@ -137,3 +145,46 @@ class Titles(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SourceKind(unittest.TestCase):
+    tank = {"slug": "x", "name": "Crawford School"}
+    found = [
+        Candidate(
+            url="https://x/files/2026-06/Managers-as-gatekeepers.pdf",
+            title="Managers as Gatekeepers in the Age of AI",
+        ),
+        Candidate(
+            url="https://x/files/2026-06/Tax-report.pdf", title="Corporate tax report"
+        ),
+    ]
+
+    def test_unlabelled_documents_dropped_by_default(self):
+        kinds = [d["kind"] for d in accept(self.tank, {}, self.found)]
+        self.assertEqual(kinds, ["report"])
+
+    def test_source_names_what_unlabelled_documents_are(self):
+        kinds = [
+            d["kind"] for d in accept(self.tank, {"kind": "working paper"}, self.found)
+        ]
+        self.assertEqual(kinds, ["working paper", "report"])
+
+
+class UploadMonths(unittest.TestCase):
+    def test_used_when_nothing_better(self):
+        found = [
+            Candidate(url="https://x/files/2026-06/Tax-report.pdf", title="Tax report")
+        ]
+        (doc,) = accept({"slug": "x", "name": "X"}, {}, found)
+        self.assertEqual((doc["date"], doc["date_from"]), ("2026-06-01", "upload"))
+
+    def test_migration_month_says_nothing(self):
+        found = [
+            Candidate(
+                url=f"https://x/files/2025-04/Tax-report-{n}.pdf",
+                title=f"Tax report {n}",
+            )
+            for n in range(20)
+        ]
+        docs = accept({"slug": "x", "name": "X"}, {}, found)
+        self.assertEqual({d["date"] for d in docs}, {None})

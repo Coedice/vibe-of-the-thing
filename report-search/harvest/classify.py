@@ -233,6 +233,14 @@ def date_in(text: str) -> date | None:
     return None
 
 
+def upload_month(url: str) -> date | None:
+    """The month a Drupal site filed an upload under: ".../files/2026-06/WP.pdf".
+    When the file went up, not when it was written: a site migration refiles
+    everything under the migration month."""
+    match = re.search(r"/files/((?:19|20)\d\d)-(\d\d)/[^/]+$", urlparse(url).path)
+    return _valid(int(match.group(1)), int(match.group(2)), 1) if match else None
+
+
 def parse_iso(value: str | None) -> date | None:
     """ "2025-06-04T09:12:00+10:00" -> 2025-06-04."""
     match = re.match(r"(\d{4})-(\d{2})-(\d{2})", value or "")

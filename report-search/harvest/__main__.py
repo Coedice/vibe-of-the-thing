@@ -24,7 +24,7 @@ from urllib.parse import urljoin, urlparse
 import yaml
 
 from . import sources
-from .classify import date_in, file_title, kind_of, tidy_title
+from .classify import date_in, file_title, kind_of, tidy_title, upload_month
 
 HERE = Path(__file__).resolve().parent.parent
 TANKS = HERE.parent / "_data" / "think_tanks.yml"
@@ -111,6 +111,9 @@ def accept(tank: dict, source: dict, candidates: list[sources.Candidate]) -> lis
     include = re.compile(source["include"], re.I) if source.get("include") else None
     exclude = re.compile(source["exclude"], re.I) if source.get("exclude") else None
     labelled_only = source.get("labelled_only", True) and not SHOW_UNLABELLED
+    for c in candidates:
+        if not c.date and (month := upload_month(c.url)):
+            c.date, c.date_source = month, "upload"
     # A site migration stamps hundreds of files with the same upload date, which
     # then says nothing about when they were published.
     upload_days = Counter(c.date for c in candidates if c.date_source == "upload")
@@ -124,6 +127,10 @@ def accept(tank: dict, source: dict, candidates: list[sources.Candidate]) -> lis
         if include and not include.search(text) or exclude and exclude.search(text):
             continue
         kind = kind_of(c.title, url, tank["name"])
+        # A source can say what its unlabelled documents are (`kind: working paper`
+        # for a working paper series whose files are named only by their titles).
+        if kind == "document" and source.get("kind"):
+            kind = source["kind"]
         if kind is None or kind == "document" and labelled_only and not c.kind:
             continue
         kind = c.kind or kind

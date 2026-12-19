@@ -7,6 +7,9 @@ think_tanks:
   description: Public policy and social justice foundation
   source:
     type: wp_media
+    note: The media library holds no free policy PDFs (checked 2026-12). Papers
+      at /papers/ are HTML articles without PDFs, and publications are WooCommerce
+      products whose files sit in woocommerce_uploads/, which robots.txt disallows.
 - name: Business Council of Australia
   slug: bca
   website: https://www.bca.com.au/
@@ -98,6 +101,9 @@ think_tanks:
   source:
     type: wp_media
     root: https://australiainstitute.org.au
+    note: Cloudflare returns 403 for every page, the feed, the sitemaps and the
+      WP API, to GitHub runners and jethro-server, in plain HTTP and the browser
+      (checked 2026-12). Kept in case the block lifts.
 - name: Accountability Round Table
   slug: accountability-rt
   website: https://www.accountabilityrt.org/
@@ -203,6 +209,9 @@ think_tanks:
     sitemap: /media/(?!tag/)
     pdf_hosts:
     - static1.squarespace.com
+    note: All 139 /media/ posts were read (2026-12) and none links a PDF; its
+      submissions are written as posts. The site's PDFs (/s/...) are flyers,
+      its constitution and annual reports, which the rules drop.
 - name: McKell Institute
   slug: mckell
   website: https://mckellinstitute.org.au/
@@ -221,6 +230,9 @@ think_tanks:
   description: Peak body for social service and anti-poverty advocacy
   source:
     type: wp_media
+    note: Every path, robots.txt included, returns 403 to GitHub runners and
+      jethro-server, in plain HTTP and the browser (checked 2026-12). Kept in
+      case the block lifts.
 - name: Business Council of Co-operatives and Mutuals
   slug: bccm
   website: https://bccm.coop/
@@ -338,9 +350,20 @@ think_tanks:
   description: ANU public policy school with regular policy publications
   source:
     type: pages
+    # The 2025 Drupal site has no school-wide publications list (/research and
+    # /publications are 403, no sitemap); each centre lists its own papers, at
+    # ?page=0 (the bare address), 1, 2, ... Their files are named by title alone.
     listings:
-    - /research/publications?page={page}
-    item: crawford\.anu\.edu\.au/(?:research/)?publications?/[^?#]+$
+    - /ttpi
+    - /ttpi-working-papers
+    - /ttpi-working-papers?page={page}
+    - /centre-applied-macroeconomic-analysis/cama-working-papers
+    - /centre-applied-macroeconomic-analysis/cama-working-papers?page={page}
+    - /australia-south-asia-research-centre/publications-asarc
+    - /australia-south-asia-research-centre/publications-asarc?page={page}
+    item: crawford\.anu\.edu\.au/(?:(?:[a-z-]+/)*research/[a-z0-9-]+|ttpi-reports)$
+    kind: working paper
+    exclude: executive summary
 - name: Sydney Policy Lab
   slug: sydney-policy-lab
   website: https://www.sydney.edu.au/sydney-policy-lab.html
@@ -350,6 +373,8 @@ think_tanks:
   source:
     type: pages
     sitemap: /sydney-policy-lab/(research-and-policy|news-and-analysis)/
+    sitemaps:
+    - /corporate/sitemap.xml
 - name: Mitchell Institute
   slug: mitchell-institute
   website: https://www.vu.edu.au/mitchell-institute
@@ -358,7 +383,18 @@ think_tanks:
   description: Education policy research institute
   source:
     type: pages
-    sitemap: /mitchell-institute/(?!about|news|our-people)
+    # Moved off www.vu.edu.au to its own WordPress site in 2025 (WP API is 403).
+    # Its sitemap is mostly news and opinion, so the report and brief lists go
+    # first; the sitemap finds older reports those lists no longer show.
+    root: https://mitchell-institute.vu.edu.au
+    listings:
+    - /resources/type/report/page/{page}/
+    - /resources/type/policy-brief/page/{page}/
+    item: mitchell-institute\.vu\.edu\.au/resources/(?!tags/|type/|series/|focus-area/)[a-z0-9/-]+/$
+    sitemap: /resources/(?!tags/|type/|series/|focus-area/)
+    sitemaps:
+    - /resources-sitemap.xml
+    max_pages_per_run: 400
     pdf_hosts:
     - content.vu.edu.au
 - name: Australian Housing and Urban Research Institute
@@ -388,6 +424,9 @@ think_tanks:
   description: Policy and public affairs institute
   source:
     type: wp_media
+    note: The WP media API works (JSON, 36 PDFs since 2015) but holds only dinner
+      flyers, forms and radio transcripts; the Sydney Papers and Quarterly are
+      print publications, not online PDFs (checked 2026-12).
 - name: Blueprint Institute
   slug: blueprint-institute
   website: https://www.blueprintinstitute.org.au/
@@ -400,6 +439,9 @@ think_tanks:
     pdf_hosts:
     - assets.nationbuilder.com
     - blueprintinstitute.s3.ap-southeast-2.amazonaws.com
+    note: The sitemap is reachable but every page it lists, and the feed and WP
+      API, return a Cloudflare 403 to GitHub runners and jethro-server, in plain
+      HTTP and the browser (checked 2026-12). Kept in case the block lifts.
 - name: Harm Reduction Australia
   slug: hra
   website: https://harmreductionaustralia.org.au/
