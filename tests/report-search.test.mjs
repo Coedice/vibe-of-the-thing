@@ -43,3 +43,17 @@ test("a group's own selection is left out when counting that group", () => {
   assert.deepEqual(JSON.parse(JSON.stringify(rs.pagefindFilters(filters))), { org: { any: ["Grattan Institute"] }, kind: { any: ["Report"] } });
   assert.deepEqual(JSON.parse(JSON.stringify(rs.pagefindFilters(filters, "org"))), { kind: { any: ["Report"] } });
 });
+
+test("topic filter values sort and show by name, not id", () => {
+  const names = rs.topicNameMap([{ id: "energy-climate", name: "Energy and climate", recommendations: 3 }, { id: "aged-care", name: "Aged care", recommendations: 0 }]);
+  assert.deepEqual([...rs.sortedValues("topic", { "energy-climate": 1, "aged-care": 2 }, names)], ["aged-care", "energy-climate"]);
+  assert.deepEqual([...rs.sortedValues("year", { 2023: 1, 2025: 1 })], ["2025", "2023"]);
+});
+
+test("topic chips skip empty topics and escape names", () => {
+  const html = rs.topicChipsHtml([{ id: "housing", name: "Housing <b>", recommendations: 1200 }, { id: "media", name: "Media", recommendations: 0 }]);
+  assert.match(html, /href="\/report-search\/topics\/housing\.html"/);
+  assert.match(html, /Housing &lt;b&gt;/);
+  assert.match(html, /1,200/);
+  assert.doesNotMatch(html, /media/);
+});

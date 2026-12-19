@@ -2,6 +2,7 @@
    Pagefind loads only the index chunks a search needs, so nothing big is downloaded up front. */
 
 const PAGEFIND_PATH = "/pagefind/pagefind.js";
+const TOPICS_PATH = "/report-search/topics/topics.json"; // written by topic_pages.py
 const PAGE_SIZE = 10;
 const MATCHES_SHOWN = 3;
 const FILTER_GROUPS = [
@@ -18,6 +19,7 @@ let results = [];
 let shown = 0;
 let searchToken = 0;
 let debounceTimer;
+let topicNames = {}; // topic id -> name, for the Topic filter
 
 // ---------- Pure helpers (tested in tests/report-search.test.mjs) ----------
 
@@ -141,10 +143,23 @@ function filterId(key, value) {
   return `f-${key}-${String(value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 }
 
-// Years newest first, everything else A to Z
-function sortedValues(key, counts) {
+// Years newest first, everything else A to Z by what's shown (topic names, not ids)
+function sortedValues(key, counts, labels = {}) {
   const values = Object.keys(counts);
-  return key === "year" ? values.sort((a, b) => b.localeCompare(a)) : values.sort((a, b) => a.localeCompare(b));
+  if (key === "year") return values.sort((a, b) => b.localeCompare(a));
+  const label = value => labels[value] || value;
+  return values.sort((a, b) => label(a).localeCompare(label(b)));
+}
+
+// topics.json is a list of { id, name, recommendations }, busiest first
+function topicNameMap(topics) {
+  return Object.fromEntries((topics || []).map(t => [t.id, t.name]));
+}
+
+function topicChipsHtml(topics) {
+  return (topics || []).filter(t => t.recommendations > 0).map(t =>
+    `<li><a href="/report-search/topics/${encodeURIComponent(t.id)}.html">${escapeHtml(t.name)} <span class="count">${Number(t.recommendations).toLocaleString("en-AU")}</span></a></li>`
+  ).join("");
 }
 
 // ---------- Search ----------
@@ -302,7 +317,8 @@ function renderFilters(counts) {
     const selected = state.filters[key] || [];
     const groupCounts = { ...(counts[key] || {}) };
     for (const value of selected) if (!(value in groupCounts)) groupCounts[value] = 0;
-    const values = sortedValues(key, groupCounts);
+    const labels = key === "topic" ? topicNames : {};
+    const values = sortedValues(key, groupCounts, labels);
     if (!values.length) return "";
     const open = selected.length > 0 || (firstRender ? key === "kind" || key === "topic" : openGroups.has(key));
     const options = values.map(value => {
@@ -311,7 +327,7 @@ function renderFilters(counts) {
       const checked = selected.includes(value);
       return `<li${n === 0 && !checked ? " class=\"empty\"" : ""}>
         <input type="checkbox" id="${id}" data-key="${key}" value="${escapeHtml(value)}"${checked ? " checked" : ""}>
-        <label for="${id}"><span>${escapeHtml(value)}</span><span class="count">${n.toLocaleString("en-AU")}</span></label>
+        <label for="${id}"><span>${escapeHtml(labels[value] || value)}</span><span class="count">${n.toLocaleString("en-AU")}</span></label>
       </li>`;
     }).join("");
     return `<details class="filter-group" data-key="${key}"${open ? " open" : ""}>
@@ -381,8 +397,23 @@ function bindEvents() {
   });
 }
 
+// Topic names and the chips under the hero. Without them the filter shows topic ids.
+async function loadTopics() {
+  try {
+    const response = await fetch(TOPICS_PATH);
+    if (!response.ok) return;
+    const topics = await response.json();
+    topicNames = topicNameMap(topics);
+    const chips = document.getElementById("topicChips");
+    if (chips) chips.innerHTML = topicChipsHtml(topics);
+  } catch (error) {
+    console.warn("Topic names couldn't be loaded", error);
+  }
+}
+
 async function init() {
   state = stateFromSearch(window.location.search);
+  const topicsLoaded = loadTopics();
   const filters = document.getElementById("filters");
   if (matchMedia("(width <= 900px)").matches) filters.open = false;
   try {
@@ -396,6 +427,7 @@ async function init() {
     return;
   }
   bindEvents();
+  await topicsLoaded;
   await runSearch();
 }
 

@@ -16,6 +16,10 @@ Reads _data/recommendations.yml in either shape:
   old: reports[] of think_tank, slug, source_url, title, recommendations[str]
 For the old shape the kind and date are guessed from the title and file name
 with the harvester's rules, so the filters have something to show.
+
+Every recommendation is also tagged with topics from topics.yml; a report's
+topics (its Topic filter values) are its own plus its recommendations'. The
+"who wants what" topic pages are written alongside, by topic_pages.py.
 """
 
 import hashlib
@@ -27,6 +31,8 @@ from pathlib import Path
 
 import yaml
 from harvest.classify import date_in, kind_of, tidy_title
+from harvest.topics import load_topics
+from topic_pages import tag_recommendations, write_topic_pages
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "_data" / "recommendations.yml"
@@ -184,15 +190,27 @@ def render(report: dict) -> str:
 def main(site: str, data: Path = DATA) -> None:
     out = Path(site) / OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
-    reports = load_reports(data)
-    seen: set[str] = set()
-    for report in reports:
+    reports, seen = [], set()
+    for report in load_reports(data):
         name = page_id(report)
-        if name in seen:  # the same file listed twice
-            continue
-        seen.add(name)
-        (out / f"{name}.html").write_text(render(report))
-    print(f"Wrote {len(seen)} report pages to {out}")
+        if name not in seen:  # the same file listed twice
+            seen.add(name)
+            reports.append(report)
+
+    topics = load_topics()
+    tag_recommendations(reports, topics)
+    for report in reports:
+        (out / f"{page_id(report)}.html").write_text(render(report))
+    print(f"Wrote {len(reports)} report pages to {out}")
+
+    write_topic_pages(site, reports, topics)
+    recs = [r for report in reports for r in report["recommendations"]]
+    tagged = sum(1 for r in recs if r["topics"])
+    share = 100 * (len(recs) - tagged) / len(recs) if recs else 0
+    print(
+        f"Wrote {len(topics)} topic pages: {tagged:,} of {len(recs):,} recommendations"
+        f" tagged, {share:.0f}% untagged"
+    )
 
 
 if __name__ == "__main__":

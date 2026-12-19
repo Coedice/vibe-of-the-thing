@@ -58,6 +58,8 @@ class Topic:
     # (term as written, weight, compiled pattern)
     terms: list = field(default_factory=list)
     nots: list = field(default_factory=list)
+    # Per term, lowercase text a match must contain (see literal_of).
+    literals: list = field(default_factory=list)
 
 
 def normalise(text):
@@ -95,6 +97,19 @@ def compile_term(term):
     return re.compile(pattern, 0 if caps else re.IGNORECASE)
 
 
+def literal_of(term):
+    """Lowercase text that any match of the term must contain, for a cheap check
+    before running its regex: the longest word of it, less a final "y" that may
+    become "ies"."""
+    term = normalise(term).strip().rstrip("*")
+    words = [w for w in re.split(r"[\s-]+", term) if w]
+    if not words:
+        return ""
+    if re.search(r"[^aeiou]y$", words[-1], re.IGNORECASE):
+        words[-1] = words[-1][:-1]
+    return max(words, key=len).lower()
+
+
 def load_topics(path=None):
     """Read topics.yml into Topic objects with compiled patterns, in file order."""
     path = Path(path) if path else Path(__file__).resolve().parent.parent / "topics.yml"
@@ -107,15 +122,29 @@ def load_topics(path=None):
         terms = [(s, STRONG, compile_term(s)) for s in t.get("strong") or []]
         terms += [(s, TERM, compile_term(s)) for s in t.get("terms") or []]
         nots = [compile_term(s) for s in t.get("not") or []]
-        topics.append(Topic(t["id"], t["name"], t.get("description", ""), terms, nots))
+        literals = [literal_of(s) for s, _, _ in terms]
+        topics.append(
+            Topic(t["id"], t["name"], t.get("description", ""), terms, nots, literals)
+        )
     return topics
 
 
-def _hits(text, topic):
-    """Non-overlapping (start, end, weight, matched text) hits for one topic."""
-    blocked = [m.span() for p in topic.nots for m in p.finditer(text)]
+def _hits(text, topic, lower=None):
+    """Non-overlapping (start, end, weight, matched text) hits for one topic.
+
+    lower is text.lower(), passed in when scoring many topics against one text.
+    """
+    if lower is None:
+        lower = text.lower()
     found = []
-    for _, weight, pattern in topic.terms:
+    blocked = None
+    for (_, weight, pattern), literal in zip(
+        topic.terms, topic.literals or [""] * len(topic.terms)
+    ):
+        if literal not in lower:
+            continue
+        if blocked is None:
+            blocked = [m.span() for p in topic.nots for m in p.finditer(text)]
         for m in pattern.finditer(text):
             s, e = m.span()
             if any(s < be and bs < e for bs, be in blocked):
@@ -141,9 +170,10 @@ def score(text, topics):
     """
     text = normalise(text)
     words = max(word_count(text), MIN_WORDS)
+    lower = text.lower()
     scores = {}
     for topic in topics:
-        points = sum(h[2] for h in _hits(text, topic))
+        points = sum(h[2] for h in _hits(text, topic, lower))
         if points:
             scores[topic.id] = points * 1000 / words
     return dict(sorted(scores.items(), key=lambda kv: -kv[1]))
