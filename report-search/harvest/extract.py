@@ -47,6 +47,7 @@ TIMEOUT = 60
 HOST_DELAY = 0.5  # seconds between requests to one host
 MAX_BYTES = 40 * 1024 * 1024
 RETRY_AFTER = timedelta(days=30)
+TRANSIENT = re.compile(r"HTTP (?:429|5\d\d)|Timeout|ConnectionError")
 
 MIN_PAGES = 2
 MIN_WORDS = 600
@@ -87,6 +88,8 @@ def needs_fetch(entry: dict | None, today: date) -> bool:
         return True
     if not entry.get("error"):
         return False
+    if TRANSIENT.search(entry["error"]):
+        return True  # rate limits, server errors and timeouts: try again next run
     try:
         fetched = date.fromisoformat(entry.get("fetched", ""))
     except ValueError:

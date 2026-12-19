@@ -70,10 +70,10 @@ class Helpers(unittest.TestCase):
         self.assertTrue(needs_fetch(None, today))
         self.assertFalse(needs_fetch({"pages": [], "fetched": "2020-01-01"}, today))
         self.assertFalse(
-            needs_fetch({"error": "HTTP 500", "fetched": "2026-12-01"}, today)
+            needs_fetch({"error": "HTTP 404", "fetched": "2026-12-01"}, today)
         )
         self.assertTrue(
-            needs_fetch({"error": "HTTP 500", "fetched": "2026-11-20"}, today)
+            needs_fetch({"error": "HTTP 404", "fetched": "2026-11-20"}, today)
         )
 
     def test_pdf_date(self):
@@ -83,6 +83,17 @@ class Helpers(unittest.TestCase):
         self.assertIsNone(pdf_date({"creationDate": ""}))
         self.assertIsNone(pdf_date(None))
         self.assertIsNone(pdf_date({"creationDate": "D:20231345"}))
+
+
+class TransientErrors(unittest.TestCase):
+    def test_retried_next_run(self):
+        from harvest.extract import needs_fetch
+
+        today = date(2026, 12, 20)
+        for error in ["HTTP 429", "HTTP 503", "ReadTimeout", "ConnectionError"]:
+            with self.subTest(error=error):
+                self.assertTrue(needs_fetch({"error": error, "fetched": "2026-12-19"}, today))
+        self.assertFalse(needs_fetch({"error": "HTTP 404", "fetched": "2026-12-19"}, today))
 
 
 if __name__ == "__main__":
