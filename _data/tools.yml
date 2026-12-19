@@ -2,7 +2,7 @@
   title: Budget Daisy
   url: /budget-daisy/
   emoji: "🌼"
-  description: "Interactive sunburst visualisations of federal budgets and revenues. Explore spending patterns across government departments from 1964 onwards."
+  description: "Where federal money goes and where it comes from, by purpose, from 1964-65 to the latest Budget estimates. Click or tap a slice to see what's inside."
   data_source_url: "https://www.pbo.gov.au/publications-and-data/data-and-tools/data-portal/historical-fiscal-data"
   data_source_label: "Parliamentary Budget Office"
 - id: parliament-kanban

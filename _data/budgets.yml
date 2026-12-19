@@ -122,30 +122,29 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 1000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 0.0
       - name: Industrial relations
         budget: 11000000.0
-      - name: Immigration
-        budget: 28000000.0
       - name: Other outlays
         budget: 16000000.0
-      budget: 1000000.0
+      budget: 55000000.0
+    - name: Immigration
+      budget: 28000000.0
     - name: Other economic affairs nec
       budget: 62000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
+    - name: Public debt interest
       children:
       - name: Public debt interest - gross interest
         budget: 429000000.0
-      budget: 390000000.0
-    - name: Public debt interest
-      children:
       - name: Interest received on Commonwealth Government stock
         budget: -40000000.0
+      budget: 390000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -282,30 +281,29 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 1000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 0.0
       - name: Industrial relations
         budget: 11000000.0
-      - name: Immigration
-        budget: 30000000.0
       - name: Other outlays
         budget: 16000000.0
-      budget: 1000000.0
+      budget: 57000000.0
+    - name: Immigration
+      budget: 30000000.0
     - name: Other economic affairs nec
       budget: 61000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
+    - name: Public debt interest
       children:
       - name: Public debt interest - gross interest
         budget: 456000000.0
-      budget: 409000000.0
-    - name: Public debt interest
-      children:
       - name: Interest received on Commonwealth Government stock
         budget: -46000000.0
+      budget: 409000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -442,28 +440,26 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 1000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 0.0
       - name: Industrial relations
         budget: 11000000.0
-      - name: Immigration
-        budget: 31000000.0
       - name: Other outlays
         budget: 19000000.0
-      budget: 1000000.0
+      budget: 61000000.0
+    - name: Immigration
+      budget: 31000000.0
     - name: Other economic affairs nec
       budget: 83000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
+    - name: Public debt interest
       children:
       - name: Public debt interest - gross interest
         budget: 481000000.0
-      budget: 432000000.0
-    - name: Public debt interest
-      children:
       - name: Interest received on Commonwealth Government stock
         budget: -49000000.0
     - name: General purpose inter-government transactions
@@ -604,30 +600,29 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 2000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 0.0
       - name: Industrial relations
         budget: 15000000.0
-      - name: Immigration
-        budget: 34000000.0
       - name: Other outlays
         budget: 21000000.0
-      budget: 2000000.0
+      budget: 70000000.0
+    - name: Immigration
+      budget: 34000000.0
     - name: Other economic affairs nec
       budget: 79000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
+    - name: Public debt interest
       children:
       - name: Public debt interest - gross interest
         budget: 526000000.0
-      budget: 476000000.0
-    - name: Public debt interest
-      children:
       - name: Interest received on Commonwealth Government stock
         budget: -49000000.0
+      budget: 476000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -763,28 +758,26 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 2000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1000000.0
       - name: Industrial relations
         budget: 16000000.0
-      - name: Immigration
-        budget: 47000000.0
       - name: Other outlays
         budget: 24000000.0
-      budget: 2000000.0
+      budget: 88000000.0
+    - name: Immigration
+      budget: 47000000.0
     - name: Other economic affairs nec
       budget: 64000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
+    - name: Public debt interest
       children:
       - name: Public debt interest - gross interest
         budget: 561000000.0
-      budget: 502000000.0
-    - name: Public debt interest
-      children:
       - name: Interest received on Commonwealth Government stock
         budget: -59000000.0
     - name: General purpose inter-government transactions
@@ -920,28 +913,26 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 2000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 2000000.0
       - name: Industrial relations
         budget: 16000000.0
-      - name: Immigration
-        budget: 49000000.0
       - name: Other outlays
         budget: 28000000.0
-      budget: 2000000.0
+      budget: 95000000.0
+    - name: Immigration
+      budget: 49000000.0
     - name: Other economic affairs nec
       budget: 80000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
+    - name: Public debt interest
       children:
       - name: Public debt interest - gross interest
         budget: 613000000.0
-      budget: 546000000.0
-    - name: Public debt interest
-      children:
       - name: Interest received on Commonwealth Government stock
         budget: -67000000.0
     - name: General purpose inter-government transactions
@@ -1081,28 +1072,26 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 3000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 3000000.0
       - name: Industrial relations
         budget: 16000000.0
-      - name: Immigration
-        budget: 44000000.0
       - name: Other outlays
         budget: 36000000.0
-      budget: 3000000.0
+      budget: 99000000.0
+    - name: Immigration
+      budget: 44000000.0
     - name: Other economic affairs nec
       budget: 74000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
+    - name: Public debt interest
       children:
       - name: Public debt interest - gross interest
         budget: 658000000.0
-      budget: 576000000.0
-    - name: Public debt interest
-      children:
       - name: Interest received on Commonwealth Government stock
         budget: -82000000.0
     - name: General purpose inter-government transactions
@@ -1242,28 +1231,26 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 3000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 4000000.0
       - name: Industrial relations
         budget: 18000000.0
-      - name: Immigration
-        budget: 34000000.0
       - name: Other outlays
         budget: 42000000.0
-      budget: 3000000.0
+      budget: 98000000.0
+    - name: Immigration
+      budget: 34000000.0
     - name: Other economic affairs nec
       budget: 66000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
+    - name: Public debt interest
       children:
       - name: Public debt interest - gross interest
         budget: 712000000.0
-      budget: 616000000.0
-    - name: Public debt interest
-      children:
       - name: Interest received on Commonwealth Government stock
         budget: -96000000.0
     - name: General purpose inter-government transactions
@@ -1409,6 +1396,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 3000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 7000000.0
@@ -1418,17 +1407,10 @@
         budget: 23000000.0
       - name: General administration
         budget: 32000000.0
-      budget: 3000000.0
     - name: Other economic affairs nec
       budget: 75000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 760000000.0
-      budget: 674000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -1588,6 +1570,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 5000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 14000000.0
@@ -1597,17 +1581,10 @@
         budget: 26000000.0
       - name: General administration
         budget: 43000000.0
-      budget: 5000000.0
     - name: Other economic affairs nec
       budget: 94000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 811000000.0
-      budget: 712000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -1767,6 +1744,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 8000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 50000000.0
@@ -1776,17 +1755,10 @@
         budget: 30000000.0
       - name: General administration
         budget: 45000000.0
-      budget: 8000000.0
     - name: Other economic affairs nec
       budget: 124000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 997000000.0
-      budget: 887000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -1946,6 +1918,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 8000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 80000000.0
@@ -1955,17 +1929,10 @@
         budget: 49000000.0
       - name: General administration
         budget: 57000000.0
-      budget: 8000000.0
     - name: Other economic affairs nec
       budget: 149000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 1095000000.0
-      budget: 967000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -1974,6 +1941,7 @@
         budget: 16000000.0
       - name: Interest received on Commonwealth Government stock
         budget: -127000000.0
+      budget: 967000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -2125,6 +2093,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 4000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 79000000.0
@@ -2134,17 +2104,10 @@
         budget: 69000000.0
       - name: General administration
         budget: 64000000.0
-      budget: 4000000.0
     - name: Other economic affairs nec
       budget: 160000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 1525000000.0
-      budget: 1411000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -2304,6 +2267,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 3000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 125000000.0
@@ -2313,17 +2278,10 @@
         budget: 51000000.0
       - name: General administration
         budget: 25000000.0
-      budget: 3000000.0
     - name: Other economic affairs nec
       budget: 138000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 1754000000.0
-      budget: 1649000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -2483,6 +2441,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 4000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 164000000.0
@@ -2492,17 +2452,10 @@
         budget: 41000000.0
       - name: General administration
         budget: 21000000.0
-      budget: 4000000.0
     - name: Other economic affairs nec
       budget: 76000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 2078000000.0
-      budget: 1971000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -2663,6 +2616,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 8000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 82000000.0
@@ -2672,17 +2627,10 @@
         budget: 83000000.0
       - name: General administration
         budget: 94000000.0
-      budget: 8000000.0
     - name: Other economic affairs nec
       budget: 98000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 2337000000.0
-      budget: 2229000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -2691,6 +2639,7 @@
         budget: 27000000.0
       - name: Interest received on Commonwealth Government stock
         budget: -109000000.0
+      budget: 2229000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -2841,6 +2790,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 9000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 115000000.0
@@ -2850,17 +2801,10 @@
         budget: 82000000.0
       - name: General administration
         budget: 128000000.0
-      budget: 9000000.0
     - name: Other economic affairs nec
       budget: 139000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 2640000000.0
-      budget: 2501000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -2869,6 +2813,7 @@
         budget: 30000000.0
       - name: Interest received on Commonwealth Government stock
         budget: -140000000.0
+      budget: 2501000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -3019,6 +2964,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 9000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 96000000.0
@@ -3026,19 +2973,13 @@
         budget: 254000000.0
       - name: Industrial relations
         budget: 67000000.0
-      - name: Immigration
-        budget: 45000000.0
-      budget: 9000000.0
+      budget: 462000000.0
+    - name: Immigration
+      budget: 45000000.0
     - name: Other economic affairs nec
       budget: 218000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 2977000000.0
-      budget: 2852000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -3198,6 +3139,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 11000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 108000000.0
@@ -3205,19 +3148,13 @@
         budget: 459000000.0
       - name: Industrial relations
         budget: 82000000.0
-      - name: Immigration
-        budget: 56000000.0
-      budget: 11000000.0
+      budget: 705000000.0
+    - name: Immigration
+      budget: 56000000.0
     - name: Other economic affairs nec
       budget: 204000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 3548000000.0
-      budget: 3444000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -3376,6 +3313,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 21000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 120000000.0
@@ -3383,19 +3322,13 @@
         budget: 918000000.0
       - name: Industrial relations
         budget: 87000000.0
-      - name: Immigration
-        budget: 62000000.0
-      budget: 21000000.0
+      budget: 1187000000.0
+    - name: Immigration
+      budget: 62000000.0
     - name: Other economic affairs nec
       budget: 199000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 4474000000.0
-      budget: 4389000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -3404,6 +3337,7 @@
         budget: 1687000000.0
       - name: Interest received on Commonwealth Government stock
         budget: -86000000.0
+      budget: 4389000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -3554,6 +3488,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 30000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 132000000.0
@@ -3561,19 +3497,13 @@
         budget: 945000000.0
       - name: Industrial relations
         budget: 103000000.0
-      - name: Immigration
-        budget: 71000000.0
-      budget: 30000000.0
+      budget: 1251000000.0
+    - name: Immigration
+      budget: 71000000.0
     - name: Other economic affairs nec
       budget: 224000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 5727000000.0
-      budget: 5644000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -3732,6 +3662,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 32000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 126000000.0
@@ -3739,19 +3671,13 @@
         budget: 848000000.0
       - name: Industrial relations
         budget: 122000000.0
-      - name: Immigration
-        budget: 79000000.0
-      budget: 32000000.0
+      budget: 1175000000.0
+    - name: Immigration
+      budget: 79000000.0
     - name: Other economic affairs nec
       budget: 129000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 7092000000.0
-      budget: 7003000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -3910,6 +3836,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 38000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 145000000.0
@@ -3917,19 +3845,13 @@
         budget: 819000000.0
       - name: Industrial relations
         budget: 130000000.0
-      - name: Immigration
-        budget: 93000000.0
-      budget: 38000000.0
+      budget: 1187000000.0
+    - name: Immigration
+      budget: 93000000.0
     - name: Other economic affairs nec
       budget: 126000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 7961000000.0
-      budget: 7885000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -4089,6 +4011,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 47000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 165000000.0
@@ -4096,19 +4020,13 @@
         budget: 779000000.0
       - name: Industrial relations
         budget: 160000000.0
-      - name: Immigration
-        budget: 112000000.0
-      budget: 47000000.0
+      budget: 1216000000.0
+    - name: Immigration
+      budget: 112000000.0
     - name: Other economic affairs nec
       budget: 119000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 7948000000.0
-      budget: 7857000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -4117,6 +4035,7 @@
         budget: 2108000000.0
       - name: Interest received on Commonwealth Government stock
         budget: -90000000.0
+      budget: 7857000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -4269,6 +4188,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 43000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 197000000.0
@@ -4276,19 +4197,13 @@
         budget: 714000000.0
       - name: Industrial relations
         budget: 159000000.0
-      - name: Immigration
-        budget: 134000000.0
-      budget: 43000000.0
+      budget: 1204000000.0
+    - name: Immigration
+      budget: 134000000.0
     - name: Other economic affairs nec
       budget: 94000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 7442000000.0
-      budget: 7397000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -4447,6 +4362,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 72000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 192000000.0
@@ -4454,19 +4371,13 @@
         budget: 754000000.0
       - name: Industrial relations
         budget: 171000000.0
-      - name: Immigration
-        budget: 159000000.0
-      budget: 72000000.0
+      budget: 1276000000.0
+    - name: Immigration
+      budget: 159000000.0
     - name: Other economic affairs nec
       budget: 168000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 7417000000.0
-      budget: 7276000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -4626,6 +4537,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 66000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 178000000.0
@@ -4633,19 +4546,13 @@
         budget: 877000000.0
       - name: Industrial relations
         budget: 201000000.0
-      - name: Immigration
-        budget: 183000000.0
-      budget: 66000000.0
+      budget: 1439000000.0
+    - name: Immigration
+      budget: 183000000.0
     - name: Other economic affairs nec
       budget: 295000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 6253000000.0
-      budget: 6063000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -4807,6 +4714,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 79000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 200000000.0
@@ -4814,19 +4723,13 @@
         budget: 1208000000.0
       - name: Industrial relations
         budget: 215000000.0
-      - name: Immigration
-        budget: 210000000.0
-      budget: 79000000.0
+      budget: 1833000000.0
+    - name: Immigration
+      budget: 210000000.0
     - name: Other economic affairs nec
       budget: 299000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 5795000000.0
-      budget: 5626000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -4835,6 +4738,7 @@
         budget: 1861000000.0
       - name: Interest received on Commonwealth Government stock
         budget: -168000000.0
+      budget: 5626000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -4987,6 +4891,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 87000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 338000000.0
@@ -4994,19 +4900,13 @@
         budget: 1866000000.0
       - name: Industrial relations
         budget: 302000000.0
-      - name: Immigration
-        budget: 242000000.0
-      budget: 87000000.0
+      budget: 2748000000.0
+    - name: Immigration
+      budget: 242000000.0
     - name: Other economic affairs nec
       budget: 325000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 5447000000.0
-      budget: 5288000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -5015,6 +4915,7 @@
         budget: 1566000000.0
       - name: Interest received on Commonwealth Government stock
         budget: -160000000.0
+      budget: 5288000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -5168,6 +5069,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 99000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 318000000.0
@@ -5175,19 +5078,13 @@
         budget: 1978000000.0
       - name: Industrial relations
         budget: 219000000.0
-      - name: Immigration
-        budget: 265000000.0
-      budget: 99000000.0
+      budget: 2780000000.0
+    - name: Immigration
+      budget: 265000000.0
     - name: Other economic affairs nec
       budget: 335000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 6615000000.0
-      budget: 6465000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -5349,6 +5246,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 101000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 336000000.0
@@ -5356,19 +5255,13 @@
         budget: 2228000000.0
       - name: Industrial relations
         budget: 261000000.0
-      - name: Immigration
-        budget: 280000000.0
-      budget: 101000000.0
+      budget: 3105000000.0
+    - name: Immigration
+      budget: 280000000.0
     - name: Other economic affairs nec
       budget: 319000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 8119000000.0
-      budget: 7994000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -5532,6 +5425,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 104000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 264000000.0
@@ -5539,19 +5434,13 @@
         budget: 3013000000.0
       - name: Industrial relations
         budget: 239000000.0
-      - name: Immigration
-        budget: 334000000.0
-      budget: 104000000.0
+      budget: 3850000000.0
+    - name: Immigration
+      budget: 334000000.0
     - name: Other economic affairs nec
       budget: 354000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 9242000000.0
-      budget: 9126000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -5714,6 +5603,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 86000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 265000000.0
@@ -5721,19 +5612,13 @@
         budget: 2147000000.0
       - name: Industrial relations
         budget: 188000000.0
-      - name: Immigration
-        budget: 346000000.0
-      budget: 86000000.0
+      budget: 2946000000.0
+    - name: Immigration
+      budget: 346000000.0
     - name: Other economic affairs nec
       budget: 335000000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 9424000000.0
-      budget: 9402000000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -5742,6 +5627,7 @@
         budget: 472000000.0
       - name: Interest received on Commonwealth Government stock
         budget: -23000000.0
+      budget: 9402000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
@@ -5897,6 +5783,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 90900000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 275322092.5856229
@@ -5904,19 +5792,13 @@
         budget: 1751087015.4309373
       - name: Industrial relations
         budget: 196383590.51561913
-      - name: Immigration
-        budget: 335007301.4678209
-      budget: 90900000.0
+      budget: 2557800000.0
+    - name: Immigration
+      budget: 335007301.4678209
     - name: Other economic affairs nec
       budget: 305900000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 8494921863.669326
-      budget: 8400500000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -6080,6 +5962,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 94800000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 344260723.4198027
@@ -6087,19 +5971,13 @@
         budget: 1392542784.07015
       - name: Industrial relations
         budget: 185998684.69126785
-      - name: Immigration
-        budget: 309182024.1139934
-      budget: 94800000.0
+      budget: 2232800000.0
+    - name: Immigration
+      budget: 309182024.1139934
     - name: Other economic affairs nec
       budget: 350800000.0
   - name: Other purposes
     children:
-    - name: Public debt interest - net of interest received on Commonwealth Government
-        stock
-      children:
-      - name: Public debt interest - gross interest
-        budget: 7868197443.511944
-      budget: 7507600000.0
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
@@ -6280,6 +6158,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 147000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 391000000.0
@@ -6287,9 +6167,9 @@
         budget: 1511000000.0
       - name: Industrial relations
         budget: 110000000.0
-      - name: Immigration
-        budget: 512000000.0
-      budget: 147000000.0
+      budget: 2524000000.0
+    - name: Immigration
+      budget: 512000000.0
     - name: Other economic affairs nec
       budget: 516000000.0
   - name: Other purposes
@@ -6474,6 +6354,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 125000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 400000000.0
@@ -6481,9 +6363,9 @@
         budget: 1391000000.0
       - name: Industrial relations
         budget: 141000000.0
-      - name: Immigration
-        budget: 594000000.0
-      budget: 125000000.0
+      budget: 2527000000.0
+    - name: Immigration
+      budget: 594000000.0
     - name: Other economic affairs nec
       budget: 411000000.0
   - name: Other purposes
@@ -6672,6 +6554,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 142000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 440000000.0
@@ -6679,9 +6563,9 @@
         budget: 1445000000.0
       - name: Industrial relations
         budget: 621000000.0
-      - name: Immigration
-        budget: 738000000.0
-      budget: 142000000.0
+      budget: 3243000000.0
+    - name: Immigration
+      budget: 738000000.0
     - name: Other economic affairs nec
       budget: 513000000.0
   - name: Other purposes
@@ -6870,6 +6754,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 156000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 491000000.0
@@ -6877,9 +6763,9 @@
         budget: 1539000000.0
       - name: Industrial relations
         budget: 270000000.0
-      - name: Immigration
-        budget: 705000000.0
-      budget: 156000000.0
+      budget: 3005000000.0
+    - name: Immigration
+      budget: 705000000.0
     - name: Other economic affairs nec
       budget: 642000000.0
   - name: Other purposes
@@ -7067,6 +6953,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 135000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 624000000.0
@@ -7074,9 +6962,9 @@
         budget: 1750000000.0
       - name: Industrial relations
         budget: 277000000.0
-      - name: Immigration
-        budget: 753000000.0
-      budget: 135000000.0
+      budget: 3403000000.0
+    - name: Immigration
+      budget: 753000000.0
     - name: Other economic affairs nec
       budget: 748000000.0
   - name: Other purposes
@@ -7262,6 +7150,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 218000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 610000000.0
@@ -7269,9 +7159,9 @@
         budget: 2168000000.0
       - name: Industrial relations
         budget: 388000000.0
-      - name: Immigration
-        budget: 757000000.0
-      budget: 218000000.0
+      budget: 3922000000.0
+    - name: Immigration
+      budget: 757000000.0
     - name: Other economic affairs nec
       budget: 759000000.0
   - name: Other purposes
@@ -7457,6 +7347,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 209000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 648000000.0
@@ -7464,9 +7356,9 @@
         budget: 1919000000.0
       - name: Industrial relations
         budget: 355000000.0
-      - name: Immigration
-        budget: 903000000.0
-      budget: 209000000.0
+      budget: 3825000000.0
+    - name: Immigration
+      budget: 903000000.0
     - name: Other economic affairs nec
       budget: 840000000.0
   - name: Other purposes
@@ -7648,6 +7540,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 196000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 704000000.0
@@ -7655,9 +7549,9 @@
         budget: 1924000000.0
       - name: Industrial relations
         budget: 303000000.0
-      - name: Immigration
-        budget: 1105000000.0
-      budget: 196000000.0
+      budget: 4035000000.0
+    - name: Immigration
+      budget: 1105000000.0
     - name: Other economic affairs nec
       budget: 934000000.0
   - name: Other purposes
@@ -7832,6 +7726,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 207000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 999000000.0
@@ -7839,9 +7735,9 @@
         budget: 1896000000.0
       - name: Industrial relations
         budget: 508000000.0
-      - name: Immigration
-        budget: 1102000000.0
-      budget: 207000000.0
+      budget: 4506000000.0
+    - name: Immigration
+      budget: 1102000000.0
     - name: Other economic affairs nec
       budget: 1213000000.0
   - name: Other purposes
@@ -8004,6 +7900,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 192000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1359000000.0
@@ -8011,9 +7909,8 @@
         budget: 1859000000.0
       - name: Industrial relations
         budget: 546000000.0
-      - name: Immigration
-        budget: 1276000000.0
-      budget: 192000000.0
+    - name: Immigration
+      budget: 1276000000.0
     - name: Other economic affairs nec
       budget: 1275000000.0
   - name: Other purposes
@@ -8174,6 +8071,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 162000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1854000000.0
@@ -8181,9 +8080,9 @@
         budget: 2241000000.0
       - name: Industrial relations
         budget: 600000000.0
-      - name: Immigration
-        budget: 1571000000.0
-      budget: 162000000.0
+      budget: 4694000000.0
+    - name: Immigration
+      budget: 1571000000.0
     - name: Other economic affairs nec
       budget: 2200000000.0
   - name: Other purposes
@@ -8343,6 +8242,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 158000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1726000000.0
@@ -8350,9 +8251,8 @@
         budget: 2320000000.0
       - name: Industrial relations
         budget: 623000000.0
-      - name: Immigration
-        budget: 2206000000.0
-      budget: 158000000.0
+    - name: Immigration
+      budget: 2206000000.0
     - name: Other economic affairs nec
       budget: 2013000000.0
   - name: Other purposes
@@ -8512,6 +8412,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 177000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1977000000.0
@@ -8519,9 +8421,9 @@
         budget: 2109000000.0
       - name: Industrial relations
         budget: 698000000.0
-      - name: Immigration
-        budget: 2740000000.0
-      budget: 177000000.0
+      budget: 4783000000.0
+    - name: Immigration
+      budget: 2740000000.0
     - name: Other economic affairs nec
       budget: 2354000000.0
   - name: Other purposes
@@ -8680,6 +8582,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 190000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1628000000.0
@@ -8687,9 +8591,8 @@
         budget: 1727000000.0
       - name: Industrial relations
         budget: 801000000.0
-      - name: Immigration
-        budget: 3533000000.0
-      budget: 190000000.0
+    - name: Immigration
+      budget: 3533000000.0
     - name: Other economic affairs nec
       budget: 2752000000.0
   - name: Other purposes
@@ -8848,6 +8751,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 188000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1625000000.0
@@ -8855,9 +8760,8 @@
         budget: 1568000000.0
       - name: Industrial relations
         budget: 686000000.0
-      - name: Immigration
-        budget: 4404000000.0
-      budget: 188000000.0
+    - name: Immigration
+      budget: 4404000000.0
     - name: Other economic affairs nec
       budget: 2367000000.0
   - name: Other purposes
@@ -9017,6 +8921,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 186000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1288000000.0
@@ -9024,9 +8930,9 @@
         budget: 1573000000.0
       - name: Industrial relations
         budget: 811000000.0
-      - name: Immigration
-        budget: 4036000000.0
-      budget: 186000000.0
+      budget: 3673000000.0
+    - name: Immigration
+      budget: 4036000000.0
     - name: Other economic affairs nec
       budget: 2151000000.0
   - name: Other purposes
@@ -9187,6 +9093,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 199000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1021000000.0
@@ -9194,9 +9102,8 @@
         budget: 1275000000.0
       - name: Industrial relations
         budget: 782000000.0
-      - name: Immigration
-        budget: 3741000000.0
-      budget: 199000000.0
+    - name: Immigration
+      budget: 3741000000.0
     - name: Other economic affairs nec
       budget: 2180000000.0
   - name: Other purposes
@@ -9355,6 +9262,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 189000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1074000000.0
@@ -9362,9 +9271,8 @@
         budget: 1667000000.0
       - name: Industrial relations
         budget: 703000000.0
-      - name: Immigration
-        budget: 3594000000.0
-      budget: 189000000.0
+    - name: Immigration
+      budget: 3594000000.0
     - name: Other economic affairs nec
       budget: 2126000000.0
   - name: Other purposes
@@ -9524,6 +9432,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 187000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 984000000.0
@@ -9531,9 +9441,8 @@
         budget: 2018000000.0
       - name: Industrial relations
         budget: 697000000.0
-      - name: Immigration
-        budget: 3725000000.0
-      budget: 187000000.0
+    - name: Immigration
+      budget: 3725000000.0
     - name: Other economic affairs nec
       budget: 2249000000.0
   - name: Other purposes
@@ -9694,6 +9603,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 174000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1130000000.0
@@ -9701,9 +9612,8 @@
         budget: 2000000000.0
       - name: Industrial relations
         budget: 624000000.0
-      - name: Immigration
-        budget: 3404000000.0
-      budget: 174000000.0
+    - name: Immigration
+      budget: 3404000000.0
     - name: Other economic affairs nec
       budget: 2382000000.0
   - name: Other purposes
@@ -9862,6 +9772,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 165000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1083000000.0
@@ -9869,9 +9781,9 @@
         budget: 2024000000.0
       - name: Industrial relations
         budget: 702000000.0
-      - name: Immigration
-        budget: 3488000000.0
-      budget: 165000000.0
+      budget: 3810000000.0
+    - name: Immigration
+      budget: 3488000000.0
     - name: Other economic affairs nec
       budget: 58030000000.0
   - name: Other purposes
@@ -10030,6 +9942,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 210000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 2495000000.0
@@ -10037,9 +9951,8 @@
         budget: 2111000000.0
       - name: Industrial relations
         budget: 654000000.0
-      - name: Immigration
-        budget: 3419000000.0
-      budget: 210000000.0
+    - name: Immigration
+      budget: 3419000000.0
     - name: Other economic affairs nec
       budget: 73179000000.0
   - name: Other purposes
@@ -10198,6 +10111,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 189000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 4664000000.0
@@ -10205,9 +10120,9 @@
         budget: 2265000000.0
       - name: Industrial relations
         budget: 662000000.0
-      - name: Immigration
-        budget: 3409000000.0
-      budget: 189000000.0
+      budget: 7592000000.0
+    - name: Immigration
+      budget: 3409000000.0
     - name: Other economic affairs nec
       budget: 10592000000.0
   - name: Other purposes
@@ -10367,6 +10282,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 204000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 4580000000.0
@@ -10374,9 +10291,8 @@
         budget: 2129000000.0
       - name: Industrial relations
         budget: 701000000.0
-      - name: Immigration
-        budget: 3405000000.0
-      budget: 204000000.0
+    - name: Immigration
+      budget: 3405000000.0
     - name: Other economic affairs nec
       budget: 3380000000.0
   - name: Other purposes
@@ -10535,6 +10451,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 192118000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 2998607000.0
@@ -10542,9 +10460,8 @@
         budget: 2164381000.0
       - name: Industrial relations
         budget: 931074000.0
-      - name: Immigration
-        budget: 3366647000.0
-      budget: 192118000.0
+    - name: Immigration
+      budget: 3366647000.0
     - name: Other economic affairs nec
       budget: 3837594000.0
   - name: Other purposes
@@ -10703,6 +10620,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 197000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 2599000000.0
@@ -10710,9 +10629,9 @@
         budget: 2395000000.0
       - name: Industrial relations
         budget: 1111000000.0
-      - name: Immigration
-        budget: 3963000000.0
-      budget: 197000000.0
+      budget: 6104000000.0
+    - name: Immigration
+      budget: 3963000000.0
     - name: Other economic affairs nec
       budget: 3799000000.0
   - name: Other purposes
@@ -10871,6 +10790,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 206000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 2261000000.0
@@ -10878,9 +10799,8 @@
         budget: 2502000000.0
       - name: Industrial relations
         budget: 1091000000.0
-      - name: Immigration
-        budget: 3895000000.0
-      budget: 206000000.0
+    - name: Immigration
+      budget: 3895000000.0
     - name: Other economic affairs nec
       budget: 3603000000.0
   - name: Other purposes
@@ -11039,6 +10959,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 194000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1875000000.0
@@ -11046,9 +10968,8 @@
         budget: 2572000000.0
       - name: Industrial relations
         budget: 1074000000.0
-      - name: Immigration
-        budget: 3452000000.0
-      budget: 194000000.0
+    - name: Immigration
+      budget: 3452000000.0
     - name: Other economic affairs nec
       budget: 3469000000.0
   - name: Other purposes
@@ -11208,6 +11129,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 194000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1787000000.0
@@ -11215,9 +11138,9 @@
         budget: 2524000000.0
       - name: Industrial relations
         budget: 1085000000.0
-      - name: Immigration
-        budget: 3341000000.0
-      budget: 194000000.0
+      budget: 5397000000.0
+    - name: Immigration
+      budget: 3341000000.0
     - name: Other economic affairs nec
       budget: 3332000000.0
   - name: Other purposes
@@ -11376,6 +11299,8 @@
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
+      budget: 192000000.0
+    - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
         budget: 1832000000.0
@@ -11383,9 +11308,8 @@
         budget: 2601000000.0
       - name: Industrial relations
         budget: 1075000000.0
-      - name: Immigration
-        budget: 3311000000.0
-      budget: 192000000.0
+    - name: Immigration
+      budget: 3311000000.0
     - name: Other economic affairs nec
       budget: 3274000000.0
   - name: Other purposes

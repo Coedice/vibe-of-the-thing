@@ -12,24 +12,29 @@ data_script: true
 {% assign tool = site.data.tools | where: "id", page.nav | first %}
 <div class="page">
 {% include hero.html nav="budget-daisy" %}
-    <div class="controls">
-        <div class="control-group">
-            <label for="year-dropdown">Fiscal Year:</label>
-            <select id="year-dropdown"></select>
+    <div class="daisy-bar">
+        <div class="daisy-kind" role="group" aria-label="Show">
+            <button type="button" data-kind="budget" aria-pressed="true">Spending</button>
+            <button type="button" data-kind="revenue" aria-pressed="false">Revenue</button>
         </div>
-        <div class="control-group">
-            <label for="data-type-switch">Show:</label>
-            <select id="data-type-switch">
-                <option value="budget">Budget</option>
-                <option value="revenue">Revenue</option>
-            </select>
+        <div class="daisy-year">
+            <button type="button" id="yearPrev" class="year-step" aria-label="Previous year">‹</button>
+            <label class="visually-hidden" for="yearSelect">Financial year</label>
+            <select id="yearSelect"></select>
+            <button type="button" id="yearNext" class="year-step" aria-label="Next year">›</button>
         </div>
+        <nav class="daisy-crumbs" id="daisyCrumbs" aria-label="Where you are"></nav>
     </div>
-    <div id="visualisation-container">
-        <div class="visualization-wrapper">
-            <svg id="sunburst"></svg>
+    <div class="daisy-layout">
+        <div class="daisy-chart" id="daisyChart">
+            <svg id="sunburst" role="img" aria-label="Sunburst chart of the budget. The list beside it has the same figures."></svg>
         </div>
-        <div id="tooltip" class="tooltip"></div>
-        <div id="legend" class="legend"></div>
+        <aside class="daisy-panel" aria-label="Breakdown">
+            <div class="daisy-details" id="daisyDetails" hidden></div>
+            <ol class="daisy-list" id="daisyList"></ol>
+            <p class="daisy-empty" id="daisyEmpty" hidden>The data has no finer breakdown for this.</p>
+            <p class="daisy-source">Source: <a href="{{ tool.data_source_url }}" target="_blank" rel="noopener">{{ tool.data_source_label }}, historical fiscal data</a>. Per-person figures divide by ABS population, projected forward for years after the latest count.</p>
+        </aside>
     </div>
+    <div class="daisy-tooltip" id="daisyTooltip" hidden></div>
 </div>
