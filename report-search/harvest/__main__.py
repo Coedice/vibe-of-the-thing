@@ -148,6 +148,8 @@ def accept(tank: dict, source: dict, candidates: list[sources.Candidate]) -> lis
 
 
 def still_wanted(tank: dict, doc: dict) -> bool:
+    if not doc["url"].startswith(("https://", "http://")):
+        return False
     source = tank.get("source") or {}
     text = f"{doc['title']} {file_title(doc['url'])}"
     if source.get("include") and not re.search(source["include"], text, re.I):
