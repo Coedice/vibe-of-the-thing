@@ -141,7 +141,7 @@ test("office terms run in order without overlapping", () => {
   assert.deepEqual(Object.keys(offices.premiers).sort(), ["ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"]);
   assert.equal(offices.premiers.ACT.terms[0].name, "Rosemary Follett");
   assert.equal(offices.premiers.NT.terms[0].party, "Country Liberal");
-  assert.equal(at.leaderTitle("NT"), "Chief minister");
+  assert.equal(at.leaderTitle("NT"), "Chief Minister");
   assert.equal(at.leaderTitle("VIC"), "Premier");
 });
 
@@ -373,7 +373,7 @@ test("the chart's sources follow what's on it", () => {
   const base = { from: 1901, to: 2026, premierStates: ["VIC"], removed: [], categories: [] };
   const labels = (lanes, chosen) => at.chartSources(data, { ...base, lanes, metrics: chosen }).map(([label]) => label);
   const pmOnly = labels(["pm"], []);
-  assert.ok(pmOnly.includes("Prime ministers: Parliamentary Handbook"));
+  assert.ok(pmOnly.includes("Prime Ministers: Parliamentary Handbook"));
   assert.ok(!pmOnly.some((l) => l.startsWith("Elections")), "no elections lane, no elections source");
   assert.ok(labels(["elections"], []).includes("Parliament dates: Parliamentary Handbook"));
   assert.ok(labels(["monarch", "gg"], []).includes("Monarchs and Governors-General: Parliamentary Handbook"));
@@ -396,8 +396,8 @@ test("the hover readout only lists what's on the chart", () => {
   const data = { offices, elections, metrics, history };
   const base = { from: 1901, to: 2026, premierStates: ["VIC"], removed: [], categories: [], metrics: [] };
   const keys = (lanes, extra = {}) => [...at.snapshot(data, { ...base, lanes, ...extra }, 1942.5).map(([k]) => k)];
-  assert.deepEqual(keys(["monarch", "gg", "pm", "wars"]), ["Monarch", "Governor-General", "Prime minister", "At war"]);
-  assert.deepEqual(keys(["pm"]), ["Prime minister"], "monarchs, GGs and wars off");
+  assert.deepEqual(keys(["monarch", "gg", "pm", "wars"]), ["Monarch", "Governor-General", "Prime Minister", "At war"]);
+  assert.deepEqual(keys(["pm"]), ["Prime Minister"], "monarchs, GGs and wars off");
   assert.deepEqual(keys([]), []);
   const war = history.wars.find((w) => w.title === "Second World War");
   assert.ok(!at.snapshot(data, { ...base, lanes: ["wars"], removed: [at.itemId(war)] }, 1942.5)
@@ -430,11 +430,11 @@ test("graphs reach the present and life expectancy is one joined line", () => {
 test("Parliamentary Handbook facts: PM numbers, seats, royal commissions", () => {
   const terms = offices.prime_ministers.terms;
   const term = (name, year) => terms.find((t) => t.name === name && t.start.startsWith(year));
-  assert.equal(at.pmNumber(terms, term("Edmund Barton", "1901"), handbook.pm_numbers), "1st prime minister");
-  assert.equal(at.pmNumber(terms, term("Anthony Albanese", "2022"), handbook.pm_numbers), "31st prime minister");
-  assert.equal(at.pmNumber(terms, term("Billy Hughes", "1917"), handbook.pm_numbers), "7th prime minister",
+  assert.equal(at.pmNumber(terms, term("Edmund Barton", "1901"), handbook.pm_numbers), "1st Prime Minister");
+  assert.equal(at.pmNumber(terms, term("Anthony Albanese", "2022"), handbook.pm_numbers), "31st Prime Minister");
+  assert.equal(at.pmNumber(terms, term("Billy Hughes", "1917"), handbook.pm_numbers), "7th Prime Minister",
     "a party change mid-term keeps the number");
-  assert.equal(at.pmNumber(terms, term("Robert Menzies", "1949"), handbook.pm_numbers), "12th prime minister",
+  assert.equal(at.pmNumber(terms, term("Robert Menzies", "1949"), handbook.pm_numbers), "12th Prime Minister",
     "a second time in office keeps the first number");
   terms.forEach((t) => assert.ok(at.pmNumber(terms, t, handbook.pm_numbers), `${t.name} ${t.start}`));
   const bars = [...at.seatBars(handbook, 48)];
@@ -481,4 +481,188 @@ test("rows can be put in any order, and the order survives a link", () => {
   const back = at.decodeState(`#${at.encodeState({ from: 1901, to: 2026, lanes: state.lanes, metrics: [],
     premierStates: [], removed: [], categories: [], order: moved })}`, { from: 1901, to: 2026, lanes: [], metrics: [] });
   assert.deepEqual([...back.order], moved);
+});
+
+test("Governors-General are coloured by birthplace and list their background", () => {
+  offices.governors_general.terms.forEach((t) => {
+    const profile = history.gg_profiles[t.name];
+    assert.ok(profile, `${t.name} has no profile`);
+    assert.ok(["AU", "UK"].includes(profile.born_in), t.name);
+    assert.ok(profile.roles.length && profile.roles.every((r) => history.gg_roles[r]), t.name);
+  });
+  const term = (name) => offices.governors_general.terms.find((t) => t.name === name);
+  assert.equal(at.ggStyle(history, term("Paul Hasluck")).fill, "#00843D");
+  assert.equal(at.ggStyle(history, term("Paul Hasluck")).text, "#FFCD00");
+  assert.equal(at.ggStyle(history, term("Lord Hopetoun")).fill, "#012169");
+  assert.equal(at.ggStyle(history, term("Lord Hopetoun")).text, "#C8102E");
+  assert.equal(at.ggStyle(history, term("Lord Hopetoun")).outline, "#ffffff", "red on blue needs a white outline");
+  assert.equal(at.ggStyle(history, term("Paul Hasluck")).outline, undefined);
+  assert.equal(at.ggDetails(history, term("Ninian Stephen")).born, "Born in Oxford, England");
+  assert.ok([...at.ggDetails(history, term("Henry Duke of Gloucester")).roles].includes("Royal"));
+  assert.ok([...at.ggDetails(history, term("Peter Hollingworth")).roles].includes("Clergy"));
+});
+
+test("monarchs carry their royal house", () => {
+  history.monarchs.forEach((m) => assert.ok(at.houseOf(history, m), m.name));
+  const house = (name) => at.houseOf(history, history.monarchs.find((m) => m.name === name)).name;
+  assert.equal(house("Victoria"), "House of Hanover");
+  assert.equal(house("Edward VII"), "House of Saxe-Coburg and Gotha");
+  assert.equal(house("Charles III"), "House of Windsor");
+  assert.ok(!history.events.some((e) => e.title === "Labor parties form"));
+});
+
+test("Governor-General gaps stay gaps: Administrators aren't Governors-General", () => {
+  assert.equal(history.gg_administrators, undefined);
+  const terms = offices.governors_general.terms;
+  const dunrossil = terms.findIndex((t) => t.name === "Lord Dunrossil");
+  assert.equal(terms[dunrossil].end, "1961-02-03");
+  assert.equal(terms[dunrossil + 1].start, "1961-08-03", "the gap until De L'Isle remains");
+});
+
+test("High Court Chief Justices run end to end, numbered from Griffith", () => {
+  const cjs = history.chief_justices;
+  assert.equal(cjs.length, 14);
+  assert.equal(at.cjNumber(cjs, cjs[0]), "1st Chief Justice");
+  assert.equal(at.cjNumber(cjs, cjs.find((j) => j.name === "Stephen Gageler")), "14th Chief Justice");
+  assert.equal(cjs.at(-1).end, null);
+  cjs.forEach((j) => {
+    const picture = portraits.pages[j.wiki];
+    assert.ok(picture, `${j.name} has a picture`);
+    assert.ok(!/flag|symbol|logo/i.test(picture.url), `${j.name}'s picture is of them, not a graphic`);
+  });
+  assert.equal(portraits.pages["Harry Gibbs"].author, "High Court of Australia");
+});
+
+test("the High Court's phases are Gavin's eight, and overlap the right Chief Justices", () => {
+  const phases = history.court_phases;
+  assert.deepEqual(phases.map((p) => p.name), ["Foundational", "Engineers generation", "Dixonian legalism",
+    "Mason revolution", "Post-Mason transition", "Return to legalism", "Institutional and collegial period",
+    "Gageler Court"]);
+  assert.equal(at.phaseYears(phases[1]), "1920 to 1952");
+  assert.equal(at.phaseYears(phases.at(-1)), "2023 to now");
+  const cj = (name) => history.chief_justices.find((j) => j.name === name);
+  assert.deepEqual([...at.phasesDuring(phases, cj("Sir Owen Dixon"))].map((p) => p.name), ["Dixonian legalism"]);
+  assert.deepEqual([...at.phasesDuring(phases, cj("Sir Adrian Knox"))].map((p) => p.name),
+    ["Foundational", "Engineers generation"], "the Engineers case, not a new Chief Justice, starts a phase");
+  assert.equal(phases[1].start, "1920-08-31");
+  for (const name of ["Dixonian legalism", "Mason revolution", "Post-Mason transition", "Return to legalism",
+    "Institutional and collegial period", "Gageler Court"]) {
+    const phase = phases.find((p) => p.name === name);
+    assert.ok(history.chief_justices.some((j) => j.start === phase.start), `${name} starts with a Chief Justice`);
+  }
+  phases.slice(1).forEach((p, i) => assert.equal(p.start, phases[i].end, `${p.name} follows on`));
+  const measure = (text) => text.length * 6;
+  const dixon = phases.find((p) => p.name === "Dixonian legalism");
+  assert.equal(at.phaseLabel(dixon, 200, measure), "Dixonian legalism");
+  assert.equal(at.phaseLabel(dixon, 60, measure), "Dixonian");
+  assert.equal(at.phaseLabel(dixon, 20, measure), null);
+});
+
+test("a war's name goes inside its bar when it fills the view", () => {
+  assert.equal(at.warLabelPlace([300, 500], 80, 260, 1000), "right");
+  assert.equal(at.warLabelPlace([600, 990], 80, 260, 1000), "left");
+  assert.equal(at.warLabelPlace([260, 1000], 80, 260, 1000), "inside");
+});
+
+test("office titles are capitalised, and Governors-General are numbered", () => {
+  const source = readFileSync(new URL("../history-chart/script.js", import.meta.url), "utf8");
+  const page = readFileSync(new URL("../history-chart/index.html", import.meta.url), "utf8");
+  const strings = [...source.matchAll(/(["`])((?:(?!\1).)*)\1/g)].map((m) => m[2]).join("\n") + page;
+  for (const lower of [/prime minister/, /Prime minister/, /chief minister/i, /governor-general/, /Governor-general/]) {
+    const hits = strings.split("\n").filter((s) => lower.test(s) && !/Chief Minister|Governor-General/.test(s.match(lower)[0]));
+    assert.deepEqual(hits.filter((s) => !/https?:|\/parliamentarians\/prime-ministers/.test(s)), [], String(lower));
+  }
+  JSON.stringify(history.events).match(/prime minister/) && assert.fail("an event says prime minister in lower case");
+  const ggs = offices.governors_general.terms;
+  assert.equal(at.ggNumber(ggs[0], handbook.gg_numbers), "1st Governor-General");
+  assert.equal(at.ggNumber(ggs.find((t) => t.name === "Sam Mostyn"), handbook.gg_numbers), "28th Governor-General");
+  ggs.forEach((t) => assert.ok(at.ggNumber(t, handbook.gg_numbers), t.name));
+  assert.equal(history.gg_roles.aristocrat, "Aristocrat/noble");
+  assert.equal(history.gg_roles.public, "Public service/community leader");
+});
+
+test("Chief Justices are coloured by their primary judicial philosophy", () => {
+  const colours = Object.fromEntries(history.cj_philosophies.map((p) => [p.name, p.colour]));
+  assert.deepEqual(Object.keys(colours), ["Traditional legalism", "Textualist/originalist", "Structuralist",
+    "Purposive/values-oriented", "Pragmatic/precedent-oriented"]);
+  history.chief_justices.forEach((j) => assert.ok(at.philosophyOf(history, j), j.name));
+  const of = (name) => at.philosophyOf(history, history.chief_justices.find((j) => j.name === name)).name;
+  assert.equal(of("Sir Owen Dixon"), "Traditional legalism");
+  assert.equal(of("Sir Anthony Mason"), "Purposive/values-oriented");
+});
+
+test("text uses % and Governor-General birthplaces use state abbreviations", () => {
+  assert.ok(!/per ?cent/i.test(JSON.stringify(history)), "write % not per cent");
+  const term = (name) => offices.governors_general.terms.find((t) => t.name === name);
+  assert.equal(at.ggDetails(history, term("Paul Hasluck")).born, "Born in Fremantle, WA");
+  const states = /New South Wales|Victoria$|Queensland|South Australia|Western Australia|Tasmania|Territory/;
+  Object.values(history.gg_profiles).forEach((p) => assert.ok(!states.test(p.born), p.born));
+});
+
+test("the cash rate steps at each RBA decision, after the monthly interbank rate before 1990", () => {
+  const cash = metrics.metrics.find((m) => m.id === "cash-rate");
+  assert.ok(cash && cash.connect, "drawn as one stepped line");
+  assert.equal(cash.data[0][0] < 1977, true, "starts in 1976");
+  assert.equal(at.valueAt(cash.data, 2021.5, Infinity)[1], 0.1, "0.10% through 2021");
+  assert.equal(at.valueAt(cash.data, 2008.6, Infinity)[1], 7.25, "7.25% before the 2008 cuts");
+  assert.ok(Math.max(...cash.data.map((p) => p[1])) > 17, "the late-1980s peak is there");
+});
+
+test("the Gini coefficient runs from 1994-95 to the latest ABS survey", () => {
+  const gini = metrics.metrics.find((m) => m.id === "gini");
+  assert.ok(gini);
+  assert.equal(gini.data[0][0], 1995, "1994-95 sits at 1 January 1995");
+  assert.equal(at.valueAt(gini.data, 2020.3, 3)[1], 0.324, "2019-20");
+  assert.ok(gini.data.every(([, v]) => v > 0.25 && v < 0.4));
+  assert.equal([...at.segments(gini.data)].length, 1, "one joined line across the two-yearly surveys");
+  assert.equal(at.formatValue(0.336, gini.unit), "0.336", "three decimals for a 0-to-1 index");
+});
+
+test("growth, spending, debt, home ownership, unions and women in Parliament are charted", () => {
+  const get = (id) => metrics.metrics.find((m) => m.id === id);
+  for (const id of ["gdp-growth", "payments", "net-debt", "home-ownership", "union-membership",
+    "women-in-parliament"]) assert.ok(get(id), id);
+  const at2 = (id, year) => at.valueAt(get(id).data, year, Infinity)[1];
+  assert.ok(at2("gdp-growth", 2020.6) < -4, "the COVID recession");
+  assert.ok(at2("payments", 2021.1) > 30, "COVID spending");
+  assert.equal(at2("women-in-parliament", 1940), 0, "no women before 1943");
+  assert.ok(at2("women-in-parliament", 2026) > 40);
+  assert.equal(at2("union-membership", 1977), 51);
+  assert.equal(get("home-ownership").data[0][1], 49, "1911");
+  const debt = get("net-debt").data;
+  const balance = get("budget-balance").data;
+  assert.ok(debt.at(-1)[0] <= balance.at(-1)[0] + 0.5, "no Budget projections in net debt");
+});
+
+test("nearly every event has a picture, chosen by event so shared articles don't clash", () => {
+  const picture = (e) => at.eventPicture(portraits, e);
+  const missing = history.events.filter((e) => !picture(e)).map((e) => e.title);
+  assert.ok(missing.length <= 2, `events without a picture: ${missing}`);
+  const byTitle = (t) => picture(history.events.find((e) => e.title === t)).src;
+  assert.notEqual(byTitle("Decimal currency"), byTitle("The dollar floats"), "they share an article");
+  assert.notEqual(byTitle("Medibank begins"), byTitle("Medicare begins"));
+  assert.match(byTitle("Whitlam dismissal"), /whitlam-dismissal/);
+});
+
+test("voter turnout covers every election, and emissions come from the inventory", () => {
+  const get = (id) => metrics.metrics.find((m) => m.id === id);
+  assert.equal(get("voter-turnout").data.length, 48, "48 federal elections");
+  assert.equal(get("voter-turnout").data[0][1], 56.68, "1901");
+  assert.ok(at.valueAt(get("voter-turnout").data, 1930, Infinity)[1] > 90, "compulsory from 1925");
+  assert.ok(get("emissions").data.length > 60);
+  assert.equal(get("women-in-parliament").category, "Government");
+  assert.equal(get("voter-turnout").category, "Government");
+});
+
+test("every royal commission has a purpose, and links avoid dead catalogue and session pages", () => {
+  const rcs = handbook.royal_commissions;
+  const missing = rcs.filter((c) => !at.commissionPurpose(history, c)).map((c) => c.name);
+  assert.deepEqual(missing, []);
+  assert.equal(at.commissionPurpose(history, rcs.find((c) => c.name === "Robodebt Scheme")).name, "Systemic harm");
+  const link = (name) => rcs.find((c) => c.name === name).report;
+  assert.match(link("Human relationships"), /hansard/);
+  assert.match(link("Port Augusta to Alice Springs Railway"), /parlinfo/);
+  assert.ok(rcs.every((c) => !/ItemDetail\.aspx/.test(c.report || "")), "NAA session links time out");
+  assert.equal(at.commissionLinkText(rcs.find((c) => c.name === "Human relationships")),
+    "Click to read the report's presentation in Hansard");
 });

@@ -310,14 +310,6 @@
    "source": "Ned Kelly"
   },
   {
-   "title": "Labor parties form",
-   "date": "1891-06",
-   "when": "1891",
-   "category": "nationhood",
-   "text": "After the great strikes, unions formed labour parties. Labor won 35 seats at the 1891 New South Wales election.",
-   "source": "History of the Australian Labor Party"
-  },
-  {
    "title": "Bank crash and depression",
    "date": "1893-04",
    "when": "1893",
@@ -344,7 +336,7 @@
    "title": "Federation",
    "date": "1901-01-01",
    "category": "nationhood",
-   "text": "The six colonies joined as the Commonwealth of Australia, with Edmund Barton as the first prime minister.",
+   "text": "The six colonies joined as the Commonwealth of Australia, with Edmund Barton as the first Prime Minister.",
    "source": "Federation of Australia"
   },
   {
@@ -426,7 +418,7 @@
    "date": "1930-01",
    "when": "1929 to 1932",
    "category": "economy",
-   "text": "Unemployment rose to around 30 per cent of union members in 1932.",
+   "text": "Unemployment rose to around 30% of union members in 1932.",
    "source": "Great Depression in Australia"
   },
   {
@@ -526,7 +518,7 @@
    "title": "1967 referendum",
    "date": "1967-05-27",
    "category": "first-nations",
-   "text": "Over 90 per cent voted to count Aboriginal people in the census and let the Commonwealth make laws for them.",
+   "text": "Over 90% voted to count Aboriginal people in the census and let the Commonwealth make laws for them.",
    "source": "1967 Australian referendum (Aboriginals)"
   },
   {
@@ -562,7 +554,7 @@
    "title": "Whitlam dismissal",
    "date": "1975-11-11",
    "category": "nationhood",
-   "text": "Governor-General John Kerr sacked Gough Whitlam's government and made Malcolm Fraser caretaker prime minister.",
+   "text": "Governor-General John Kerr sacked Gough Whitlam's government and made Malcolm Fraser caretaker Prime Minister.",
    "source": "1975 Australian constitutional crisis"
   },
   {
@@ -656,7 +648,7 @@
    "title": "GST begins",
    "date": "2000-07-01",
    "category": "economy",
-   "text": "A 10 per cent goods and services tax started.",
+   "text": "A 10% goods and services tax started.",
    "source": "Goods and services tax (Australia)"
   },
   {
@@ -691,7 +683,7 @@
    "title": "Same-sex marriage",
    "date": "2017-12-09",
    "category": "law",
-   "text": "Same-sex marriage became legal after 61.6 per cent voted yes in a national postal survey.",
+   "text": "Same-sex marriage became legal after 61.6% voted yes in a national postal survey.",
    "source": "Same-sex marriage in Australia"
   },
   {
@@ -889,52 +881,63 @@
   {
    "name": "George III",
    "start": "1788-01-26",
-   "end": "1820-01-29"
+   "end": "1820-01-29",
+   "house": "Hanover"
   },
   {
    "name": "George IV",
    "start": "1820-01-29",
-   "end": "1830-06-26"
+   "end": "1830-06-26",
+   "house": "Hanover"
   },
   {
    "name": "William IV",
    "start": "1830-06-26",
-   "end": "1837-06-20"
+   "end": "1837-06-20",
+   "house": "Hanover"
   },
   {
    "name": "Victoria",
    "start": "1837-06-20",
-   "end": "1901-01-22"
+   "end": "1901-01-22",
+   "house": "Hanover"
   },
   {
    "name": "Edward VII",
    "start": "1901-01-22",
-   "end": "1910-05-06"
+   "end": "1910-05-06",
+   "house": "Saxe-Coburg and Gotha"
   },
   {
    "name": "George V",
    "start": "1910-05-06",
-   "end": "1936-01-20"
+   "end": "1936-01-20",
+   "house": "Windsor",
+   "house_note": "Saxe-Coburg and Gotha until he renamed it Windsor in 1917"
   },
   {
    "name": "Edward VIII",
    "start": "1936-01-20",
-   "end": "1936-12-11"
+   "end": "1936-12-11",
+   "house": "Windsor"
   },
   {
    "name": "George VI",
    "start": "1936-12-11",
-   "end": "1952-02-06"
+   "end": "1952-02-06",
+   "house": "Windsor"
   },
   {
    "name": "Elizabeth II",
    "start": "1952-02-06",
-   "end": "2022-09-08"
+   "end": "2022-09-08",
+   "house": "Windsor"
   },
   {
    "name": "Charles III",
    "start": "2022-09-08",
-   "end": null
+   "end": null,
+   "house": "Windsor"
   }
  ],
  "parties": [
@@ -2340,7 +2343,7 @@
  "pm_paths": {
   "1901-01-01": [
    "first",
-   "Appointed as the first prime minister, before the first election"
+   "Appointed as the first Prime Minister, before the first election"
   ],
   "1903-09-24": [
    "resigned",
@@ -2504,5 +2507,636 @@
    "Gulf War: Department of Veterans' Affairs",
    "https://anzacportal.dva.gov.au/wars-and-missions/gulf-war"
   ]
- }
+ },
+ "houses": [
+  {
+   "id": "Hanover",
+   "name": "House of Hanover",
+   "colour": "#7a2433",
+   "text": "#ffffff"
+  },
+  {
+   "id": "Saxe-Coburg and Gotha",
+   "name": "House of Saxe-Coburg and Gotha",
+   "colour": "#2f6b4f",
+   "text": "#ffffff"
+  },
+  {
+   "id": "Windsor",
+   "name": "House of Windsor",
+   "colour": "#4b3a7a",
+   "text": "#ffffff"
+  }
+ ],
+ "gg_profiles": {
+  "Lord Hopetoun": {
+   "born": "Hopetoun, Scotland",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician"
+   ]
+  },
+  "Lord Tennyson": {
+   "born": "Twickenham, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "public"
+   ]
+  },
+  "Lord Northcote": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician"
+   ]
+  },
+  "Lord Dudley": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military"
+   ]
+  },
+  "Lord Denman": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military"
+   ]
+  },
+  "Ronald Munro Ferguson": {
+   "born": "Fife, Scotland",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military"
+   ]
+  },
+  "Lord Forster": {
+   "born": "Kent, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician"
+   ]
+  },
+  "Lord Stonehaven": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military",
+    "public"
+   ]
+  },
+  "Isaac Isaacs": {
+   "born": "Melbourne, VIC",
+   "born_in": "AU",
+   "roles": [
+    "politician",
+    "lawyer"
+   ]
+  },
+  "Lord Gowrie": {
+   "born": "Windsor, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "military",
+    "public"
+   ]
+  },
+  "Henry Duke of Gloucester": {
+   "born": "Sandringham, England",
+   "born_in": "UK",
+   "roles": [
+    "royal",
+    "military"
+   ]
+  },
+  "William McKell": {
+   "born": "Pambula, NSW",
+   "born_in": "AU",
+   "roles": [
+    "politician"
+   ]
+  },
+  "William Slim": {
+   "born": "Bristol, England",
+   "born_in": "UK",
+   "roles": [
+    "military"
+   ]
+  },
+  "Lord Dunrossil": {
+   "born": "Argyll, Scotland",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "lawyer",
+    "military"
+   ]
+  },
+  "Lord De L'Isle": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "military",
+    "politician"
+   ]
+  },
+  "Lord Casey": {
+   "born": "Brisbane, QLD",
+   "born_in": "AU",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military",
+    "public"
+   ]
+  },
+  "Paul Hasluck": {
+   "born": "Fremantle, WA",
+   "born_in": "AU",
+   "roles": [
+    "politician",
+    "public"
+   ]
+  },
+  "John Kerr": {
+   "born": "Sydney, NSW",
+   "born_in": "AU",
+   "roles": [
+    "lawyer"
+   ]
+  },
+  "Zelman Cowen": {
+   "born": "Melbourne, VIC",
+   "born_in": "AU",
+   "roles": [
+    "lawyer",
+    "public"
+   ]
+  },
+  "Ninian Stephen": {
+   "born": "Oxford, England",
+   "born_in": "UK",
+   "roles": [
+    "lawyer",
+    "military"
+   ]
+  },
+  "Bill Hayden": {
+   "born": "Brisbane, QLD",
+   "born_in": "AU",
+   "roles": [
+    "politician",
+    "public"
+   ]
+  },
+  "William Deane": {
+   "born": "Melbourne, VIC",
+   "born_in": "AU",
+   "roles": [
+    "lawyer"
+   ]
+  },
+  "Peter Hollingworth": {
+   "born": "Adelaide, SA",
+   "born_in": "AU",
+   "roles": [
+    "clergy",
+    "public"
+   ]
+  },
+  "Michael Jeffery": {
+   "born": "Wiluna, WA",
+   "born_in": "AU",
+   "roles": [
+    "military",
+    "public"
+   ]
+  },
+  "Quentin Bryce": {
+   "born": "Ilfracombe, QLD",
+   "born_in": "AU",
+   "roles": [
+    "lawyer",
+    "public"
+   ]
+  },
+  "Peter Cosgrove": {
+   "born": "Sydney, NSW",
+   "born_in": "AU",
+   "roles": [
+    "military"
+   ]
+  },
+  "David Hurley": {
+   "born": "Port Kembla, NSW",
+   "born_in": "AU",
+   "roles": [
+    "military",
+    "public"
+   ]
+  },
+  "Sam Mostyn": {
+   "born": "Canberra, ACT",
+   "born_in": "AU",
+   "roles": [
+    "public"
+   ]
+  }
+ },
+ "gg_roles": {
+  "aristocrat": "Aristocrat/noble",
+  "royal": "Royal",
+  "military": "Military",
+  "politician": "Politician",
+  "lawyer": "Lawyer/judge",
+  "clergy": "Clergy",
+  "public": "Public service/community leader"
+ },
+ "gg_sources": {
+  "births": [
+   "Governors-General's birthplaces: Governor-General of Australia",
+   "https://www.gg.gov.au/about-governor-general/former-governors-general"
+  ],
+  "houses": [
+   "Royal houses: The Royal Family",
+   "https://www.royal.uk/kings-and-queens-1066"
+  ]
+ },
+ "chief_justices": [
+  {
+   "name": "Sir Samuel Griffith",
+   "start": "1903-10-05",
+   "end": "1919-10-17",
+   "wiki": "Samuel Griffith",
+   "philosophy": "structuralist"
+  },
+  {
+   "name": "Sir Adrian Knox",
+   "start": "1919-10-18",
+   "end": "1930-03-31",
+   "wiki": "Adrian Knox",
+   "philosophy": "textualist"
+  },
+  {
+   "name": "Sir Isaac Isaacs",
+   "start": "1930-04-02",
+   "end": "1931-01-21",
+   "wiki": "Isaac Isaacs",
+   "philosophy": "textualist"
+  },
+  {
+   "name": "Sir Frank Gavan Duffy",
+   "start": "1931-01-22",
+   "end": "1935-10-01",
+   "wiki": "Frank Gavan Duffy",
+   "philosophy": "legalism"
+  },
+  {
+   "name": "Sir John Latham",
+   "start": "1935-10-11",
+   "end": "1952-04-07",
+   "wiki": "John Latham (judge)",
+   "philosophy": "legalism"
+  },
+  {
+   "name": "Sir Owen Dixon",
+   "start": "1952-04-18",
+   "end": "1964-04-13",
+   "wiki": "Owen Dixon",
+   "philosophy": "legalism"
+  },
+  {
+   "name": "Sir Garfield Barwick",
+   "start": "1964-04-27",
+   "end": "1981-02-11",
+   "wiki": "Garfield Barwick",
+   "philosophy": "textualist"
+  },
+  {
+   "name": "Sir Harry Gibbs",
+   "start": "1981-02-12",
+   "end": "1987-02-05",
+   "wiki": "Harry Gibbs",
+   "philosophy": "structuralist"
+  },
+  {
+   "name": "Sir Anthony Mason",
+   "start": "1987-02-06",
+   "end": "1995-04-20",
+   "wiki": "Anthony Mason (judge)",
+   "philosophy": "purposive"
+  },
+  {
+   "name": "Sir Gerard Brennan",
+   "start": "1995-04-21",
+   "end": "1998-05-21",
+   "wiki": "Gerard Brennan",
+   "philosophy": "purposive"
+  },
+  {
+   "name": "Murray Gleeson",
+   "start": "1998-05-22",
+   "end": "2008-08-29",
+   "wiki": "Murray Gleeson",
+   "philosophy": "legalism"
+  },
+  {
+   "name": "Robert French",
+   "start": "2008-09-01",
+   "end": "2017-01-29",
+   "wiki": "Robert French",
+   "philosophy": "pragmatic"
+  },
+  {
+   "name": "Susan Kiefel",
+   "start": "2017-01-30",
+   "end": "2023-11-05",
+   "wiki": "Susan Kiefel",
+   "philosophy": "pragmatic"
+  },
+  {
+   "name": "Stephen Gageler",
+   "start": "2023-11-06",
+   "end": null,
+   "wiki": "Stephen Gageler",
+   "philosophy": "structuralist"
+  }
+ ],
+ "court_phases": [
+  {
+   "name": "Foundational",
+   "short": "Foundational",
+   "start": "1903-10-05",
+   "end": "1920-08-31",
+   "text": "Establishment of the Court, federalism and the reserved State powers doctrine."
+  },
+  {
+   "name": "Engineers generation",
+   "short": "Engineers",
+   "start": "1920-08-31",
+   "end": "1952-04-18",
+   "text": "Textual constitutional interpretation, rejection of reserved State powers and expansion of Commonwealth authority."
+  },
+  {
+   "name": "Dixonian legalism",
+   "short": "Dixonian",
+   "start": "1952-04-18",
+   "end": "1987-02-06",
+   "text": "Formal legal reasoning, doctrinal consistency and strict legalism."
+  },
+  {
+   "name": "Mason revolution",
+   "short": "Mason",
+   "start": "1987-02-06",
+   "end": "1995-04-21",
+   "text": "Judicial realism, explicit recognition of values in judging and significant doctrinal development."
+  },
+  {
+   "name": "Post-Mason transition",
+   "short": "Post-Mason",
+   "start": "1995-04-21",
+   "end": "1998-05-22",
+   "text": "Transitional jurisprudence and continuing development of constitutional doctrine."
+  },
+  {
+   "name": "Return to legalism",
+   "short": "Legalism",
+   "start": "1998-05-22",
+   "end": "2008-09-01",
+   "text": "Greater doctrinal restraint and less emphasis on broad theoretical statements."
+  },
+  {
+   "name": "Institutional and collegial period",
+   "short": "Collegial",
+   "start": "2008-09-01",
+   "end": "2023-11-06",
+   "text": "Particular scholarly attention to judicial agreement, institutional consistency and joint judgments."
+  },
+  {
+   "name": "Gageler Court",
+   "short": "Gageler",
+   "start": "2023-11-06",
+   "end": null,
+   "text": "Still developing. Too early to assign a settled historical characterisation."
+  }
+ ],
+ "court_sources": [
+  "Chief Justices: High Court of Australia",
+  "https://www.hcourt.gov.au/justices/former-chief-justices"
+ ],
+ "cj_philosophies": [
+  {
+   "id": "legalism",
+   "name": "Traditional legalism",
+   "colour": "#9097a3",
+   "text": "Strong emphasis on established legal principles, precedent, formal legal reasoning and the constitutional text. Reluctant to introduce personal values or policy considerations."
+  },
+  {
+   "id": "textualist",
+   "name": "Textualist/originalist",
+   "colour": "#1f4f9e",
+   "text": "Particular emphasis on the constitutional text, its original meaning, historical context and the intentions or understandings surrounding its enactment."
+  },
+  {
+   "id": "structuralist",
+   "name": "Structuralist",
+   "colour": "#2e8b57",
+   "text": "Emphasises the Constitution's overall structure, underlying principles, federalism and the relationships between constitutional institutions."
+  },
+  {
+   "id": "purposive",
+   "name": "Purposive/values-oriented",
+   "colour": "#d56b1a",
+   "text": "More willing to consider constitutional purpose, underlying values, implications and contemporary circumstances when interpreting legal provisions."
+  },
+  {
+   "id": "pragmatic",
+   "name": "Pragmatic/precedent-oriented",
+   "colour": "#b25bb5",
+   "text": "Emphasises doctrinal consistency, institutional stability, practical consequences and the development of existing legal principles."
+  }
+ ],
+ "commission_purposes": [
+  {
+   "id": "policy",
+   "name": "Policy design",
+   "colour": "#2f6db5",
+   "text": "Asked what the law or system should be: tariffs, pensions, broadcasting, banking."
+  },
+  {
+   "id": "wrongdoing",
+   "name": "Alleged wrongdoing",
+   "colour": "#c8553d",
+   "text": "Looked into alleged misconduct by officials, companies, unions or others."
+  },
+  {
+   "id": "incident",
+   "name": "Incident",
+   "colour": "#d9a21b",
+   "text": "Looked into one event or disaster: a shipwreck, an accident, an outbreak."
+  },
+  {
+   "id": "harm",
+   "name": "Systemic harm",
+   "colour": "#7a4fa3",
+   "text": "Looked into how institutions treated people: custody, care, abuse, debt recovery."
+  }
+ ],
+ "commission_purpose": {
+  "A statement that there was a document missing from the official files in relation to \"The Brisbane Line\"": "wrongdoing",
+  "Aboriginal Deaths in Custody": "harm",
+  "Aboriginal Land Rights Commission": "policy",
+  "Activities of the Australian Building Construction Employees' and Builders Labourers' Federation": "wrongdoing",
+  "Activities of the Federated Ship Painters and Dockers Union": "wrongdoing",
+  "Activities of the Nugan Hand Group": "wrongdoing",
+  "Affray at Goaribari Island, British New Guinea, on the 6th of March, 1904": "incident",
+  "Aged Care Quality and Safety": "harm",
+  "Allegations affecting members of the Parliamentary Joint Committee of Public Accounts in connexion with claims made by broadcasting companies against the Commonwealth Government": "wrongdoing",
+  "Alleged improper practices and improper refusal to co-operate with the Victoria Police Force on the part of persons employed in the Postmaster-General's Department in Victoria in relation to illegal gambling": "wrongdoing",
+  "Alleged payments to maritime unions": "wrongdoing",
+  "Alleged telephone interceptions": "wrongdoing",
+  "Antisemitism and Social Cohesion": "incident",
+  "Arrangements made for the transport of troops returning from service in South Africa in the S.S. \"Drayton Grange\"": "incident",
+  "Assessment of war service disabilities": "policy",
+  "Australia's security and intelligence agencies": "policy",
+  "Australian Government Administration": "policy",
+  "Australian Post Office Commission of inquiry": "policy",
+  "Australian Royal Commission of inquiry into drugs": "policy",
+  "Australian Secret Intelligence Service": "policy",
+  "Australian meat industry": "wrongdoing",
+  "Basic wage": "policy",
+  "Bonuses for Manufactures Bill": "policy",
+  "British nuclear tests in Australia": "incident",
+  "Building and Construction Industry": "wrongdoing",
+  "Butter industry": "policy",
+  "Centenary House Lease": "wrongdoing",
+  "Certain Australian companies in relation to the UN Oil-For-Food Programme": "wrongdoing",
+  "Certain charges against Mr. Henry Chinn": "wrongdoing",
+  "Certain charges against the Administrator and other officers of the Northern Territory Administration": "wrongdoing",
+  "Certain incidents in which Aborigines were involved in the Laverton area": "harm",
+  "Certain matters in connexion with the British Phosphate Commission": "wrongdoing",
+  "Certain transactions in relation to timber rights in the Territory of Papua-New Guinea": "wrongdoing",
+  "Certain transactions of the Sydney Land Sales Control Office, and the Canberra Land Sales Control Office of the Treasury": "wrongdoing",
+  "Chamberlain convictions": "incident",
+  "Charges made by D. L. Gilchrist concerning the construction of the western section of the Kalgoorlie to Port Augusta Railway": "wrongdoing",
+  "Child endowment or family allowances": "policy",
+  "Circumstances associated with the retirement of Lieutenant-Commander Alan Dermot Casey from the Royal Australian Navy": "wrongdoing",
+  "Circumstances attending the supposed loss at sea of the steamship \"Sumatra\"": "incident",
+  "Circumstances under which certain public monies were used and to whom, and for what purposes such moneys were paid": "wrongdoing",
+  "Coal industry": "policy",
+  "Cockatoo Island Dockyard": "policy",
+  "Commonwealth electoral law and administration": "policy",
+  "Compensation arising from social security conspiracy prosecutions": "harm",
+  "Complaints by the munition worker passengers to Australia by the transport \"Bahia Castillo\"": "incident",
+  "Constitution": "policy",
+  "Contract for the erection of additions to the General Post Office, Sydney": "wrongdoing",
+  "Contract or contracts with Abbco Bread Co. Pty. Limited for the supply of bread to the Department of the Army, and other matters": "wrongdoing",
+  "Customs and excise tariffs": "policy",
+  "Defence and Veteran Suicide": "harm",
+  "Doctors' remuneration for national insurance service and other contract practice": "policy",
+  "Drug trafficking": "wrongdoing",
+  "Edie Creek (New Guinea) leases": "wrongdoing",
+  "Efficiency and administration of hospitals": "policy",
+  "Equine Influenza Inquiry": "incident",
+  "Espionage": "wrongdoing",
+  "Exploratory and production drilling for petroleum in the area of the Great Barrier Reef": "policy",
+  "Extracts from the reports in Parliamentary Debates of speeches made by Mr. Scullin in the House of Representatives on 7th and 19th August, 1924, in relation to land tax matters": "wrongdoing",
+  "Failure of HIH Insurance": "wrongdoing",
+  "Fatalities at Bundaberg": "incident",
+  "Federal Capital Administration": "wrongdoing",
+  "Finances of South Australia, as affected by Federation": "policy",
+  "Finances of Western Australia, as affected by Federation": "policy",
+  "Food supplies and trade and industry during the war": "policy",
+  "Fruit industry": "policy",
+  "Grain Storage, Handling and Transport": "policy",
+  "Health": "policy",
+  "Home Insulation Program": "incident",
+  "Human relationships": "policy",
+  "Increase of the selling price of coal": "policy",
+  "Independent Inquiry into Frequency Modulation Broadcasting": "policy",
+  "Industrial troubles on Melbourne wharfs": "incident",
+  "Institutional Responses to Child Sexual Abuse": "harm",
+  "Insurance": "policy",
+  "Intelligence and security": "policy",
+  "Jacob Johnson": "wrongdoing",
+  "Java and the East Indies, Singapore and the Straits Settlements": "policy",
+  "Joinery supplied to the War Service Homes Commissioner in March, 1920": "wrongdoing",
+  "Land tenures": "policy",
+  "Late German New Guinea": "policy",
+  "Leasing of Accommodation in Centenary House": "wrongdoing",
+  "Liverpool Military Camp, New South Wales": "wrongdoing",
+  "Loss of H.M.A.S. Voyager": "incident",
+  "Loyalty to the British Crown of German Nationals resident in Australia whose property is liable to a charge created by the Treaty of Peace Regulations made under the Treaty of Peace (Germany) Act 1919–1920": "policy",
+  "Mail services and trade development between Australia and the New Hebrides": "policy",
+  "Maritime industry": "policy",
+  "Matter of uniform railway gauge": "policy",
+  "Matters Relating to Norfolk Island": "policy",
+  "Matters in relation to electoral redistribution Queensland, 1977": "wrongdoing",
+  "Meat export trade": "policy",
+  "Method for determining the unimproved value of land held under Crown leases": "policy",
+  "Mineral oils and petrol and other products of mineral oils": "policy",
+  "Misconduct in the Banking, Superannuation and Financial Services Industry": "wrongdoing",
+  "Monetary and banking systems at present in operation in Australia": "policy",
+  "Moving picture industry in Australia": "policy",
+  "National Natural Disaster Arrangements": "incident",
+  "National insurance": "policy",
+  "Navigation Act": "policy",
+  "Navigation Bill": "policy",
+  "Navy and Defence Administration": "policy",
+  "Norfolk Island affairs": "policy",
+  "Northern Territory Administration": "wrongdoing",
+  "Northern Territory railways and ports": "policy",
+  "Ocean shipping service": "policy",
+  "Old-age pensions": "policy",
+  "Pearl-shelling industry": "policy",
+  "Performing rights": "policy",
+  "Petroleum": "policy",
+  "Pillaging of ships' cargoes": "wrongdoing",
+  "Port Augusta to Alice Springs Railway": "policy",
+  "Postal services": "policy",
+  "Powellised timber": "wrongdoing",
+  "Present conditions, including the method of government, of the Territory of Papua, and the best means for their improvement": "policy",
+  "Protection and Detention of Children in the Northern Territory": "harm",
+  "Public Service administration, Commonwealth of Australia": "policy",
+  "Public expenditure of the Commonwealth of Australia with a view to effecting economies": "policy",
+  "Relations Between the CAA and Seaview Air": "incident",
+  "Robodebt Scheme": "harm",
+  "Secret drugs, cures, and foods": "policy",
+  "Sites for the seat of government of the Commonwealth": "policy",
+  "Statement of Lieutenant Commander Cabban and matters incidental thereto": "incident",
+  "Statements in the press in regard to offers alleged to have been made to members to resign seats in the Federal Parliament": "wrongdoing",
+  "Stripper harvesters and drills": "policy",
+  "Sugar industry": "policy",
+  "Sugar purchases by the Commonwealth through Mr. W. E. Davies in September and October, 1920": "wrongdoing",
+  "Tasmanian customs leakage": "wrongdoing",
+  "Taxation": "policy",
+  "Taxation of leasehold estates in Crown lands": "policy",
+  "Television": "policy",
+  "Tobacco monopoly": "policy",
+  "Trade Union Governance and Corruption": "wrongdoing",
+  "Transport to and from Tasmania": "policy",
+  "Use and effects of chemical agents on Australian personnel in Vietnam": "harm",
+  "Viability of the Christmas Island phosphate industry": "policy",
+  "Violence, Abuse, Neglect and Exploitation of People with Disability": "harm",
+  "War—Australian Imperial Force": "policy",
+  "Wheat, flour and bread industries": "policy",
+  "Wireless": "policy"
+ },
+ "commission_purpose_note": "Jethro's classification by each commission's main purpose, from its terms of reference as summarised in its title."
 }
