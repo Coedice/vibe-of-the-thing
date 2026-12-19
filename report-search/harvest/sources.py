@@ -24,6 +24,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from . import relay
+
 from .classify import clean_text, parse_iso
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
@@ -63,14 +65,18 @@ class Fetcher:
         self._last = time.monotonic()
 
     def get(self, url: str, **kwargs) -> requests.Response | None:
+        target, extra = relay.route(url)
+        if extra:
+            kwargs["headers"] = {**kwargs.get("headers", {}), **extra}
         for attempt in range(3):
             self._wait()
             try:
-                response = self.session.get(url, timeout=self.timeout, **kwargs)
+                response = self.session.get(target, timeout=self.timeout, **kwargs)
             except requests.RequestException as error:
                 last = f"{type(error).__name__}"
             else:
                 if response.status_code < 400:
+                    response.url = relay.unroute(response.url)
                     return response
                 last = f"HTTP {response.status_code}"
                 if response.status_code in (401, 403, 404, 410):

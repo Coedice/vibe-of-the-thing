@@ -1,17 +1,19 @@
-# DRAFT: builds the site with the Report Search index and deploys it to Pages.
+# Builds the site with the Report Search index and deploys it to Pages.
 #
-# Not live yet. Before relying on it, switch the repo's Pages source from
-# "Deploy from a branch" to "GitHub Actions" (Settings > Pages > Build and
-# deployment > Source). Until then Pages keeps its legacy build from main,
-# which can't run Pagefind, so Report Search has no index there.
+# Needs the repo's Pages source set to "GitHub Actions" (Settings > Pages >
+# Build and deployment > Source); the legacy build from main can't run Pagefind.
 #
-# Until it's switched on this only runs by hand (workflow_dispatch). Once it is,
-# add `push: branches: [main]` and the bot workflows that commit data
-# (update-*.yml) will trigger a deploy the same way they do today.
+# Pushes made with the workflows' own token don't start other workflows, so the
+# data workflows (update-*.yml) trigger a deploy through workflow_run instead.
 
 name: Deploy Pages
 
 on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Update bill data, Update budget data, Update History Chart data, Update report data]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -26,11 +28,15 @@ concurrency:
 
 jobs:
   build:
+    # After a data workflow, only deploy if it succeeded (it may have pushed).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
     - name: Checkout code
       uses: actions/checkout@v5
+      with:
+        ref: main  # workflow_run runs from the default branch; take its newest commit, with the data just pushed
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:

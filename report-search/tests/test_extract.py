@@ -92,8 +92,69 @@ class TransientErrors(unittest.TestCase):
         today = date(2026, 12, 20)
         for error in ["HTTP 429", "HTTP 503", "ReadTimeout", "ConnectionError"]:
             with self.subTest(error=error):
-                self.assertTrue(needs_fetch({"error": error, "fetched": "2026-12-19"}, today))
-        self.assertFalse(needs_fetch({"error": "HTTP 404", "fetched": "2026-12-19"}, today))
+                self.assertTrue(
+                    needs_fetch({"error": error, "fetched": "2026-12-19"}, today)
+                )
+        self.assertFalse(
+            needs_fetch({"error": "HTTP 404", "fetched": "2026-12-19"}, today)
+        )
+
+
+class CarryForward(unittest.TestCase):
+    def test_unreadable_documents_keep_last_runs_record(self):
+        from unittest import mock
+
+        from harvest import extract
+
+        tanks = [{"slug": "x", "name": "X Institute"}]
+        docs = [
+            {
+                "slug": "x",
+                "url": "https://x.org/a.pdf",
+                "title": "A renamed",
+                "kind": "report",
+                "date": None,
+                "page": None,
+            },
+            {
+                "slug": "x",
+                "url": "https://x.org/b.pdf",
+                "title": "B",
+                "kind": "report",
+                "date": None,
+                "page": None,
+            },
+            {
+                "slug": "x",
+                "url": "https://x.org/c.pdf",
+                "title": "C",
+                "kind": "report",
+                "date": None,
+                "page": None,
+            },
+        ]
+        previous = {
+            "https://x.org/a.pdf": {
+                "slug": "x",
+                "source_url": "https://x.org/a.pdf",
+                "title": "A",
+                "date": "2025-01-01",
+                "recommendations": [{"text": "Do it."}],
+            },
+        }
+        cache = {
+            "https://x.org/a.pdf": {"error": "HTTP 403"},
+            "https://x.org/b.pdf": {"error": "HTTP 403"},
+        }
+        with mock.patch.object(extract, "read_cache", side_effect=cache.get):
+            reports, stats = extract.build(docs, tanks, previous)
+        self.assertEqual([r["source_url"] for r in reports], ["https://x.org/a.pdf"])
+        self.assertEqual(
+            reports[0]["title"], "A renamed"
+        )  # today's title, last run's findings
+        self.assertEqual(reports[0]["date"], "2025-01-01")
+        self.assertEqual(reports[0]["recommendations"], [{"text": "Do it."}])
+        self.assertEqual(stats["x"]["kept"], 1)
 
 
 if __name__ == "__main__":

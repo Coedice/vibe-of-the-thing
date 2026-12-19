@@ -240,5 +240,24 @@ class Tidying(unittest.TestCase):
         )
 
 
+class DescribingTheLaw(unittest.TestCase):
+    def test_statute_quotes_skipped(self):
+        from harvest.recommend import sentences
+
+        page = (
+            "Relevantly, paragraph (aa) of the modern awards objective provides that the Commission must ensure "
+            "that awards provide a fair and relevant safety net for all workers in the system.\n\n"
+            "Section 134 requires that the Commission must take into account the need to promote inclusion.\n\n"
+            "The Australian Government should fund an independent review of the modern awards system."
+        )
+        found = [r.text for r in sentences([page])]
+        self.assertEqual(
+            found,
+            [
+                "The Australian Government should fund an independent review of the modern awards system."
+            ],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

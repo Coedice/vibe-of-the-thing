@@ -34,7 +34,7 @@ import pymupdf
 import requests
 import yaml
 
-from . import recommend
+from . import recommend, relay
 from .sources import USER_AGENT, host_of
 
 HERE = Path(__file__).resolve().parent.parent
@@ -147,7 +147,8 @@ class Refused(Exception):
 
 
 def download(session: requests.Session, url: str) -> bytes:
-    with session.get(url, timeout=TIMEOUT, stream=True) as response:
+    target, headers = relay.route(url)
+    with session.get(target, timeout=TIMEOUT, stream=True, headers=headers) as response:
         if response.status_code >= 400:
             raise Refused(f"HTTP {response.status_code}")
         size = int(response.headers.get("content-length") or 0)
@@ -262,8 +263,29 @@ def report_record(doc: dict, tank_name: str, entry: dict) -> dict:
     }
 
 
-def build(documents: list[dict], tanks: list[dict]) -> tuple[list[dict], dict]:
-    """Report records for every accepted cached document, and per-org stats."""
+def previous_reports(path: Path = OUTPUT) -> dict[str, dict]:
+    """Last run's report records by source URL (new schema only)."""
+    try:
+        data = yaml.safe_load(path.read_text()) or {}
+    except OSError:
+        return {}
+    reports = data.get("reports") or []
+    return {
+        r["source_url"]: r
+        for r in reports
+        if isinstance(r, dict) and r.get("source_url")
+    }
+
+
+def build(
+    documents: list[dict], tanks: list[dict], previous: dict[str, dict] | None = None
+) -> tuple[list[dict], dict]:
+    """Report records for every accepted cached document, and per-org stats.
+
+    A document that can't be read this run (not cached, or the download failed)
+    keeps its record from the last run, so a site blocking us for a week, or a
+    CI run starting with an empty cache, doesn't wipe what's published."""
+    previous = previous or {}
     names = {t["slug"]: t["name"] for t in tanks}
     order = {t["slug"]: i for i, t in enumerate(tanks)}
     reports, stats = (
@@ -274,6 +296,14 @@ def build(documents: list[dict], tanks: list[dict]) -> tuple[list[dict], dict]:
         s = stats[doc["slug"]]
         s["documents"] += 1
         entry = read_cache(doc["url"])
+        unreadable = entry is None or bool(entry.get("error"))
+        if unreadable and doc["url"] in previous:
+            kept = dict(previous[doc["url"]])
+            kept.update(title=doc["title"], kind=doc["kind"], page_url=doc.get("page"))
+            kept["date"] = doc.get("date") or kept.get("date")
+            reports.append(kept)
+            s["kept"] = s.get("kept", 0) + 1
+            continue
         if entry is None:
             continue
         s["read"] += 1
@@ -396,7 +426,7 @@ def main(argv=None) -> int:
             if n % 25 == 0 or n == len(futures):
                 print(f"  {n}/{len(futures)} read, {failed} failed", flush=True)
 
-    reports, stats = build(documents, tanks)
+    reports, stats = build(documents, tanks, previous_reports())
     write_output(reports)
     recs = sum(len(r["recommendations"]) for r in reports)
     with_recs = sum(1 for r in reports if r["recommendations"])

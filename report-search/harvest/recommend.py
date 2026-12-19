@@ -252,6 +252,12 @@ def sentences(pages: list[str], limit: int = 40) -> list[Recommendation]:
                     re.I,
                 ):
                     continue  # "asked whether / how the government should ..." isn't advice
+                if re.search(
+                    r"\b(?:provides|requires|states|stipulates) that\b|\b(?:section|subsection|paragraph|clause) \(?\d",
+                    sentence,
+                    re.I,
+                ):
+                    continue  # describing what a law says, not asking for anything
                 if CITATION.search(sentence) or DOT_LEADER.search(sentence):
                     continue  # quoting the literature, or a contents line
                 if sentence.rstrip().endswith(":"):

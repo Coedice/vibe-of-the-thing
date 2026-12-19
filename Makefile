@@ -8,7 +8,8 @@ budget:
 
 .PHONY: reports
 reports:
-	cd report-search && uv run python download_reports.py -w 4 --scrape-workers 8
+	cd report-search && uv run python -m harvest --workers 8
+	cd report-search && uv run python -m harvest.extract --workers 6
 
 .PHONY: history-chart
 history-chart:
