@@ -420,17 +420,13 @@
 }
 
 .topic-strip {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    margin: 0;
+    font-weight: 600;
+}
 
-    .topic-strip-all {
-        font-weight: 600;
-    }
-
-    .chip-list:empty {
-        display: none;
-    }
+.topic-link {
+    margin: -4px 0 12px;
+    font-weight: 600;
 }
 
 .topic-view {
@@ -613,19 +609,6 @@
     margin: 12px 0 0;
     font-size: 13px;
     font-weight: 600;
-}
-
-@media (width <= 600px) {
-    // One swipeable row rather than a wall of chips above the results
-    .topic-strip .chip-list {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 4px;
-
-        a {
-            white-space: nowrap;
-        }
-    }
 }
 
 @media (width <= 480px) {

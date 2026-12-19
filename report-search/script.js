@@ -20,6 +20,7 @@ let shown = 0;
 let searchToken = 0;
 let debounceTimer;
 let topicNames = {}; // topic id -> name, for the Topic filter
+let topicsWithPages = new Set(); // topic ids whose who-wants-what page has recommendations
 
 // ---------- Pure helpers (tested in tests/report-search.test.mjs) ----------
 
@@ -156,10 +157,15 @@ function topicNameMap(topics) {
   return Object.fromEntries((topics || []).map(t => [t.id, t.name]));
 }
 
-function topicChipsHtml(topics) {
-  return (topics || []).filter(t => t.recommendations > 0).map(t =>
-    `<li><a href="/report-search/topics/${encodeURIComponent(t.id)}.html">${escapeHtml(t.name)} <span class="count">${Number(t.recommendations).toLocaleString("en-AU")}</span></a></li>`
-  ).join("");
+function topicIdsWithPages(topics) {
+  return new Set((topics || []).filter(t => t.recommendations > 0).map(t => t.id));
+}
+
+// With exactly one topic picked in the filter, point to that topic's who-wants-what page
+function topicLinkHtml(selected, names, withPages) {
+  if (!selected || selected.length !== 1 || !withPages.has(selected[0])) return "";
+  const id = selected[0];
+  return `<a href="/report-search/topics/${encodeURIComponent(id)}.html">Who wants what on ${escapeHtml(names[id] || id)} &rarr;</a>`;
 }
 
 // ---------- Search ----------
@@ -221,6 +227,11 @@ function renderStatus(total) {
   } else {
     const order = state.q && state.sort === "relevance" ? "best match first" : "newest first";
     status.textContent = `${plural(total, "report", "reports")}, ${order}.`;
+  }
+  const topicLink = document.getElementById("topicLink");
+  if (topicLink) {
+    topicLink.innerHTML = topicLinkHtml(state.filters.topic, topicNames, topicsWithPages);
+    topicLink.hidden = !topicLink.innerHTML;
   }
 }
 
@@ -397,15 +408,14 @@ function bindEvents() {
   });
 }
 
-// Topic names and the chips under the hero. Without them the filter shows topic ids.
+// Topic names for the filter (without them it shows topic ids) and which topics have pages
 async function loadTopics() {
   try {
     const response = await fetch(TOPICS_PATH);
     if (!response.ok) return;
     const topics = await response.json();
     topicNames = topicNameMap(topics);
-    const chips = document.getElementById("topicChips");
-    if (chips) chips.innerHTML = topicChipsHtml(topics);
+    topicsWithPages = topicIdsWithPages(topics);
   } catch (error) {
     console.warn("Topic names couldn't be loaded", error);
   }
