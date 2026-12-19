@@ -106,7 +106,7 @@ def fetch(get) -> Board:
         lower="House of Assembly",
         upper="Legislative Council",
         source_url=ROOT + "/legislation/bills/current",
-        note="The South Australian Legislation site publishes each bill's versions but not their dates or sponsors.",
+        note="The South Australian Legislation site publishes each bill's versions but not their dates, and names a sponsor only for private members' bills.",
     )
     board.bills = [
         parse_bill(get(url).text, title, url) for title, url in sorted(links.items())
