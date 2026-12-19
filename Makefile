@@ -19,6 +19,13 @@ build:
 	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle install --quiet
 	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle exec jekyll serve -H 0.0.0.0 -P 8080
 
+.PHONY: search-site
+search-site:
+	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle exec jekyll build
+	uv run python report-search/build_pages.py _site
+	npx pagefind --site _site --glob "report-search/reports/*.html"
+	@echo "Serve it with: python3 -m http.server -d _site 8080"
+
 .PHONY: lint
 lint:
 	npm install --no-audit --no-fund --silent

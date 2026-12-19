@@ -1,0 +1,77 @@
+# DRAFT: builds the site with the Report Search index and deploys it to Pages.
+#
+# Not live yet. Before relying on it, switch the repo's Pages source from
+# "Deploy from a branch" to "GitHub Actions" (Settings > Pages > Build and
+# deployment > Source). Until then Pages keeps its legacy build from main,
+# which can't run Pagefind, so Report Search has no index there.
+#
+# Until it's switched on this only runs by hand (workflow_dispatch). Once it is,
+# add `push: branches: [main]` and the bot workflows that commit data
+# (update-*.yml) will trigger a deploy the same way they do today.
+
+name: Deploy Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push doesn't cancel one that's mid-deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v5
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: "3.3"
+        bundler-cache: true
+    - name: Set up Node
+      uses: actions/setup-node@v5
+      with:
+        node-version: 22
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.13"
+    - name: Install build tools
+      run: |
+        npm install --no-audit --no-fund
+        pip install pyyaml
+    - name: Configure Pages
+      id: pages
+      uses: actions/configure-pages@v5
+    - name: Build the site
+      run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+      env:
+        JEKYLL_ENV: production
+        PAGES_REPO_NWO: ${{ github.repository }}
+    - name: Write one page per report
+      run: python3 report-search/build_pages.py _site
+    - name: Index the report pages
+      run: npx pagefind --site _site --glob "report-search/reports/*.html"
+    - name: Upload the site
+      uses: actions/upload-pages-artifact@v4
+      with:
+        path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
