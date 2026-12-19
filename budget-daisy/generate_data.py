@@ -91,18 +91,36 @@ def build_budget_tree_from_excel(
     data_start = header_row_idx + 1
     root = {"name": "Australian Government Budget", "children": []}
     stack = []
-    for row in ws.iter_rows(min_row=data_start, values_only=False):
+    rows = [
+        row
+        for row in ws.iter_rows(min_row=data_start, values_only=False)
+        if row[0].value is not None
+        and not str(row[0].value).strip().lower().startswith("nan")
+    ]
+
+    def indent_of(row) -> float:
         cell = row[0]
-        if cell.value is None or str(cell.value).strip().lower().startswith("nan"):
-            continue
+        return cell.alignment.indent if cell.alignment and cell.alignment.indent else 0
+
+    for i, row in enumerate(rows):
+        cell = row[0]
         name = str(cell.value).strip()
         unit_cell = row[1]
         unit = str(unit_cell.value).strip() if unit_cell and unit_cell.value else "$m"
+        indent = indent_of(row)
+        # Most "Total ..." rows sum the rows above them and are dropped, but a few
+        # head their own sub-items ("Total labour and employment affairs", with
+        # Immigration and the rest indented under it). Dropping those would file
+        # the sub-items under the row before, so keep them, without "Total".
+        if (
+            name.startswith("Total ")
+            and i + 1 < len(rows)
+            and indent_of(rows[i + 1]) > indent
+        ):
+            name = name[len("Total ") :]
+            name = name[0].upper() + name[1:]
         if should_exclude(name, unit):
             continue
-        indent = (
-            cell.alignment.indent if cell.alignment and cell.alignment.indent else 0
-        )
         unit_multipliers = {
             "$t": 1_000_000_000_000,
             "$m": 1_000_000,
@@ -130,6 +148,71 @@ def build_budget_tree_from_excel(
             stack[-1][1]["children"].append(node)
         stack.append((indent, node))
     return root, years
+
+
+OLD_DEBT_INTEREST = (
+    "Public debt interest - net of interest received on Commonwealth Government stock"
+)
+GROSS_DEBT_INTEREST = "Public debt interest - gross interest"
+DEBT_INTEREST = "Public debt interest"
+
+
+def merge_debt_interest(root: dict) -> None:
+    """
+    Make public debt interest one row across all years.
+
+    The PBO sheet has two series for it, interleaved: a net row to 1998-99 with a
+    gross row under it, and a newer "Public debt interest" row from 1999-00. The
+    rows under the newer one (interest paid on the Commonwealth's and the states'
+    behalf, from 1972-73, and interest received) also make up the older net
+    figure, so as published they hang off the wrong parent in early years and
+    the gross row double-counts them from 1972-73 to 1998-99. Fold the old net
+    figures into the newer row and keep the gross row only for years with no
+    split.
+    """
+    for parent in root["children"]:
+        names = [c["name"] for c in parent["children"]]
+        if OLD_DEBT_INTEREST not in names or DEBT_INTEREST not in names:
+            continue
+        old = parent["children"][names.index(OLD_DEBT_INTEREST)]
+        new = parent["children"][names.index(DEBT_INTEREST)]
+        budget = dict(old.get("budget", {}))
+        budget.update(new.get("budget", {}))
+        new["budget"] = budget
+        split_years = {
+            year
+            for child in new["children"]
+            if child.get("budget")
+            and child["budget"]
+            and min(child["budget"].values()) >= 0
+            for year, value in child["budget"].items()
+            if value
+        }
+        for gross in old["children"]:
+            if gross["name"] == GROSS_DEBT_INTEREST and gross.get("budget"):
+                gross["budget"] = {
+                    y: v for y, v in gross["budget"].items() if y not in split_years
+                }
+                if gross["budget"]:
+                    new["children"].insert(0, gross)
+        parent["children"].remove(old)
+
+
+def lift_immigration(root: dict) -> None:
+    """
+    Immigration is indented under "Total labour and employment affairs" in the
+    sheet, but that total leaves it out (vocational training, labour market
+    assistance and industrial relations sum to it exactly) while the "Other
+    economic affairs" total counts it. So it is a sibling, not a sub-item.
+    """
+    for function in root["children"]:
+        for i, group in enumerate(function["children"]):
+            if group["name"] != "Labour and employment affairs":
+                continue
+            moved = [c for c in group["children"] if c["name"] == "Immigration"]
+            group["children"] = [c for c in group["children"] if c not in moved]
+            function["children"][i + 1 : i + 1] = moved
+            return
 
 
 def export_yearly_yaml(
@@ -303,6 +386,8 @@ if __name__ == "__main__":
     tree_budget, years_budget = build_budget_tree_from_excel(
         excel_bytes, years_budget, BUDGET_SHEET_NAME
     )
+    merge_debt_interest(tree_budget)
+    lift_immigration(tree_budget)
 
     # Set output file for consolidated budget data
     output_file_budget = os.path.abspath(
