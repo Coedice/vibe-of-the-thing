@@ -1205,8 +1205,8 @@ def war_images(wars: list[dict]) -> dict:
         if not path.exists():
             path.write_bytes(get(image["thumburl"]).content)
             time.sleep(0.2)
-        artist = clean(
-            html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", "")))
+        artist = once(
+            clean(html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", ""))))
         )
         out[war["source"]] = {
             "src": f"portraits/{path.name}",
@@ -1215,6 +1215,13 @@ def war_images(wars: list[dict]) -> dict:
             "url": image.get("descriptionurl", ""),
         }
     return out
+
+
+def once(text: str) -> str:
+    """Commons sometimes repeats a credit back to back: 'Unknown authorUnknown author'."""
+    text = re.sub(r"(Unknown author)\s*\1", r"\1", text)
+    match = re.fullmatch(r"(.+?)\s*\1", text)
+    return match.group(1) if match else text
 
 
 def wiki_query(**params) -> dict:
@@ -1290,8 +1297,10 @@ def build_portraits(offices: dict) -> dict:
         for title, page in found.items():
             info = (page.get("imageinfo") or [{}])[0]
             meta = info.get("extmetadata", {})
-            artist = clean(
-                html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", "")))
+            artist = once(
+                clean(
+                    html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", "")))
+                )
             )
             credits[title.removeprefix("File:").replace(" ", "_")] = {
                 "author": artist[:120] or "Unknown",
@@ -1399,8 +1408,8 @@ def party_logos(parties: list[dict]) -> dict:
         if not path.exists():
             path.write_bytes(get(image["thumburl"]).content)
             time.sleep(0.2)
-        artist = clean(
-            html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", "")))
+        artist = once(
+            clean(html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", ""))))
         )[:120]
         logos[title] = {
             "src": f"portraits/{path.name}",

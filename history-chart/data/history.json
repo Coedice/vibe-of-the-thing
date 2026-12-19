@@ -310,14 +310,6 @@
    "source": "Ned Kelly"
   },
   {
-   "title": "Labor parties form",
-   "date": "1891-06",
-   "when": "1891",
-   "category": "nationhood",
-   "text": "After the great strikes, unions formed labour parties. Labor won 35 seats at the 1891 New South Wales election.",
-   "source": "History of the Australian Labor Party"
-  },
-  {
    "title": "Bank crash and depression",
    "date": "1893-04",
    "when": "1893",
@@ -889,52 +881,63 @@
   {
    "name": "George III",
    "start": "1788-01-26",
-   "end": "1820-01-29"
+   "end": "1820-01-29",
+   "house": "Hanover"
   },
   {
    "name": "George IV",
    "start": "1820-01-29",
-   "end": "1830-06-26"
+   "end": "1830-06-26",
+   "house": "Hanover"
   },
   {
    "name": "William IV",
    "start": "1830-06-26",
-   "end": "1837-06-20"
+   "end": "1837-06-20",
+   "house": "Hanover"
   },
   {
    "name": "Victoria",
    "start": "1837-06-20",
-   "end": "1901-01-22"
+   "end": "1901-01-22",
+   "house": "Hanover"
   },
   {
    "name": "Edward VII",
    "start": "1901-01-22",
-   "end": "1910-05-06"
+   "end": "1910-05-06",
+   "house": "Saxe-Coburg and Gotha"
   },
   {
    "name": "George V",
    "start": "1910-05-06",
-   "end": "1936-01-20"
+   "end": "1936-01-20",
+   "house": "Windsor",
+   "house_note": "Saxe-Coburg and Gotha until he renamed it Windsor in 1917"
   },
   {
    "name": "Edward VIII",
    "start": "1936-01-20",
-   "end": "1936-12-11"
+   "end": "1936-12-11",
+   "house": "Windsor"
   },
   {
    "name": "George VI",
    "start": "1936-12-11",
-   "end": "1952-02-06"
+   "end": "1952-02-06",
+   "house": "Windsor"
   },
   {
    "name": "Elizabeth II",
    "start": "1952-02-06",
-   "end": "2022-09-08"
+   "end": "2022-09-08",
+   "house": "Windsor"
   },
   {
    "name": "Charles III",
    "start": "2022-09-08",
-   "end": null
+   "end": null,
+   "house": "Windsor"
   }
  ],
  "parties": [
@@ -2503,6 +2506,276 @@
   "dva": [
    "Gulf War: Department of Veterans' Affairs",
    "https://anzacportal.dva.gov.au/wars-and-missions/gulf-war"
+  ]
+ },
+ "houses": [
+  {
+   "id": "Hanover",
+   "name": "House of Hanover",
+   "colour": "#7a2433",
+   "text": "#ffffff"
+  },
+  {
+   "id": "Saxe-Coburg and Gotha",
+   "name": "House of Saxe-Coburg and Gotha",
+   "colour": "#2f6b4f",
+   "text": "#ffffff"
+  },
+  {
+   "id": "Windsor",
+   "name": "House of Windsor",
+   "colour": "#4b3a7a",
+   "text": "#ffffff"
+  }
+ ],
+ "gg_profiles": {
+  "Lord Hopetoun": {
+   "born": "Hopetoun, Scotland",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician"
+   ]
+  },
+  "Lord Tennyson": {
+   "born": "Twickenham, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "public"
+   ]
+  },
+  "Lord Northcote": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician"
+   ]
+  },
+  "Lord Dudley": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military"
+   ]
+  },
+  "Lord Denman": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military"
+   ]
+  },
+  "Ronald Munro Ferguson": {
+   "born": "Fife, Scotland",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military"
+   ]
+  },
+  "Lord Forster": {
+   "born": "Kent, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician"
+   ]
+  },
+  "Lord Stonehaven": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military",
+    "public"
+   ]
+  },
+  "Isaac Isaacs": {
+   "born": "Melbourne, Victoria",
+   "born_in": "AU",
+   "roles": [
+    "politician",
+    "lawyer"
+   ]
+  },
+  "Lord Gowrie": {
+   "born": "Windsor, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "military",
+    "public"
+   ]
+  },
+  "Henry Duke of Gloucester": {
+   "born": "Sandringham, England",
+   "born_in": "UK",
+   "roles": [
+    "royal",
+    "military"
+   ]
+  },
+  "William McKell": {
+   "born": "Pambula, New South Wales",
+   "born_in": "AU",
+   "roles": [
+    "politician"
+   ]
+  },
+  "William Slim": {
+   "born": "Bristol, England",
+   "born_in": "UK",
+   "roles": [
+    "military"
+   ]
+  },
+  "Lord Dunrossil": {
+   "born": "Argyll, Scotland",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "lawyer",
+    "military"
+   ]
+  },
+  "Lord De L'Isle": {
+   "born": "London, England",
+   "born_in": "UK",
+   "roles": [
+    "aristocrat",
+    "military",
+    "politician"
+   ]
+  },
+  "Lord Casey": {
+   "born": "Brisbane, Queensland",
+   "born_in": "AU",
+   "roles": [
+    "aristocrat",
+    "politician",
+    "military",
+    "public"
+   ]
+  },
+  "Paul Hasluck": {
+   "born": "Fremantle, Western Australia",
+   "born_in": "AU",
+   "roles": [
+    "politician",
+    "public"
+   ]
+  },
+  "John Kerr": {
+   "born": "Sydney, New South Wales",
+   "born_in": "AU",
+   "roles": [
+    "lawyer"
+   ]
+  },
+  "Zelman Cowen": {
+   "born": "Melbourne, Victoria",
+   "born_in": "AU",
+   "roles": [
+    "lawyer",
+    "public"
+   ]
+  },
+  "Ninian Stephen": {
+   "born": "Oxford, England",
+   "born_in": "UK",
+   "roles": [
+    "lawyer",
+    "military"
+   ]
+  },
+  "Bill Hayden": {
+   "born": "Brisbane, Queensland",
+   "born_in": "AU",
+   "roles": [
+    "politician",
+    "public"
+   ]
+  },
+  "William Deane": {
+   "born": "Melbourne, Victoria",
+   "born_in": "AU",
+   "roles": [
+    "lawyer"
+   ]
+  },
+  "Peter Hollingworth": {
+   "born": "Adelaide, South Australia",
+   "born_in": "AU",
+   "roles": [
+    "clergy",
+    "public"
+   ]
+  },
+  "Michael Jeffery": {
+   "born": "Wiluna, Western Australia",
+   "born_in": "AU",
+   "roles": [
+    "military",
+    "public"
+   ]
+  },
+  "Quentin Bryce": {
+   "born": "Ilfracombe, Queensland",
+   "born_in": "AU",
+   "roles": [
+    "lawyer",
+    "public"
+   ]
+  },
+  "Peter Cosgrove": {
+   "born": "Sydney, New South Wales",
+   "born_in": "AU",
+   "roles": [
+    "military"
+   ]
+  },
+  "David Hurley": {
+   "born": "Port Kembla, New South Wales",
+   "born_in": "AU",
+   "roles": [
+    "military",
+    "public"
+   ]
+  },
+  "Sam Mostyn": {
+   "born": "Canberra, Australian Capital Territory",
+   "born_in": "AU",
+   "roles": [
+    "public"
+   ]
+  }
+ },
+ "gg_roles": {
+  "aristocrat": "Aristocrat or noble",
+  "royal": "Royal",
+  "military": "Military",
+  "politician": "Politician",
+  "lawyer": "Lawyer or judge",
+  "clergy": "Clergy",
+  "public": "Public service or community leader"
+ },
+ "gg_sources": {
+  "births": [
+   "Governors-General's birthplaces: Governor-General of Australia",
+   "https://www.gg.gov.au/about-governor-general/former-governors-general"
+  ],
+  "houses": [
+   "Royal houses: The Royal Family",
+   "https://www.royal.uk/kings-and-queens-1066"
   ]
  }
 }
