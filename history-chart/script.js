@@ -447,7 +447,7 @@ function pmNumber(terms, term, numbers) {
    Union flag's blue and red if born in Britain. */
 const GG_COLOURS = {
   AU: { fill: "#00843D", text: "#FFCD00", label: "Australian born" },
-  UK: { fill: "#012169", text: "#C8102E", label: "British born" }
+  UK: { fill: "#012169", text: "#C8102E", outline: "#ffffff", label: "British born" }
 };
 function ggStyle(history, term) {
   const profile = history.gg_profiles && history.gg_profiles[term.name];
@@ -803,7 +803,16 @@ function drawTimeline(svgNode, data, state, width) {
     }
   }
 
-  function bandLane(id, label, terms, colour, textColour, tipFor, sub, extraFor = () => ({})) {
+  function bandLane(id, label, terms, colour, textColour, tipFor, sub, extraFor = () => ({}), outlineFor = () => null) {
+    /* An outline round the name, for text that would sink into its background. */
+    const outline = (text, term) => {
+      const colour = outlineFor(term);
+      if (colour) {
+        text.attr("stroke", colour).attr("stroke-width", 2.5).attr("stroke-linejoin", "round")
+          .attr("paint-order", "stroke");
+      }
+      return text;
+    };
     const visible = terms.filter((t) => inView(...span(t)));
     if (!visible.length) return;
     const top = y;
@@ -826,6 +835,7 @@ function drawTimeline(svgNode, data, state, width) {
         const text = item.append("text").attr("x", cx).attr("y", cy).attr("dy", "0.35em")
           .attr("text-anchor", "middle").attr("transform", `rotate(-90 ${cx} ${cy})`)
           .attr("fill", textColour(term, i)).style("font-size", `${label.size}px`).text(label.text);
+        outline(text, term);
         if (label.squeeze) text.attr("textLength", label.squeeze).attr("lengthAdjust", "spacingAndGlyphs");
       } else if (label) {
         /* Wide boxes read from the left like a list; smaller ones centre the name so
@@ -834,6 +844,7 @@ function drawTimeline(svgNode, data, state, width) {
         const text = item.append("text").attr("x", tx).attr("y", top + LAYOUT.band / 2)
           .attr("dy", "0.35em").attr("fill", textColour(term, i)).style("font-size", `${label.size}px`)
           .text(label.text);
+        outline(text, term);
         if (label.squeeze) text.attr("textLength", label.squeeze).attr("lengthAdjust", "spacingAndGlyphs");
       }
     });
@@ -867,7 +878,8 @@ function drawTimeline(svgNode, data, state, width) {
       bandLane("gg", "Governor-General", data.offices.governors_general.terms,
         (t, i) => (style(t) ? style(t).fill : neutral(t, i)), (t) => (style(t) ? style(t).text : dark()),
         termTip("Governor-General", (term) => ggDetails(data.history, term).born),
-        null, (term) => ({ chips: ggDetails(data.history, term).roles }));
+        null, (term) => ({ chips: ggDetails(data.history, term).roles }),
+        (term) => (style(term) ? style(term).outline || null : null));
     } else if (key === "pm") {
       bandLane("pm", "Prime minister", data.offices.prime_ministers.terms, partyFill, partyText,
         termTip((term) => pmNumber(data.offices.prime_ministers.terms, term,
@@ -1519,7 +1531,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const title = document.createElement("strong");
       title.textContent = heading;
       wrap.appendChild(title);
-      items.forEach(({ label, fill, text }) => {
+      items.forEach(({ label, fill, text, outline }) => {
         const item = document.createElement("span");
         item.className = "legend-item";
         const swatch = document.createElement("span");
@@ -1528,6 +1540,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (text) {
           swatch.style.color = text;
           swatch.textContent = "Aa";
+          if (outline) swatch.classList.add("swatch-outline");
         }
         item.append(swatch, label);
         wrap.appendChild(item);
@@ -1539,7 +1552,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       const born = new Set(offices.governors_general.terms.filter(inRange)
         .map((t) => (historyData.gg_profiles[t.name] || {}).born_in));
       group("Governors-General", ["AU", "UK"].filter((k) => born.has(k))
-        .map((k) => ({ label: GG_COLOURS[k].label, fill: GG_COLOURS[k].fill, text: GG_COLOURS[k].text })));
+        .map((k) => ({ label: GG_COLOURS[k].label, fill: GG_COLOURS[k].fill, text: GG_COLOURS[k].text,
+          outline: GG_COLOURS[k].outline })));
     }
     if (state.lanes.includes("monarch")) {
       const houses = new Set(historyData.monarchs.filter(inRange).map((m) => m.house));

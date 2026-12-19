@@ -652,3 +652,8 @@ $categories: #257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17, #6a4ce2;
         font-size: 11px;
     }
 }
+
+.swatch.swatch-outline {
+    text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff,
+        0 -1px 0 #fff, 0 1px 0 #fff, -1px 0 0 #fff, 1px 0 0 #fff;
+}

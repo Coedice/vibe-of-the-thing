@@ -495,6 +495,8 @@ test("Governors-General are coloured by birthplace and list their background", (
   assert.equal(at.ggStyle(history, term("Paul Hasluck")).text, "#FFCD00");
   assert.equal(at.ggStyle(history, term("Lord Hopetoun")).fill, "#012169");
   assert.equal(at.ggStyle(history, term("Lord Hopetoun")).text, "#C8102E");
+  assert.equal(at.ggStyle(history, term("Lord Hopetoun")).outline, "#ffffff", "red on blue needs a white outline");
+  assert.equal(at.ggStyle(history, term("Paul Hasluck")).outline, undefined);
   assert.equal(at.ggDetails(history, term("Ninian Stephen")).born, "Born in Oxford, England (British born)");
   assert.ok([...at.ggDetails(history, term("Henry Duke of Gloucester")).roles].includes("Royal"));
   assert.ok([...at.ggDetails(history, term("Peter Hollingworth")).roles].includes("Clergy"));
