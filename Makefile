@@ -8,7 +8,8 @@ budget:
 
 .PHONY: reports
 reports:
-	cd report-search && uv run python download_reports.py -w 4 --scrape-workers 8
+	cd report-search && uv run python -m harvest --workers 8
+	cd report-search && uv run python -m harvest.extract --workers 6
 
 .PHONY: history-chart
 history-chart:
@@ -18,6 +19,13 @@ history-chart:
 build:
 	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle install --quiet
 	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle exec jekyll serve -H 0.0.0.0 -P 8080
+
+.PHONY: search-site
+search-site:
+	BUNDLE_PATH=~/.cache/vibe-of-the-thing-bundle bundle exec jekyll build
+	uv run python report-search/build_pages.py _site
+	npx pagefind --site _site --glob "report-search/reports/*.html"
+	@echo "Serve it with: python3 -m http.server -d _site 8080"
 
 .PHONY: lint
 lint:

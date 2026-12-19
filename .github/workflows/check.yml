@@ -29,3 +29,11 @@ jobs:
         bundler-cache: true
     - name: Build the site
       run: bundle exec jekyll build
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.14"
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
+    - name: Test Report Search rules
+      run: cd report-search && uv run python -m unittest discover tests
