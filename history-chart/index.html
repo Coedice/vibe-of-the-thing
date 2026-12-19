@@ -32,6 +32,7 @@ scripts:
                 <button type="button" class="button button-secondary" data-preset="deep">From deep time</button>
                 <button type="button" class="button button-secondary" data-preset="colonial">From First Fleet</button>
                 <button type="button" class="button button-secondary" data-preset="federal">From Federation</button>
+                <button type="button" class="button button-secondary" data-preset="modern">Modern Australia</button>
             </div>
             <div class="range-row">
                 <label>From <input id="fromYear" type="number" step="1" min="-65000"></label>
@@ -46,7 +47,7 @@ scripts:
             </div>
             <div id="laneOptions" class="chip-row"></div>
             <div id="premierRow" hidden>
-                <span class="hint">Premiers and chief ministers</span>
+                <span class="hint">Premiers and Chief Ministers</span>
                 <div id="stateOptions" class="chip-row"></div>
             </div>
             <div id="categoryRow" hidden>
@@ -75,7 +76,7 @@ scripts:
                 <span id="copyStatus" class="hint" role="status" aria-live="polite"></span>
             </div>
         </div>
-        <div id="partyLegend" class="party-legend" aria-label="Party colours"></div>
+        <div id="partyLegend" class="party-legend" aria-label="Colour key"></div>
         <div id="timelineChart" class="timeline-chart" data-base="{{ '/history-chart/' | relative_url }}">
             <svg id="timelineSvg" role="img" aria-label="Timeline of Australian history"></svg>
             <div id="timelineTooltip" class="timeline-tooltip" hidden></div>

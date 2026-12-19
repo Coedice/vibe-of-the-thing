@@ -11,7 +11,8 @@ const DEEP_START = -65000;
 const PRESETS = {
   deep: { from: DEEP_START, label: "From deep time" },
   colonial: { from: 1788, label: "From First Fleet" },
-  federal: { from: 1901, label: "From Federation" }
+  federal: { from: 1901, label: "From Federation" },
+  modern: { from: 1945, label: "Modern Australia" }
 };
 const DEFAULT_PRESET = "federal";
 
@@ -32,8 +33,9 @@ const STATE_NAMES = {
 const LANES = [
   { id: "monarch", label: "Monarchs" },
   { id: "gg", label: "Governors-General" },
-  { id: "pm", label: "Prime ministers" },
-  { id: "premier", label: "Premiers and chief ministers" },
+  { id: "pm", label: "Prime Ministers" },
+  { id: "premier", label: "Premiers and Chief Ministers" },
+  { id: "court", label: "High Court Chief Justices" },
   { id: "parties", label: "Party history" },
   { id: "elections", label: "Federal elections" },
   { id: "wars", label: "Wars and conflicts" },
@@ -175,9 +177,9 @@ function duration(term) {
   return parts.join(", ");
 }
 
-/* "Premier" for a state, "Chief minister" for a territory. */
+/* "Premier" for a state, "Chief Minister" for a territory. */
 function leaderTitle(code) {
-  return TERRITORIES.includes(code) ? "Chief minister" : "Premier";
+  return TERRITORIES.includes(code) ? "Chief Minister" : "Premier";
 }
 
 /* The states and territories whose leaders are on the chart. */
@@ -213,6 +215,33 @@ function portraitFor(portraits, page, wide = false) {
   const picture = portraits && page && portraits.pages[page];
   if (!picture) return null;
   return { src: picture.src, credit: [picture.author, picture.licence].filter(Boolean).join(", "), wide };
+}
+
+/* An event's picture: the one chosen for it by name, else its article's. */
+function eventPicture(portraits, event) {
+  const chosen = portraits && portraits.events && portraits.events[event.title];
+  if (chosen) {
+    return { src: chosen.src, credit: [chosen.author, chosen.licence].filter(Boolean).join(", "), wide: true };
+  }
+  return portraitFor(portraits, event.source, true);
+}
+
+/* A royal commission's purpose (policy design, alleged wrongdoing, incident or
+   systemic harm), with its colour. */
+function commissionPurpose(history, commission) {
+  const id = history && history.commission_purpose && history.commission_purpose[commission.name];
+  return ((history && history.commission_purposes) || []).find((p) => p.id === id) || null;
+}
+
+/* What clicking a commission opens, from where its link points. */
+function commissionLinkText(commission) {
+  if (commission.source) return "Click to visit the commission's site";
+  const url = commission.report || "";
+  if (/hansard/.test(url)) return "Click to read the report's presentation in Hansard";
+  if (/pressrel/.test(url)) return "Click to read the government's response";
+  if (/naa\.gov\.au/.test(url)) return "Click to see the report at the National Archives";
+  if (/lcatalog/.test(url)) return "Click to see the report in the Parliamentary Library";
+  return "Click to read the final report";
 }
 
 /* Each event category's colour group, as an index into the groups. */
@@ -436,11 +465,83 @@ function firstTermIndex(terms, term) {
   return i;
 }
 
-/* "31st prime minister", by the Parliamentary Handbook's numbering. */
+/* "31st Prime Minister", by the Parliamentary Handbook's numbering. */
 function pmNumber(terms, term, numbers) {
   const i = firstTermIndex(terms, term);
   const n = numbers && i >= 0 ? numbers[terms[i].start] : null;
-  return n ? `${ordinal(n)} prime minister` : null;
+  return n ? `${ordinal(n)} Prime Minister` : null;
+}
+
+/* Governors-General in Australian green and gold if born in Australia, or the
+   Union flag's blue and red if born in Britain. */
+const GG_COLOURS = {
+  AU: { fill: "#00843D", text: "#FFCD00", label: "Australian born" },
+  UK: { fill: "#012169", text: "#C8102E", outline: "#ffffff", label: "British born" }
+};
+function ggStyle(history, term) {
+  const profile = history.gg_profiles && history.gg_profiles[term.name];
+  return profile ? GG_COLOURS[profile.born_in] : null;
+}
+
+/* "1st Governor-General", by the Parliamentary Handbook's numbering. */
+function ggNumber(term, numbers) {
+  const n = numbers ? numbers[term.start] : null;
+  return n ? `${ordinal(n)} Governor-General` : null;
+}
+
+/* A Governor-General's birthplace and background, for the tooltip. */
+function ggDetails(history, term) {
+  const profile = history.gg_profiles && history.gg_profiles[term.name];
+  if (!profile) return { born: null, roles: [] };
+  return {
+    born: `Born in ${profile.born}`,
+    roles: profile.roles.map((role) => history.gg_roles[role])
+  };
+}
+
+/* "14th Chief Justice", counting from Griffith. */
+function cjNumber(justices, term) {
+  const i = justices.findIndex((j) => j.name === term.name && j.start === term.start);
+  return i < 0 ? null : `${ordinal(i + 1)} Chief Justice`;
+}
+
+/* The phases of the High Court's jurisprudence a term spent at least half a year
+   in, so a few weeks either side of a boundary don't count. */
+function phasesDuring(phases, term) {
+  const [start, end] = span(term);
+  return (phases || []).filter((p) => {
+    const [from, until] = span(p);
+    return Math.min(end, until) - Math.max(start, from) >= 0.5;
+  });
+}
+
+/* A Chief Justice's primary judicial philosophy. */
+function philosophyOf(history, justice) {
+  return (history.cj_philosophies || []).find((p) => p.id === justice.philosophy) || null;
+}
+
+/* A phase's name if it fits the room, else its short name, else nothing. */
+function phaseLabel(phase, room, measure) {
+  if (measure(phase.name) <= room) return phase.name;
+  if (phase.short && measure(phase.short) <= room) return phase.short;
+  return null;
+}
+
+/* "1920 to 1952", or "2023 to now". */
+function phaseYears(phase) {
+  return `${Math.floor(toYear(phase.start))} to ${phase.end ? Math.floor(toYear(phase.end)) : "now"}`;
+}
+
+/* A monarch's royal house and its colours. */
+function houseOf(history, monarch) {
+  return (history.houses || []).find((h) => h.id === monarch.house) || null;
+}
+
+/* Where a war's name goes: right of its bar, left of it, or inside it. */
+function warLabelPlace([left, right], width, x0, x1) {
+  if (right + width + 8 <= x1) return "right";
+  if (left - width - 8 >= x0) return "left";
+  return "inside";
 }
 
 /* What kind of election it was: a double dissolution, an early ("snap") election,
@@ -537,7 +638,11 @@ function chartSources(data, state) {
     const who = heads.length === 2 ? "Monarchs and Governors-General" : heads[0] === "gg" ? "Governors-General" : "Monarchs";
     items.push([`${who}: Parliamentary Handbook`, handbook("/resources/heads-of-state")]);
   }
-  if (lanes.includes("pm")) items.push(["Prime ministers: Parliamentary Handbook", handbook("/parliamentarians/prime-ministers")]);
+  const ggSources = data.history.gg_sources || {};
+  if (lanes.includes("monarch") && ggSources.houses) items.push(ggSources.houses);
+  if (lanes.includes("gg") && ggSources.births) items.push(ggSources.births);
+  if (lanes.includes("court") && data.history.court_sources) items.push(data.history.court_sources);
+  if (lanes.includes("pm")) items.push(["Prime Ministers: Parliamentary Handbook", handbook("/parliamentarians/prime-ministers")]);
   premierStatesShown(state).forEach((code) => {
     items.push([`${leaderTitle(code)}s of ${STATE_NAMES[code]}: Wikipedia`, data.offices.premiers[code].source]);
   });
@@ -606,7 +711,8 @@ function formatValue(value, unit) {
   const digits = abs >= 1000 ? 0 : abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
   const text = value.toLocaleString("en-AU", {
     minimumFractionDigits: 0,
-    maximumFractionDigits: unit === "million people" ? 2 : digits
+    /* A 0-to-1 index (Gini, HDI) moves in the third decimal place. */
+    maximumFractionDigits: unit === "million people" ? 2 : unit === "index, 0 to 1" ? 3 : digits
   });
   return text;
 }
@@ -699,17 +805,6 @@ function textWidth(text, size = 11) {
    quarter, then (given the box's height) the surname set vertically. Returns
    { text, size, squeeze, width, vertical } (squeeze is the length to fit it to),
    or null when even that won't fit. */
-/* Text cut at a word to fit a width, with an ellipsis; null if not even a word fits. */
-function truncateTo(text, width, size = 11, measure = textWidth) {
-  if (measure(text, size) <= width) return text;
-  const words = String(text).split(" ");
-  for (let n = words.length - 1; n > 0; n -= 1) {
-    const cut = `${words.slice(0, n).join(" ").replace(/[,;:]$/, "")}…`;
-    if (measure(cut, size) <= width) return cut;
-  }
-  return null;
-}
-
 function fitLabel(name, width, measure = textWidth, shorten = true, height = 0) {
   /* The same margin on both sides: 4px, or 2px in a sliver of a box. */
   const room = width - (width > 24 ? 8 : 4);
@@ -774,11 +869,24 @@ function drawTimeline(svgNode, data, state, width) {
     }
   }
 
-  function bandLane(id, label, terms, colour, textColour, tipFor, sub) {
+  function bandLane(id, label, terms, colour, textColour, tipFor, sub, extraFor = () => ({}), outlineFor = () => null,
+    header = null) {
+    /* An outline round the name, for text that would sink into its background. */
+    const outline = (text, term) => {
+      const colour = outlineFor(term);
+      if (colour) {
+        text.attr("stroke", colour).attr("stroke-width", 2.5).attr("stroke-linejoin", "round")
+          .attr("paint-order", "stroke");
+      }
+      return text;
+    };
     const visible = terms.filter((t) => inView(...span(t)));
     if (!visible.length) return;
-    const top = y;
-    laneLabel(label, top, LAYOUT.band, sub);
+    const laneTop = y;
+    const extra = header ? header.height : 0;
+    laneLabel(label, laneTop, LAYOUT.band + extra, sub);
+    if (header) header.draw(laneTop);
+    const top = laneTop + extra;
     const g = root.append("g").attr("class", `lane lane-${id}`).attr("clip-path", "url(#plot-clip)");
     visible.forEach((term, i) => {
       const [start, end] = span(term);
@@ -788,7 +896,7 @@ function drawTimeline(svgNode, data, state, width) {
       const item = g.append("g").attr("class", "band");
       item.append("rect").attr("x", left).attr("y", top).attr("width", w).attr("height", LAYOUT.band)
         .attr("rx", 3).attr("fill", colour(term, i));
-      tip(item, term.name, tipFor(term), portraitFor(data.portraits, term.wiki));
+      tip(item, term.name, tipFor(term), portraitFor(data.portraits, term.wiki), extraFor(term));
       if (term.wiki) link(item, term.wiki, `${term.name}, ${tipFor(term)[0]}`);
       const label = fitLabel(term.name, w, textWidth, id !== "monarch", LAYOUT.band);
       if (label && label.vertical) {
@@ -797,6 +905,7 @@ function drawTimeline(svgNode, data, state, width) {
         const text = item.append("text").attr("x", cx).attr("y", cy).attr("dy", "0.35em")
           .attr("text-anchor", "middle").attr("transform", `rotate(-90 ${cx} ${cy})`)
           .attr("fill", textColour(term, i)).style("font-size", `${label.size}px`).text(label.text);
+        outline(text, term);
         if (label.squeeze) text.attr("textLength", label.squeeze).attr("lengthAdjust", "spacingAndGlyphs");
       } else if (label) {
         /* Wide boxes read from the left like a list; smaller ones centre the name so
@@ -805,11 +914,12 @@ function drawTimeline(svgNode, data, state, width) {
         const text = item.append("text").attr("x", tx).attr("y", top + LAYOUT.band / 2)
           .attr("dy", "0.35em").attr("fill", textColour(term, i)).style("font-size", `${label.size}px`)
           .text(label.text);
+        outline(text, term);
         if (label.squeeze) text.attr("textLength", label.squeeze).attr("lengthAdjust", "spacingAndGlyphs");
       }
     });
-    laneRows.push({ id, top, height: LAYOUT.band });
-    y += LAYOUT.band + LAYOUT.laneGap;
+    laneRows.push({ id, top: laneTop, height: LAYOUT.band + extra });
+    y += LAYOUT.band + extra + LAYOUT.laneGap;
   }
 
   const neutral = (_t, i) => (i % 2 ? "#d5dae2" : "#e6e9ef");
@@ -827,17 +937,40 @@ function drawTimeline(svgNode, data, state, width) {
   function drawLane(key) {
     const code = key.startsWith("premier-") ? key.slice(8).toUpperCase() : null;
     if (key === "monarch") {
+      const house = (term) => houseOf(data.history, term);
       bandLane("monarch", "Monarch", data.history.monarchs.map((m) => ({
         ...m, wiki: data.portraits && data.portraits.monarchs[m.name]
-      })), neutral, dark, termTip("Monarch"));
+      })), (t, i) => (house(t) ? house(t).colour : neutral(t, i)), (t) => (house(t) ? house(t).text : dark()),
+      termTip("Monarch", (term) => house(term)
+        && `${house(term).name}${term.house_note ? ` (${term.house_note})` : ""}`));
     } else if (key === "gg") {
-      bandLane("gg", "Governor-General", data.offices.governors_general.terms, neutral, dark,
-        termTip("Governor-General"));
+      const style = (term) => ggStyle(data.history, term);
+      bandLane("gg", "Governor-General",
+        data.offices.governors_general.terms,
+        (t, i) => (style(t) ? style(t).fill : neutral(t, i)), (t) => (style(t) ? style(t).text : dark()),
+        termTip((term) => ggNumber(term, data.handbook && data.handbook.gg_numbers) || "Governor-General",
+          (term) => ggDetails(data.history, term).born),
+        null, (term) => ({ chips: ggDetails(data.history, term).roles }),
+        (term) => (style(term) ? style(term).outline || null : null));
     } else if (key === "pm") {
-      bandLane("pm", "Prime minister", data.offices.prime_ministers.terms, partyFill, partyText,
+      bandLane("pm", "Prime Minister", data.offices.prime_ministers.terms, partyFill, partyText,
         termTip((term) => pmNumber(data.offices.prime_ministers.terms, term,
-          data.handbook && data.handbook.pm_numbers) || "Prime minister",
+          data.handbook && data.handbook.pm_numbers) || "Prime Minister",
         (term) => howBecamePM(data.offices.prime_ministers.terms, term, data.history.pm_paths)));
+    } else if (key === "court") {
+      const justices = data.history.chief_justices;
+      const phases = data.history.court_phases;
+      const philosophy = (term) => philosophyOf(data.history, term);
+      bandLane("court", "Chief Justice", justices,
+        (t, i) => (philosophy(t) ? philosophy(t).colour : neutral(t, i)),
+        (t) => (philosophy(t) ? textOn(philosophy(t).colour) : dark()),
+        termTip((term) => cjNumber(justices, term) || "Chief Justice of the High Court",
+          (term) => {
+            const names = phasesDuring(phases, term).map((p) => p.name);
+            return names.length ? `Court ${names.length > 1 ? "phases" : "phase"}: ${names.join(", ")}` : null;
+          }),
+        "and the Court's phases", (term) => ({ tag: philosophy(term) && philosophy(term).name }), undefined,
+        { height: 18, draw: (top) => drawPhases(phases, top) });
     } else if (code) {
       bandLane(key, leaderTitle(code), data.offices.premiers[code].terms, partyFill, partyText,
         termTip(`${leaderTitle(code)} of ${STATE_NAMES[code]}`), code);
@@ -852,6 +985,27 @@ function drawTimeline(svgNode, data, state, width) {
     } else if (key === "events") {
       drawEvents();
     }
+  }
+
+  /* The phases of the High Court's jurisprudence, a thin band over its Chief
+     Justices. A phase needn't start or end with a Chief Justice. */
+  function drawPhases(phases, top) {
+    const g = root.append("g").attr("class", "lane court-phases").attr("clip-path", "url(#plot-clip)");
+    phases.filter((p) => inView(...span(p))).forEach((phase, i) => {
+      const [start, end] = span(phase);
+      const left = clampX(start);
+      const w = Math.max(1, clampX(end) - left - 1);
+      const item = g.append("g").attr("class", "phase");
+      item.append("rect").attr("x", left).attr("y", top).attr("width", w).attr("height", 14).attr("rx", 2)
+        .attr("fill", i % 2 ? "#e3d6bd" : "#efe6d3");
+      const text = phaseLabel(phase, w - 8, (label) => textWidth(label, 10));
+      if (text) {
+        item.append("text").attr("x", left + 4).attr("y", top + 7).attr("dy", "0.35em")
+          .attr("class", "phase-label").text(text);
+      }
+      tip(item, phase.name, [`${ordinal(phases.indexOf(phase) + 1)} phase of the High Court`,
+        phaseYears(phase), phase.text], null, { tag: "Jurisprudence" });
+    });
   }
 
   function drawElections() {
@@ -999,9 +1153,14 @@ function drawTimeline(svgNode, data, state, width) {
       .filter((w) => inView(toYear(w.start), toYear(w.end)));
     if (!wars.length) return;
     const spans = wars.map((w) => [clampX(toYear(w.start)), clampX(toYear(w.end))]);
+    /* A name goes right of its bar, else left of it, else inside it when the bar
+       fills the view on both sides. */
+    const place = wars.map((w, i) => warLabelPlace(spans[i], textWidth(w.title), x0, x1));
     const labelled = wars.map((w, i) => {
-      const end = spans[i][1] + textWidth(w.title) + 8;
-      return end > x1 ? [spans[i][0] - textWidth(w.title) - 8, spans[i][1]] : [spans[i][0], end];
+      const width = textWidth(w.title) + 8;
+      if (place[i] === "right") return [spans[i][0], spans[i][1] + width];
+      if (place[i] === "left") return [spans[i][0] - width, spans[i][1]];
+      return spans[i];
     });
     const rows = packRows(labelled, 2);
     const rowCount = Math.max(...rows) + 1;
@@ -1016,10 +1175,12 @@ function drawTimeline(svgNode, data, state, width) {
       link(item, war.source, `${war.title}, ${warWhen(war)}`);
       item.append("rect").attr("x", left).attr("y", ty + 3).attr("width", Math.max(3, right - left))
         .attr("height", rowHeight - 8).attr("rx", 3).attr("fill", warShade(war));
-      const flip = labelled[i][0] < spans[i][0];
-      item.append("text").attr("x", flip ? left - 4 : left + Math.max(3, right - left) + 4)
-        .attr("y", ty + rowHeight / 2 - 1).attr("dy", "0.35em").attr("text-anchor", flip ? "end" : "start")
+      const where = place[i];
+      const label = item.append("text")
+        .attr("x", where === "left" ? left - 4 : where === "right" ? left + Math.max(3, right - left) + 4 : left + 6)
+        .attr("y", ty + rowHeight / 2 - 1).attr("dy", "0.35em").attr("text-anchor", where === "left" ? "end" : "start")
         .attr("class", "war-label").text(war.title);
+      if (where === "inside") label.classed("war-label-inside", true).attr("fill", textOn(warShade(war)));
       const picture = portraitFor(data.portraits, war.source, true);
       tip(item, war.title, [warWhen(war), war.text, "Click to read more on Wikipedia"],
         picture && { ...picture, contain: true }, { stats: warCasualties(war) });
@@ -1042,34 +1203,26 @@ function drawTimeline(svgNode, data, state, width) {
     const top = y;
     laneLabel("Royal commissions", top, rowCount * rowHeight, "letters patent to final report");
     const g = root.append("g").attr("class", "lane lane-commissions");
-    /* Where each bar's row is next taken, so a name stops short of the next bar. */
-    const nextStart = commissions.map((_, i) => Math.min(x1, ...spans
-      .map((sp, j) => (rowsOf[j] === rowsOf[i] && sp[0] > spans[i][1] ? sp[0] : Infinity))));
     commissions.forEach((commission, i) => {
       const [left, right] = spans[i];
       const ty = top + rowsOf[i] * rowHeight;
+      const purpose = commissionPurpose(data.history, commission);
       const item = g.append("g").attr("class", "commission");
       const href = commission.source || commission.report;
       if (href) {
         item.attr("data-href", href).attr("tabindex", 0).attr("role", "link")
           .attr("aria-label", `${commission.name}, ${formatDate(commission.start)}`);
       }
+      /* Names are too long to fit on the chart, so they live in the tooltip. */
       item.append("rect").attr("x", left).attr("y", ty + 3).attr("width", right - left)
-        .attr("height", rowHeight - 6).attr("rx", 2).attr("class", "commission-bar");
-      const room = nextStart[i] - right - 8;
-      /* A cut-down name needs at least two words left to say anything. */
-      const fitted = room > 40 && truncateTo(commission.name, room, 10);
-      const label = fitted && (fitted === commission.name || fitted.split(" ").length > 2) ? fitted : null;
-      if (label) {
-        item.append("text").attr("x", right + 4).attr("y", ty + rowHeight / 2).attr("dy", "0.35em")
-          .attr("class", "commission-label").text(label);
-      }
+        .attr("height", rowHeight - 6).attr("rx", 2).attr("class", "commission-bar")
+        .style("fill", purpose ? purpose.colour : null);
       const years = commission.end
         ? `${formatDate(commission.start)} to ${formatDate(commission.end)}`
         : `From ${formatDate(commission.start)}`;
       tip(item, commission.name, [commission.title, years,
         commission.end && duration({ start: commission.start, end: commission.end }),
-        href && (commission.source ? "Click to visit the commission's site" : "Click to read the final report")]);
+        href && commissionLinkText(commission)], null, { tag: purpose && purpose.name });
     });
     laneRows.push({ id: "commissions", top, height: rowCount * rowHeight });
     y += rowCount * rowHeight + LAYOUT.laneGap;
@@ -1121,7 +1274,7 @@ function drawTimeline(svgNode, data, state, width) {
           .text(event.title);
       }
       tip(item, event.title, [event.when || formatDate(event.date), event.text, "Click to read more on Wikipedia"],
-        portraitFor(data.portraits, event.source, true), { tag: categoryName.get(event.category) });
+        eventPicture(data.portraits, event), { tag: categoryName.get(event.category) });
     });
     laneRows.push({ id: "events", top, height });
     y += height + LAYOUT.laneGap;
@@ -1309,7 +1462,7 @@ function snapshot(data, state, year) {
   }
   if (on("pm")) {
     const pm = termAt(data.offices.prime_ministers.terms, year);
-    add("Prime minister", pm && `${pm.name} (${pm.party})`);
+    add("Prime Minister", pm && `${pm.name} (${pm.party})`);
   }
   premierStatesShown(state).forEach((code) => {
     const premier = termAt(data.offices.premiers[code].terms, year);
@@ -1476,15 +1629,55 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (state.lanes.includes("pm")) terms.push(...offices.prime_ministers.terms.filter(inRange));
     premierStatesShown(state).forEach((code) => terms.push(...offices.premiers[code].terms.filter(inRange)));
     legend.innerHTML = "";
-    partiesIn(terms).forEach((party) => {
-      const item = document.createElement("span");
-      item.className = "legend-item";
-      const swatch = document.createElement("span");
-      swatch.className = "swatch";
-      swatch.style.background = party.colour;
-      item.append(swatch, party.label);
-      legend.appendChild(item);
-    });
+    /* One group per colour scheme on the chart, each under its own heading. */
+    const group = (heading, items) => {
+      if (!items.length) return;
+      const wrap = document.createElement("div");
+      wrap.className = "legend-group";
+      const title = document.createElement("strong");
+      title.textContent = heading;
+      wrap.appendChild(title);
+      items.forEach(({ label, fill, text, outline }) => {
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        const swatch = document.createElement("span");
+        swatch.className = text ? "swatch swatch-text" : "swatch";
+        swatch.style.background = fill;
+        if (text) {
+          swatch.style.color = text;
+          swatch.textContent = "Aa";
+          if (outline) swatch.classList.add("swatch-outline");
+        }
+        item.append(swatch, label);
+        wrap.appendChild(item);
+      });
+      legend.appendChild(wrap);
+    };
+    group("Parties", partiesIn(terms).map((party) => ({ label: party.label, fill: party.colour })));
+    if (state.lanes.includes("gg")) {
+      const born = new Set(offices.governors_general.terms.filter(inRange)
+        .map((t) => (historyData.gg_profiles[t.name] || {}).born_in));
+      group("Governors-General", ["AU", "UK"].filter((k) => born.has(k))
+        .map((k) => ({ label: GG_COLOURS[k].label, fill: GG_COLOURS[k].fill, text: GG_COLOURS[k].text,
+          outline: GG_COLOURS[k].outline })));
+    }
+    if (state.lanes.includes("court")) {
+      const used = new Set(historyData.chief_justices.filter(inRange).map((j) => j.philosophy));
+      group("Judicial philosophy", (historyData.cj_philosophies || [])
+        .filter((p) => used.has(p.id)).map((p) => ({ label: p.name, fill: p.colour })));
+    }
+    if (state.lanes.includes("commissions")) {
+      const purposes = new Set(((data.handbook && data.handbook.royal_commissions) || [])
+        .filter((c) => inRange({ start: c.start, end: c.end || c.start }))
+        .map((c) => (historyData.commission_purpose || {})[c.name]));
+      group("Royal commissions", (historyData.commission_purposes || [])
+        .filter((p) => purposes.has(p.id)).map((p) => ({ label: p.name, fill: p.colour })));
+    }
+    if (state.lanes.includes("monarch")) {
+      const houses = new Set(historyData.monarchs.filter(inRange).map((m) => m.house));
+      group("Royal houses", (historyData.houses || []).filter((h) => houses.has(h.id))
+        .map((h) => ({ label: h.name, fill: h.colour })));
+    }
     legend.hidden = !legend.childElementCount;
   }
 
@@ -1593,6 +1786,16 @@ document.addEventListener("DOMContentLoaded", async () => {
           body.appendChild(stats);
         }
         (detail.bars || []).forEach((bar) => body.appendChild(seatBarElement(bar)));
+        if (detail.chips && detail.chips.length) {
+          const chips = document.createElement("div");
+          chips.className = "tooltip-chips";
+          detail.chips.forEach((label) => {
+            const chip = document.createElement("span");
+            chip.textContent = label;
+            chips.appendChild(chip);
+          });
+          body.appendChild(chips);
+        }
         if (last) {
           const row = document.createElement("div");
           row.className = "tooltip-click";
@@ -1629,19 +1832,22 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
       }
       tooltip.hidden = false;
-      const box = chartEl.getBoundingClientRect();
-      const left = event.clientX - box.left + chartEl.scrollLeft;
-      const flip = left > chartEl.clientWidth - 280;
-      tooltip.style.left = `${flip ? left - tooltip.offsetWidth - 14 : left + 14}px`;
-      /* Low down, the tooltip sits above the cursor so it never runs off the bottom. */
-      const top = event.clientY - box.top;
-      const below = top + 12 + tooltip.offsetHeight <= chartEl.clientHeight - 4;
-      tooltip.style.top = `${below ? top + 12 : Math.max(0, top - tooltip.offsetHeight - 12)}px`;
+      /* Placed against the window, not the chart, so a short chart (one lane, say)
+         can't clip it. It flips left near the right edge and above the cursor
+         near the bottom. */
+      const flip = event.clientX + 14 + tooltip.offsetWidth > window.innerWidth - 8;
+      tooltip.style.left = `${Math.max(8, flip ? event.clientX - tooltip.offsetWidth - 14 : event.clientX + 14)}px`;
+      const below = event.clientY + 12 + tooltip.offsetHeight <= window.innerHeight - 8;
+      tooltip.style.top = `${below ? event.clientY + 12 : Math.max(8, event.clientY - tooltip.offsetHeight - 12)}px`;
     });
     svg.on("pointerleave", () => {
       crosshair.style("display", "none");
       tooltip.hidden = true;
     });
+    /* A tooltip fixed to the window would float off its mark on scroll. */
+    window.addEventListener("scroll", () => {
+      tooltip.hidden = true;
+    }, { passive: true });
   }
 
   /* A chamber's seats as one bar split by party, with a mark at a majority. */

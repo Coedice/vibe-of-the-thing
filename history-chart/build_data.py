@@ -888,6 +888,332 @@ def metric(
     }
 
 
+# The AEC turns this server away for every page, so its turnout table is read
+# from the Internet Archive's copy (`id_` gives the page as captured; Gavin
+# approved this on 2026-12-19). Move the timestamp on for a newer capture.
+ARCHIVE = "https://web.archive.org/web/{}id_/{}"
+AEC_TURNOUT = "https://www.aec.gov.au/Elections/federal_elections/voter-turnout.htm"
+AEC_TURNOUT_CAPTURE = "20261214105558"
+AEC_TURNOUT_2025 = (
+    "https://results.aec.gov.au/31496/Website/HouseTurnoutByState-31496.htm"
+)
+AEC_TURNOUT_2025_CAPTURE = "20260926071908"
+NGGI = "https://www.dcceew.gov.au/climate-change/publications/national-greenhouse-gas-inventory-quarterly-update-{}"
+
+
+def html_table(text: str, first_cell: str) -> list[list[str]]:
+    """The rows of the first table whose rows include one starting first_cell."""
+    page = BeautifulSoup(text, "html.parser")
+    for table in page.find_all("table"):
+        rows = [
+            [c.get_text(" ", strip=True) for c in r.find_all(["td", "th"])]
+            for r in table.find_all("tr")
+        ]
+        if any(r and r[0].startswith(first_cell) for r in rows):
+            return rows
+    raise ValueError(f"No table with a row {first_cell!r}")
+
+
+def election_dates() -> dict[int, str]:
+    """Each Parliament's election day, from elections.json."""
+    elections = json.loads((DATA / "elections.json").read_text())["elections"]
+    return {e["parliament"]: e["date"] for e in elections}
+
+
+def voter_turnout() -> list[list[float]]:
+    """House of Representatives turnout at each federal election: votes cast as a
+    share of enrolment. The AEC's table, plus 2025 from its results site."""
+    rows = html_table(
+        get(ARCHIVE.format(AEC_TURNOUT_CAPTURE, AEC_TURNOUT)).text, "1901"
+    )
+    # A year can carry a footnote marker: "1917 [ 1 ]".
+    by_year = {
+        int(r[0][:4]): float(r[2])
+        for r in rows
+        if len(r) > 2 and re.match(r"\d{4}", r[0]) and re.fullmatch(r"[\d.]+", r[2])
+    }
+    if 2025 not in by_year:
+        total = html_table(
+            get(ARCHIVE.format(AEC_TURNOUT_2025_CAPTURE, AEC_TURNOUT_2025)).text,
+            "Total",
+        )
+        by_year[2025] = float(next(r for r in total if r[0] == "Total")[3])
+    days = {int(d[:4]): d for d in election_dates().values()}
+    if set(by_year) - set(days) or min(by_year) != 1901:
+        raise ValueError(f"Turnout: no election date for {set(by_year) - set(days)}")
+    return [[year_of_day(days[y]), by_year[y]] for y in sorted(by_year)]
+
+
+def nggi_workbook() -> tuple[str, bytes]:
+    """The latest National Greenhouse Gas Inventory quarterly update's data
+    workbook, and its page. The department's site puts a JavaScript check in
+    front of scripts, so this goes through a headless browser."""
+    from playwright.sync_api import sync_playwright
+
+    months = ["march", "june", "september", "december"]
+    today = date.today()
+    now = (today.month - 1) // 3
+    # Newest first: this quarter's update (if out yet), then back three years.
+    quarters = [
+        (today.year + (now - back) // 4, months[(now - back) % 4]) for back in range(12)
+    ]
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        context = browser.new_context(locale="en-AU")
+        page = context.new_page()
+        for year, month in quarters:
+            url = NGGI.format(f"{month}-{year}")
+            page.goto(url, timeout=90000)
+            page.wait_for_timeout(2500)
+            link = page.locator('a[href$="data-sources.xlsx"]')
+            if link.count():
+                href = link.first.get_attribute("href")
+                response = context.request.get(
+                    href
+                    if href.startswith("http")
+                    else "https://www.dcceew.gov.au" + href,
+                    timeout=180000,
+                )
+                if response.ok:
+                    body = response.body()
+                    browser.close()
+                    return url, body
+        browser.close()
+    raise ValueError("Emissions: no quarterly update found")
+
+
+def emissions(workbook: bytes) -> list[list[float]]:
+    """National inventory emissions over the year to each quarter (the sum of
+    four quarters of actual emissions, including land use), from Data Table 1A,
+    leaving out the preliminary quarter its title names."""
+    book = openpyxl.load_workbook(io.BytesIO(workbook), read_only=True, data_only=True)
+    rows = list(book["Data Table 1A"].iter_rows(values_only=True))
+    title = next(
+        str(c)
+        for r in rows
+        for c in r
+        if isinstance(c, str) and c.startswith("Data Table 1A")
+    )
+    preliminary = re.search(r"preliminary (\w+ \d{4})", title)
+    cutoff = (
+        datetime.strptime(preliminary.group(1), "%B %Y")
+        if preliminary
+        else datetime.max
+    )
+    header = next(r for r in rows if r and "National Inventory Total" in r)
+    total = header.index("National Inventory Total")
+    quarters = [
+        (r[1], float(r[total]))
+        for r in rows
+        if len(r) > total
+        and isinstance(r[1], datetime)
+        and isinstance(r[total], (int, float))
+        and r[1] < cutoff
+    ]
+    data = []
+    for i in range(3, len(quarters)):
+        when = quarters[i][0]
+        # A quarter is listed by its last month, and ends with it.
+        end = when.year + when.month / 12
+        data.append(
+            [round(end, 3), round(sum(q[1] for q in quarters[i - 3 : i + 1]), 1)]
+        )
+    if len(data) < 60:
+        raise ValueError("Emissions: too few quarters")
+    return data
+
+
+def year_of_day(day: str) -> float:
+    d = date.fromisoformat(day)
+    return round(d.year + (d.timetuple().tm_yday - 1) / 365.25, 4)
+
+
+def women_in_parliament() -> list[list[float]]:
+    """Women as a share of everyone who sat in each Parliament (House and Senate
+    together, counting members who came in at by-elections or casual vacancies),
+    from each parliamentarian's record in the Parliamentary Handbook, plotted at
+    the election that formed it."""
+    counts: dict[int, list[int]] = {}
+    skip = 0
+    while True:
+        page = get(f"{HANDBOOK_API}Individuals?$top=100&$skip={skip}").json()["value"]
+        for person in page:
+            for number in person.get("RepresentedParliaments") or []:
+                tally = counts.setdefault(number, [0, 0])
+                tally[0] += person["Gender"] == "Female"
+                tally[1] += 1
+        if len(page) < 100:
+            break
+        skip += 100
+        time.sleep(0.2)
+    if sum(t[1] for t in counts.values()) < 5000 or counts.get(1, [1])[0]:
+        raise ValueError("Women in Parliament: unexpected Handbook data")
+    days = election_dates()
+    return [
+        [year_of_day(days[n]), round(100 * w / total, 1)]
+        for n, (w, total) in sorted(counts.items())
+        if n in days
+    ]
+
+
+YEAR_BOOK_2012_TENURE = (
+    "https://www.abs.gov.au/ausstats/abs@.nsf/Lookup/by%20Subject/"
+    "1301.0~2012~Main%20Features~Home%20Owners%20and%20Renters~129"
+)
+QUICKSTATS = "https://www.abs.gov.au/census/find-census-data/quickstats/{}"
+# Year Book Australia 2001, "Changing tenure status": 49% of households in 1911
+# and 53% by 1947. Earlier censuses aren't tabulated on a matching basis.
+EARLY_OWNERSHIP = {1911: 49.0, 1947: 53.0}
+CENSUS_DAYS = {
+    1911: "1911-04-03",
+    1947: "1947-06-30",
+    1966: "1966-06-30",
+    1971: "1971-06-30",
+    1976: "1976-06-30",
+    1981: "1981-06-30",
+    1986: "1986-06-30",
+    1991: "1991-08-06",
+    1996: "1996-08-06",
+    2001: "2001-08-07",
+    2006: "2006-08-08",
+    2011: "2011-08-09",
+    2016: "2016-08-09",
+    2021: "2021-08-10",
+}
+
+
+def home_ownership() -> list[list[float]]:
+    """Owner-occupied homes (owned outright or with a mortgage) as a share of
+    occupied private dwellings whose tenure was stated, at each Census."""
+    by_year = dict(EARLY_OWNERSHIP)
+    rows = html_table(get(YEAR_BOOK_2012_TENURE).text, "1966")
+    for r in rows:
+        match = re.match(r"(\d{4})", r[0] if r else "")
+        if match and len(r) >= 8:
+            by_year[int(match.group(1))] = float(re.match(r"[\d.]+", r[7]).group(0))
+    for year, code in ((2011, "2011/0"), (2016, "2016/036"), (2021, "2021/AUS")):
+        tenure = html_table(get(QUICKSTATS.format(code)).text, "Owned outright")
+        count = {
+            r[0].split(" (")[0]: float(r[1].replace(",", ""))
+            for r in tenure[1:]
+            if len(r) > 1
+        }
+        owned = count["Owned outright"] + count["Owned with a mortgage"]
+        stated = owned + count["Rented"] + count["Other tenure type"]
+        by_year[year] = round(100 * owned / stated, 1)
+    if not {1966, 2006, 2021} <= set(by_year):
+        raise ValueError(f"Home ownership: years {sorted(by_year)}")
+    return [[year_of_day(CENSUS_DAYS[y]), by_year[y]] for y in sorted(by_year)]
+
+
+UNIONS = (
+    "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/"
+    "trade-union-membership/latest-release"
+)
+
+
+def union_membership() -> list[list[float]]:
+    """Employees who are trade union members, in August each survey year, from the
+    ABS chart data (1976 to 2003 and 2004 on, joined)."""
+    rows = html_table(get(UNIONS).text, "1976")
+    header = next(r for r in rows if any("Persons (pre-2004)" in c for c in r))
+    early = next(i for i, c in enumerate(header) if c.startswith("Persons (pre-2004)"))
+    late = next(i for i, c in enumerate(header) if c.startswith("Persons (2004+)"))
+    data = []
+    for r in rows:
+        if r and r[0].isdigit():
+            value = r[early] or r[late]
+            if value:
+                data.append([int(r[0]) + 0.6, float(value)])
+    if data[0][0] > 1977 or len(data) < 25:
+        raise ValueError("Union membership: unexpected table")
+    return data
+
+
+HIW = "https://www.abs.gov.au/statistics/economy/finance/household-income-and-wealth-australia"
+# The latest release only reaches back to 2007-08; the 2017-18 one has the
+# years from 1994-95.
+GINI_TABLES = [
+    f"{HIW}/2017-18/Household%20income%20and%20income%20distribution%2C%20Australia.xlsx",
+    f"{HIW}/2019-20/1.%20Household%20income%20and%20income%20distribution%2C%20Australia.xlsx",
+]
+
+
+def gini() -> list[list[float]]:
+    """The Gini coefficient of equivalised disposable household income, from the
+    ABS Survey of Income and Housing, by financial year (plotted at 1 January,
+    the middle of it). A later release's figure wins where both have a year."""
+    by_year: dict[int, float] = {}
+    for url in GINI_TABLES:
+        book = openpyxl.load_workbook(
+            io.BytesIO(get(url).content), read_only=True, data_only=True
+        )
+        rows = list(book["Table 1.1"].iter_rows(values_only=True))
+        year = re.compile(r"(\d{4})[–-]\d{2}")
+        header = next(
+            r for r in rows if any(isinstance(c, str) and year.match(c) for c in r)
+        )
+        line = next(r for r in rows if r and r[0] == "Gini coefficient")
+        # Each year's figure sits in the same column as its label.
+        for label, value in zip(header, line):
+            match = isinstance(label, str) and year.match(label)
+            if match and isinstance(value, (int, float)):
+                by_year[int(match.group(1)) + 1] = value
+    if min(by_year) > 1996 or max(by_year) < 2020:
+        raise ValueError(f"Gini: unexpected years {sorted(by_year)}")
+    return [[float(year), round(value, 3)] for year, value in sorted(by_year.items())]
+
+
+RBA_CASH_RATE = "https://www.rba.gov.au/statistics/cash-rate/"
+RBA_F11 = "https://www.rba.gov.au/statistics/tables/csv/f1.1-data.csv"
+
+
+def cash_rate() -> list[list[float]]:
+    """The RBA cash rate: the monthly average overnight interbank rate from 1976,
+    then from January 1990, when the Bank began announcing a target, the target
+    itself, stepping on the day each change took effect (an early-1990 target
+    given as a range sits at its midpoint)."""
+    page = BeautifulSoup(get(RBA_CASH_RATE).text, "html.parser")
+    changes = []
+    for row in page.find("table").find_all("tr"):
+        cells = [c.get_text(" ", strip=True) for c in row.find_all(["td", "th"])]
+        if len(cells) < 3 or not cells[0][:1].isdigit():
+            continue
+        when = datetime.strptime(cells[0], "%d %b %Y").date()
+        values = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", cells[2])]
+        changes.append((when, sum(values) / len(values)))
+    changes.sort()
+    if len(changes) < 100 or changes[0][0].year != 1990:
+        raise ValueError(f"Cash rate: unexpected table ({len(changes)} rows)")
+    first = changes[0][0]
+    to_year = lambda d: round(d.year + (d.timetuple().tm_yday - 1) / 365.25, 4)
+
+    rows = csv.reader(io.StringIO(get(RBA_F11).content.decode("utf-8-sig")))
+    titles = next(r for r in rows if r and r[0] == "Title")
+    column = titles.index("Interbank Overnight Cash Rate")
+    data = []
+    for row in rows:
+        if not row or not row[0][:2].isdigit() or not row[column].strip():
+            continue
+        month = datetime.strptime(row[0], "%d/%m/%Y").date()
+        if month < first.replace(day=1):
+            # A month's average sits at the middle of the month.
+            data.append(
+                [round(month.year + (month.month - 0.5) / 12, 4), float(row[column])]
+            )
+
+    level = None
+    for when, rate in changes:
+        if rate == level:
+            continue
+        if level is not None:
+            data.append([round(to_year(when) - 0.0001, 4), level])
+        data.append([to_year(when), rate])
+        level = rate
+    data.append([to_year(datetime.now().date()), level])
+    return data
+
+
 def build_metrics() -> dict:
     hp = (
         "https://www.abs.gov.au/statistics/people/population/historical-population/2021"
@@ -1068,6 +1394,151 @@ def build_metrics() -> dict:
         )
     )
 
+    log("Economic growth")
+    real = abs_series("ABS,ANA_AGG,1.0.0/M1.GPM.20.AUS.Q")
+    out.append(
+        metric(
+            "gdp-growth",
+            "Economic growth",
+            "% a year",
+            "Economy",
+            "ABS National Accounts",
+            "https://www.abs.gov.au/statistics/economy/national-accounts/"
+            "australian-national-accounts-national-income-expenditure-and-product",
+            "Change in real (chain volume) GDP from the same quarter a year earlier, "
+            "seasonally adjusted. Below zero, the economy shrank.",
+            [
+                [round(period_to_year(p), 3), round(100 * (v / real[i - 4][1] - 1), 2)]
+                for i, (p, v) in enumerate(real)
+                if i >= 4
+            ],
+        )
+    )
+
+    log("Union membership")
+    out.append(
+        metric(
+            "union-membership",
+            "Union membership",
+            "% of employees",
+            "Economy",
+            "ABS Trade union membership",
+            UNIONS,
+            "Employees who were trade union members, in August of each survey year. "
+            "The ABS changed its survey in 2004, so the two parts don't line up exactly.",
+            union_membership(),
+            1,
+            connect=True,
+        )
+    )
+
+    log("Home ownership")
+    out.append(
+        metric(
+            "home-ownership",
+            "Home ownership",
+            "% of homes",
+            "People",
+            "ABS Census, via Year Book Australia 2001 and 2012, and Census QuickStats",
+            YEAR_BOOK_2012_TENURE,
+            "Homes owned outright or with a mortgage, as a share of occupied private "
+            "dwellings, at each Census. 1911 and 1947 are rounded figures from the ABS "
+            "Year Book; the line joins Census years.",
+            home_ownership(),
+            1,
+            connect=True,
+        )
+    )
+
+    log("Voter turnout")
+    out.append(
+        metric(
+            "voter-turnout",
+            "Voter turnout",
+            "% of enrolled voters",
+            "Government",
+            "Australian Electoral Commission",
+            AEC_TURNOUT,
+            "Votes cast for the House of Representatives as a share of those enrolled, "
+            "at each federal election. Voting became compulsory from the 1925 election.",
+            voter_turnout(),
+            2,
+            connect=True,
+        )
+    )
+
+    log("Emissions")
+    nggi_page, workbook = nggi_workbook()
+    out.append(
+        metric(
+            "emissions",
+            "Greenhouse gas emissions",
+            "million tonnes CO2-e a year",
+            "Environment",
+            "National Greenhouse Gas Inventory quarterly update, DCCEEW",
+            nggi_page,
+            "Emissions over the year to each quarter, including land use and forestry, "
+            "in carbon dioxide equivalent. The quarterly inventory starts in 2004.",
+            emissions(workbook),
+            1,
+        )
+    )
+
+    log("Women in Parliament")
+    out.append(
+        metric(
+            "women-in-parliament",
+            "Women in Parliament",
+            "% of parliamentarians",
+            "Government",
+            "Parliamentary Handbook",
+            HANDBOOK + "/parliamentarians",
+            "Women as a share of everyone who sat in each Parliament, House and Senate "
+            "together, counting those who came in at by-elections or to fill Senate "
+            "vacancies. Plotted at the election that formed the Parliament.",
+            women_in_parliament(),
+            1,
+            connect=True,
+        )
+    )
+
+    log("Gini coefficient")
+    out.append(
+        metric(
+            "gini",
+            "Gini coefficient",
+            "index, 0 to 1",
+            "Economy",
+            "ABS Household Income and Wealth, 2017-18 and 2019-20",
+            f"{HIW}/latest-release",
+            "Gini coefficient of equivalised disposable household income: 0 if "
+            "every household had the same income, 1 if one had it all. From 2007-08 "
+            "the ABS measured income more fully, which lifted the figure, so years "
+            "either side of that don't compare exactly. The survey runs every two "
+            "years or so; 2019-20 is the latest.",
+            gini(),
+            3,
+        )
+    )
+
+    log("Cash rate")
+    out.append(
+        metric(
+            "cash-rate",
+            "Cash rate",
+            "%",
+            "Economy",
+            "Reserve Bank of Australia cash rate target, and table F1.1",
+            RBA_CASH_RATE,
+            "The Reserve Bank's cash rate target, which steps on the day each change "
+            "took effect. Before 1990 the Bank didn't announce a target, so the line "
+            "shows the average overnight interbank cash rate each month.",
+            cash_rate(),
+            2,
+            connect=True,
+        )
+    )
+
     log("GDP per capita")
     gdp = abs_series("ABS,ANA_AGG,1.0.0/M1.GPM_PCA.20.AUS.Q")
     out.append(
@@ -1107,6 +1578,46 @@ def build_metrics() -> dict:
             [[financial_year_mid(y), round(v, 2)] for y, v in balance],
         )
     )
+    payments = pbo_row(
+        table8,
+        "Calculated series",
+        "Payments (excluding net cash flows from investments in financial assets "
+        "for policy purposes)",
+        "% of GDP",
+    )
+    out.append(
+        metric(
+            "payments",
+            "Government spending",
+            "% of GDP",
+            "Government",
+            "Parliamentary Budget Office historical fiscal data",
+            PBO_SOURCE,
+            "Australian Government cash payments by financial year.",
+            [[financial_year_mid(y), round(v, 2)] for y, v in payments],
+        )
+    )
+    # Table 2 runs on into Budget projections; keep the years with outcomes.
+    last = balance[-1][0]
+    table2 = list(workbook["Table 2"].iter_rows(values_only=True))
+    debt = [
+        (y, v)
+        for y, v in pbo_row(table2, "Debt, net interest", "Net debt", "% of GDP")
+        if y <= last
+    ]
+    out.append(
+        metric(
+            "net-debt",
+            "Net debt",
+            "% of GDP",
+            "Government",
+            "Parliamentary Budget Office historical fiscal data",
+            PBO_SOURCE,
+            "Australian Government net debt at 30 June: borrowings less cash, loans and "
+            "other financial assets. Below zero, the government held more than it owed.",
+            [[financial_year_mid(y) + 0.5, round(v, 2)] for y, v in debt],
+        )
+    )
     receipts = pbo_row(table8, "Calculated series", "Receipts", "% of GDP")
     out.append(
         metric(
@@ -1142,21 +1653,9 @@ TAGS = re.compile(r"<[^>]+>")
 # Events and wars whose article's lead image would mislead or distress more than it
 # helps: a generic coat of arms or flag, a picture from somewhere else, a chart, or
 # a depiction of a massacre. These show no picture.
-NO_PICTURE = {
-    "Swan River Colony founded",
-    "The secret ballot",
-    "Women's vote federally",
-    "Harvester judgment",
-    "Spanish flu",
-    "Post-war migration program",
-    "Snowy Mountains Scheme begins",
-    "Whitlam dismissal",
-    "Aboriginal Land Rights Act",
-    "Australia Act",
-    "Mabo decision",
-    "GST begins",
-    "Myall Creek massacre",
-}
+# Events to show without a picture (none at present; EVENT_IMAGES chooses one
+# where the article has no good lead image).
+NO_PICTURE: set[str] = set()
 # Each war's picture is a flag or a map of where it was fought, rather than a
 # battlefield photograph.
 WAR_IMAGES = {
@@ -1174,6 +1673,157 @@ WAR_IMAGES = {
     "Afghanistan": "Flag of the International Security Assistance Force.svg",
     "Iraq War": "Iraq War 2003 Map1.PNG",
 }
+
+
+# Chief Justices whose Wikipedia article has no free picture of them (Gibbs's
+# shows a flag graphic). These are the High Court's own portraits, which its
+# terms of use let anyone reuse with credit, cropped and kept in the portraits
+# folder; the build uses them as they are and doesn't fetch them.
+HCA_PORTRAITS = {
+    "Harry Gibbs": "https://www.hcourt.gov.au/justices/s/sir-harry-talbot-gibbs-pc-ac-gcmg-kbe-qc",
+    "Gerard Brennan": "https://www.hcourt.gov.au/justices/s/sir-francis-gerard-brennan-ac-kbe-qc",
+}
+# A better Commons picture than the article's lead image.
+PORTRAIT_FILES = {"Stephen Gageler": "Stephen Gageler 2012.jpg"}
+
+
+def hca_portraits() -> dict:
+    """Credits for the High Court portraits kept in the portraits folder."""
+    out = {}
+    for title, page in HCA_PORTRAITS.items():
+        path = PORTRAITS / f"hca-{slug(title)}.jpg"
+        if not path.exists():
+            raise ValueError(
+                f"Portraits: {path.name} is missing; it's kept in the repo"
+            )
+        out[title] = {
+            "src": f"portraits/{path.name}",
+            "author": "High Court of Australia",
+            "licence": "copy from hcourt.gov.au",
+            "url": page,
+        }
+    return out
+
+
+# Pictures chosen for events whose article has no free lead image, or a poor
+# one: a Commons file ("File:..."), or another article whose lead image fits
+# better (the minister behind a reform, say).
+EVENT_IMAGES = {
+    "Whitlam dismissal": "File:Gough Whitlam speaking after dismissal.jpg",
+    "People reach Australia": "File:Aboriginal rock art, Nourlangie Rock, Kakadu - panoramio.jpg",
+    "Mungo Lady and Mungo Man": "File:Lake Mungo lunette.jpg",
+    "Budj Bim eel traps": "File:Budj Bim ‐ Mt Eccles National Park, Victoria, Australia 39.jpg",
+    "Smallpox epidemic": "File:SLNSW 826105 Botany Bay New South Wales ca 1789 watercolour by Charles Gore.jpg",
+    "Swan River Colony founded": "File:The Foundation of Perth 1829.jpg",
+    "South Australia founded": "File:Charles Hill The Proclamation of South Australia 1836.jpg",
+    "Myall Creek massacre": "File:1844 - Myall Creek Massacre and Memorial Site - Bronze plaque commemorating the massacre (5056626b4).jpg",
+    "Victoria separates from New South Wales": "File:Charles La Trobe Portrait.jpg",
+    "The secret ballot": "File:Historical ballot boxes for South Australia.JPG",
+    "Bank crash and depression": "File:Commercial Bank of Aust Adelaide June1889.jpg",
+    "Women's vote federally": "File:Portrait- Goldstein, Vida 1903 (cropped).jpg",
+    "Harvester judgment": "H. B. Higgins",
+    "Spanish flu": "File:Women wearing surgical masks during the influenza epidemic, 1919 (29245747812).jpg",
+    "Compulsory voting": "File:Miss E. S. O'Brien putting her vote into the box at the City Hall Brisbane 1947 (27895206401).jpg",
+    "Post-war migration program": "File:Bonegilla camp 1954.jpg",
+    "Snowy Mountains Scheme begins": "File:Tumut3GeneratingStation.jpg",
+    "Television arrives": "File:ABC van 1956.jpg",
+    "Melbourne Olympics": "File:State Library of Victoria - Joy of Museums - 1956 Olympic Games Torch.jpg",
+    "Aboriginal Land Rights Act": "File:Prime Minister Gough Whitlam pours soil into the hand of traditional land owner Vincent Lingiari 1975 Mervyn Bishop.jpg",
+    "The dollar floats": "File:Australian $5 note paper front.jpg",
+    "Medicare begins": "File:MedicareCard 1988anon.jpg",
+    "Australia Act": "File:Australia Act 1986.jpg",
+    "Newcastle earthquake": "File:USGS Shakemap - 1989 Newcastle earthquake.jpg",
+    "Mabo decision": "File:Eddie Mabo Monument, Townsville, Queensland, Australia 03.jpg",
+    "National Firearms Agreement": "File:Port Arthur Memorial Garden.jpg",
+    "Bringing Them Home report": "File:Stolen Generations Memorial in Sherwood Arboretum 01.JPG",
+    "GST begins": "File:ABS-5206.0-AustralianNationalAccounts-NationalIncomeExpenditureProduct-TaxesCurrentPrices-GoodsServicesTax-A2302199T.svg",
+    "Sydney Olympics": "File:2000 Summer Olympics opening ceremony 1.JPEG",
+    "Same-sex marriage": "File:Melbourne Rally for Marriage Equality 2017 (35976256214).jpg",
+    "COVID-19 pandemic": "File:Novel Coronavirus SARS-CoV-2 (50098378372).jpg",
+    "Eight-hour day": "File:8hoursday banner 1856.jpg",
+    "Engineers' case": "File:Sir Adrian Knox 1923 SLNSW FL19858616.jpg",
+    "Aboriginal people get the federal vote": "File:Harold Holt and FCAATSI.jpg",
+    "Gallipoli landing": "File:Remembrance poppy on a memorial of veterans.jpg",
+    "Voice referendum": "File:Polling Booth at the 2023 Voice to Parliament Referendum.jpg",
+    "1967 referendum": "File:Badge vote yes for aborigines 1967.jpg",
+    "First conscription referendum": "File:The Blood Vote Marquet and Winspear SLV FL19562870.jpg",
+}
+
+
+# Event pictures kept in the repo, for images no free host carries. The
+# Decimal Currency Board's 1965 "Dollar Bill" advertisement and the 1975
+# photograph of Whitlam signing a Medibank agreement are Commonwealth works,
+# and Crown copyright in films and photographs lasted 50 years from making.
+EVENT_FILES = {
+    "Decimal currency": {
+        "src": "portraits/event-dollar-bill.jpg",
+        "author": "Decimal Currency Board, Dollar Bill advertisement, 1965",
+        "licence": "Public domain in Australia (Crown copyright expired)",
+        "url": "https://www.youtube.com/watch?v=GtyNLwqljzI",
+    },
+    "Medibank begins": {
+        "src": "portraits/event-medibank-agreement.jpg",
+        "author": "Australian Information Service, 1975 (NAA: A6180, 20/6/75/43)",
+        "licence": "Public domain in Australia (Crown copyright expired)",
+        "url": "https://trove.nla.gov.au/work/231223762",
+    },
+}
+
+
+def event_images(events: list[dict], people: dict) -> dict:
+    """The chosen picture for each event in EVENT_IMAGES, keyed by the event's
+    title (two events can share a source article). Article choices come from
+    `people`, which already holds each article's lead image."""
+    by_title = {e["title"]: e for e in events}
+    unknown = set(EVENT_IMAGES) - set(by_title)
+    if unknown:
+        raise ValueError(f"Event images: unknown events {unknown}")
+    files = sorted({f for f in EVENT_IMAGES.values() if f.startswith("File:")})
+    found = {}
+    for i in range(0, len(files), 20):
+        found.update(
+            wiki_query(
+                titles="|".join(files[i : i + 20]),
+                prop="imageinfo",
+                iiprop="extmetadata|url",
+                iiurlwidth=160,
+                iiextmetadatafilter="Artist|LicenseShortName",
+                redirects=1,
+            )
+        )
+    out = {}
+    for title, chosen in EVENT_FILES.items():
+        if title not in by_title or not (PORTRAITS.parent / chosen["src"]).exists():
+            raise ValueError(f"Event images: no {chosen['src']} for {title}")
+        out[title] = chosen
+    for title, choice in EVENT_IMAGES.items():
+        if not choice.startswith("File:"):
+            if choice not in people:
+                raise ValueError(f"Event images: no picture on {choice}")
+            out[title] = people[choice]
+            continue
+        page = found.get(found.get(choice, {}).get("redirect", choice), {})
+        image = (page.get("imageinfo") or [{}])[0]
+        if not image.get("thumburl"):
+            raise ValueError(f"Event images: no file {choice}")
+        meta = image.get("extmetadata", {})
+        ext = Path(image["thumburl"].split("?")[0]).suffix.lower()
+        if ext not in {".png", ".jpg", ".jpeg", ".gif"}:
+            ext = ".jpg"
+        path = PORTRAITS / f"event-{slug(title)}{ext}"
+        if not path.exists():
+            path.write_bytes(get(image["thumburl"]).content)
+            time.sleep(0.2)
+        artist = once(
+            clean(html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", ""))))
+        )
+        out[title] = {
+            "src": f"portraits/{path.name}",
+            "author": artist[:120] or "Unknown",
+            "licence": meta.get("LicenseShortName", {}).get("value", ""),
+            "url": image.get("descriptionurl", ""),
+        }
+    return out
 
 
 def war_images(wars: list[dict]) -> dict:
@@ -1205,8 +1855,8 @@ def war_images(wars: list[dict]) -> dict:
         if not path.exists():
             path.write_bytes(get(image["thumburl"]).content)
             time.sleep(0.2)
-        artist = clean(
-            html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", "")))
+        artist = once(
+            clean(html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", ""))))
         )
         out[war["source"]] = {
             "src": f"portraits/{path.name}",
@@ -1215,6 +1865,13 @@ def war_images(wars: list[dict]) -> dict:
             "url": image.get("descriptionurl", ""),
         }
     return out
+
+
+def once(text: str) -> str:
+    """Commons sometimes repeats a credit back to back: 'Unknown authorUnknown author'."""
+    text = re.sub(r"(Unknown author)\s*\1", r"\1", text)
+    match = re.fullmatch(r"(.+?)\s*\1", text)
+    return match.group(1) if match else text
 
 
 def wiki_query(**params) -> dict:
@@ -1249,17 +1906,24 @@ def build_portraits(offices: dict) -> dict:
         + [t for p in offices["premiers"].values() for t in p["terms"]]
     )
     titles = {t["wiki"] for t in terms if t.get("wiki")}
+    titles |= {j["wiki"] for j in history["chief_justices"]}
     titles |= set(MONARCH_PAGES.values())
     items = history["events"]
     unknown = NO_PICTURE - {item["title"] for item in items}
     if unknown:
         raise ValueError(f"Portraits: NO_PICTURE names unknown items {unknown}")
-    titles |= {item["source"] for item in items if item["title"] not in NO_PICTURE}
+    titles |= {
+        item["source"]
+        for item in items
+        if item["title"] not in NO_PICTURE and item["title"] not in EVENT_IMAGES
+    }
+    titles |= {f for f in EVENT_IMAGES.values() if not f.startswith("File:")}
     known = {m["name"] for m in history["monarchs"]}
     if known - set(MONARCH_PAGES):
         raise ValueError(f"Portraits: no page for {known - set(MONARCH_PAGES)}")
 
     images: dict[str, dict] = {}
+    titles -= set(HCA_PORTRAITS)
     titles = sorted(titles)
     for i in range(0, len(titles), 50):
         found = wiki_query(
@@ -1278,6 +1942,12 @@ def build_portraits(offices: dict) -> dict:
                     "thumb": page["thumbnail"]["source"],
                 }
 
+    for title, name in PORTRAIT_FILES.items():
+        found = wiki_query(
+            titles=f"File:{name}", prop="imageinfo", iiprop="url", iiurlwidth=96
+        )
+        info = next(iter(found.values()))["imageinfo"][0]
+        images[title] = {"file": name, "thumb": info.get("thumburl") or info["url"]}
     files = sorted({f"File:{v['file']}" for v in images.values()})
     credits: dict[str, dict] = {}
     for i in range(0, len(files), 50):
@@ -1290,8 +1960,10 @@ def build_portraits(offices: dict) -> dict:
         for title, page in found.items():
             info = (page.get("imageinfo") or [{}])[0]
             meta = info.get("extmetadata", {})
-            artist = clean(
-                html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", "")))
+            artist = once(
+                clean(
+                    html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", "")))
+                )
             )
             credits[title.removeprefix("File:").replace(" ", "_")] = {
                 "author": artist[:120] or "Unknown",
@@ -1314,6 +1986,8 @@ def build_portraits(offices: dict) -> dict:
 
     PORTRAITS.mkdir(exist_ok=True)
     people.update(war_images(history["wars"]))
+    events = event_images(items, people)
+    people.update(hca_portraits())
     wanted = {t["wiki"] for t in offices["prime_ministers"]["terms"] if t.get("wiki")}
     missing = sorted(wanted - set(people))
     if missing:
@@ -1321,7 +1995,10 @@ def build_portraits(offices: dict) -> dict:
     logos = party_logos(history["parties"])
     # Pictures no longer used (a person's article changed its image, say) go, so
     # the folder holds only what the page shows.
-    used = {Path(p["src"]).name for p in [*people.values(), *logos.values()]}
+    used = {
+        Path(p["src"]).name
+        for p in [*people.values(), *events.values(), *logos.values()]
+    }
     for old in PORTRAITS.iterdir():
         if old.name not in used:
             old.unlink()
@@ -1332,6 +2009,7 @@ def build_portraits(offices: dict) -> dict:
         "source": "https://commons.wikimedia.org",
         "monarchs": MONARCH_PAGES,
         "pages": people,
+        "events": events,
         "logos": logos,
     }
 
@@ -1399,8 +2077,8 @@ def party_logos(parties: list[dict]) -> dict:
         if not path.exists():
             path.write_bytes(get(image["thumburl"]).content)
             time.sleep(0.2)
-        artist = clean(
-            html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", "")))
+        artist = once(
+            clean(html.unescape(TAGS.sub("", meta.get("Artist", {}).get("value", ""))))
         )[:120]
         logos[title] = {
             "src": f"portraits/{path.name}",
@@ -1459,6 +2137,44 @@ def handbook(path: str):
     return get(HANDBOOK_API + path).json()
 
 
+def commission_link(commission: dict) -> str | None:
+    """The best place to read about a commission. The Handbook lists each part
+    of the report, and the record of the government's response. In order: the
+    report as a tabled paper on ParlInfo; the response (Hansard or a media
+    release, also ParlInfo); any other report link; then the National Archives
+    and the Parliamentary Library catalogue, which ParlInfo no longer finds and
+    whose National Archives links only work inside a search session."""
+    links = [
+        r.get("Link") or "" for r in commission.get("RoyalCommissionReports") or []
+    ]
+    links = [u.replace("query%3DId", "query=Id") for u in links if u.startswith("http")]
+    response = commission.get("GovernmentResponse") or ""
+
+    def rank(url: str) -> int:
+        if "tabledpapers" in url:
+            return 0
+        if url == response:
+            return 1
+        if "lcatalog" in url:
+            return 4
+        if "naa.gov.au" in url:
+            return 3
+        return 2
+
+    candidates = links + ([response] if response.startswith("http") else [])
+    if not candidates:
+        return None
+    best = min(candidates, key=rank)
+    barcode = re.search(r"naa\.gov\.au.*?(?:Barcode|B)=(\d+)", best)
+    if barcode:
+        # The Archives' permanent item link; the search-session links time out.
+        best = (
+            "https://recordsearch.naa.gov.au/scripts/AutoSearch.asp?O=I&Number="
+            + barcode.group(1)
+        )
+    return best
+
+
 def commission_name(title: str) -> str:
     """A short label: 'Royal Commission into Aged Care Quality and Safety' ->
     'Aged Care Quality and Safety'."""
@@ -1505,6 +2221,10 @@ def build_handbook(offices: dict, history: dict) -> dict:
             log(
                 f"  Handbook has no prime minister starting {term['start']} ({term['name']})"
             )
+    gg_numbers = {
+        day(h["DateStart"]): h["Number"]
+        for h in handbook("HistoricalInformation/OfficeHolders?officeType=6")
+    }
     for kind, ours, code in (
         ("Governor-General", offices["governors_general"]["terms"], 6),
         ("monarch", history["monarchs"], 9),
@@ -1524,7 +2244,7 @@ def build_handbook(offices: dict, history: dict) -> dict:
             "name": commission_name(c["Title"]),
             "start": day(c["DateLettersPatent"]),
             "end": day(c["DateFinalReportPresented"]),
-            "report": (c.get("RoyalCommissionReports") or [{}])[0].get("Link"),
+            "report": commission_link(c),
         }
         for c in handbook("RoyalCommissions/RoyalCommissions")
         if c["DateLettersPatent"] and c["DateLettersPatent"] >= "1901"
@@ -1538,6 +2258,7 @@ def build_handbook(offices: dict, history: dict) -> dict:
     return {
         "source": HANDBOOK,
         "pm_numbers": numbers,
+        "gg_numbers": gg_numbers,
         "house": composition("mp"),
         "senate": composition("senator"),
         "royal_commissions": commissions,
