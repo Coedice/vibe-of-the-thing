@@ -259,5 +259,31 @@ class DescribingTheLaw(unittest.TestCase):
         )
 
 
+class MainClause(unittest.TestCase):
+    def test_advice(self):
+        from harvest.recommend import is_advice
+
+        for s in [
+            "The Australian Government should fund an independent review of rental standards.",
+            "In addition to Commonwealth financial support, state governments should take a leadership role in setting targets.",
+            "As a first step, the federal government should match key allies and commit to halving emissions this decade.",
+            "We recommend that the bill be amended to require a minimum lease term of five years.",
+        ]:
+            with self.subTest(s=s):
+                self.assertTrue(is_advice(s))
+
+    def test_not_advice(self):
+        from harvest.recommend import is_advice
+
+        for s in [
+            "Third, the research is not intended to provide specific arguments about housing policy instruments that the Australian Government should develop and implement.",
+            "Governments must also deal with greater complexity within market systems and multiple agencies.",
+            "Participants were asked whether the government should intervene in the market.",
+            "Over the past two decades, as housing costs have risen far faster than incomes across most of the country's capital cities, many commentators have argued the government should act.",
+        ]:
+            with self.subTest(s=s):
+                self.assertFalse(is_advice(s))
+
+
 if __name__ == "__main__":
     unittest.main()

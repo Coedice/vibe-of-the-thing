@@ -232,6 +232,32 @@ SENTENCE = re.compile(
 )
 
 
+LEAD_LIMIT = 90  # the "who should do what" has to be the sentence's main clause
+SUBORDINATE = re.compile(
+    r"\b(?:that|which|whether|if|because|why|how|what|where|when|whereby)\b|\bnot intended\b",
+    re.I,
+)
+DESCRIBING = re.compile(
+    r"\b(?:should|must|needs? to|ought to)\s+(?:also\s+)?(?:(?:deal|cope|contend|grapple) with|be (?:aware|alert|mindful|noted|seen|read|taken|interpreted))\b",
+    re.I,
+)
+
+
+def is_advice(sentence: str) -> bool:
+    """Sentence rule: someone is told to do something, in the main clause.
+
+    "The Australian Government should fund ..." and "As a first step, states should
+    ..." count; "the research is not intended to say what the Government should do"
+    and "governments must also deal with complexity" don't."""
+    match = SENTENCE.search(sentence)
+    if not match or "?" in sentence:
+        return False
+    lead = sentence[: match.start()]
+    if match.start() > LEAD_LIMIT or SUBORDINATE.search(lead):
+        return False
+    return not DESCRIBING.search(sentence)
+
+
 CITATION = re.compile(r"\([^()]*\b(?:19|20)\d{2}[a-z]?(?::\s?\d+)?\)")
 
 
@@ -244,7 +270,7 @@ def sentences(pages: list[str], limit: int = 40) -> list[Recommendation]:
         paras = paragraphs(text)
         for p, para in enumerate(paras):
             for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z“\"])", para):
-                if "?" in sentence or not SENTENCE.search(sentence):
+                if not is_advice(sentence):
                     continue
                 if re.search(
                     r"\b(?:if|whether|how|what|why)\b.{0,40}\b(?:should|must|needs? to)\b",
