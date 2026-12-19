@@ -2,12 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 import { loadScript } from "./load-script.mjs";
 
 const bd = loadScript("budget-daisy/script.js");
 bd.FUNCTION_COLOURS = vm.runInContext("FUNCTION_COLOURS", bd);
-const read = (name) => yaml.load(readFileSync(new URL(`../_data/${name}.yml`, import.meta.url), "utf8"));
+const read = (name) => loadYaml(readFileSync(new URL(`../_data/${name}.yml`, import.meta.url), "utf8"));
 const budgets = read("budgets");
 const revenues = read("revenues");
 const metrics = JSON.parse(readFileSync(new URL("../history-chart/data/metrics.json", import.meta.url), "utf8"));
