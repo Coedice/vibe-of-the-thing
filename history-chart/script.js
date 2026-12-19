@@ -443,6 +443,32 @@ function pmNumber(terms, term, numbers) {
   return n ? `${ordinal(n)} prime minister` : null;
 }
 
+/* Governors-General in Australian green and gold if born in Australia, or the
+   Union flag's blue and red if born in Britain. */
+const GG_COLOURS = {
+  AU: { fill: "#00843D", text: "#FFCD00", label: "Australian born" },
+  UK: { fill: "#012169", text: "#C8102E", label: "British born" }
+};
+function ggStyle(history, term) {
+  const profile = history.gg_profiles && history.gg_profiles[term.name];
+  return profile ? GG_COLOURS[profile.born_in] : null;
+}
+
+/* A Governor-General's birthplace and background, for the tooltip. */
+function ggDetails(history, term) {
+  const profile = history.gg_profiles && history.gg_profiles[term.name];
+  if (!profile) return { born: null, roles: [] };
+  return {
+    born: `Born in ${profile.born} (${GG_COLOURS[profile.born_in].label})`,
+    roles: profile.roles.map((role) => history.gg_roles[role])
+  };
+}
+
+/* A monarch's royal house and its colours. */
+function houseOf(history, monarch) {
+  return (history.houses || []).find((h) => h.id === monarch.house) || null;
+}
+
 /* What kind of election it was: a double dissolution, an early ("snap") election,
    or one held near the end of the House's three years. */
 function electionKind(election) {
@@ -537,6 +563,9 @@ function chartSources(data, state) {
     const who = heads.length === 2 ? "Monarchs and Governors-General" : heads[0] === "gg" ? "Governors-General" : "Monarchs";
     items.push([`${who}: Parliamentary Handbook`, handbook("/resources/heads-of-state")]);
   }
+  const ggSources = data.history.gg_sources || {};
+  if (lanes.includes("monarch") && ggSources.houses) items.push(ggSources.houses);
+  if (lanes.includes("gg") && ggSources.births) items.push(ggSources.births);
   if (lanes.includes("pm")) items.push(["Prime ministers: Parliamentary Handbook", handbook("/parliamentarians/prime-ministers")]);
   premierStatesShown(state).forEach((code) => {
     items.push([`${leaderTitle(code)}s of ${STATE_NAMES[code]}: Wikipedia`, data.offices.premiers[code].source]);
@@ -774,7 +803,7 @@ function drawTimeline(svgNode, data, state, width) {
     }
   }
 
-  function bandLane(id, label, terms, colour, textColour, tipFor, sub) {
+  function bandLane(id, label, terms, colour, textColour, tipFor, sub, extraFor = () => ({})) {
     const visible = terms.filter((t) => inView(...span(t)));
     if (!visible.length) return;
     const top = y;
@@ -788,7 +817,7 @@ function drawTimeline(svgNode, data, state, width) {
       const item = g.append("g").attr("class", "band");
       item.append("rect").attr("x", left).attr("y", top).attr("width", w).attr("height", LAYOUT.band)
         .attr("rx", 3).attr("fill", colour(term, i));
-      tip(item, term.name, tipFor(term), portraitFor(data.portraits, term.wiki));
+      tip(item, term.name, tipFor(term), portraitFor(data.portraits, term.wiki), extraFor(term));
       if (term.wiki) link(item, term.wiki, `${term.name}, ${tipFor(term)[0]}`);
       const label = fitLabel(term.name, w, textWidth, id !== "monarch", LAYOUT.band);
       if (label && label.vertical) {
@@ -827,12 +856,18 @@ function drawTimeline(svgNode, data, state, width) {
   function drawLane(key) {
     const code = key.startsWith("premier-") ? key.slice(8).toUpperCase() : null;
     if (key === "monarch") {
+      const house = (term) => houseOf(data.history, term);
       bandLane("monarch", "Monarch", data.history.monarchs.map((m) => ({
         ...m, wiki: data.portraits && data.portraits.monarchs[m.name]
-      })), neutral, dark, termTip("Monarch"));
+      })), (t, i) => (house(t) ? house(t).colour : neutral(t, i)), (t) => (house(t) ? house(t).text : dark()),
+      termTip("Monarch", (term) => house(term)
+        && `${house(term).name}${term.house_note ? ` (${term.house_note})` : ""}`));
     } else if (key === "gg") {
-      bandLane("gg", "Governor-General", data.offices.governors_general.terms, neutral, dark,
-        termTip("Governor-General"));
+      const style = (term) => ggStyle(data.history, term);
+      bandLane("gg", "Governor-General", data.offices.governors_general.terms,
+        (t, i) => (style(t) ? style(t).fill : neutral(t, i)), (t) => (style(t) ? style(t).text : dark()),
+        termTip("Governor-General", (term) => ggDetails(data.history, term).born),
+        null, (term) => ({ chips: ggDetails(data.history, term).roles }));
     } else if (key === "pm") {
       bandLane("pm", "Prime minister", data.offices.prime_ministers.terms, partyFill, partyText,
         termTip((term) => pmNumber(data.offices.prime_ministers.terms, term,
@@ -1476,15 +1511,41 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (state.lanes.includes("pm")) terms.push(...offices.prime_ministers.terms.filter(inRange));
     premierStatesShown(state).forEach((code) => terms.push(...offices.premiers[code].terms.filter(inRange)));
     legend.innerHTML = "";
-    partiesIn(terms).forEach((party) => {
-      const item = document.createElement("span");
-      item.className = "legend-item";
-      const swatch = document.createElement("span");
-      swatch.className = "swatch";
-      swatch.style.background = party.colour;
-      item.append(swatch, party.label);
-      legend.appendChild(item);
-    });
+    /* One group per colour scheme on the chart, each under its own heading. */
+    const group = (heading, items) => {
+      if (!items.length) return;
+      const wrap = document.createElement("div");
+      wrap.className = "legend-group";
+      const title = document.createElement("strong");
+      title.textContent = heading;
+      wrap.appendChild(title);
+      items.forEach(({ label, fill, text }) => {
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        const swatch = document.createElement("span");
+        swatch.className = text ? "swatch swatch-text" : "swatch";
+        swatch.style.background = fill;
+        if (text) {
+          swatch.style.color = text;
+          swatch.textContent = "Aa";
+        }
+        item.append(swatch, label);
+        wrap.appendChild(item);
+      });
+      legend.appendChild(wrap);
+    };
+    group("Parties", partiesIn(terms).map((party) => ({ label: party.label, fill: party.colour })));
+    if (state.lanes.includes("gg")) {
+      const born = new Set(offices.governors_general.terms.filter(inRange)
+        .map((t) => (historyData.gg_profiles[t.name] || {}).born_in));
+      group("Governors-General", ["AU", "UK"].filter((k) => born.has(k))
+        .map((k) => ({ label: GG_COLOURS[k].label, fill: GG_COLOURS[k].fill, text: GG_COLOURS[k].text })));
+    }
+    if (state.lanes.includes("monarch")) {
+      const houses = new Set(historyData.monarchs.filter(inRange).map((m) => m.house));
+      group("Royal houses", (historyData.houses || []).filter((h) => houses.has(h.id))
+        .map((h) => ({ label: h.name, fill: h.colour })));
+    }
     legend.hidden = !legend.childElementCount;
   }
 
@@ -1593,6 +1654,16 @@ document.addEventListener("DOMContentLoaded", async () => {
           body.appendChild(stats);
         }
         (detail.bars || []).forEach((bar) => body.appendChild(seatBarElement(bar)));
+        if (detail.chips && detail.chips.length) {
+          const chips = document.createElement("div");
+          chips.className = "tooltip-chips";
+          detail.chips.forEach((label) => {
+            const chip = document.createElement("span");
+            chip.textContent = label;
+            chips.appendChild(chip);
+          });
+          body.appendChild(chips);
+        }
         if (last) {
           const row = document.createElement("div");
           row.className = "tooltip-click";

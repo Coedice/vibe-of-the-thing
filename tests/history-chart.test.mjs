@@ -482,3 +482,29 @@ test("rows can be put in any order, and the order survives a link", () => {
     premierStates: [], removed: [], categories: [], order: moved })}`, { from: 1901, to: 2026, lanes: [], metrics: [] });
   assert.deepEqual([...back.order], moved);
 });
+
+test("Governors-General are coloured by birthplace and list their background", () => {
+  offices.governors_general.terms.forEach((t) => {
+    const profile = history.gg_profiles[t.name];
+    assert.ok(profile, `${t.name} has no profile`);
+    assert.ok(["AU", "UK"].includes(profile.born_in), t.name);
+    assert.ok(profile.roles.length && profile.roles.every((r) => history.gg_roles[r]), t.name);
+  });
+  const term = (name) => offices.governors_general.terms.find((t) => t.name === name);
+  assert.equal(at.ggStyle(history, term("Paul Hasluck")).fill, "#00843D");
+  assert.equal(at.ggStyle(history, term("Paul Hasluck")).text, "#FFCD00");
+  assert.equal(at.ggStyle(history, term("Lord Hopetoun")).fill, "#012169");
+  assert.equal(at.ggStyle(history, term("Lord Hopetoun")).text, "#C8102E");
+  assert.equal(at.ggDetails(history, term("Ninian Stephen")).born, "Born in Oxford, England (British born)");
+  assert.ok([...at.ggDetails(history, term("Henry Duke of Gloucester")).roles].includes("Royal"));
+  assert.ok([...at.ggDetails(history, term("Peter Hollingworth")).roles].includes("Clergy"));
+});
+
+test("monarchs carry their royal house", () => {
+  history.monarchs.forEach((m) => assert.ok(at.houseOf(history, m), m.name));
+  const house = (name) => at.houseOf(history, history.monarchs.find((m) => m.name === name)).name;
+  assert.equal(house("Victoria"), "House of Hanover");
+  assert.equal(house("Edward VII"), "House of Saxe-Coburg and Gotha");
+  assert.equal(house("Charles III"), "House of Windsor");
+  assert.ok(!history.events.some((e) => e.title === "Labor parties form"));
+});
