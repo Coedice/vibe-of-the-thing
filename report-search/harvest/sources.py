@@ -174,7 +174,7 @@ def wp_media(fetch: Fetcher, root: str, since: date) -> list[Candidate]:
         parent = parents.get(m.get("post"))
         out.append(
             Candidate(
-                url=m["source_url"],
+                url=urljoin(root, m["source_url"]),  # some sites give a path
                 title=clean_text(m["title"]["rendered"]),
                 date=parse_iso(parent["date"]) if parent else parse_iso(m["date"]),
                 page=parent["link"] if parent else None,
