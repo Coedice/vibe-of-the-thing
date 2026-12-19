@@ -44,6 +44,8 @@ jobs:
         key: report-text-${{ github.run_id }}
         restore-keys: report-text-
     - name: Find documents and extract recommendations
+      env:
+        VOTT_RELAY_TOKEN: ${{ secrets.VOTT_RELAY_TOKEN }} # see report-search/harvest/relay.py
       run: make reports
     - name: Save the text cache
       if: always()
