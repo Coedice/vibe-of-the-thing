@@ -50,10 +50,13 @@ test("topic filter values sort and show by name, not id", () => {
   assert.deepEqual([...rs.sortedValues("year", { 2023: 1, 2025: 1 })], ["2025", "2023"]);
 });
 
-test("topic chips skip empty topics and escape names", () => {
-  const html = rs.topicChipsHtml([{ id: "housing", name: "Housing <b>", recommendations: 1200 }, { id: "media", name: "Media", recommendations: 0 }]);
+test("topic link only for a single topic that has a page, with the name escaped", () => {
+  const pages = rs.topicIdsWithPages([{ id: "housing", name: "Housing <b>", recommendations: 1200 }, { id: "media", name: "Media", recommendations: 0 }]);
+  const names = { housing: "Housing <b>", media: "Media" };
+  const html = rs.topicLinkHtml(["housing"], names, pages);
   assert.match(html, /href="\/report-search\/topics\/housing\.html"/);
-  assert.match(html, /Housing &lt;b&gt;/);
-  assert.match(html, /1,200/);
-  assert.doesNotMatch(html, /media/);
+  assert.match(html, /Who wants what on Housing &lt;b&gt;/);
+  assert.equal(rs.topicLinkHtml(["media"], names, pages), "");
+  assert.equal(rs.topicLinkHtml(["housing", "media"], names, pages), "");
+  assert.equal(rs.topicLinkHtml(undefined, names, pages), "");
 });

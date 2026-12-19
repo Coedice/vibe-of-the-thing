@@ -39,10 +39,7 @@ scripts:
         </form>
     </header>
 
-    <div class="topic-strip" role="navigation" aria-label="Browse by topic">
-        <a class="topic-strip-all" href="/report-search/topics/">Browse by topic: who wants what</a>
-        <ul class="chip-list" id="topicChips"></ul>
-    </div>
+    <p class="topic-strip"><a href="/report-search/topics/">Browse by topic: who wants what</a></p>
 
     <div class="search-layout">
         <details class="filters" id="filters" open>
@@ -58,6 +55,7 @@ scripts:
 
         <section class="results-column" aria-label="Results">
             <p id="status" class="results-status" role="status" aria-live="polite">Loading the search index...</p>
+            <p id="topicLink" class="topic-link" hidden></p>
             <div id="results" class="results"></div>
             <button type="button" class="button button-secondary show-more" id="showMore" hidden>Show more reports</button>
         </section>
