@@ -1,0 +1,1391 @@
+# Topics for Report Search: which policy area a recommendation (or a whole
+# document) is about. Read by harvest/topics.py. No AI: a text gets a topic only
+# because words listed here appear in it, and the site can show which ones.
+#
+# Each topic has:
+#   id           kebab-case, stable (used in URLs and data files)
+#   name         shown on the site
+#   description  one line, shown on the site
+#   strong       unambiguous phrases, worth 3 points each
+#   terms        supporting words, worth 1 point each
+#   not          phrases that cancel a false hit: text inside them is ignored
+#                for this topic (e.g. "House of Representatives" for Housing)
+#
+# Matching rules (see harvest/topics.py, tested in tests/test_topics.py):
+#   - case-insensitive, whole words only ("rent" does not match "current");
+#   - a term written in CAPITALS (NDIS, GST, ADF) must match in capitals;
+#   - the last word may take a plural "s" or "es" ("pokie" matches "pokies"),
+#     or "ies" after a consonant + y ("property" matches "properties");
+#   - a trailing * matches any ending ("renewab*" matches "renewable", "renewables");
+#   - a space or hyphen in a term matches a space or hyphen in the text, and a
+#     hyphen may also be missing ("co-operative" matches "cooperative").
+#
+# A sentence is tagged when its points reach the threshold in topics.py (one
+# strong phrase, or several terms). Keep terms specific enough to be right most
+# of the time on their own; generic words ("funding", "reform") belong nowhere.
+# After editing, run: cd report-search && uv run python -m unittest discover tests
+
+topics:
+  - id: housing
+    name: Housing
+    description: Housing supply, affordability, planning and zoning, renting, social housing and homelessness.
+    strong:
+      - housing
+      - homelessness
+      - social housing
+      - public housing
+      - community housing
+      - affordable housing
+      - negative gearing
+      - rental market
+      - Rent Assistance
+      - renter
+      - home ownership
+      - first home buyer
+      - first-home buyer
+      - zoning
+      - rezoning
+      - planning system
+      - planning control
+      - planning panel
+      - planning approval
+      - development application
+      - land use planning
+      - land-use regulation
+      - land use control
+      - land supply
+      - heritage overlay
+      - character overlay
+      - housing target
+      - townhouse
+      - apartment
+      - dwelling
+      - new home
+      - more home
+      - residential development
+      - higher-density development
+      - medium density
+      - floor-space ratio
+      - landlord
+      - tenancy
+      - tenant
+      - mortgage stress
+      - shared equity
+      - homebuyer
+      - modular housing
+      - planning rule
+      - planning scheme
+      - planning reform
+      - upzon*
+      - housing supply
+      - rental supply
+    terms:
+      - home
+      - house
+      - rent
+      - rental
+      - mortgage
+      - planning
+      - planner
+      - density
+      - heritage
+      - land use
+      - land-use
+      - residential
+      - greenfield
+      - infill
+      - construction
+      - developer
+      - property
+      - stamp duty
+      - prefab
+      - code-assessed
+      - homeowner
+      - overlay
+      - development right
+    not:
+      - House of Representatives
+      - house of review
+      - in-house
+      - in house
+      - home care
+      - home support
+      - aged care home
+      - nursing home
+      - care at home
+      - home affairs
+      - home and community care
+      - homepage
+      - workforce planning
+      - financial planning
+      - retirement planning
+      - planning for retirement
+      - service planning
+      - strategic planning
+      - planning and delivery
+      - long term planning
+      - long-term planning
+      - property right
+      - intellectual property
+      - home country
+      - home countries
+
+  - id: tax
+    name: Tax
+    description: Income, company, consumption, property and resource taxes, concessions and tax reform.
+    strong:
+      - tax
+      - taxation
+      - taxing
+      - GST
+      - capital gain
+      - CGT
+      - income tax
+      - company tax
+      - corporate tax
+      - land tax
+      - payroll tax
+      - stamp duty
+      - tax concession
+      - tax reform
+      - tax base
+      - bracket creep
+      - franking credit
+      - negative gearing
+      - royalty
+      - excise
+      - levy
+      - Petroleum Resource Rent Tax
+      - PRRT
+    terms:
+      - revenue
+      - concession
+      - deduction
+      - exemption
+      - surcharge
+      - rebate
+      - fiscal
+    not:
+      - tax bill
+      - carbon offset
+      - private health insurance rebate
+
+  - id: gambling
+    name: Gambling
+    description: Poker machines, online wagering, gambling advertising and harm.
+    strong:
+      - gambling
+      - gamble
+      - gambler
+      - poker machine
+      - pokie
+      - electronic gaming machine
+      - EGM
+      - wagering
+      - betting
+      - bookmaker
+      - casino
+      - lotteries
+      - loss limit
+      - bet limit
+      - maximum bet
+      - pre-commitment
+      - precommitment
+      - carded play
+      - carded machine
+      - self-exclusion
+      - YourPlay
+      - VCGLR
+      - VGCCC
+    terms:
+      - bet
+      - punter
+      - spin
+      - button press
+      - jackpot
+      - venue
+
+  - id: energy-climate
+    name: Energy & climate
+    description: Electricity and gas, renewables, emissions, net zero, carbon pricing and climate adaptation.
+    strong:
+      - climate change
+      - climate action
+      - climate policy
+      - climate pollution
+      - climate proof
+      - global warming
+      - emissions
+      - net zero
+      - net-zero
+      - decarbonisation
+      - decarbonise
+      - renewable energy
+      - renewables
+      - solar
+      - wind farm
+      - battery
+      - transmission
+      - electricity
+      - energy
+      - power price
+      - power station
+      - coal
+      - gas
+      - LNG
+      - carbon price
+      - carbon pricing
+      - carbon tax
+      - greenhouse gas
+      - Safeguard Mechanism
+      - nuclear energy
+      - nuclear power
+      - electric vehicle
+      - electric car
+      - EV
+      - electrification
+      - zero-carbon
+      - low-carbon
+      - Renewable Energy Zone
+      - Rewiring the Nation
+      - AEMO
+      - AER
+      - default market offer
+      - DMO
+      - disaster resilience
+      - climate adaptation
+      - Climate Change Authority
+      - GHG
+    terms:
+      - climate
+      - carbon
+      - power
+      - grid
+      - fossil
+      - fuel
+      - emission
+      - renewable
+      - electric
+      - appliance
+      - disaster
+      - bushfire
+      - flood
+      - adaptation
+      - mitigation
+      - green
+      - lithium
+      - hydrogen
+      - V2G
+      - Paris Agreement
+      - fires
+      - CER
+      - GWP
+      - natural disaster
+    not:
+      - power imbalance
+      - power to
+      - powers of
+      - powers to
+      - power of
+      - market power
+      - purchasing power
+      - power structure
+      - in power
+      - empower
+      - green paper
+      - greenfield
+
+  - id: environment
+    name: Environment
+    description: Biodiversity, conservation, land and water, pollution and environmental approvals.
+    strong:
+      - environment protection
+      - environmental protection
+      - EPBC
+      - biodiversity
+      - threatened species
+      - endangered species
+      - conservation
+      - national park
+      - marine park
+      - marine environment
+      - no-take zone
+      - Great Barrier Reef
+      - coral reef
+      - World Heritage
+      - environmental approval
+      - environmental footprint
+      - Environment Minister
+      - land clearing
+      - deforestation
+      - native forest
+      - logging
+      - waste
+      - recycling
+      - plastic
+      - water quality
+      - Murray-Darling
+      - habitat
+      - wildlife
+      - ecosystem
+      - pollution
+      - noise limit
+      - subsidence
+      - rehabilitation of mine
+      - mine rehabilitation
+      - nature positive
+      - air quality
+      - heritage value
+      - UNESCO
+      - IUCN
+    terms:
+      - environment
+      - environmental
+      - marine
+      - reef
+      - species
+      - forest
+      - river
+      - water
+      - land
+      - air
+      - noise
+      - mine
+      - mining
+      - regeneration
+      - restoration
+      - ecological
+      - footprint
+      - EPA
+      - EA
+    not:
+      - policy environment
+      - enabling environment
+      - regulatory environment
+      - operating environment
+      - working environment
+      - learning environment
+      - business environment
+      - fiscal environment
+      - environmental health
+      - land tax
+      - land use
+      - land-use
+      - land supply
+      - land release
+      - state land
+      - waste of
+      - wasteful
+      - climate pollution
+
+  - id: health
+    name: Health
+    description: Hospitals, GPs and primary care, Medicare, medicines, mental health and public health.
+    strong:
+      - health
+      - healthcare
+      - health care
+      - hospital
+      - Medicare
+      - MBS
+      - PBS
+      - GP
+      - GPs
+      - general practice
+      - general practitioner
+      - primary care
+      - bulk billing
+      - private billing
+      - private health insurance
+      - mental health
+      - pharmacist
+      - pharmacy
+      - medicine
+      - clinician
+      - clinical
+      - patient
+      - doctor
+      - nurse
+      - dental
+      - vaccination
+      - vaccine
+      - quarantine
+      - infection
+      - pathogen
+      - prescribing
+      - TGA
+      - stillbirth
+      - pre-natal
+      - antenatal
+      - maternity
+      - ACCHO
+      - ACCHS
+      - Aboriginal Community Controlled Health
+      - AHPRA
+      - health practitioner
+      - National Board
+    terms:
+      - care
+      - treatment
+      - treating
+      - disease
+      - illness
+      - wellbeing
+      - well-being
+      - hygiene
+      - sanitation
+      - testing
+      - triage
+      - practitioner
+      - developmental
+      - prevention
+      - preventative
+      - surveillance
+      - oral
+      - AMA
+      - COVID
+      - COVID-19
+      - pandemic
+    not:
+      - aged care
+      - child care
+      - childcare
+      - early childhood education and care
+      - in care
+      - duty of care
+      - care economy
+      - care sector
+      - carer
+      - health of the economy
+      - financial health
+      - fiscal health
+      - environmental health service
+      - Australian Medical Association
+      - patient capital
+
+  - id: aged-care
+    name: Aged care
+    description: Aged care services and workforce, home care, and older Australians' needs.
+    strong:
+      - aged care
+      - aged-care
+      - home care
+      - Support at Home
+      - residential care
+      - nursing home
+      - older people
+      - older person
+      - older Australians
+      - elder abuse
+      - COTA
+      - retirement village
+    terms:
+      - older
+      - elderly
+      - seniors
+      - ageing
+      - aged
+      - dementia
+      - assessment
+    not:
+      - older student
+      - older children
+
+  - id: disability
+    name: Disability & NDIS
+    description: The NDIS, disability services and support, and the rights and inclusion of people with disability.
+    strong:
+      - disability
+      - disabled
+      - NDIS
+      - National Disability Insurance Scheme
+      - foundational supports
+      - Disability Royal Commission
+      - Specialist Disability Accommodation
+      - DPO
+      - LAC
+      - LACs
+      - ableist
+      - ableism
+      - accessibility
+    terms:
+      - participant
+      - segregation
+      - inclusion
+      - inclusive
+      - accessible
+      - developmental delay
+      - autism
+      - support coordination
+      - supports
+    not:
+      - disabled parking
+
+  - id: schools
+    name: Schools
+    description: Primary and secondary schooling, teachers, curriculum and school funding.
+    strong:
+      - school
+      - schooling
+      - teacher
+      - classroom
+      - NAPLAN
+      - Schooling Resource Standard
+      - Gonski
+      - student achievement
+      - year 12
+      - principals
+    terms:
+      - student
+      - pupil
+      - learning
+      - literacy
+      - numeracy
+      - education
+      - bullying
+      - school leader
+      - curriculum
+    not:
+      - medical school
+      - law school
+      - business school
+      - school of thought
+      - Crawford School
+      - School of Public Policy
+
+  - id: higher-education
+    name: Higher education & VET
+    description: Universities, research funding, international students, TAFE, apprenticeships and vocational training.
+    strong:
+      - university
+      - higher education
+      - tertiary
+      - TAFE
+      - VET
+      - vocational education
+      - apprentice
+      - apprenticeship
+      - traineeship
+      - Job-ready Graduates
+      - HECS
+      - HELP debt
+      - international student
+      - Commonwealth supported place
+      - university place
+      - academics
+      - Smart and Skilled
+      - ARC
+      - research funding
+      - full cost of research
+      - Universities Accord
+    terms:
+      - student
+      - graduate
+      - enrolment
+      - course
+      - qualification
+      - skill
+      - training
+      - research
+      - researcher
+      - education
+      - teaching
+      - curriculum
+      - VRQA
+      - fee-free
+    not:
+      - research shows
+      - research suggests
+      - this research
+      - our research
+
+  - id: childcare
+    name: Childcare & early learning
+    description: Early childhood education and care, the Child Care Subsidy, preschool and the early childhood workforce.
+    strong:
+      - childcare
+      - child care
+      - early childhood education
+      - early childhood
+      - early learning
+      - ECEC
+      - Child Care Subsidy
+      - CCS
+      - preschool
+      - kindergarten
+      - long day care
+      - educator
+    terms:
+      - provider
+      - families
+      - young children
+      - parent
+      - parental leave
+    not:
+
+  - id: employment
+    name: Employment & industrial relations
+    description: Jobs, wages and conditions, unions, workplace safety, the Fair Work system and employment services.
+    strong:
+      - industrial relations
+      - Fair Work
+      - minimum wage
+      - award wage
+      - penalty rate
+      - enterprise bargaining
+      - union
+      - workplace law
+      - labour law
+      - labor law
+      - workplace safety
+      - workplace injury
+      - workplace death
+      - work health and safety
+      - WHS
+      - wage theft
+      - employment service
+      - labour hire
+      - worker shortage
+      - unemployment
+      - job
+      - discrimination
+      - flexible working
+      - employment
+      - workplace
+      - labour market
+    terms:
+      - wage
+      - labour
+      - labor
+      - pay
+      - leave
+      - working condition
+      - condition
+      - career
+      - workforce
+      - worker
+      - employer
+      - employee
+    not:
+      - Labor Party
+      - Labor government
+      - unemployment payment
+      - unemployment benefit
+      - pay the
+      - pay for
+      - job security
+
+  - id: welfare
+    name: Welfare & social security
+    description: Income support payments, JobSeeker, Centrelink, poverty and the safety net.
+    strong:
+      - welfare
+      - income support
+      - social security
+      - JobSeeker
+      - Newstart
+      - Centrelink
+      - Carer Payment
+      - Age Pension
+      - Disability Support Pension
+      - Rent Assistance
+      - Commonwealth Rent Assistance
+      - Family Tax Benefit
+      - unemployment payment
+      - unemployment benefit
+      - safety net
+      - poverty
+      - ParentsNext
+      - Targeted Compliance Framework
+      - mutual obligation
+      - payment recipient
+      - Services Australia
+      - tax and transfer
+      - transfer system
+      - transfers
+    terms:
+      - payment
+      - pension
+      - pensioner
+      - concession card
+      - disadvantage
+      - hardship
+      - vulnerable
+
+  - id: superannuation
+    name: Superannuation & retirement
+    description: Superannuation, retirement incomes and savings, and tax on super balances.
+    strong:
+      - superannuation
+      - super fund
+      - Superannuation Guarantee
+      - retirement income
+      - retirement saving
+      - retirement planning
+      - retiree
+      - Division 296
+    terms:
+      - retirement
+      - super
+      - balance
+      - annuity
+
+  - id: migration
+    name: Migration
+    description: Skilled and temporary migration, visas, refugees and asylum seekers, settlement and citizenship.
+    strong:
+      - migration
+      - migrant
+      - immigration
+      - visa
+      - refugee
+      - asylum
+      - asylum seeker
+      - guest worker
+      - temporary worker
+      - skilled migration
+      - temporary labour migration
+      - Pacific Australia Labour Mobility
+      - PALM scheme
+      - citizenship
+      - settlement
+      - offshore processing
+      - permanent residency
+    terms:
+      - global talent
+      - border
+      - overseas worker
+      - overseas trained
+    not:
+      - settlement of dispute
+      - Deed of Settlement
+
+  - id: first-nations
+    name: First Nations
+    description: Aboriginal and Torres Strait Islander affairs, Closing the Gap, self-determination, land rights and the Voice.
+    strong:
+      - Aboriginal
+      - Torres Strait Islander
+      - First Nations
+      - Indigenous
+      - Traditional Owners
+      - traditional owner
+      - Closing the Gap
+      - self-determination
+      - native title
+      - land right
+      - Uluru Statement
+      - Voice to Parliament
+      - Makarrata
+      - truth-telling
+      - Treaty
+      - community-controlled
+      - community controlled
+      - ACCO
+      - ACCHO
+      - ACCHS
+      - ATSILS
+      - NATSILS
+      - Coalition of Peaks
+      - country and culture
+      - culturally appropriate
+      - intergenerational trauma
+    terms:
+      - connection to the land
+      - land and water
+      - culturally safe
+      - cultural
+      - culture
+      - elders
+      - mob
+      - remote community
+      - reconciliation
+
+  - id: justice
+    name: Justice & policing
+    description: Criminal law, police, courts, prisons and youth justice, legal services and deaths in custody.
+    strong:
+      - criminal justice
+      - justice system
+      - youth justice
+      - justice reinvestment
+      - police
+      - policing
+      - prison
+      - imprisonment
+      - incarceration
+      - custody
+      - deaths in custody
+      - death in custody
+      - bail
+      - sentencing
+      - corrections
+      - offender
+      - offence
+      - crime
+      - criminal
+      - Crimes Act
+      - court
+      - magistrate
+      - age of criminal responsibility
+      - MACR
+      - legal aid
+      - legal service
+      - legal support service
+      - law enforcement
+      - hate crime
+      - vilification
+      - victims of crime
+      - justice response
+      - family law
+      - court proceeding
+      - legal defence
+      - correctional
+      - prisoner
+      - detention centre
+      - youth detention
+    terms:
+      - judicial
+      - judges
+      - victim
+      - lawyer
+      - legal
+      - punitive
+      - rehabilitation
+      - recidivism
+      - deterrent
+      - charged
+      - investigation
+      - justice
+      - Attorney-General
+    not:
+      - reparatory justice
+      - social justice
+      - climate justice
+      - legal framework
+      - legal and ethical
+      - rehabilitation of mine
+
+  - id: drugs-alcohol
+    name: Alcohol & other drugs
+    description: Drug law and policing, harm reduction, treatment services, alcohol and tobacco.
+    strong:
+      - drug policy
+      - drug
+      - illicit drug
+      - drug law
+      - drug offence
+      - drugs offence
+      - drug detection dog
+      - drug checking
+      - pill testing
+      - harm reduction
+      - decriminalisation
+      - decriminalise
+      - cannabis
+      - medicinal cannabis
+      - THC
+      - opioid
+      - methamphetamine
+      - heroin
+      - needle and syringe
+      - syringe
+      - supervised injecting
+      - OTP
+      - opioid treatment
+      - National Drug Strategy
+      - alcohol
+      - tobacco
+      - vaping
+      - vape
+      - AOD
+      - naloxone
+    terms:
+      - needle
+      - possession
+      - addiction
+      - dependence
+      - overdose
+      - liquor
+      - smoking
+
+  - id: family-violence
+    name: Family violence & child protection
+    description: Family, domestic and sexual violence, victim-survivor support, and child protection.
+    strong:
+      - family violence
+      - domestic violence
+      - family and domestic violence
+      - sexual violence
+      - sexual assault
+      - gender-based violence
+      - violence against women
+      - coercive control
+      - victim-survivor
+      - victim survivor
+      - perpetrator
+      - intimate partner
+      - child protection
+      - out-of-home care
+      - National Plan to End Violence
+      - DV
+      - FDSV
+    terms:
+      - violence
+      - abuse
+      - survivor
+      - safety
+      - women
+      - children's court
+      - specialist service
+
+  - id: defence
+    name: Defence & security
+    description: The ADF, defence capability and industry, AUKUS, intelligence and national security, and veterans.
+    strong:
+      - defence
+      - ADF
+      - Australian Defence Force
+      - military
+      - AUKUS
+      - submarine
+      - national security
+      - intelligence
+      - counter-terrorism
+      - cyber security
+      - cybersecurity
+      - veteran
+      - NATO
+      - ITAR
+      - PJCIS
+      - non-combatant evacuation
+      - counter-drone
+      - defence industry
+      - warfare
+      - deterrence
+      - extremism
+      - violent extremism
+      - extremist
+      - radicalisation
+      - terrorism
+      - foreign interference
+      - sovereign citizen
+      - UAS
+      - uncrewed
+    terms:
+      - capability
+      - drone
+      - strategic
+      - alliance
+      - security
+      - evacuation
+      - combat
+      - sovereign
+      - procurement
+      - sustainment
+    not:
+      - energy security
+      - food security
+      - job security
+      - social security
+      - financial security
+      - security of tenure
+      - legal defence
+      - Strategic Policy Institute
+
+  - id: foreign-affairs
+    name: Foreign affairs & trade
+    description: Diplomacy, alliances, the Indo-Pacific and China, foreign aid, sanctions and trade policy.
+    strong:
+      - foreign policy
+      - foreign affairs
+      - diplomacy
+      - diplomatic
+      - Indo-Pacific
+      - Pacific Islands
+      - South Pacific
+      - Southeast Asia
+      - ASEAN
+      - China
+      - Chinese
+      - Japan
+      - India
+      - Indian Ocean
+      - Ukraine
+      - Russia
+      - NATO
+      - foreign aid
+      - development assistance
+      - humanitarian assistance
+      - multilateralism
+      - multilateral
+      - sanction
+      - free trade agreement
+      - trade policy
+      - rules-based trade
+      - anti-dumping
+      - tariff
+      - foreign ministry
+      - developing world
+      - developing countries
+      - overseas market
+      - DFAT
+    terms:
+      - trade
+      - international
+      - region
+      - regional partner
+      - partnership
+      - countries
+      - global
+      - overseas
+      - export
+      - foreign
+      - alliance
+      - littoral state
+      - MoU
+      - authoritarian
+      - import
+      - United States
+    not:
+      - international student
+      - international service
+      - international securities
+      - overseas trained
+      - global talent
+      - global warming
+      - Lowy Institute
+      - punitive sanction
+
+  - id: democracy
+    name: Democracy & integrity
+    description: Elections and donations, parliament, the Constitution and a republic, integrity, transparency and the public service.
+    strong:
+      - democracy
+      - democratic
+      - election
+      - electoral
+      - political donation
+      - donor
+      - donation
+      - truth in political advertising
+      - political advertising
+      - parliamentarian
+      - senator
+      - Senate
+      - Constitution
+      - constitutional
+      - republic
+      - monarchy
+      - head of state
+      - allegiance
+      - integrity
+      - anti-corruption
+      - National Anti-Corruption Commission
+      - NACC
+      - lobbying
+      - lobbyist
+      - ministerial diary
+      - freedom of information
+      - FOI
+      - public servant
+      - councillor
+      - mayor
+      - council meeting
+      - civil society
+      - Australian Public Service
+      - House of Representatives
+      - council plan
+      - conflict of interest
+      - conflict-of-interest
+    terms:
+      - voter
+      - vote
+      - political
+      - politics
+      - accountable
+      - accountability
+      - decision maker
+      - decision-making
+      - minister
+      - governance
+      - public participation
+      - participant
+      - citizen
+      - public service
+      - parliament
+      - parliamentary
+      - local government
+      - transparency
+    not:
+      - democratic value
+
+  - id: transport
+    name: Transport & cities
+    description: Public transport, roads, cycling and walking, parking, infrastructure and how cities work.
+    strong:
+      - public transport
+      - transport
+      - transit
+      - train
+      - railway
+      - rail
+      - tram
+      - bus
+      - buses
+      - roads
+      - motorway
+      - freeway
+      - congestion
+      - parking
+      - cycling
+      - bicycle
+      - bike lane
+      - footpath
+      - pedestrian
+      - walkability
+      - active transport
+    terms:
+      - road
+      - car
+      - vehicle
+      - commuting
+      - travel
+      - movement
+      - street
+      - suburb
+      - precinct
+      - amenity
+      - public space
+      - high-amenity
+      - infrastructure
+      - city
+      - urban
+    not:
+      - legal infrastructure
+      - digital infrastructure
+      - data infrastructure
+
+  - id: technology
+    name: Technology & AI
+    description: Artificial intelligence, digital services, data and privacy, online safety and cyber.
+    strong:
+      - artificial intelligence
+      - AI
+      - digital
+      - online safety
+      - data privacy
+      - privacy
+      - personal data
+      - cyber
+      - algorithm
+      - algorithmic
+      - social media
+      - technology
+      - digital service
+      - eSafety
+      - telecommunications
+      - broadband
+      - NBN
+      - automation
+      - facial recognition
+    terms:
+      - data
+      - online
+      - software
+      - computer
+      - internet
+      - bot
+      - bot-generated
+      - innovation
+      - tech
+      - TIO
+      - platforms
+    not:
+      - data collection
+      - collect data
+      - data source
+      - technical advice
+      - technical cooperation
+      - University of Technology
+
+  - id: economy
+    name: Economy & productivity
+    description: Productivity, competition, business regulation and red tape, small business, investment and economic growth.
+    strong:
+      - productivity
+      - economic growth
+      - economic policy
+      - economic recovery
+      - competition
+      - competitiveness
+      - red tape
+      - deregulation
+      - regulatory reform
+      - small business
+      - small and medium
+      - SME
+      - SMEs
+      - business investment
+      - co-operative
+      - mutuals
+      - mutual organisation
+      - insolvency
+      - Safe Harbour
+      - R&D
+      - research and development
+      - structural reform
+      - dynamism
+      - industry policy
+      - economy
+      - inflation
+      - privatisation
+      - privatised
+      - public ownership
+      - manufacturing
+    terms:
+      - economic
+      - business
+      - investment
+      - market
+      - industry
+      - regulator
+      - regulation
+      - regulatory
+      - firms
+      - enterprise
+      - capital
+      - growth
+      - commercial
+      - prosperity
+      - patient capital
+      - interest rate
+      - locally produced
+      - essential services
+    not:
+      - rental market
+      - energy market
+      - default market offer
+      - market value
+      - market power
+      - housing market
+      - labour market
+      - Productivity Commission
+      - Competition and Consumer Commission
+      - Consumer and Competition Commission
+
+  - id: agriculture
+    name: Agriculture
+    description: Farming, food production, biosecurity, rural and regional industries, and water for agriculture.
+    strong:
+      - agriculture
+      - agricultural
+      - farmer
+      - farming
+      - farm
+      - agribusiness
+      - drought
+      - biosecurity
+      - livestock
+      - crop
+      - irrigation
+      - fishery
+      - soil carbon
+      - food production
+      - food security
+      - pastoral
+    terms:
+      - rural
+      - food
+      - produce
+      - harvest
+      - grower
+      - grain
+      - cattle
+      - regional community
+
+  - id: media
+    name: Media & communications
+    description: Journalism and news, public broadcasting, media ownership, advertising rules and communications.
+    strong:
+      - media
+      - journalism
+      - journalist
+      - news media
+      - public broadcasting
+      - public broadcaster
+      - ABC
+      - SBS
+      - broadcast
+      - broadcasting
+      - broadcaster
+      - advertising
+      - misinformation
+      - disinformation
+      - press freedom
+      - media diversity
+      - news
+    terms:
+      - reported
+      - reporting
+      - content
+      - publicity
+      - campaign
+      - narrative
+      - platforms
+      - sponsorship
+      - public debate
+    not:
+      - social media
+      - political advertising
+      - reporting mechanism
+      - annual reporting
+      - under-reporting
+      - campaigning
+
+  - id: consumer
+    name: Consumer protection & finance
+    description: Consumer law and guarantees, banking and lending, insurance, scams, dispute resolution and ombudsmen.
+    strong:
+      - consumer
+      - consumer law
+      - consumer guarantee
+      - Australian Consumer Law
+      - ACCC
+      - ASIC
+      - AFCA
+      - ombudsman
+      - TIO
+      - dispute resolution
+      - redress
+      - scam
+      - banking
+      - bank
+      - lender
+      - lending
+      - credit
+      - buy now pay later
+      - insurer
+      - insurance
+      - mortgage charter
+      - conflicted remuneration
+      - unfair contract term
+      - unfair business practice
+      - unfair trading
+      - unfair practice
+    terms:
+      - penalty
+      - breach
+      - code
+      - dispute
+      - customer
+      - retail
+      - price
+      - charge
+      - payment plan
+      - hardship
+      - complaint
+    not:
+      - private health insurance
+      - National Disability Insurance Scheme
+      - credit rating

@@ -4,256 +4,457 @@ think_tanks:
   website: https://www.evatt.org.au/
   reports_url: https://www.evatt.org.au/papers
   harness: evatt
-  description: "Public policy and social justice foundation"
+  description: Public policy and social justice foundation
+  source:
+    type: wp_media
+    note: The media library holds no free policy PDFs (checked 2026-12). Papers
+      at /papers/ are HTML articles without PDFs, and publications are WooCommerce
+      products whose files sit in woocommerce_uploads/, which robots.txt disallows.
 - name: Business Council of Australia
   slug: bca
   website: https://www.bca.com.au/
   reports_url: https://www.bca.com.au/our-insights/
   harness: bca
-  description: "Association of Australia's leading companies"
+  description: Association of Australia's leading companies
+  source:
+    type: wp_media
 - name: Carers Australia
   slug: carers
   website: https://www.carersaustralia.com.au/
   reports_url: https://www.carersaustralia.com.au/submissions-rep
   harness: carers
-  description: "Advocate for Australia's carers and care relationships"
+  description: Advocate for Australia's carers and care relationships
+  source:
+    type: wp_media
 - name: Clean Energy Council
   slug: cleanenergy
   website: https://www.cleanenergycouncil.org.au/
   reports_url: https://www.cleanenergycouncil.org.au/
   harness: cleanenergy
-  description: "Peak body for Australia's clean energy industry"
+  description: Peak body for Australia's clean energy industry
+  source:
+    type: pages
+    sitemap: /news-resources/
 - name: Grattan Institute
   slug: grattan
   website: https://grattan.edu.au
   reports_url: https://grattan.edu.au/research/
   harness: grattan
-  description: "Independent think tank focusing on Australian public policy"
-- name: JBWere Foundation
-  slug: jbwere
-  website: https://www.jbwere.com.au/
-  reports_url: https://www.jbwere.com.au/resources/
-  harness: jbwere
-  description: "Investment management and financial advisory foundation"
+  description: Independent think tank focusing on Australian public policy
+  source:
+    type: pages
+    sitemap: grattan\.edu\.au/(tax-)?report/[^/]+/?$
 - name: Lowy Institute
   slug: lowy
   website: https://www.lowyinstitute.org/
   reports_url: https://www.lowyinstitute.org/publications
   harness: lowy
-  description: "Independent international policy think tank"
+  description: Independent international policy think tank
+  source:
+    type: pages
+    sitemap: /publications/[^/]+/?$
+    pdf_hosts:
+    - cdn.sanity.io
 - name: Per Capita
   slug: percapita
   website: https://percapita.org.au/
   reports_url: https://percapita.org.au/publications/
   harness: percapita
-  description: "Left-leaning think tank producing policy research"
+  description: Left-leaning think tank producing policy research
+  source:
+    type: wp_media
 - name: Superpower Institute
   slug: superpower
   website: https://www.superpowerinstitute.com.au/
   reports_url: https://www.superpowerinstitute.com.au/work
   harness: superpower
-  description: "Think tank focused on technology policy and innovation"
+  description: Think tank focused on technology policy and innovation
+  source:
+    type: pages
+    sitemap: /work/
+    pdf_hosts:
+    - cdn.sanity.io
 - name: Institute of Public Affairs
   slug: ipa
   website: https://ipa.org.au/
   reports_url: https://ipa.org.au/publications-ipa/all-research-outputs
   harness: ipa
-  description: "Independent think tank promoting free market and constitutional policy"
+  description: Independent think tank promoting free market and constitutional policy
+  source:
+    type: pages
+    sitemap: ipa\.org\.au/(research/[^/]+|publications-ipa/submissions/[^/]+)/?$
 - name: Centre for Independent Studies
   slug: cis
   website: https://www.cis.org.au/
   reports_url: https://www.cis.org.au/publications/
   harness: cis
-  description: "Independent policy research institute with free-market perspective"
+  description: Independent policy research institute with free-market perspective
+  source:
+    type: pages
+    sitemap: cis\.org\.au/(publication|submission)/
 - name: Australia Institute
   slug: australia-institute
   website: https://www.australiainstitute.org.au/
   reports_url: https://www.australiainstitute.org.au/research/
   harness: australia_institute
-  description: "Independent think tank focused on climate, economy and democracy"
+  description: Independent think tank focused on climate, economy and democracy
+  source:
+    type: wp_media
+    root: https://australiainstitute.org.au
+    note: Cloudflare returns 403 for every page, the feed, the sitemaps and the
+      WP API, to GitHub runners and jethro-server, in plain HTTP and the browser
+      (checked 2026-12). Kept in case the block lifts.
 - name: Accountability Round Table
   slug: accountability-rt
   website: https://www.accountabilityrt.org/
   reports_url: https://www.accountabilityrt.org/category/submissions/
   harness: accountability_rt
-  description: "Integrity and accountability policy advocacy organisation"
+  description: Integrity and accountability policy advocacy organisation
+  source:
+    type: pages
+    sitemap: accountabilityrt\.org/(?!tag/|category/)[^/]+/?$
 - name: Australian Institute of Policy and Science
   slug: aips
   website: https://aips.org.au/
   reports_url: https://aips.org.au/aq-magazine/
   harness: aips
-  description: "Science policy and public affairs institute"
+  description: Science policy and public affairs institute
+  source:
+    type: wp_media
 - name: Australian Strategic Policy Institute
   slug: aspi
   website: https://www.aspi.org.au/
   reports_url: https://www.aspi.org.au/all-work/?s=&filter_tag=all&filter_programs=all&filter_category=report
   harness: aspi
-  description: "Independent strategic policy and security think tank"
+  description: Independent strategic policy and security think tank
+  source:
+    type: wp_media
+    labelled_only: false
+    exclude: north of 26|\bcoyne\b
 - name: Abundant Housing Network Australia
   slug: abundant-housing
   website: https://abundanthousing.org.au/
   reports_url: https://abundanthousing.org.au/
   harness: abundant_housing
-  description: "Grassroots housing policy and reform network"
+  description: Grassroots housing policy and reform network
+  source:
+    type: pages
+    pdf_listings:
+    - /
+    labelled_only: false
 - name: Chifley Research Centre
   slug: chifley
   website: https://www.chifley.org.au/
   reports_url: https://www.chifley.org.au/publications/
   harness: chifley
-  description: "Policy think tank affiliated with the Australian Labor movement"
+  description: Policy think tank affiliated with the Australian Labor movement
+  source:
+    type: wp_media
 - name: Coalition of Peaks
   slug: coalition-of-peaks
   website: https://www.coalitionofpeaks.org.au/
   reports_url: https://www.coalitionofpeaks.org.au/resources
   harness: coalition_of_peaks
-  description: "Representative body for Aboriginal and Torres Strait Islander peak organisations"
+  description: Representative body for Aboriginal and Torres Strait Islander peak organisations
+  source:
+    type: pages
+    sitemap: /media/
+    pdf_hosts:
+    - static1.squarespace.com
 - name: COTA Australia
   slug: cota
   website: https://cota.org.au/
   reports_url: https://cota.org.au/our-work/
   harness: cota
-  description: "National advocacy body for older Australians"
+  description: National advocacy body for older Australians
+  source:
+    type: wp_media
 - name: John Curtin Research Centre
   slug: jcrc
   website: https://curtinrc.org/
   reports_url: https://curtinrc.org/
   harness: jcrc
-  description: "Public policy and Labor history research centre"
+  description: Public policy and Labor history research centre
+  source:
+    type: wp_media
 - name: e61 Institute
   slug: e61
   website: https://e61.in/
   reports_url: https://e61.in/category/research/
   harness: e61
-  description: "Independent economic research institute"
+  description: Independent economic research institute
+  source:
+    type: wp_media
+    labelled_only: false
 - name: YIMBY Melbourne
   slug: yimby-melbourne
   website: https://www.yimby.melbourne/
   reports_url: https://www.yimby.melbourne/
   harness: yimby_melbourne
-  description: "Urban planning and housing advocacy organisation"
+  description: Urban planning and housing advocacy organisation
+  source:
+    type: pages
+    sitemap: /research/(reports|submissions|notes)/
+    pdf_hosts:
+    - cdn.prod.website-files.com
+    labelled_only: false
 - name: Australian Republic Movement
   slug: republic
   website: https://republic.org.au/
   reports_url: https://republic.org.au/media
   harness: republic
-  description: "Membership organisation advocating for an Australian republic"
+  description: Membership organisation advocating for an Australian republic
+  source:
+    type: pages
+    sitemap: /media/(?!tag/)
+    pdf_hosts:
+    - static1.squarespace.com
+    note: All 139 /media/ posts were read (2026-12) and none links a PDF; its
+      submissions are written as posts. The site's PDFs (/s/...) are flyers,
+      its constitution and annual reports, which the rules drop.
 - name: McKell Institute
   slug: mckell
   website: https://mckellinstitute.org.au/
   reports_url: https://mckellinstitute.org.au/research/
   harness: mckell
-  description: "Progressive public policy research institute"
+  description: Progressive public policy research institute
+  source:
+    type: wp_media
+    labelled_only: false
+    exclude: cover|blog series|singles
 - name: Australian Council of Social Service
   slug: acoss
   website: https://www.acoss.org.au/
   reports_url: https://www.acoss.org.au/publications/
   harness: acoss
-  description: "Peak body for social service and anti-poverty advocacy"
+  description: Peak body for social service and anti-poverty advocacy
+  source:
+    type: wp_media
+    note: Every path, robots.txt included, returns 403 to GitHub runners and
+      jethro-server, in plain HTTP and the browser (checked 2026-12). Kept in
+      case the block lifts.
 - name: Business Council of Co-operatives and Mutuals
   slug: bccm
   website: https://bccm.coop/
   reports_url: https://bccm.coop/news/
   harness: bccm
-  description: "Peak body for co-operatives and mutual enterprises"
+  description: Peak body for co-operatives and mutual enterprises
+  source:
+    type: wp_media
 - name: Universities Australia
   slug: universities-australia
   website: https://universitiesaustralia.edu.au/
   reports_url: https://universitiesaustralia.edu.au/policy-submissions/
   harness: universities_australia
-  description: "Peak representative body for Australia's universities"
+  description: Peak representative body for Australia's universities
+  source:
+    type: wp_media
 - name: National Aboriginal and Torres Strait Islander Legal Services
   slug: natsils
   website: https://www.natsils.org.au/
   reports_url: https://www.natsils.org.au/media/
   harness: natsils
-  description: "National peak body for Aboriginal and Torres Strait Islander legal services"
+  description: National peak body for Aboriginal and Torres Strait Islander legal services
+  source:
+    type: wp_media
 - name: People with Disability Australia
   slug: pwd
   website: https://pwd.org.au/
   reports_url: https://pwd.org.au/resources/
   harness: pwd
-  description: "National disability rights and advocacy organisation"
+  description: National disability rights and advocacy organisation
+  source:
+    type: wp_media
 - name: Safe and Equal
   slug: safe-and-equal
   website: https://safeandequal.org.au/
   reports_url: https://safeandequal.org.au/resources/
   harness: safe_and_equal
-  description: "Family and gender-based violence peak body in Victoria"
+  description: Family and gender-based violence peak body in Victoria
+  source:
+    type: wp_media
 - name: Australian Chamber of Commerce and Industry
   slug: acci
   website: https://www.acci.com.au/
   reports_url: https://www.acci.com.au/resource
   harness: acci
-  description: "Peak business advocacy body for Australian chambers and industry"
+  description: Peak business advocacy body for Australian chambers and industry
+  source:
+    type: custom
+    module: imis
+    root: https://www.acci.com.au
+    library: /Web/Shared_Content/Smart-Suite/Smart-Library/Public/ACCI-Resources.aspx
+    library_ordinals: '"1"'
+    files: /common/Uploaded%20files/
+    item_page: /Web/Shared_Content/Smart-Suite/Smart-Library/Public/Smart-Library-View.aspx?resource=
+    delay: 0.3
+    collections:
+    - category: 26
+      kind: submission
+    - category: 27
+      kind: report
 - name: Australian Medical Association
   slug: ama
   website: https://www.ama.com.au/
   reports_url: https://www.ama.com.au/advocacy-policy
   harness: ama
-  description: "National peak professional body for medical practitioners"
+  description: National peak professional body for medical practitioners
+  source:
+    type: custom
+    module: imis
+    root: https://www.ama.com.au
+    library: /library
+    delay: 0.3
+    collections:
+    - category: 10
+      sub: 26
+      kind: submission
+    - category: 10
+      sub: 23
+      kind: report
+    - category: 10
+      sub: 25
+      kind: policy brief
 - name: Municipal Association of Victoria
   slug: mav
   website: https://www.mav.asn.au/
   reports_url: https://www.mav.asn.au/news-resources/publications/submissions
   harness: mav
-  description: "Peak body for local government in Victoria"
+  description: Peak body for local government in Victoria
+  source:
+    type: pages
+    listings:
+    - /news-resources/publications
+    item: /news-resources/publications/[^/?#]+$
+    browser: true
 - name: Alliance for Gambling Reform
   slug: agr
   website: https://www.agr.org.au/
   reports_url: https://www.agr.org.au/policiesandreports
   harness: agr
-  description: "Advocacy organisation focused on reducing gambling harm"
+  description: Advocacy organisation focused on reducing gambling harm
+  source:
+    type: pages
+    pdf_listings:
+    - /reports
+    - /policysubmissions
+    - /policiesandreports
+    - /resources
+    pdf_hosts:
+    - usrfiles.com
 - name: ANU Crawford School of Public Policy
   slug: anu-crawford
   website: https://crawford.anu.edu.au/
   reports_url: https://crawford.anu.edu.au/publication
   harness: anu_crawford
-  description: "ANU public policy school with regular policy publications"
+  description: ANU public policy school with regular policy publications
+  source:
+    type: pages
+    # The 2025 Drupal site has no school-wide publications list (/research and
+    # /publications are 403, no sitemap); each centre lists its own papers, at
+    # ?page=0 (the bare address), 1, 2, ... Their files are named by title alone.
+    listings:
+    - /ttpi
+    - /ttpi-working-papers
+    - /ttpi-working-papers?page={page}
+    - /centre-applied-macroeconomic-analysis/cama-working-papers
+    - /centre-applied-macroeconomic-analysis/cama-working-papers?page={page}
+    - /australia-south-asia-research-centre/publications-asarc
+    - /australia-south-asia-research-centre/publications-asarc?page={page}
+    item: crawford\.anu\.edu\.au/(?:(?:[a-z-]+/)*research/[a-z0-9-]+|ttpi-reports)$
+    kind: working paper
+    exclude: executive summary
 - name: Sydney Policy Lab
   slug: sydney-policy-lab
   website: https://www.sydney.edu.au/sydney-policy-lab.html
   reports_url: https://www.sydney.edu.au/sydney-policy-lab/news-and-events.html
   harness: sydney_policy_lab
-  description: "University-based public policy and civic research lab"
+  description: University-based public policy and civic research lab
+  source:
+    type: pages
+    sitemap: /sydney-policy-lab/(research-and-policy|news-and-analysis)/
+    sitemaps:
+    - /corporate/sitemap.xml
 - name: Mitchell Institute
   slug: mitchell-institute
   website: https://www.vu.edu.au/mitchell-institute
   reports_url: https://www.vu.edu.au/mitchell-institute/education-policy-reports
   harness: mitchell_institute
-  description: "Education policy research institute"
+  description: Education policy research institute
+  source:
+    type: pages
+    # Moved off www.vu.edu.au to its own WordPress site in 2025 (WP API is 403).
+    # Its sitemap is mostly news and opinion, so the report and brief lists go
+    # first; the sitemap finds older reports those lists no longer show.
+    root: https://mitchell-institute.vu.edu.au
+    listings:
+    - /resources/type/report/page/{page}/
+    - /resources/type/policy-brief/page/{page}/
+    item: mitchell-institute\.vu\.edu\.au/resources/(?!tags/|type/|series/|focus-area/)[a-z0-9/-]+/$
+    sitemap: /resources/(?!tags/|type/|series/|focus-area/)
+    sitemaps:
+    - /resources-sitemap.xml
+    max_pages_per_run: 400
+    pdf_hosts:
+    - content.vu.edu.au
 - name: Australian Housing and Urban Research Institute
   slug: ahuri
   website: https://www.ahuri.edu.au/
   reports_url: https://www.ahuri.edu.au/research
   harness: ahuri
-  description: "National housing and urban research institute"
+  description: National housing and urban research institute
+  source:
+    type: pages
+    sitemap: /research/(final-reports|research-papers|brief|other-reports)/
+    labelled_only: false
+    exclude: executive summary|policy evidence summary|\bES\d|\bPES\b
 - name: Climate Council
   slug: climate-council
   website: https://www.climatecouncil.org.au/
   reports_url: https://www.climatecouncil.org.au/resources/
   harness: climate_council
-  description: "Climate policy and science communication organisation"
+  description: Climate policy and science communication organisation
+  source:
+    type: wp_media
 - name: Sydney Institute
   slug: sydney-institute
   website: https://thesydneyinstitute.com.au/
   reports_url: https://thesydneyinstitute.com.au/blog/
   harness: sydney_institute
-  description: "Policy and public affairs institute"
+  description: Policy and public affairs institute
+  source:
+    type: wp_media
+    note: The WP media API works (JSON, 36 PDFs since 2015) but holds only dinner
+      flyers, forms and radio transcripts; the Sydney Papers and Quarterly are
+      print publications, not online PDFs (checked 2026-12).
 - name: Blueprint Institute
   slug: blueprint-institute
   website: https://www.blueprintinstitute.org.au/
   reports_url: https://www.blueprintinstitute.org.au/publications
   harness: blueprint_institute
-  description: "Policy institute focused on evidence-based reform"
+  description: Policy institute focused on evidence-based reform
+  source:
+    type: pages
+    sitemap: blueprintinstitute\.org\.au/[a-z0-9_]+/?$
+    pdf_hosts:
+    - assets.nationbuilder.com
+    - blueprintinstitute.s3.ap-southeast-2.amazonaws.com
+    note: The sitemap is reachable but every page it lists, and the feed and WP
+      API, return a Cloudflare 403 to GitHub runners and jethro-server, in plain
+      HTTP and the browser (checked 2026-12). Kept in case the block lifts.
 - name: Harm Reduction Australia
   slug: hra
   website: https://harmreductionaustralia.org.au/
   reports_url: https://harmreductionaustralia.org.au/
   harness: harm_reduction_australia
-  description: "National advocacy organisation focused on reducing alcohol and other drug harm"
+  description: National advocacy organisation focused on reducing alcohol and other drug harm
+  source:
+    type: wp_media
 - name: Consumer Policy Research Centre
   slug: cprc
   website: https://cprc.org.au/
   reports_url: https://cprc.org.au/research/reports/
   harness: cprc
-  description: "Independent not-for-profit consumer policy research and advocacy organisation"
+  description: Independent not-for-profit consumer policy research and advocacy organisation
+  source:
+    type: wp_media

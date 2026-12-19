@@ -1,0 +1,83 @@
+# Builds the site with the Report Search index and deploys it to Pages.
+#
+# Needs the repo's Pages source set to "GitHub Actions" (Settings > Pages >
+# Build and deployment > Source); the legacy build from main can't run Pagefind.
+#
+# Pushes made with the workflows' own token don't start other workflows, so the
+# data workflows (update-*.yml) trigger a deploy through workflow_run instead.
+
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Update bill data, Update budget data, Update History Chart data, Update report data]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push doesn't cancel one that's mid-deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # After a data workflow, only deploy if it succeeded (it may have pushed).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v5
+      with:
+        ref: main  # workflow_run runs from the default branch; take its newest commit, with the data just pushed
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: "3.3"
+        bundler-cache: true
+    - name: Set up Node
+      uses: actions/setup-node@v5
+      with:
+        node-version: 22
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.13"
+    - name: Install build tools
+      run: |
+        npm install --no-audit --no-fund
+        pip install pyyaml
+    - name: Configure Pages
+      id: pages
+      uses: actions/configure-pages@v5
+    - name: Build the site
+      run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+      env:
+        JEKYLL_ENV: production
+        PAGES_REPO_NWO: ${{ github.repository }}
+    - name: Write one page per report
+      run: python3 report-search/build_pages.py _site
+    - name: Index the report pages
+      run: npx pagefind --site _site --glob "report-search/reports/*.html"
+    - name: Upload the site
+      uses: actions/upload-pages-artifact@v4
+      with:
+        path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4

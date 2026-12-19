@@ -1,32 +1,60 @@
 name: Update report data
 
+# Weekly: find new documents on each organisation's site, read the new PDFs and
+# pull out their recommendations by rules (no AI). PDFs are read in memory and
+# never stored; their text is kept between runs in the Actions cache.
+
 on:
   schedule:
-    - cron: '0 7 * * 5' # 19:00 in UTC+10, Fridays
+    - cron: '0 8 * * 5' # Fridays 19:00 AEDT (18:00 AEST)
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-reports
+  cancel-in-progress: false
 
 jobs:
   update-report-data:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 150
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
     - name: Set up Git
       uses: actions4git/setup-git@v1
-    - name: "Set up Python"
-      uses: actions/setup-python@v5
+    - name: Set up Python
+      uses: actions/setup-python@v6
       with:
-        python-version-file: "pyproject.toml"
+        python-version: "3.14"
     - name: Install uv
       uses: astral-sh/setup-uv@v6
       with:
-        version: "0.8.8"
         enable-cache: true
-    - name: Update report data
+    - name: Install dependencies and a browser
+      run: |
+        uv sync
+        uv run playwright install --with-deps chromium
+    - name: Restore the text cache
+      uses: actions/cache/restore@v4
+      with:
+        path: report-search/.cache/text
+        key: report-text-${{ github.run_id }}
+        restore-keys: report-text-
+    - name: Find documents and extract recommendations
       env:
-        OLLAMA_HOST: https://ollama.com
-        OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+        VOTT_RELAY_TOKEN: ${{ secrets.VOTT_RELAY_TOKEN }} # see report-search/harvest/relay.py
       run: make reports
+    - name: Save the text cache
+      if: always()
+      uses: actions/cache/save@v4
+      with:
+        path: report-search/.cache/text
+        key: report-text-${{ github.run_id }}
     - name: Add, commit, and push any changes
-      run: git add .; git diff-index --quiet HEAD || git commit -m "Update report data"; git push
+      run: |
+        git add _data/recommendations.yml report-search/data/documents.json
+        git diff --cached --quiet || git commit -m "Update report data"
+        git push
