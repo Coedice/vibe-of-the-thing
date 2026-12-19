@@ -12,6 +12,7 @@ export function loadScript(path) {
     console,
     TextEncoder,
     TextDecoder,
+    URL,
     URLSearchParams,
     btoa,
     atob,

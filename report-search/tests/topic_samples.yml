@@ -1,0 +1,1617 @@
+# Ground truth for the topic tagger (harvest/topics.py, topics.yml).
+#
+# Real recommendation sentences drawn at random from _data/recommendations.yml
+# (seeded, a handful per organisation, plus a second draw from organisations
+# covering thinner topics), with junk skipped: boilerplate, other languages,
+# procedural lines, and sentences whose topic a reader could not tell from the
+# sentence alone. Each was labelled by hand with 0-3 topic ids from topics.yml,
+# judged on what the sentence itself is about, before the keyword lists were
+# tuned. An empty list means it fits no topic.
+#
+# Edit labels here if you disagree; tests/test_topics.py reports precision and
+# recall against this file.
+samples:
+- org: ANU Crawford School of Public Policy
+  text: Let’s work hard, stay optimistic and not abandon calls for comprehensive tax reform.
+  topics:
+  - tax
+- org: ANU Crawford School of Public Policy
+  text: Private initiatives to use ratings, standardized procedures, and publicity to improve compliance
+    with farm labour laws.
+  topics:
+  - employment
+  - agriculture
+- org: ANU Crawford School of Public Policy
+  text: indeed it should also contemplate state taxes such as payroll and land.
+  topics:
+  - tax
+- org: ANU Crawford School of Public Policy
+  text: DOL could create an ABC rating system for employers and workers that allows A‑rated employers
+    to self‑certify their need for guest workers and H‑2A workers to skip the US consulate and travel
+    directly to their US employer.
+  topics:
+  - employment
+  - migration
+- org: ANU Crawford School of Public Policy
+  text: ABC ratings, streamlined procedures for A‑rated employers, and monitoring fewer and larger employers
+    could lower the cost of recruiting and employing guest workers and expedite the enforcement of labour
+    laws.
+  topics:
+  - employment
+  - migration
+- org: Abundant Housing Network Australia
+  text: Commonwealth and state land use controls should be amended prior to sale
+  topics:
+  - housing
+- org: Abundant Housing Network Australia
+  text: C. Exempt all developments that comply with the National Townhouse Accord from any state's third
+    party appeal processes.
+  topics:
+  - housing
+- org: Abundant Housing Network Australia
+  text: Introduce a national codification standard to speed up planning processes and housing delivery
+  topics:
+  - housing
+- org: Abundant Housing Network Australia
+  text: Instead, the Commonwealth must ensure that this funding is used to build out the infrastructure
+    that enables more homes to be built in the high‑amenity parts of our cities, where people most want
+    to live.
+  topics:
+  - housing
+  - transport
+- org: Abundant Housing Network Australia
+  text: We need to improve migrant workers' rights across the board and make sure employers don’t use
+    migrant labour as a method for undermining good worker conditions and protections.
+  topics:
+  - migration
+  - employment
+- org: Abundant Housing Network Australia
+  text: B. Allow public housing agencies to receive Rent Assistance, as per existing arrangements that
+    apply to community housing providers.
+  topics:
+  - housing
+  - welfare
+- org: Alliance for Gambling Reform
+  text: Amend the Bill to include a statutory pathway to a full prohibition on all gambling advertising
+    across all platforms — broadcast, digital, venue, and sponsorship — within three years of commencement.
+  topics:
+  - gambling
+  - media
+- org: Alliance for Gambling Reform
+  text: Insert a requirement for independent reviews at 18 and 30 months after commencement, with a statutory
+    obligation to escalate restrictions (including to a full ban) if a measurable reduction in gambling
+    harm has not been achieved.
+  topics:
+  - gambling
+- org: Alliance for Gambling Reform
+  text: One such design feature that has featured as a long‑standing recommendation by public health organisations
+    is a reduction in the maximum bet limit from the current $5 per single button press, to $1 per single
+    button press.
+  topics:
+  - gambling
+- org: Alliance for Gambling Reform
+  text: That language is changed to remove the word ‘play’ and replace it with ‘use’. For example, carded
+    machine use, machine use periods and a rename and rebrand of ‘YourPlay.’
+  topics:
+  - gambling
+- org: Australia Institute
+  text: We call on the Environment Minister to reject another 50 years of pollution and damage to one
+    of Australia and the world’s most important cultural heritage sites by the North West Shelf gas export
+    terminal.
+  topics:
+  - environment
+  - energy-climate
+- org: Australia Institute
+  text: Taxing gas exports. A 25% tax on liquified natural gas exports, as proposed by the Australian
+    Council of Trade Unions, could raise around $17 billion per year.
+  topics:
+  - tax
+  - energy-climate
+- org: Australia Institute
+  text: 'System Fairness: Democracy should not be for sale. Corporations and wealthy donors should not
+    have more influence than ordinary people, or distort elections by donating unlimited amounts of money.
+    Loopholes that allow some political actors to bypass the rules should be closed.'
+  topics:
+  - democracy
+- org: Australia Institute
+  text: Broadening the GST to include private school fees and private health insurance would generate
+    $1.8 billion per year, overwhelmingly from high income households.
+  topics:
+  - tax
+- org: Australia Institute
+  text: Increase the number of parliamentarians, including the number of territory senators, in this term.
+    If a 50% increase in the total number of parliamentarians is not feasible in this term, make progress
+    towards that target.
+  topics:
+  - democracy
+- org: Australia Institute
+  text: tax them and place this money back into climate and adaptation science, so that we are far better
+    equipped for the long road ahead
+  topics:
+  - energy-climate
+  - tax
+- org: Australia Institute
+  text: Designate all sites of high conservation value in the South-east Marine Region as no-take zones
+    within the South-east Network to improve the function of the South-east Network.
+  topics:
+  - environment
+- org: Australian Housing and Urban Research Institute
+  text: simplification of the housing regulation system to reduce administrative burdens and support ICCHOs
+    to achieve and maintain registration
+  topics:
+  - housing
+- org: Australian Housing and Urban Research Institute
+  text: It could still serve as a useful starting model for future regulatory frameworks with review and
+    adaption to suit the local regulatory and housing context.
+  topics:
+  - housing
+- org: Australian Housing and Urban Research Institute
+  text: Given the complex outcomes often experienced as a result of disability, cross‑sector coordination
+    is required to ensure good housing outcomes can be both achieved and sustained over time, particularly
+    as people age with (or into) disability.
+  topics:
+  - disability
+  - housing
+- org: Australian Housing and Urban Research Institute
+  text: Tailored home loans and preferential eligibility criteria for first-home buyers with disability
+    could increase opportunities for home ownership.
+  topics:
+  - housing
+  - disability
+- org: Australian Housing and Urban Research Institute
+  text: There is a need to monitor and evaluate outcomes to ensure equity for people with disability across
+    the various schemes for funding and supports.
+  topics:
+  - disability
+- org: Australian Housing and Urban Research Institute
+  text: Improved pay, leave options, flexible working arrangements, skills training and upskilling of
+    managers should be considered to help manage and reduce workforce trauma.
+  topics:
+  - employment
+- org: Australian Institute of Policy and Science
+  text: If public debate is to be pursued with honesty, global warming weather should be reported for
+    what it is.
+  topics:
+  - energy-climate
+  - media
+- org: Australian Institute of Policy and Science
+  text: Hence, preparedness is needed from the government’s side and engagement is needed with the general
+    public and organisations, who are the key breach points of pathogens entering into, and spreading
+    through, Australia.
+  topics:
+  - health
+- org: Australian Medical Association
+  text: The decision to continue mixed or full private billing, or to participate in the new BBPIP, is
+    one that practices and the GPs providing services must discuss and agree upon.
+  topics:
+  - health
+- org: Australian Medical Association
+  text: defer the introduction of autonomous pharmacist prescribing until these issues can be addressed
+    with evidence-based solutions.
+  topics:
+  - health
+- org: Australian Medical Association
+  text: We suggest retaining and, if possible, sharpening the message that switching to oral routes is
+    a marker of good care when clinically appropriate, rather than merely a rationing response.
+  topics:
+  - health
+- org: Australian Medical Association
+  text: 'Integration into primary care: Support GPs to be embedded as central supports in the early identification
+    of developmental concerns and as providers of continuous, team-based care for young children.'
+  topics:
+  - health
+- org: Australian Republic Movement
+  text: When they take office, they should swear allegiance to Australia and the Australian people, and
+    commit to upholding the laws and Constitution of Australia.
+  topics:
+  - democracy
+- org: Australian Republic Movement
+  text: We commit to creating mutually beneficial relationships with countries in the developing world
+    to facilitate technical cooperation, market diversification through commercial diplomacy, and cultural
+    and social exchanges.
+  topics:
+  - foreign-affairs
+- org: Australian Republic Movement
+  text: We commit to multilateralism as a platform for advocacy to achieve the global public goods, and
+    as a platform to build consensus on the major challenges confronting the global community.
+  topics:
+  - foreign-affairs
+- org: Australian Republic Movement
+  text: We commit to the protection of our land, air and marine environment, in particular our gullies
+    and coral reefs, through progressive public policies which support education, research and innovation,
+    leading to their regeneration for the benefit of all.
+  topics:
+  - environment
+- org: Australian Strategic Policy Institute
+  text: The posture, training and capabilities of the ADF will need to change so that it can be part of
+    Australia’s response to more frequent, higher impact regional natural disasters.
+  topics:
+  - defence
+- org: Australian Strategic Policy Institute
+  text: Australia will need to redouble efforts to build genuinely sovereign intelligence capabilities—not
+    only to meet requirements of a more transactional alliance relationship but also to hedge against
+    future dislocation.
+  topics:
+  - defence
+- org: Australian Strategic Policy Institute
+  text: A national hate crime register, for example, would provide a central data source for law enforcement,
+    policymakers and researchers.
+  topics:
+  - justice
+- org: Australian Strategic Policy Institute
+  text: A reduced workload for the PJCIS would enhance its ability to exercise more effective forms of
+    intelligence oversight, such as taking on a specific role in overseeing the implementation of IIR
+    recommendations—an idea previously proposed by ASPI.
+  topics:
+  - defence
+- org: Australian Strategic Policy Institute
+  text: Prime Minister Anthony Albanese should confirm attendance at the NATO summit in Washington promptly
+    after receiving his invitation. Longer term, attendance at NATO summits should become a fixed commitment
+    on the prime ministerial calendar.
+  topics:
+  - foreign-affairs
+  - defence
+- org: Australian Strategic Policy Institute
+  text: Defence must be able to define where Australian defence industry is a fundamental input to capability,
+    clearly articulating specific military capabilities and their attendant procurement or acquisition
+    programs (and contracting authorities) to which industry can respond.
+  topics:
+  - defence
+- org: Australian Strategic Policy Institute
+  text: To build partnerships across Southeast Asia and the South Pacific, the government should provide
+    opportunities for journalists, academics, activists, and think tankers in the form of fellowships,
+    research grants, and scholarships.
+  topics:
+  - foreign-affairs
+- org: Blueprint Institute
+  text: Moving towards a national consensus on energy and environment policy that reduces power prices
+    and emissions while stimulating investment and jobs in renewable energy.
+  topics:
+  - energy-climate
+- org: Blueprint Institute
+  text: Implementing a clear, change-driving mechanism like the star rating system is a crucial step toward
+    reducing Australia’s broader environmental footprint, while giving farmers the recognition, support,
+    and market power they need to keep putting food on our tables well into the future.
+  topics:
+  - agriculture
+  - environment
+- org: Blueprint Institute
+  text: It should be made permanent to continue to facilitate greater access to mental health services
+    through the recovery and beyond.
+  topics:
+  - health
+- org: Blueprint Institute
+  text: Fast‑tracking skilled migration – open the border for small business to recruit global talent
+  topics:
+  - migration
+- org: Blueprint Institute
+  text: A path to net-zero must receive broad community support, which means supporting those harmed by
+    the transition.
+  topics:
+  - energy-climate
+- org: Blueprint Institute
+  text: Recommendation 2.1. Extend COVID Safe‑Harbour provisions, currently set to expire in September,
+    to March 2021.
+  topics:
+  - economy
+- org: Blueprint Institute
+  text: The Government should also consider investments to support decarbonisation through soil carbon,
+    the lithium value chain, electric vehicles, energy IT, energy efficiency, and conservation and restoration,
+    among others.
+  topics:
+  - energy-climate
+- org: Business Council of Co-operatives and Mutuals
+  text: Implement the recommendations of the BCCM’s ‘Modernising Co-operative Regulation Report’ for reducing
+    the red tape disadvantages of operating as a co-operative in NSW.
+  topics:
+  - economy
+- org: Business Council of Co-operatives and Mutuals
+  text: To achieve this, we submit that the definition of a local small or medium business in the Bill
+    should be extended to be inclusive of co‑operatives that are majority‑owned by local small or medium
+    businesses with less than 200 full‑time equivalent employees.
+  topics:
+  - economy
+- org: Business Council of Co-operatives and Mutuals
+  text: An enabling policy environment that recognises ownership diversity, proportionate governance requirements
+    and the value of patient capital may help mutual organisations continue to innovate and deliver social
+    value alongside commercial success.
+  topics:
+  - economy
+- org: Business Council of Co-operatives and Mutuals
+  text: Regulators should be as knowledgeable about co‑ops and mutuals as they are about small businesses,
+    listed firms and charities.
+  topics:
+  - economy
+- org: Business Council of Co-operatives and Mutuals
+  text: legislation and regulation for co‑operatives and mutuals matches the best standards for any business
+    form
+  topics:
+  - economy
+- org: COTA Australia
+  text: Any review of private health insurance rebates should recognise that long-term contribution, while
+    also considering the consequences if affordability pressures begin driving people out of the system.
+  topics:
+  - health
+- org: COTA Australia
+  text: The redrafted Code should reinstate the requirement for CGC to have power to publicly name insurers
+    for breaches
+  topics:
+  - consumer
+- org: COTA Australia
+  text: We’ve long said that when an experienced clinician identifies that an older person's circumstances
+    require urgent intervention or a higher level of support, there should be a pathway to ensure that
+    expertise is reflected in the final decision.
+  topics:
+  - aged-care
+- org: COTA Australia
+  text: The AER should progress this work as a priority to ensure these customers are not disadvantaged
+    and can benefit from equivalent DMO protections in 2027–28.
+  topics:
+  - energy-climate
+  - consumer
+- org: COTA Australia
+  text: In a scenario involving a $500,000 balance (representing a middle-upper wealth retiree), the imposition
+    of such a tax would reduce annual investment income by thousands of dollars, forcing retirees to sell
+    down their underlying assets at a much faster rate to maintain their basic standard of living to fund
+    their tax bill.
+  topics:
+  - superannuation
+  - tax
+- org: COTA Australia
+  text: Strengthen supports for older renters, people without superannuation, and those with low financial
+    literacy.
+  topics:
+  - housing
+  - superannuation
+- org: Carers Australia
+  text: Evidence-based tools to assess carers’ needs early and amplify their voices.
+  topics: []
+- org: Carers Australia
+  text: Expanding availability and promotion of accessible employment coaching services for through existing
+    service channels such as Carer Gateway services.
+  topics:
+  - employment
+- org: Carers Australia
+  text: integrate carer wellbeing into health care systems, including training to identify carers
+  topics:
+  - health
+- org: Carers Australia
+  text: Steps should be taken to reduce the administrative and regulatory burdens experienced by payment
+    recipients when accessing the income support system.
+  topics:
+  - welfare
+- org: Carers Australia
+  text: Establish a new MBS item for carer consultations and extend the MBS items for mental health carers
+    to all carers
+  topics:
+  - health
+- org: Carers Australia
+  text: Programs and resources to support carers to self-identify within the workplace for additional
+    support.
+  topics:
+  - employment
+- org: Centre for Independent Studies
+  text: The committee recommends that the working group proposed in Recommendation 23 within the International
+    Trade Remedies Forum also consider ways in which the anti‑dumping system can be reformed to be more
+    user‑friendly for small and medium‑sized enterprises and the fabricated steel sector.
+  topics:
+  - foreign-affairs
+- org: Centre for Independent Studies
+  text: Higher-density developments should be code-assessed as much as is practicable, or bypass local
+    council approval processes.
+  topics:
+  - housing
+- org: Centre for Independent Studies
+  text: Either that logic should be extended, by making context an explicit criterion, or HCAs, overlays
+    and character zones should be revoked, with properties preserved on their individual merits.
+  topics:
+  - housing
+- org: Centre for Independent Studies
+  text: Alternatively, universities may prefer to at least attempt to persuade antisemitic academics to
+    voluntarily agree to end offerings of one‑sided curriculum, and instead incorporate evidence‑based
+    diverse ideas including anti‑racist perspectives in their course materials and reading lists.
+  topics:
+  - higher-education
+- org: Centre for Independent Studies
+  text: Australia’s should adopt an EIS, but failing that it must settle on a policy that delivers reliable,
+    affordable and clean energy.
+  topics:
+  - energy-climate
+- org: Chifley Research Centre
+  text: Require providers to disclose expenditure in key areas relating to quality, including educator
+    spending and turnover
+  topics:
+  - childcare
+- org: Chifley Research Centre
+  text: Reset incentives for managing costs, so that funding and provider spending appropriately values
+    educators’ time, skills and job security.
+  topics:
+  - childcare
+- org: Chifley Research Centre
+  text: In order to achieve the quality, access and participation, and sustainability levels the ECEC
+    system requires, we recommend that this vital infrastructure should be considered as part of the education
+    continuum.
+  topics:
+  - childcare
+- org: Chifley Research Centre
+  text: Re‑think market structure, funding and workforce models to maximise access and participation,
+    quality, and sustainability of the ECEC system
+  topics:
+  - childcare
+- org: Clean Energy Council
+  text: We will engage respectfully with the local community, including Traditional Owners of the land,
+    to seek their views and input before submitting a development application and finalising the design
+    of the project.
+  topics:
+  - first-nations
+- org: Clean Energy Council
+  text: Partner with traditional owners to gain a deep understanding of their connection to the land and
+    the waters; explore how to achieve together positive outcomes (skills & capability building, pre‑employment
+    training and business opportunities through work packages).
+  topics:
+  - first-nations
+- org: Clean Energy Council
+  text: 'Agribusiness Uplift Program: To support farming resilience through decarbonisation audits and
+    revenue diversification.'
+  topics:
+  - agriculture
+  - energy-climate
+- org: Clean Energy Council
+  text: We will continue to advocate for firm, publicly committed delivery dates for transmission projects
+    under Rewiring the Nation and state Renewable Energy Zone programs.
+  topics:
+  - energy-climate
+- org: Clean Energy Council
+  text: Specify dispute resolution under the role of the Ombudsman to provide consistency for consumers.
+  topics:
+  - consumer
+- org: Climate Council
+  text: recommend national investment in disaster resilience and mitigation activities as the most effective
+    way to protect people and communities.
+  topics:
+  - energy-climate
+- org: Climate Council
+  text: As soon as is practicable, the Climate Council supports making the Electric Car Discount eligibility
+    conditional on technical and warranty support for V2G charging.
+  topics:
+  - energy-climate
+  - transport
+- org: Climate Council
+  text: “We can’t wait for help, because we’re living through worsening disasters today. But just because
+    we know [fires or floods] are getting worse because of climate pollution, doesn’t mean we leave people
+    to fend for themselves. Helping families, and communities to climate proof their homes and infrastructure
+    means less damage and destruction later.”
+  topics:
+  - energy-climate
+- org: Climate Council
+  text: 'Vote for climate action - find out who here: Back parties and candidates with credible climate
+    policies.'
+  topics:
+  - energy-climate
+- org: Climate Council
+  text: It is recommended that EA noise conditions set noise limits for the project in line with the EPP
+    Noise and the current limits set out in the Ensham Mine EA.
+  topics:
+  - environment
+- org: Climate Council
+  text: Try to run electric appliances during the day, and use power from the battery at night.
+  topics:
+  - energy-climate
+- org: Climate Council
+  text: an overhaul of the Household Energy Upgrades Fund to offer zero-interest loans, rather than the
+    marginally discounted interest rates currently available
+  topics:
+  - energy-climate
+- org: Coalition of Peaks
+  text: identifying practical and effective strategies including existing and previously defunded training
+    courses to increase the number of Aboriginal and Torres Strait Islander people who wish to become
+    qualified and employed in environmental health services.
+  topics:
+  - first-nations
+  - health
+- org: Coalition of Peaks
+  text: 'd) Support cross‑sector collaboration Develop or strengthen peak body cross‑sectoral structures
+    to elevate intersecting policy areas justice, child protection and disability, and to enable holistic,
+    coordinated responses. Parties: Coalition of Peaks, State/Territory Peak coalitions and councils'
+  topics:
+  - justice
+  - family-violence
+  - disability
+- org: Coalition of Peaks
+  text: Develop a program for place-based health career pathways securing commitments from all relevant
+    institutional partners including the local ACCHS with the specific objectives of introducing and institutionalising
+    systems-level changes that will lead to satisfying career pathways for Aboriginal and Torres Strait
+    Islander people
+  topics:
+  - first-nations
+  - health
+- org: Consumer Policy Research Centre
+  text: Enable regulators to seek penalties for breaches to consumer guarantees
+  topics:
+  - consumer
+- org: Consumer Policy Research Centre
+  text: Assess lender policies and industry codes to standardise the type of hardship help people can
+    expect to receive, and introduce a mandatory mortgage charter.
+  topics:
+  - consumer
+- org: Consumer Policy Research Centre
+  text: 'Recommendation: The Federal Government should expand TIO’s remit to cover redress for digital
+    disputes so Australians can access fair and timely redress when experiencing issues with digital services.'
+  topics:
+  - consumer
+  - technology
+- org: Consumer Policy Research Centre
+  text: Address conflicted remuneration in retail bank lending The Committee should recommend new laws
+    to formalise the recommendations of the 2017 Retail Banking Remuneration Review, including that retail
+    banking staff are not paid directly or solely on sales performance.
+  topics:
+  - consumer
+- org: Evatt Foundation
+  text: Take measures to support access to safe water, sanitation and hygiene, and infection prevention
+    and control, ensuring that adequate attention is placed on the promotion of personal hygienic measures
+    in all settings, including humanitarian settings and particularly in health facilities;
+  topics:
+  - health
+- org: Evatt Foundation
+  text: Based on its history, Australia should be as committed as any nation to criminal justice policies
+    that focus on rehabilitation over punitive sanctions.
+  topics:
+  - justice
+- org: Evatt Foundation
+  text: We need a strong commitment from the Morrison Government and all states and territories to prevent
+    all workplace deaths and end all forms of workplace injuries, including the increasing level of psychosocial
+    injuries.
+  topics:
+  - employment
+- org: Evatt Foundation
+  text: Leverage digital technologies for the response to COVID-19, including for addressing its socioeconomic
+    impact, paying particular attention to digital inclusion, patient empowerment, data privacy, and security,
+    legal and ethical issues, and the protection of personal data;
+  topics:
+  - health
+  - technology
+- org: Grattan Institute
+  text: ∙ Commission targeted foundational supports for people with especially children with developmental
+    delay or disability, get access to evidence-based, early intervention delivered more effectively and
+    efficiently as targeted foundational supports.
+  topics:
+  - disability
+- org: Grattan Institute
+  text: The pricing authority should review the pricing model to make sure the costs of treating older
+    and more complex patients are covered.
+  topics:
+  - health
+- org: Grattan Institute
+  text: Set new certification standards for Disability Social Enterprises that raise the bar for good
+    specialist disability employment, requiring fair wages, open and inclusive workplaces, worker autonomy,
+    progression opportunities, and commercial sustainability.
+  topics:
+  - disability
+  - employment
+- org: Grattan Institute
+  text: Permit three-storey townhouses and flats on all residential-zoned land in all capital cities.
+  topics:
+  - housing
+- org: Grattan Institute
+  text: 'Systems for misinformation detection and response: AI can be helpful in identifying and flagging
+    content that is bot-generated and/or carries other common signatures of misinformation.'
+  topics:
+  - technology
+  - media
+- org: Grattan Institute
+  text: Invest $80 million in pharmacists in general practice and Aboriginal Community Controlled Health
+    Organisations.
+  topics:
+  - health
+  - first-nations
+- org: Harm Reduction Australia
+  text: Disclose the annual financial and personnel costs incurred by NSW Police in maintaining and deploying
+    the drug detection dogs including any impact on community safety and wellbeing.
+  topics:
+  - drugs-alcohol
+  - justice
+- org: Harm Reduction Australia
+  text: All state and territory governments to establish a legal defence for medicinal cannabis prescription
+    holders who are charged with the presence of THC in their system while driving (not impaired).
+  topics:
+  - drugs-alcohol
+  - justice
+- org: Harm Reduction Australia
+  text: Provide funding, training and support for more Aboriginal Community Controlled Health Services
+    (ACCHO) to provide OTP services.
+  topics:
+  - first-nations
+  - drugs-alcohol
+  - health
+- org: Harm Reduction Australia
+  text: All Federal and State/Territory Governments to commit to an equitable drug policy spend across
+    the 3-pillars and consistent with the key goals of Australia’s National Drug Strategy
+  topics:
+  - drugs-alcohol
+- org: Harm Reduction Australia
+  text: HRA also welcomes expanded definition of ‘minor drugs offence’ to also include all offences relating
+    to the possession of things used for the administration of all types of drugs, including needles &
+    syringes.
+  topics:
+  - drugs-alcohol
+  - justice
+- org: Institute of Public Affairs
+  text: A genuine address about energy security would have included a plan to shift away from emissions
+    targets and instead upgrade and expand our existing fleet of coal fired power stations, remove the
+    ban on nuclear energy, and reform on the approval processes of resource projects.
+  topics:
+  - energy-climate
+- org: Institute of Public Affairs
+  text: call for regulation of the planners, curtailing and defining the powers of planners to erode development
+    rights.
+  topics:
+  - housing
+- org: Institute of Public Affairs
+  text: Legislation could provide that penalty rates are a legal possibility, but they should not continue
+    to be mandatory.
+  topics:
+  - employment
+- org: Institute of Public Affairs
+  text: The IPA has suggested previously in the context of New South Wales serious vilification laws that,
+    because this refers to a criminal offence, the provision should be moved to the Crimes Act.
+  topics:
+  - justice
+- org: Institute of Public Affairs
+  text: Increasing the presence of police on the streets— thereby increasing the fear of apprehension
+    — is the best deterrent of crime.
+  topics:
+  - justice
+- org: Institute of Public Affairs
+  text: Deter the creation of red tape by penalising regulators for excessive rule making.
+  topics:
+  - economy
+- org: John Curtin Research Centre
+  text: Australia should enhance public broadcasting, particularly the ABC’s international service, to
+    promote Australian democratic values and counter Chinese and other authoritarian narratives in the
+    Indo‑Pacific region.
+  topics:
+  - media
+  - foreign-affairs
+- org: John Curtin Research Centre
+  text: The Australian Government should co‑fund a national campaign with industry to shift consumer perceptions
+    from low‑quality ‘prefab’ to high‑quality AMH, showcasing quality, reliability, affordability, customisability
+    and build‑time advantages over traditional on‑site construction.
+  topics:
+  - housing
+- org: John Curtin Research Centre
+  text: Regardless of the outcome, Australia should chart its own course in the Indo‑Pacific.
+  topics:
+  - foreign-affairs
+- org: John Curtin Research Centre
+  text: The committees should be relatively autonomous and largely focus on recruiting young members,
+    campaigning on issues young members care about, as well as pushing for internal improvements to their
+    union.
+  topics:
+  - employment
+- org: John Curtin Research Centre
+  text: Recognise that AI is likely to increase the number and productivity of small business enterprises,
+    and that adjusting to AI means greater investment in small business infrastructure and skills, in
+    a holistic, lifelong learning manner.
+  topics:
+  - technology
+  - economy
+- org: John Curtin Research Centre
+  text: The Commonwealth Government should provide direction and resources to increase skills in the specific
+    technologies that underpin AI at VET and higher education levels as a matter of urgency.
+  topics:
+  - technology
+  - higher-education
+- org: John Curtin Research Centre
+  text: We also recommend that the Government improve access to support services, by supporting the Veterans
+    and Veterans Families Counselling Service to create and maintain a public database of support services.
+  topics:
+  - defence
+- org: Lowy Institute
+  text: Set objective, pre‑agreed criteria for initiating non‑combatant evacuation operations rather than
+    waiting for con�lict to begin or end.
+  topics:
+  - defence
+  - foreign-affairs
+- org: Lowy Institute
+  text: Develop common ASEAN guidelines on alert levels, staging of evacuation assets, evacuee priority
+    categories, and coordination between foreign ministries and defence establishments.
+  topics:
+  - foreign-affairs
+  - defence
+- org: Lowy Institute
+  text: countries should establish domestic counter-drone task forces to tackle domestic actor exploitation
+    of drones.
+  topics:
+  - defence
+- org: Lowy Institute
+  text: The region should double down on this — diversifying partnerships, supporting rules-based trade,
+    and pursuing structural reforms to boost productivity.
+  topics:
+  - foreign-affairs
+  - economy
+- org: Lowy Institute
+  text: Identification, in coordination with the United States, of the key ITAR restrictions on P-8 spares,
+    maintenance, and sustainment. Differences between the P-8I and P-8A should inform negotiations on
+    exceptions or licensing routes.
+  topics:
+  - defence
+- org: Lowy Institute
+  text: Early conclusion of the planned MoU on the Provision of Defence Articles and Defence Services,
+    as the next step in advancing defence industrial cooperation.
+  topics:
+  - defence
+- org: McKell Institute
+  text: Regulatory powers in relation to apprentices in Victoria should be moved from the VRQA to another
+    statutory body or agency, along with field visits, to reduce duplication, increase effectiveness and
+    prevent exploitation and poor workplace experience of apprentices.
+  topics:
+  - higher-education
+  - employment
+- org: McKell Institute
+  text: Smart and Skilled needs to be replaced with an effective funding model that accurately reflects
+    the reality of course prices.
+  topics:
+  - higher-education
+- org: McKell Institute
+  text: Oversight of TAFE NSW should be returned to the NSW Department of Education.
+  topics:
+  - higher-education
+- org: McKell Institute
+  text: 'Recommendation 3: Develop a reporting mechanism that is both (i) qualitative and recognises school
+    difference, and (ii) mitigates workload of school leaders.'
+  topics:
+  - schools
+- org: McKell Institute
+  text: Embed school autonomy and local consultation in expenditure of schooling resource standard payments;
+  topics:
+  - schools
+- org: Mitchell Institute
+  text: As stated earlier, a key proposal in response to this is the creation of a Learner Profile, which
+    could serve as a trusted and common method for representing the full range of a student’s achievements
+    and skills developed both inside and outside of school (University of Technology Sydney (UTS), 2025).
+  topics:
+  - schools
+- org: Mitchell Institute
+  text: creating regional settlement incentives designed to attract skilled migrants, supported by lower
+    entry requirements and policy input from local governments and/or employers;
+  topics:
+  - migration
+- org: Mitchell Institute
+  text: A key task was recommending a funding model to replace the Job-ready Graduates Package, introduced
+    in the last term of parliament.
+  topics:
+  - higher-education
+- org: Mitchell Institute
+  text: The Productivity Commission also recommended that the CCS rate be increased to 100% for families
+    earning below $80,000.
+  topics:
+  - childcare
+- org: Municipal Association of Victoria
+  text: Undertake expedited zoning, planning and land release to deliver the joint commitment on social
+    and affordable housing in well located areas, including looking for immediate opportunities to free
+    up well located state land, for example in and around train stations and TAFE campuses including for
+    affordable housing.
+  topics:
+  - housing
+- org: Municipal Association of Victoria
+  text: Participate in and support the development of the National Housing and Homelessness Plan, with
+    a view to improving land supply and facilitating the construction of new homes.
+  topics:
+  - housing
+- org: Municipal Association of Victoria
+  text: councillors need to be clear what role they are playing in different stages of the application
+    process
+  topics:
+  - democracy
+- org: Municipal Association of Victoria
+  text: Participate in and support the development of the National Housing and Homelessness Plan, including
+    further reviewing land supply and zoning policies and pursuing reforms relevant to each state or territory
+    to make housing supply more responsive to demand.
+  topics:
+  - housing
+- org: Municipal Association of Victoria
+  text: Commit to working with local governments to deliver planning and land‑use reforms that will make
+    housing supply more responsive to demand over time, with further work to be agreed under the Accord.
+  topics:
+  - housing
+- org: Municipal Association of Victoria
+  text: councillors should ensure that they are able to be persuaded by the information and advice they
+    receive at the decision making stage.
+  topics:
+  - democracy
+- org: Municipal Association of Victoria
+  text: the mayor must manage the council meeting in a way which facilitates good decision‑making processes
+    and the participation and engagement of all councillors
+  topics:
+  - democracy
+- org: National Aboriginal and Torres Strait Islander Legal Services
+  text: 'Recommendation 9: Jointly establish, or task, an independent central agency with Aboriginal and
+    Torres Strait Islander oversight to co-ordinate a comprehensive, current and consistent national approach
+    to data collection and policy development.'
+  topics:
+  - first-nations
+- org: National Aboriginal and Torres Strait Islander Legal Services
+  text: If the government was serious about its commitment to ‘put victims first’, then it would implement
+    evidence-based policy that can reduce crime.
+  topics:
+  - justice
+- org: National Aboriginal and Torres Strait Islander Legal Services
+  text: Finalize and resource the National Plan for Aboriginal and Torres Strait Islander Mental Health
+    and Social and Emotional Well-being and address intergenerational trauma more in more culturally appropriate
+    and effective ways;
+  topics:
+  - first-nations
+  - health
+- org: National Aboriginal and Torres Strait Islander Legal Services
+  text: 'The ATSILS recommend the Government: reform death in custody investigations so that they are
+    carried out by an independent body;'
+  topics:
+  - justice
+- org: National Aboriginal and Torres Strait Islander Legal Services
+  text: 12.2 Jointly undertaking jurisdictional mapping activities to understand areas of unmet need,
+    including reviewing legal support services available for people with disability and for children and
+    families in remote/regional areas and cross‑border regions.
+  topics:
+  - justice
+- org: National Aboriginal and Torres Strait Islander Legal Services
+  text: No new offences should be created for persons who exploit or incite children aged below the MACR
+    to commit crimes. The current legal framework is sufficient to protect children aged below the MACR
+    from being incited to commit offences and new offences would likely disproportionately target Aboriginal
+    and Torres Strait Islander people.
+  topics:
+  - justice
+  - first-nations
+- org: People with Disability Australia
+  text: Ensure LACs are adequately trained to support participants in choosing providers.
+  topics:
+  - disability
+- org: People with Disability Australia
+  text: Throughout the year, we continued to push for an end to the segregation of people with disability.
+  topics:
+  - disability
+- org: People with Disability Australia
+  text: That Australia ensures that representative organisations of people with disability are adequately
+    resourced to effectively participate in implementation and monitoring activities.
+  topics:
+  - disability
+- org: People with Disability Australia
+  text: Countries agree that disabled children have the right to be heard in all things that can affect
+    them in their lives.
+  topics:
+  - disability
+- org: Per Capita
+  text: Commit to an Australia-wide evaluation of Supportive Housing Need. This report provides a proven
+    methodology for assessing SH need. Future research should include expansion of the method into other
+    jurisdictions. Research could be funded by Housing Australia or the National Housing Supply and Affordability
+    Council.
+  topics:
+  - housing
+- org: Per Capita
+  text: Victoria has an opportunity to lead national reform by re-establishing early childhood education
+    and care as a public service, not a private market.
+  topics:
+  - childcare
+- org: Per Capita
+  text: The government should review the potential case for further concessions or exemptions for investment
+    in entrepreneurial activity, whether through the CGT system or other tax settings.
+  topics:
+  - tax
+- org: Per Capita
+  text: While less immediate, the federal government should also invest more in social housing to support
+    the most vulnerable Australians at risk of homelessness.
+  topics:
+  - housing
+- org: Safe and Equal
+  text: Police should proactively communicate with victim-survivors and any support services throughout
+    the investigation process and regularly seek their views.
+  topics:
+  - justice
+  - family-violence
+- org: Safe and Equal
+  text: 'Recommendation 6: A commitment to reforms that strengthen and increase family violence specialisation
+    and promote cross-jurisdictional collaborative and integrated responses in the successor National
+    Plan, to ensure justice responses meet the needs of victim-survivors and produce fair and just outcomes
+    that prioritise safety.'
+  topics:
+  - family-violence
+  - justice
+- org: Safe and Equal
+  text: ParentsNext’s Targeted Compliance Framework should be discontinued immediately.
+  topics:
+  - welfare
+- org: Safe and Equal
+  text: DV Vic supports improved integration between child protection, children’s court proceedings and
+    family law proceedings.
+  topics:
+  - family-violence
+  - justice
+- org: Safe and Equal
+  text: Assess for violence from multiple perpetrators including intimate partners, family members, and
+    paid or unpaid carers. Ensure assessment conversations occur privately and without third parties present.
+    A person attending as a support person may be connected to the adult using family violence.
+  topics:
+  - family-violence
+- org: Superpower Institute
+  text: 'Recommendation 1: Development and maintenance of a core background greenhouse gas monitoring
+    network'
+  topics:
+  - energy-climate
+- org: Superpower Institute
+  text: It is essential that Australian trade policy and diplomacy secure the widest possible access to
+    overseas markets for zero-carbon goods, receiving green premia on equal terms with zero-carbon goods
+    produced locally in the importing countries.
+  topics:
+  - foreign-affairs
+  - energy-climate
+- org: Superpower Institute
+  text: Japan and Australia should establish a process to cooperatively test multiple decarbonisation
+    pathways, adapting and coordinating policies and investment as technological winners emerge.
+  topics:
+  - energy-climate
+  - foreign-affairs
+- org: Superpower Institute
+  text: Australia should impose a carbon price on emissions or an equivalent mechanism.
+  topics:
+  - energy-climate
+- org: Superpower Institute
+  text: 'Recommendation 11: The CER should publish supplementary GWP20 estimates alongside existing GWP100
+    Safeguard emissions data.'
+  topics:
+  - energy-climate
+- org: Sydney Policy Lab
+  text: The public service should ensure public participants are given the resources they need to participate
+    effectively and that public servants and leaders are accountable to participants about how their inputs
+    are received and acted upon.
+  topics:
+  - democracy
+- org: Sydney Policy Lab
+  text: a new range of risk‑weighted pilot quarantine measures, while continuing to isolate those who
+    come from high risk countries, refuse testing, or test positive on arrival.
+  topics:
+  - health
+- org: Sydney Policy Lab
+  text: update the Department’s policies to require consideration of publicly available information about
+    the disability and aged care sectors before requesting evidence from applicants
+  topics:
+  - disability
+  - aged-care
+- org: Sydney Policy Lab
+  text: Programs for economic recovery, for example, should place the challenges of both climate change
+    and systemic inequalities at their heart.
+  topics:
+  - economy
+  - energy-climate
+- org: Sydney Policy Lab
+  text: Australia should consider mandatory vaccination for key workers and professions, including those
+    in health, education, logistics and transportation.
+  topics:
+  - health
+- org: Universities Australia
+  text: 'Establishment of a national aged-care workforce forum is required where governments, industry,
+    education providers and other key stakeholders meet regularly under an enduring structure to:'
+  topics:
+  - aged-care
+- org: Universities Australia
+  text: funding for a limited number of fee‑free university places for disadvantaged students to drive
+    university enrolments and future economic growth in areas of national priority that are currently
+    unsubscribed.
+  topics:
+  - higher-education
+- org: Universities Australia
+  text: That the Government work with the sector to develop an appropriate model for funding the full
+    cost of research.
+  topics:
+  - higher-education
+- org: Universities Australia
+  text: We recommend the development of a primary care clinical/interprofessional education fund to support
+    a partnership approach to this shared area of workforce and skills development.
+  topics:
+  - health
+  - higher-education
+- org: Universities Australia
+  text: consider the Nation-building Funds Repeal (National Disability Insurance Scheme Funding) Bill
+    2017 separately to the ten associated Bills.
+  topics:
+  - disability
+- org: YIMBY Melbourne
+  text: To increase productivity, we should harness the power of the cities we have, and empower people
+    to live and work within them should they choose.
+  topics:
+  - economy
+  - transport
+- org: YIMBY Melbourne
+  text: Provide frameworks and clear best-practice cost-benefit analysis structures for land-use regulation
+    and decision making.
+  topics:
+  - housing
+- org: YIMBY Melbourne
+  text: Prioritise the enforcement of parking which impacts safety, emergency access and pedestrian and
+    cycle movements (for example, across footpaths or bicycle lanes, or illegal parking in disabled parking
+    bays).
+  topics:
+  - transport
+- org: YIMBY Melbourne
+  text: A ‘National Homelessness and Social Housing Agreement’ should focus on protecting the vulnerable
+    by boosting the stock of social housing, focusing it on the most vulnerable, and increasing Rent Assistance,
+    with additional funding commitments from both federal and state governments.
+  topics:
+  - housing
+  - welfare
+- org: YIMBY Melbourne
+  text: 'Parking could be considered for removal when it provides an overall benefit to the sustainable
+    movement of people in circumstances such as:'
+  topics:
+  - transport
+- org: e61 Institute
+  text: Policymakers may need to rethink how the income support system assists those with limited informal
+    safety nets.
+  topics:
+  - welfare
+- org: e61 Institute
+  text: Policymakers must therefore weigh the poverty-reduction benefits of higher unemployment payments
+    against the fiscal and incentive trade-offs inherent in welfare policy.
+  topics:
+  - welfare
+- org: e61 Institute
+  text: Efforts to boost R&D efficiency within the broad parameters of Australia’s economic structure
+    are important (Department of Industry & Resources, 2025).
+  topics:
+  - economy
+- org: e61 Institute
+  text: Actions to boost the dynamism of the economy should consider complementary actions that improve
+    the safety net.
+  topics:
+  - economy
+  - welfare
+- org: e61 Institute
+  text: Policy reforms to lower housing demand or boost housing supply should be weighed against their
+    costs.
+  topics:
+  - housing
+- org: e61 Institute
+  text: On balance, we recommend real losses be allowed to offset real gains given the potential impact
+    of distorting incentives.
+  topics:
+  - tax
+- org: COTA Australia
+  text: Payment products that incentivise the avoidance of hardship (including flexible payment plans,
+    prepayment options and budgeting tools) should be offered as standard services and clearly and prominently
+    communicated to energy consumers.
+  topics:
+  - energy-climate
+  - consumer
+- org: COTA Australia
+  text: Examine transition measures for retirees with retirement savings held outside superannuation
+  topics:
+  - superannuation
+- org: COTA Australia
+  text: Any changes announced by a government must only apply to assets purchased from that date to ensure
+    confidence remains in retirement planning.
+  topics:
+  - superannuation
+- org: Mitchell Institute
+  text: established and well‑understood protocols about appropriate and inappropriate adult‑to‑student
+    contact and interactions within the school context
+  topics:
+  - schools
+- org: Mitchell Institute
+  text: The Shergold Review (2020) recommended that academic pathways should no longer have more privileged
+    access to school resources than vocational options like apprenticeships and traineeships, arguing
+    that all school pathways must be delivered to the same high standard.
+  topics:
+  - schools
+  - higher-education
+- org: Mitchell Institute
+  text: On tertiary harmonisation, it recommended reforms to break down barriers between the higher education
+    and VET sectors by aligning courses, qualifications and regulations so they work together as one system.
+  topics:
+  - higher-education
+- org: Mitchell Institute
+  text: The Panel proposes a risk‑based approach to managing temporary labour migration to achieve an
+    appropriate balance between driving economic prosperity and preventing harm to migrants and local
+    workers.
+  topics:
+  - migration
+- org: Alliance for Gambling Reform
+  text: That a scheme be introduced so that a person can set an enforceable limit on how much they are
+    willing to lose. The current limit setting system allows people to continue gambling after they reach
+    the limit they have set themselves.
+  topics:
+  - gambling
+- org: Alliance for Gambling Reform
+  text: To decrease the stigma and normalisation of gambling in the Victorian community, there needs to
+    be the capacity to raise awareness independently of the government.
+  topics:
+  - gambling
+- org: Alliance for Gambling Reform
+  text: '[Part 3, Division 1] The Authority should approve both the content and form of any notices related
+    to gambling harm and gambling counselling, to prevent venues suggesting their own wording.'
+  topics:
+  - gambling
+- org: Safe and Equal
+  text: Apply the principle of “Nothing About Us Without Us” centring the lived expertise of victim survivors
+    with disabilities in assessment and decision-making, actively challenging ableist assumptions about
+    capacity, agency, and credibility.
+  topics:
+  - family-violence
+  - disability
+- org: Safe and Equal
+  text: Increase capacity across mental health and family violence services to provide secondary consults
+    to foster service coordination and expertise across sectors.
+  topics:
+  - family-violence
+  - health
+- org: YIMBY Melbourne
+  text: support more homes in priority established places, to increase housing density and better use
+    existing infrastructure
+  topics:
+  - housing
+- org: YIMBY Melbourne
+  text: Give independent planning panels responsibility for assessing development applications where local
+    councils fail to meet housing targets, .
+  topics:
+  - housing
+- org: YIMBY Melbourne
+  text: abolishing heritage overlays where an on-balance assessment indicates that negative social impacts
+    of the overlay is greater than its benefit
+  topics:
+  - housing
+- org: Climate Council
+  text: I recommend further subsidence monitoring be conditioned and further rehabilitation be considered
+    for areas impacted by subsidence.
+  topics:
+  - environment
+- org: Climate Council
+  text: Set the supply obligation to demand – a 20% obligation far exceeds forecast shortfalls and risks
+    locking in gas; it should be set and adjusted annually by an independent authority based on the real
+    demand outlook.
+  topics:
+  - energy-climate
+- org: Universities Australia
+  text: Specialist colleges, in relation to the assessment of overseas trained practitioners, should have
+    their decisions subject to the same requirements as all other decisions made by the entities specified
+    under the Health Practitioner Regulation National Law Regulation 2010.
+  topics:
+  - health
+- org: Australia Institute
+  text: Given the toxic politics of carbon pricing, this should be done implicitly rather than through
+    an explicit carbon price.
+  topics:
+  - energy-climate
+- org: Australia Institute
+  text: provide a State of Conservation Report for examination at or before the World Heritage Committee’s
+    46th session in July 2024.
+  topics:
+  - environment
+- org: Australia Institute
+  text: The Parliament adopt truth in political advertising laws, based on the South Australian model.
+  topics:
+  - democracy
+- org: Australia Institute
+  text: Cut superannuation tax concessions that mainly benefit the wealthy and cost up to $20 billion
+    per year.
+  topics:
+  - superannuation
+  - tax
+- org: Grattan Institute
+  text: Remove minimum floor-space ratios and prohibitions on particular housing types.
+  topics:
+  - housing
+- org: Grattan Institute
+  text: 'Improve evaluation and review: subject planning controls to cost-benefit analyses and regularly
+    evaluate feasible capacity'
+  topics:
+  - housing
+- org: Grattan Institute
+  text: Amalgamate hospital governance, so more budget goes to care cost, length of stay, complications,
+    and staffing, and less on back‑office duplication.
+  topics:
+  - health
+- org: Grattan Institute
+  text: Publishing ministerial diaries would give Australians greater visibility of who has access to
+    decision makers and, perhaps more importantly, who doesn’t.
+  topics:
+  - democracy
+- org: Per Capita
+  text: 'Recommendation 4: Address workforce sustainability in the TAFE teaching profession.'
+  topics:
+  - higher-education
+- org: Per Capita
+  text: Explore equity-linked instruments, such as Shared Apprecia6on Mortgages and Intergenera6onal Equity
+    Swaps, are recommended to engage older, asset-rich homeowners in suppor/ng younger cohorts into home
+    ownership, while preserving long-term ﬁscal sustainability.
+  topics:
+  - housing
+- org: Per Capita
+  text: The report recommends that Australia treat AI training infrastructure not simply as private investment
+    to be facilitated or regulated, but as strategically significant infrastructure in which the public
+    should hold a durable and meaningful participating stake.
+  topics:
+  - technology
+- org: Institute of Public Affairs
+  text: Corrections departments should provide offender workers to suitable businesses on a labour hire
+    model. Participant offenders should be able to keep their earnings subject to program costs, victims’
+    compensation, and fine payments.
+  topics:
+  - justice
+- org: Institute of Public Affairs
+  text: Governments, at both federal and state levels, should instead cut red tape on greenfield residential
+    development, including the removal of energy efficiency and electrification mandates and excessive
+    land use restrictions, while returning the burden of proof for environmental approval processes to
+    opponents of development.
+  topics:
+  - housing
+- org: Institute of Public Affairs
+  text: For regulatory reform to succeed it must have top level political support. B.C.’s premier (equivalent
+    of a state governor) was a champion and appointed a minister whose only job it was to oversee the
+    reforms.
+  topics:
+  - economy
+- org: Institute of Public Affairs
+  text: Rather than continue to rely on the lazy policy option of out-of-control migration, the federal
+    government must implement genuine reforms to fix worker shortages by removing unfair barriers to employment
+    that prevent willing Australians from working,
+  topics:
+  - migration
+  - employment
+- org: Centre for Independent Studies
+  text: The federal government should pay the New Homes Bonus in installments rather than at the end of
+    the five-year period.
+  topics:
+  - housing
+- org: Centre for Independent Studies
+  text: The emphasis of economic policy will need to transition to structural reforms such as industrial
+    relations, deregulation and tax reform.
+  topics:
+  - economy
+  - employment
+  - tax
+- org: Centre for Independent Studies
+  text: Australia needs to cut company tax to 25% to boost business investment, which is currently at
+    recessionary levels.
+  topics:
+  - tax
+- org: Lowy Institute
+  text: Australia should update its strategic policy to include the Northwestern Indian Ocean as an area
+    for Defence engagement, opening greater collaboration with littoral states.
+  topics:
+  - defence
+  - foreign-affairs
+- org: Lowy Institute
+  text: More than eight in ten Australians (83%) say they support the Australian government maintaining
+    strict sanctions on Russia.
+  topics:
+  - foreign-affairs
+- org: Carers Australia
+  text: Policy Option 1 – Government pays Superannuation Guarantee Contribution on the Carer Payment
+  topics:
+  - superannuation
+  - welfare
+- org: Carers Australia
+  text: Expand positive obligations on employers to avoid discrimination to a Commonwealth level.
+  topics:
+  - employment
+- org: Carers Australia
+  text: Increased recognition of carers within existing employment services providers.
+  topics:
+  - employment
+- org: Sydney Policy Lab
+  text: Where there are communities ready to lead and wanting to embrace decision-making—Aboriginal communities
+    exploring justice reinvestment or other collective impact approaches, for example—governance structures
+    can be facilitated that embed community leadership.
+  topics:
+  - first-nations
+  - justice
+- org: Sydney Policy Lab
+  text: Dental clinics should become community hubs for health surveillance, helping to support appropriate
+    and timely testing and triage within primary care settings;
+  topics:
+  - health
+- org: John Curtin Research Centre
+  text: Finally, we need consistent definitions of stillbirth between states, territories and the commonwealth.
+  topics:
+  - health
+- org: John Curtin Research Centre
+  text: First, pre-natal care is crucial. We need continuity of high-quality care for all Australian women.
+  topics:
+  - health
+- org: John Curtin Research Centre
+  text: Establish an independent regulatory body to oversee all privatised services to promote public
+    accountability and compliance with workplace laws and community standards, a position formally advocated
+    for by the Australian Consumer and Competition Commission.
+  topics:
+  - employment
+- org: John Curtin Research Centre
+  text: Australia should engage Ukraine’s government in offering technical advice on the benefits of such
+    a system, how it works, and the challenges in implementation.
+  topics:
+  - foreign-affairs
+- org: ANU Crawford School of Public Policy
+  text: Industry certification as well as a good performance record should be the indicators used to decide
+    whether employers should be given ‘trusted trader’ status (see Curtain 2023 for more detail on this
+    ‘hybrid governance’ proposal).
+  topics:
+  - employment
+- org: ANU Crawford School of Public Policy
+  text: Carry out and support excellent research to support tax and transfer policy formulation for public
+    benefit in the short, medium and long term.
+  topics:
+  - tax
+  - welfare
+- org: Abundant Housing Network Australia
+  text: That a further machinery of government change consolidate housing sector support into a dedicated
+    division within the Department of Social Services (for example, per our draft Proposed machinery of
+    government changes on page 9).
+  topics:
+  - housing
+- org: Abundant Housing Network Australia
+  text: A. Create a Commonwealth-funded targeted apartment feasibility program, building on existing initiatives
+    in Western Australia, such as Laborʼs Targeted Apartment Rebate and The Liberalsʼ Apartment Support
+    Program.
+  topics:
+  - housing
+- org: Alliance for Gambling Reform
+  text: Specify material or conduct that incites or grooms a child into prohibited betting as harmful
+    to children (new s.25E(1)(g)).
+  topics:
+  - gambling
+- org: Alliance for Gambling Reform
+  text: Explicitly recognise gambling as a material social risk within core ResponsibleInvestment policies
+    in the same way as tobacco and alcohol.
+  topics:
+  - gambling
+- org: Australia Institute
+  text: We request further assistance of the IUCN and UNESCO to intervene, to protect the Maugean skate
+    and ensure the heritage value of the TWWHA is preserved.
+  topics:
+  - environment
+- org: Australia Institute
+  text: Addressing climate misinformation therefore requires structural interventions to constrain the
+    government’s own capacity to mislead, including enforceable truth standards for official communications,
+    strict conflict-of-interest rules, and independence safeguards for statutory bodies.
+  topics:
+  - democracy
+  - energy-climate
+- org: Australian Medical Association
+  text: The department should also ensure the shoulder item structure is consistent with broader MBS principles,
+    including recognition of increasing technical complexity and resource use where this is recognised
+    in other surgical item structures.
+  topics:
+  - health
+- org: Australian Republic Movement
+  text: We commit to expanding our support of locally produced goods and services for our local consumption
+    and exportation.
+  topics:
+  - economy
+- org: Australian Republic Movement
+  text: We further commit to strengthening our international relations recognising that the challenges
+    and solutions of sustainable development are the collective responsibility of our global village,
+    and must be addressed through dynamic and ethical leadership, global action and collaboration among
+    states.
+  topics:
+  - foreign-affairs
+- org: Australian Strategic Policy Institute
+  text: it is important for Australia to demonstrate its sovereign control of the Indian Ocean Territories
+    and this needs to be done with the regular and visible presence of ADF assets on patrol or on exercise.
+  topics:
+  - defence
+- org: Blueprint Institute
+  text: Further support for energy RD&D and commercialisation can help accelerate global decarbonisation,
+    drive economic growth, and foster new industries.
+  topics:
+  - energy-climate
+  - economy
+- org: Blueprint Institute
+  text: The Government should launch a new tax reform process. Everything must be on the table—all taxes
+    (including the GST), tax expenditures, and transfers.
+  topics:
+  - tax
+- org: Business Council of Co-operatives and Mutuals
+  text: Incentivise producer and small business investment in national logistics chains and manufacturing,
+    leveraging existing co-operative company income tax provisions.
+  topics:
+  - economy
+  - tax
+- org: Business Council of Co-operatives and Mutuals
+  text: It calls on governments, institutions, and the cooperative movement to match that reality with
+    investment, visibility, and structural change.
+  topics:
+  - economy
+- org: COTA Australia
+  text: These need to be supported by accessible customer support channels that complement an individual
+    customer's communication preference such as online, telephone and face‑to‑face.
+  topics:
+  - consumer
+- org: COTA Australia
+  text: Australia must focus on delivering the action needed to stop elder abuse or risk tens of thousands
+    more older Australians being abused, COTA Australia says.
+  topics:
+  - aged-care
+- org: Carers Australia
+  text: Incentivise greater understanding and inclusivity of carers within workforce and leadership positions.
+  topics:
+  - employment
+- org: Carers Australia
+  text: Increased access to mental health support and counselling to help balance care and work roles.
+  topics:
+  - health
+- org: Centre for Independent Studies
+  text: to heed the difficulty with which green hydrogen is currently being implemented, and remove the
+    reliance on hydrogen from the government’s energy system and net zero planning.
+  topics:
+  - energy-climate
+- org: Clean Energy Council
+  text: Our First Nations engagement always preferences a personalised, and face-to-face communication,
+    when possible, to foster the sharing of meaningful knowledge sharing and respect for Country.
+  topics:
+  - first-nations
+- org: Climate Council
+  text: “Honestly, I feel a bit embarrassed when people bring up rising power bills because since we got
+    [solar/solar and a battery] our bills have reduced by [X amount]. I wish we’d done it earlier, and
+    I wish that more people could access the same savings.”
+  topics:
+  - energy-climate
+- org: Climate Council
+  text: Condition B31 which sets out air quality and GHG operating conditions for the Project.
+  topics:
+  - environment
+  - energy-climate
+- org: Consumer Policy Research Centre
+  text: Include a clear overarching principle on not engaging in unfair business practices.
+  topics:
+  - consumer
+- org: Grattan Institute
+  text: State and local governments should facilitate the unbundling of car-parking rights from new housing,
+    so that parking spaces can be purchased or leased independently of the home, giving residents greater
+    choice over the parking they pay for.
+  topics:
+  - housing
+  - transport
+- org: Grattan Institute
+  text: Direct the ACCC to do a market study of the community pharmacy sector and design appropriate safeguards
+    to protect competition.
+  topics:
+  - health
+  - economy
+- org: Harm Reduction Australia
+  text: Law enforcement resources should be used to focus on organised crime, not wasted on prosecuting
+    people simply because they possess a drug for their own personal use.
+  topics:
+  - justice
+  - drugs-alcohol
+- org: Harm Reduction Australia
+  text: This initiative should occur alongside ensuring an adequate supply of Naloxone in correctional
+    settings for provision in the pre and post-release period and, peer-based education on recognising
+    and responding to an opioid overdose including administering Naloxone for all prisoners.
+  topics:
+  - drugs-alcohol
+  - justice
+  - health
+- org: Institute of Public Affairs
+  text: Stop reckless spending, end mass migration, and cut government red tape.
+  topics:
+  - migration
+  - economy
+- org: John Curtin Research Centre
+  text: Immediate moratorium on all privatisations of publicly‑owned assets, contracting and sub‑contracting
+    out of essential services carried out by all levels of Australian government, while a specific parliamentary
+    inquiry is carried out vis‑à‑vis contracting costs and benefits.
+  topics:
+  - economy
+- org: Lowy Institute
+  text: Online interventions to counter sovereign citizen influencers, narratives, and networks.
+  topics:
+  - defence
+  - technology
+- org: Lowy Institute
+  text: Promote coordinated governance across all levels of government to ensure unified and consistent
+    responses to UAS threats.
+  topics:
+  - defence
+- org: McKell Institute
+  text: Develop a reporting mechanism that is both qualitative and recognises school difference; and which
+    mitigates workload of school leaders.
+  topics:
+  - schools
+- org: McKell Institute
+  text: Increased support for teachers who are tasked with administration, teaching, managing and technological
+    requirements. This will allow them to return their focus to innovative educational leadership.
+  topics:
+  - schools
+- org: Mitchell Institute
+  text: Australia should move away from a simple price ‘subsidy’ to a ‘cost model’ as a more equitable
+    means of funding ECEC services.
+  topics:
+  - childcare
+- org: Municipal Association of Victoria
+  text: the council plan and other important strategic documents should be reviewed to see if there is
+    a basis for the majority and minority views – the council plan should ideally reflect the diversity
+    of community views.
+  topics:
+  - democracy
+- org: Municipal Association of Victoria
+  text: Provide availability payments and other innovative financing techniques through the Housing Australia
+    Future Fund (HAFF) and/or National Housing Infrastructure Facility (NHIF) that will seek to facilitate
+    superannuation and institutional capital investment in social and affordable housing, alongside established
+    state and territory programs.
+  topics:
+  - housing
+- org: National Aboriginal and Torres Strait Islander Legal Services
+  text: halt further punitive bail changes and reverse recent measures that drive bail refusal and unworkable
+    conditions
+  topics:
+  - justice
+- org: National Aboriginal and Torres Strait Islander Legal Services
+  text: That the Government ratify the Optional Protocol to the Convention Against Torture, and implement
+    a national preventative mechanism, similar but expanding on the Office of the Inspector of Custodial
+    Services in Western Australia, that has the power to inspect youth detention centres and police lock‑up
+    facilities.
+  topics:
+  - justice
+- org: People with Disability Australia
+  text: Identify mainstream services and provide support for organisations to adapt services to include
+    people with disability.
+  topics:
+  - disability
+- org: Per Capita
+  text: The federal government should continue to invest in programs like the Housing Support Program,
+    which connects new housing developments to services.
+  topics:
+  - housing
+- org: Safe and Equal
+  text: Supporting a policy landscape that elevates and supports all young people impacted by family violence.
+  topics:
+  - family-violence
+- org: Safe and Equal
+  text: ParentsNext providers should provide specialist-informed family violence training for employees
+    to ensure responses, services and activities they refer participants to are appropriate, sensitive
+    and suitable to the needs of the individual.
+  topics:
+  - family-violence
+  - welfare
+- org: Superpower Institute
+  text: The design of the GAPC should include, at a minimum, a form of support available to new entrants
+    that is equivalent to that which would be received by incumbents producing aluminium at equivalent
+    emissions intensity.
+  topics:
+  - energy-climate
+- org: Superpower Institute
+  text: The Government could introduce the Polluter Pays Levy (PPL) now, or use the 2026 Safeguard Mechanism
+    Review as an opportunity to transition from the Safeguard Mechanism to the PPL. It should be applied
+    at the point where fossil fuels are extracted for consumption in Australia, or when fossil fuels are
+    imported into Australia.
+  topics:
+  - energy-climate
+  - tax
+- org: Sydney Policy Lab
+  text: The federal Department of Social Services should work to better equip existing services to manage
+    the transition to the NDIS. This includes monitoring the impact on services and providing access to
+    support to assist in redesign and adaptation of business models for the new context of work under
+    the NDIS.
+  topics:
+  - disability
+- org: Universities Australia
+  text: There should be greater transparency in the funding and investment in Teaching and Training functions
+  topics:
+  - higher-education
+- org: Universities Australia
+  text: Should the National Law be amended to enable a National Board to withdraw a practitioner’s registration
+    where it has been improperly obtained, without having to commence disciplinary proceedings against
+    them under Part 8?
+  topics:
+  - health
+- org: YIMBY Melbourne
+  text: Allow losses on passive investment to be written off against all current year and future positive
+    investment income, including interest, rental income and capital gains.
+  topics:
+  - tax
+- org: YIMBY Melbourne
+  text: To address this, a move towards consistent, metropolitan-wide planning rules is critical.
+  topics:
+  - housing
+- org: e61 Institute
+  text: A principled solution to this would aim to allow individuals to smooth their tax liability over
+    the life of the asset – treating the realised gain as if they had accrued a share of that realised
+    gain in each of the prior years the asset was held.
+  topics:
+  - tax
