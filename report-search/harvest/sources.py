@@ -33,7 +33,7 @@ USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/1
 class Candidate:
     url: str
     title: str
-    date: date | None = None
+    date: "date | None" = None  # quoted: the field name shadows the type on Python 3.13
     page: str | None = None
     date_source: str = ""
     kind: str | None = None  # when the source itself says what the document is
