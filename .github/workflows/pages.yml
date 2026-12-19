@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: [Update bill data, Update budget data, Update History Chart data, Update report data]
+    workflows: [Update bill data, Update state bill data, Update budget data, Update History Chart data, Update report data]
     types: [completed]
   workflow_dispatch:
 

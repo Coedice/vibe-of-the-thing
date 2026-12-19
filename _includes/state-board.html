@@ -1,0 +1,93 @@
+{% comment %}
+A State or Territory Parliament Kanban board. include.code picks the data file
+_data/state_bills/<code>.yml, written by `python -m states` in parliament-kanban/.
+{% endcomment %}
+{% assign board = site.data.state_bills[include.code] %}
+{% assign columns = "pending:Pending|passed:Passed|failed:Failed" | split: "|" %}
+<div class="page">
+    {% include hero.html nav="parliament-kanban" %}
+    {% include parliament-switcher.html current=include.code %}
+
+    <details class="filters-disclosure" id="filtersDisclosure" open>
+        <summary class="filters-toggle">Filters <span id="filter-summary" class="filter-count"></span></summary>
+        <section class="controls-card">
+            <div class="control-block">
+                <div class="control-header">
+                    <h2>Date range</h2>
+                    <span class="hint">Filter by last change</span>
+                </div>
+                <div class="date-grid">
+                    <label for="start-date">Start</label>
+                    <input type="date" id="start-date" value="">
+                    <label for="end-date">End</label>
+                    <input type="date" id="end-date" value="">
+                    <button class="button button-secondary full-width" onclick="filterByDate(document.getElementById('start-date').value, document.getElementById('end-date').value)">Apply</button>
+                </div>
+            </div>
+        </section>
+    </details>
+    <section class="board">
+        <div class="board__intro">
+            <h2>{{ board.name }}</h2>
+            <p>
+                Sorted by most recent updates, starred bills float to the top.
+                From the <a href="{{ board.source_url }}" target="_blank" rel="noopener">{{ board.name }}'s own bill pages</a>, updated {{ board.updated | date: "%-d %B %Y" }}.
+                {% if board.note %}{{ board.note }}{% endif %}
+            </p>
+        </div>
+        <div class="mobile-tabs" role="group" aria-label="Choose a column">
+            {% for column in columns %}
+            {% assign parts = column | split: ":" %}
+            <button type="button" class="mobile-tab" data-column="{{ parts[0] }}" aria-pressed="false" onclick="setMobileColumn('{{ parts[0] }}', true)">{{ parts[1] }} <span class="tab-count">{{ board[parts[0]].size | default: 0 }}</span></button>
+            {% endfor %}
+        </div>
+        <div class="row">
+            {% for column in columns %}
+            {% assign parts = column | split: ":" %}
+            {% assign key = parts[0] %}
+            {% assign bills = board[key] %}
+            <div class="column" data-column="{{ key }}">
+                <h2><span class="columnTitle">{{ parts[1] }}</span><span class="columnSize">({{ bills.size | default: 0 }})</span></h2>
+                {% for bill in bills %}
+                {% if bill.origin == "upper" %}{% assign first_house = board.upper %}{% assign second_house = board.lower %}{% else %}{% assign first_house = board.lower %}{% assign second_house = board.upper %}{% endif %}
+                <div onclick="openBill('{{ bill.id }}')" class="ticket" id="{{ bill.id }}" data-date="{{ bill.last_updated }}">
+                    <img class="starIcon" alt="Star" title="Star this bill" onclick="toggleStar('{{ bill.id }}')">
+                    {% if bill.initials %}
+                    <div class="assignee">
+                        <span class="assigneeImage initials {{ bill.origin | default: 'lower' }}" role="img" aria-label="{{ bill.introducer }}" title="{{ bill.introducer }}">{{ bill.initials }}</span>
+                    </div>
+                    {% endif %}
+                    <span class="billId">{% if bill.type == "Government" %}<img src="{{ '/parliament-kanban/assets/images/government.webp' | relative_url }}" alt="Government bill" title="Government bill">{% elsif bill.type %}<img src="{{ '/parliament-kanban/assets/images/private.webp' | relative_url }}" alt="Private member's bill" title="Private member's bill">{% endif %} {{ bill.stage }}</span>
+                    <h3>{{ bill.title }}</h3>
+                    {% if bill.summary %}<p>{{ bill.summary }}</p>{% endif %}
+                    <h4>Info:</h4>
+                    <ul>
+                        {% if bill.introducer %}<li>{% if bill.type == "Government" %}Minister{% else %}Introduced by{% endif %}: {{ bill.introducer }}</li>{% endif %}
+                        {% if bill.type %}<li>Type: {% if bill.type == "Government" %}Government{% else %}Private member's{% endif %} bill</li>{% endif %}
+                        {% if bill.introduced %}<li>Introduced: {{ bill.introduced | date: "%d/%m/%Y" }}</li>{% endif %}
+                        {% if bill.last_updated %}<li>Last changed: {{ bill.last_updated | date: "%d/%m/%Y" }}</li>{% endif %}
+                        {% if bill.assent %}<li>{% if include.code == "act" %}Notified{% else %}Royal assent{% endif %}: {{ bill.assent | date: "%d/%m/%Y" }}</li>{% endif %}
+                    </ul>
+                    <h4>Progress:</h4>
+                    <ul class="progress">
+                        <li>✅ Introduced in the {{ first_house }}</li>
+                        {% if bill.failed %}
+                        <li>❌ {{ bill.stage }}</li>
+                        {% else %}
+                        <li>{% if bill.passed_origin %}✅ Passed{% else %}☐ Pending in{% endif %} the {{ first_house }}</li>
+                        {% if second_house %}<li>{% if bill.passed_other %}✅ Passed{% else %}☐ Pending in{% endif %} the {{ second_house }}</li>{% endif %}
+                        <li>{% if bill.assent %}✅{% else %}☐{% endif %} {% if include.code == "act" %}Notified{% else %}Royal assent{% endif %}</li>
+                        {% endif %}
+                    </ul>
+                    <h4>Links:</h4>
+                    <ul>
+                        {% if bill.pdf_url %}<li><a href="{{ bill.pdf_url }}" onclick="childClick(event)" target="_blank" rel="noopener">Download the bill</a></li>{% endif %}
+                        <li><a href="{{ bill.url }}" onclick="childClick(event)" target="_blank" rel="noopener">More info</a></li>
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>

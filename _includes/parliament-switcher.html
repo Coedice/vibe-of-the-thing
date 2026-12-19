@@ -1,0 +1,15 @@
+<nav class="parliament-switcher" aria-label="Choose a parliament">
+    {% for parliament in site.data.parliaments %}
+        {% if parliament.unavailable %}
+            <span class="pill pill--unavailable" title="{{ parliament.unavailable }}" aria-disabled="true">{{ parliament.short }}</span>
+        {% else %}
+            <a class="pill{% if parliament.code == include.current %} active-filter{% endif %}" href="{{ parliament.url | relative_url }}"{% if parliament.code == include.current %} aria-current="page"{% endif %} title="{{ parliament.name }}">{{ parliament.short }}</a>
+        {% endif %}
+    {% endfor %}
+</nav>
+{% assign missing = site.data.parliaments | where_exp: "p", "p.unavailable" %}
+{% if missing.size > 0 %}
+<p class="parliament-switcher__note">
+    {% for parliament in missing %}<strong>{{ parliament.short }}:</strong> {{ parliament.unavailable }}{% unless forloop.last %} {% endunless %}{% endfor %}
+</p>
+{% endif %}

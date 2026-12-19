@@ -21,6 +21,7 @@ columns:
 {% assign tool = site.data.tools | where: "id", page.nav | first %}
 <div class="page">
     {% include hero.html nav="parliament-kanban" %}
+    {% include parliament-switcher.html current="federal" %}
 
     {% assign filters = "" %}
     {% for party in site.data.parties %}

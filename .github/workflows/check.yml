@@ -37,3 +37,5 @@ jobs:
       uses: astral-sh/setup-uv@v6
     - name: Test Report Search rules
       run: cd report-search && uv run python -m unittest discover tests
+    - name: Test State and Territory bill parsers
+      run: cd parliament-kanban && uv run python -m unittest discover -s tests -t .
