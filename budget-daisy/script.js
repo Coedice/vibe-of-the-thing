@@ -197,22 +197,16 @@ function shareSeries(trees, years, names) {
   }).filter(Boolean);
 }
 
-/* Population (people) at a decimal year from [[year, millions]] points. Past the
-   last point it grows at the rate of the last five years; `projected` says so. */
-function populationAt(series, when) {
-  if (!series || !series.length) return null;
-  const last = series[series.length - 1];
-  if (when <= last[0]) {
-    let i = series.findIndex((p) => p[0] >= when);
-    if (i <= 0) return { people: series[Math.max(0, i)][1] * 1e6, projected: false };
-    const [a, b] = [series[i - 1], series[i]];
-    const t = (when - a[0]) / (b[0] - a[0]);
-    return { people: (a[1] + (b[1] - a[1]) * t) * 1e6, projected: false };
-  }
-  const earlier = series.filter((p) => p[0] <= last[0] - 5);
-  const base = earlier.length ? earlier[earlier.length - 1] : series[0];
-  const rate = (last[1] / base[1]) ** (1 / (last[0] - base[0])) - 1;
-  return { people: last[1] * (1 + rate) ** (when - last[0]) * 1e6, projected: true };
+/* How a row changed from the year before `year`: {prevYear, prev, now}, with
+   prev null when the row isn't in that year's figures, or null when `year` is
+   the first year or the row isn't in it. Dollars of the day, as published. */
+function changeFrom(trees, years, year, names) {
+  const i = years.indexOf(year);
+  if (i <= 0) return null;
+  const now = findPath(trees.get(year), names);
+  if (!now) return null;
+  const before = findPath(trees.get(years[i - 1]), names);
+  return { prevYear: years[i - 1], prev: before ? before.value : null, now: now.value };
 }
 
 /* ---------- Words and numbers ---------- */
@@ -246,14 +240,17 @@ function formatShare(pct) {
   return "under 0.1%";
 }
 
-/* "$4,410" a person a year, plus a daily figure when that reads better. */
-function formatPerPerson(value, people) {
-  if (!people) return null;
-  const year = value / people;
-  const dollars = (v) => `$${Math.round(v).toLocaleString("en-AU")}`;
-  if (Math.abs(year) >= 1000) return `${dollars(year)} a year, ${dollars(year / 365)} a day`;
-  if (Math.abs(year) >= 1) return `${dollars(year)} a year`;
-  return `${Math.round(year * 100)}c a year`;
+/* "+$4.2 billion (+3.5%)", "−$310 million (−12%)", or "New" when the row
+   wasn't in the year before's figures. */
+function formatChange(change) {
+  if (!change) return null;
+  if (change.prev === null || change.prev <= 0) return "New this year";
+  const diff = change.now - change.prev;
+  const pct = (diff / change.prev) * 100;
+  if (Math.abs(pct) < 0.05) return "No change";
+  const sign = diff > 0 ? "+" : "−";
+  const pctText = Math.abs(pct) >= 10 ? Math.abs(pct).toFixed(0) : trimZeros(Math.abs(pct).toFixed(1));
+  return `${sign}${formatMoney(Math.abs(diff))} (${sign}${pctText}%)`;
 }
 
 /* A name in two lines of as even a width as the words allow. */
@@ -372,7 +369,6 @@ document.addEventListener("DOMContentLoaded", () => {
     selected: null,
     hovered: null
   };
-  let population = null;
 
   /* Normalised trees and colour maps, worked out once per dataset. */
   const prepared = {};
@@ -664,13 +660,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---- The panel: breadcrumb, details and the ranked list ---- */
 
-  function perPersonFor(value) {
-    if (!population) return null;
-    const people = populationAt(population, fiscalStart(state.year) + 1);
-    if (!people) return null;
-    return formatPerPerson(value, people.people);
-  }
-
   function statsFor(node) {
     const total = hierarchy.data.value;
     const rows = [["Amount", formatMoney(node.data.value)]];
@@ -678,8 +667,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (node.parent && node.parent !== hierarchy) {
       rows.push([`Share of ${node.parent.data.name}`, formatShare((node.data.value / node.parent.data.value) * 100)]);
     }
-    const person = perPersonFor(node.data.value);
-    if (person) rows.push(["Per person", person]);
+    const { years, trees } = prepare(state.kind);
+    const change = formatChange(changeFrom(trees, years, state.year, namesOf(node)));
+    if (change) rows.push([`Change from ${years[years.indexOf(state.year) - 1]}`, change]);
     return rows;
   }
 
@@ -971,17 +961,4 @@ document.addEventListener("DOMContentLoaded", () => {
   state.focus = (params.get("focus") || "").split(PATH_SEPARATOR).filter(Boolean);
   measureLayout();
   setYear(state.year, false);
-
-  /* Population for the per-person figures: ABS figures already gathered for
-     History Chart. The page works without them. */
-  fetch("/history-chart/data/metrics.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      const series = data && data.metrics.find((m) => m.id === "population");
-      if (series) {
-        population = series.data;
-        renderPanel();
-      }
-    })
-    .catch(() => {});
 });

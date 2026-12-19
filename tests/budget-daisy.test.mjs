@@ -10,7 +10,6 @@ bd.FUNCTION_COLOURS = vm.runInContext("FUNCTION_COLOURS", bd);
 const read = (name) => loadYaml(readFileSync(new URL(`../_data/${name}.yml`, import.meta.url), "utf8"));
 const budgets = read("budgets");
 const revenues = read("revenues");
-const metrics = JSON.parse(readFileSync(new URL("../history-chart/data/metrics.json", import.meta.url), "utf8"));
 
 /* Arrays made inside the sandbox have its own Array, so compare them as JSON. */
 const plain = (v) => JSON.parse(JSON.stringify(v));
@@ -134,9 +133,6 @@ test("money and shares read naturally", () => {
   assert.equal(bd.formatShare(37.2), "37%");
   assert.equal(bd.formatShare(6.46), "6.5%");
   assert.equal(bd.formatShare(0.04), "under 0.1%");
-  assert.equal(bd.formatPerPerson(299.4e9, 28.3e6), "$10,580 a year, $29 a day");
-  assert.equal(bd.formatPerPerson(5e6, 28e6), "18c a year");
-  assert.equal(bd.formatPerPerson(1e9, null), null);
 });
 
 test("estimate years are the ones not yet finished", () => {
@@ -147,16 +143,22 @@ test("estimate years are the ones not yet finished", () => {
   assert.equal(bd.isEstimate("2025-26", new Date(2026, 6, 1)), false);
 });
 
-test("population interpolates within the ABS series and projects past it", () => {
-  const series = metrics.metrics.find((m) => m.id === "population").data;
-  const last = series[series.length - 1];
-  const inside = bd.populationAt(series, last[0] - 1);
-  assert.equal(inside.projected, false);
-  assert.ok(inside.people > 20e6 && inside.people < last[1] * 1e6);
-  const later = bd.populationAt(series, last[0] + 2);
-  assert.equal(later.projected, true);
-  assert.ok(later.people > last[1] * 1e6 && later.people < last[1] * 1e6 * 1.06);
-  assert.equal(bd.populationAt([], 2000), null);
+test("change from the year before", () => {
+  const years = Object.keys(budgets).sort();
+  const trees = new Map(years.map((y) => [y, bd.normalise(budgets[y])]));
+  const health = bd.changeFrom(trees, years, "2026-27", ["Health"]);
+  assert.equal(health.prevYear, "2025-26");
+  assert.equal(health.now, bd.findPath(trees.get("2026-27"), ["Health"]).value);
+  assert.equal(health.prev, bd.findPath(trees.get("2025-26"), ["Health"]).value);
+  assert.equal(bd.changeFrom(trees, years, years[0], ["Health"]), null);
+  /* GST to the states first appears as its own row in 2000-01. */
+  const gst = bd.changeFrom(trees, years, "2000-01", ["GST revenue provision to the states (2000-01 to 2006-07)"]);
+  assert.equal(gst.prev, null);
+  assert.equal(bd.formatChange(gst), "New this year");
+  assert.equal(bd.formatChange({ prev: 100e9, now: 103.5e9 }), "+$3.5 billion (+3.5%)");
+  assert.equal(bd.formatChange({ prev: 2.5e9, now: 2.19e9 }), "−$310 million (−12%)");
+  assert.equal(bd.formatChange({ prev: 5e9, now: 5e9 }), "No change");
+  assert.equal(bd.formatChange(null), null);
 });
 
 test("share series follows a row across years", () => {
