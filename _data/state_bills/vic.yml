@@ -1,0 +1,1930 @@
+code: vic
+name: Parliament of Victoria
+lower: Legislative Assembly
+upper: Legislative Council
+source_url: https://www.legislation.vic.gov.au/bills/in-parliament
+note: No bills are before the new Parliament yet, so this shows the bills of the last two sitting years; those still unfinished at the election have lapsed.
+updated: '2026-12-20'
+pending: []
+passed:
+- id: vic-workplace-legislation-amendment-accident-compensation-and-other-matters-bill-2026
+  title: Workplace Legislation Amendment (Accident Compensation and Other Matters) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/workplace-legislation-amendment-accident-compensation-and-other-matters-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-10-01'
+  introduced: '2026-08-11'
+  last_updated: '2026-10-01'
+  introducer: Hon Steve Dimopoulos
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SD
+- id: vic-inquiries-amendment-special-prosecutor-bill-2026
+  title: Inquiries Amendment (Special Prosecutor) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/inquiries-amendment-special-prosecutor-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-10-01'
+  introduced: '2026-09-08'
+  last_updated: '2026-10-01'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-independent-broad-based-anti-corruption-commission-amendment-bill-2026
+  title: Independent Broad-based Anti-corruption Commission Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/independent-broad-based-anti-corruption-commission-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-10-01'
+  introduced: '2026-09-08'
+  last_updated: '2026-10-01'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-local-government-legislation-amendment-stronger-communities-bill-2026
+  title: Local Government Legislation Amendment (Stronger Communities) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/local-government-legislation-amendment-stronger-communities-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-29'
+  introduced: '2026-06-17'
+  last_updated: '2026-09-29'
+  introducer: Hon Paul Hamer
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: PH
+- id: vic-justice-legislation-amendment-family-violence-coercive-control-good-character-risk-assessm
+  title: Justice Legislation Amendment (Family Violence, Coercive Control, Good Character, Risk Assessment and Other Matters) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/justice-legislation-amendment-family-violence-coercive-control-good-character-risk-assessment-and
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-22'
+  introduced: '2026-08-11'
+  last_updated: '2026-09-22'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-multicultural-victoria-amendment-bill-2026
+  title: Multicultural Victoria Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/multicultural-victoria-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-15'
+  introduced: '2026-07-28'
+  last_updated: '2026-09-15'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-fair-work-commonwealth-powers-amendment-bill-2026
+  title: Fair Work (Commonwealth Powers) Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/fair-work-commonwealth-powers-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-15'
+  introduced: '2026-06-17'
+  last_updated: '2026-09-15'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-education-and-training-reform-amendment-apprenticeships-traineeships-schools-and-other-mat
+  title: Education and Training Reform Amendment (Apprenticeships, Traineeships, Schools and Other Matters) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/education-and-training-reform-amendment-apprenticeships-traineeships-schools-and-other-matters-bill
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-15'
+  introduced: '2026-08-11'
+  last_updated: '2026-09-15'
+  introducer: Hon Gabrielle Williams
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: GW
+- id: vic-energy-and-resources-legislation-amendment-veet-strategic-review-and-other-matters-bill-20
+  title: Energy and Resources Legislation Amendment (VEET Strategic Review and Other Matters) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/energy-and-resources-legislation-amendment-veet-strategic-review-and-other-matters-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-08'
+  introduced: '2026-06-17'
+  last_updated: '2026-09-08'
+  introducer: Hon Lily D'Ambrosio
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: LD
+- id: vic-consumer-legislation-amendment-bill-2026
+  title: Consumer Legislation Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/consumer-legislation-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-08'
+  introduced: '2026-06-03'
+  last_updated: '2026-09-08'
+  introducer: Hon Paul Edbrooke
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: PE
+- id: vic-workplace-protection-orders-bill-2026
+  title: Workplace Protection Orders Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/workplace-protection-orders-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-01'
+  introduced: '2026-07-29'
+  last_updated: '2026-09-01'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-safe-patient-care-nurse-patient-and-midwife-patient-ratios-amendment-bill-2026
+  title: Safe Patient Care (Nurse to Patient and Midwife to Patient Ratios) Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/safe-patient-care-nurse-patient-and-midwife-patient-ratios-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-01'
+  introduced: '2026-07-28'
+  last_updated: '2026-09-01'
+  introducer: Hon Melissa Horne
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MH
+- id: vic-racing-legislation-amendment-entity-governance-and-other-matters-bill-2026
+  title: Racing Legislation Amendment (Entity Governance and Other Matters) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/racing-legislation-amendment-entity-governance-and-other-matters-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-01'
+  introduced: '2026-06-02'
+  last_updated: '2026-09-01'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-crimes-amendment-recruitment-children-criminal-activity-bill-2026
+  title: Crimes Amendment (Recruitment of Children for Criminal Activity) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/crimes-amendment-recruitment-children-criminal-activity-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-01'
+  introduced: '2026-06-17'
+  last_updated: '2026-09-01'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-corrections-amendment-bill-2026
+  title: Corrections Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/corrections-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-01'
+  introduced: '2026-06-17'
+  last_updated: '2026-09-01'
+  introducer: Hon Paul Hamer
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: PH
+- id: vic-outdoor-recreation-victoria-bill-2026
+  title: Outdoor Recreation Victoria Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/outdoor-recreation-victoria-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-08-25'
+  introduced: '2026-04-01'
+  last_updated: '2026-08-25'
+  introducer: Hon Steve Dimopoulos
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SD
+- id: vic-firearms-amendment-bill-2026
+  title: Firearms Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/firearms-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-08-18'
+  introduced: '2026-06-17'
+  last_updated: '2026-08-18'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-electoral-amendment-miscellaneous-matters-bill-2026
+  title: Electoral Amendment (Miscellaneous Matters) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/electoral-amendment-miscellaneous-matters-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-08-18'
+  introduced: '2026-07-28'
+  last_updated: '2026-08-18'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-occupational-health-and-safety-amendment-dangerous-goods-bill-2026
+  title: Occupational Health and Safety Amendment (Dangerous Goods) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/occupational-health-and-safety-amendment-dangerous-goods-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-08-04'
+  introduced: '2026-03-31'
+  last_updated: '2026-08-04'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-health-legislation-amendment-regulatory-reform-bill-2026
+  title: Health Legislation Amendment (Regulatory Reform) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/health-legislation-amendment-regulatory-reform-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-08-04'
+  introduced: '2026-06-02'
+  last_updated: '2026-08-04'
+  introducer: Hon Melissa Horne
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MH
+- id: vic-education-and-training-reform-amendment-bill-2026
+  title: Education and Training Reform Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/education-and-training-reform-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-08-04'
+  introduced: '2026-04-01'
+  last_updated: '2026-08-04'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-dangerous-goods-transport-bill-2026
+  title: Dangerous Goods Transport Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/dangerous-goods-transport-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-08-04'
+  introduced: '2026-03-31'
+  last_updated: '2026-08-04'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-victoria-police-amendment-police-reservists-bill-2026
+  title: Victoria Police Amendment (Police Reservists) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/victoria-police-amendment-police-reservists-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-23'
+  introduced: '2026-05-12'
+  last_updated: '2026-06-23'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-building-legislation-and-treasury-legislation-tax-relief-amendment-bill-2026
+  title: Building Legislation and Treasury Legislation (Tax Relief) Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/building-legislation-and-treasury-legislation-tax-relief-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-23'
+  introduced: '2026-05-12'
+  last_updated: '2026-06-23'
+  introducer: Hon Nick Staikos
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: NS
+- id: vic-appropriation-parliament-2026-2027-bill-2026
+  title: Appropriation (Parliament 2026-2027) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/appropriation-parliament-2026-2027-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-23'
+  introduced: '2026-05-05'
+  last_updated: '2026-06-23'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-appropriation-2026-2027-bill-2026
+  title: Appropriation (2026-2027) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/appropriation-2026-2027-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-10'
+  introduced: '2026-05-05'
+  last_updated: '2026-06-10'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-electoral-further-amendment-bill-2026
+  title: Electoral Further Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/electoral-further-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-09'
+  introduced: '2026-06-02'
+  last_updated: '2026-06-09'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-cladding-safety-victoria-repeal-bill-2026
+  title: Cladding Safety Victoria Repeal Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/cladding-safety-victoria-repeal-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-05-19'
+  introduced: '2026-03-17'
+  last_updated: '2026-05-19'
+  introducer: Hon Gabrielle Williams
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: GW
+- id: vic-building-and-plumbing-administration-and-enforcement-bill-2026
+  title: Building and Plumbing Administration and Enforcement Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/building-and-plumbing-administration-and-enforcement-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-05-19'
+  introduced: '2026-03-17'
+  last_updated: '2026-05-19'
+  introducer: Hon Gabrielle Williams
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: GW
+- id: vic-safe-food-victoria-bill-2026
+  title: Safe Food Victoria Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/safe-food-victoria-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-14'
+  introduced: '2026-03-04'
+  last_updated: '2026-04-14'
+  introducer: Hon Ros Spence
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: RS
+- id: vic-regulatory-legislation-amendment-reform-bill-2026
+  title: Regulatory Legislation Amendment (Reform) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/regulatory-legislation-amendment-reform-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-14'
+  introduced: '2026-02-17'
+  last_updated: '2026-04-14'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-justice-legislation-further-amendment-miscellaneous-bill-2025
+  title: Justice Legislation Further Amendment (Miscellaneous) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/justice-legislation-further-amendment-miscellaneous-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-14'
+  introduced: '2025-11-18'
+  last_updated: '2026-04-14'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-electoral-amendment-bill-2025
+  title: Electoral Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/electoral-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-14'
+  introduced: '2025-12-03'
+  last_updated: '2026-04-14'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-education-and-training-reform-amendment-free-tafe-guarantee-bill-2026
+  title: Education and Training Reform Amendment (Free TAFE Guarantee) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/education-and-training-reform-amendment-free-tafe-guarantee-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-14'
+  introduced: '2026-02-04'
+  last_updated: '2026-04-14'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-entities-legislation-amendment-consolidation-and-other-matters-bill-2025
+  title: Entities Legislation Amendment (Consolidation and Other Matters) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/entities-legislation-amendment-consolidation-and-other-matters-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-03-31'
+  introduced: '2025-12-04'
+  last_updated: '2026-03-31'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-national-gas-victoria-amendment-bill-2025
+  title: National Gas (Victoria) Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/national-gas-victoria-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-03-24'
+  introduced: '2025-12-02'
+  last_updated: '2026-03-24'
+  introducer: Hon Lily D'Ambrosio
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: LD
+- id: vic-energy-and-other-legislation-amendment-resilience-reforms-and-other-matters-bill-2026
+  title: Energy and Other Legislation Amendment (Resilience Reforms and Other Matters) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/energy-and-other-legislation-amendment-resilience-reforms-and-other-matters-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-03-11'
+  introduced: '2026-02-03'
+  last_updated: '2026-03-11'
+  introducer: Hon Lily D'Ambrosio
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: LD
+- id: vic-crimes-amendment-bill-2026
+  title: Crimes Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/crimes-amendment-bill-2026
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-03-11'
+  introduced: '2026-03-03'
+  last_updated: '2026-03-11'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-children-youth-and-families-amendment-supporting-stable-and-strong-families-bill-2025
+  title: Children, Youth and Families Amendment (Supporting Stable and Strong Families) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/children-youth-and-families-amendment-supporting-stable-and-strong-families-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-03-11'
+  introduced: '2025-12-02'
+  last_updated: '2026-03-11'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-children-youth-and-families-amendment-stability-bill-2025
+  title: Children, Youth and Families Amendment (Stability) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/children-youth-and-families-amendment-stability-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-03-11'
+  introduced: '2025-10-28'
+  last_updated: '2026-03-11'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-justice-legislation-amendment-vicarious-liability-child-abuse-bill-2025
+  title: Justice Legislation Amendment (Vicarious Liability for Child Abuse) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/justice-legislation-amendment-vicarious-liability-child-abuse-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-02-24'
+  introduced: '2025-11-18'
+  last_updated: '2026-02-24'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-health-safeguards-people-born-variations-sex-characteristics-bill-2025
+  title: Health Safeguards for People Born with Variations in Sex Characteristics Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/health-safeguards-people-born-variations-sex-characteristics-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-02-24'
+  introduced: '2025-12-02'
+  last_updated: '2026-02-24'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-planning-amendment-better-decisions-made-faster-bill-2025
+  title: Planning Amendment (Better Decisions Made Faster) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/planning-amendment-better-decisions-made-faster-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-02-17'
+  introduced: '2025-10-28'
+  last_updated: '2026-02-17'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-mineral-resources-sustainable-development-amendment-financial-assurance-bill-2025
+  title: Mineral Resources (Sustainable Development) Amendment (Financial Assurance) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/mineral-resources-sustainable-development-amendment-financial-assurance-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-02-10'
+  introduced: '2025-10-28'
+  last_updated: '2026-02-10'
+  introducer: Hon Lily D'Ambrosio
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: LD
+- id: vic-justice-legislation-amendment-family-violence-stalking-and-other-matters-bill-2025
+  title: Justice Legislation Amendment (Family Violence, Stalking and Other Matters) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/justice-legislation-amendment-family-violence-stalking-and-other-matters-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-02-10'
+  introduced: '2025-11-13'
+  last_updated: '2026-02-10'
+  introducer: Hon Natalie Hutchins
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: NH
+- id: vic-social-services-regulation-amendment-child-safety-complaints-and-worker-regulation-bill-20
+  title: Social Services Regulation Amendment (Child Safety, Complaints and Worker Regulation) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/social-services-regulation-amendment-child-safety-complaints-and-worker-regulation-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-16'
+  introduced: '2025-11-12'
+  last_updated: '2025-12-16'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-labour-hire-legislation-amendment-licensing-bill-2025
+  title: Labour Hire Legislation Amendment (Licensing) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/labour-hire-legislation-amendment-licensing-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-16'
+  introduced: '2025-10-14'
+  last_updated: '2025-12-16'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-transport-legislation-amendment-bill-2025
+  title: Transport Legislation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/transport-legislation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-09'
+  introduced: '2025-10-14'
+  last_updated: '2025-12-09'
+  introducer: Hon Gabrielle Williams
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: GW
+- id: vic-justice-legislation-amendment-police-and-other-matters-bill-2025
+  title: Justice Legislation Amendment (Police and Other Matters) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/justice-legislation-amendment-police-and-other-matters-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-09'
+  introduced: '2025-11-12'
+  last_updated: '2025-12-09'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-justice-legislation-amendment-community-safety-bill-2025
+  title: Justice Legislation Amendment (Community Safety) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/justice-legislation-amendment-community-safety-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-09'
+  introduced: '2025-12-02'
+  last_updated: '2025-12-09'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-early-childhood-legislation-amendment-child-safety-bill-2025
+  title: Early Childhood Legislation Amendment (Child Safety) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/early-childhood-legislation-amendment-child-safety-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-09'
+  introduced: '2025-11-12'
+  last_updated: '2025-12-09'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-crimes-amendment-retail-fast-food-hospitality-and-transport-worker-harm-bill-2025
+  title: Crimes Amendment (Retail, Fast Food, Hospitality and Transport Worker Harm) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/crimes-amendment-retail-fast-food-hospitality-and-transport-worker-harm-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-09'
+  introduced: '2025-11-14'
+  last_updated: '2025-12-09'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-restricting-non-disclosure-agreements-sexual-harassment-work-bill-2025
+  title: Restricting Non-disclosure Agreements (Sexual Harassment at Work) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/restricting-non-disclosure-agreements-sexual-harassment-work-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-02'
+  introduced: '2025-10-29'
+  last_updated: '2025-12-02'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-voluntary-assisted-dying-amendment-bill-2025
+  title: Voluntary Assisted Dying Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/voluntary-assisted-dying-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-25'
+  introduced: '2025-10-14'
+  last_updated: '2025-11-25'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-victorian-early-childhood-regulatory-authority-bill-2025
+  title: Victorian Early Childhood Regulatory Authority Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/victorian-early-childhood-regulatory-authority-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-25'
+  introduced: '2025-10-28'
+  last_updated: '2025-11-25'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-state-taxation-further-amendment-bill-2025
+  title: State Taxation Further Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/state-taxation-further-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-25'
+  introduced: '2025-10-14'
+  last_updated: '2025-11-25'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-parks-and-public-land-legislation-amendment-central-west-and-other-matters-bill-2025
+  title: Parks and Public Land Legislation Amendment (Central West and Other Matters) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/parks-and-public-land-legislation-amendment-central-west-and-other-matters-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-25'
+  introduced: '2025-09-10'
+  last_updated: '2025-11-25'
+  introducer: Hon Steve Dimopoulos
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SD
+- id: vic-consumer-legislation-amendment-bill-2025
+  title: Consumer Legislation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/consumer-legislation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-25'
+  introduced: '2025-10-15'
+  last_updated: '2025-11-25'
+  introducer: Hon Nick Staikos
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: NS
+- id: vic-statewide-treaty-bill-2025
+  title: Statewide Treaty Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/statewide-treaty-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-13'
+  introduced: '2025-09-09'
+  last_updated: '2025-11-13'
+  introducer: Hon Jacinta Allan
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: JA
+- id: vic-mental-health-legislation-amendment-bill-2025
+  title: Mental Health Legislation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/mental-health-legislation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-13'
+  introduced: '2025-09-10'
+  last_updated: '2025-11-13'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-building-legislation-amendment-fairer-payments-jobsites-and-other-matters-bill-2025
+  title: Building Legislation Amendment (Fairer Payments on Jobsites and Other Matters) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/building-legislation-amendment-fairer-payments-jobsites-and-other-matters-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-13'
+  introduced: '2025-09-10'
+  last_updated: '2025-11-13'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-domestic-animals-amendment-rehoming-cats-and-dogs-and-other-matters-bill-2025
+  title: Domestic Animals Amendment (Rehoming Cats and Dogs and Other Matters) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/domestic-animals-amendment-rehoming-cats-and-dogs-and-other-matters-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-05'
+  introduced: '2025-08-12'
+  last_updated: '2025-11-05'
+  introducer: Hon Ros Spence
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: RS
+- id: vic-statute-law-revision-bill-2025
+  title: Statute Law Revision Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/statute-law-revision-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-10-21'
+  introduced: '2025-05-27'
+  last_updated: '2025-10-21'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-casino-and-gambling-legislation-amendment-bill-2025
+  title: Casino and Gambling Legislation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/casino-and-gambling-legislation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-10-21'
+  introduced: '2025-08-26'
+  last_updated: '2025-10-21'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-australian-grands-prix-amendment-bill-2025
+  title: Australian Grands Prix Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/australian-grands-prix-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-10-21'
+  introduced: '2025-08-13'
+  last_updated: '2025-10-21'
+  introducer: Hon Steve Dimopoulos
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SD
+- id: vic-national-electricity-victoria-amendment-vicgrid-stage-2-reform-bill-2025
+  title: National Electricity (Victoria) Amendment (VicGrid Stage 2 Reform) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/national-electricity-victoria-amendment-vicgrid-stage-2-reform-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-16'
+  introduced: '2025-06-18'
+  last_updated: '2025-09-16'
+  introducer: Hon Lily D'Ambrosio
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: LD
+- id: vic-drugs-poisons-and-controlled-substances-amendment-medication-administration-residential-ag
+  title: Drugs, Poisons and Controlled Substances Amendment (Medication Administration in Residential Aged Care) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/drugs-poisons-and-controlled-substances-amendment-medication-administration-residential-aged-care
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-16'
+  introduced: '2025-07-30'
+  last_updated: '2025-09-16'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-domestic-building-contracts-amendment-bill-2025
+  title: Domestic Building Contracts Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/domestic-building-contracts-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-16'
+  introduced: '2025-06-18'
+  last_updated: '2025-09-16'
+  introducer: Hon Nick Staikos
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: NS
+- id: vic-wage-theft-amendment-bill-2025
+  title: Wage Theft Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/wage-theft-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-02'
+  introduced: '2025-04-01'
+  last_updated: '2025-09-02'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-bail-further-amendment-bill-2025
+  title: Bail Further Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/bail-further-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-02'
+  introduced: '2025-07-29'
+  last_updated: '2025-09-02'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-worker-screening-amendment-strengthening-working-children-check-bill-2025
+  title: Worker Screening Amendment (Strengthening the Working with Children Check) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/worker-screening-amendment-strengthening-working-children-check-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-27'
+  introduced: '2025-08-26'
+  last_updated: '2025-08-27'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-superannuation-legislation-amendment-bill-2025
+  title: Superannuation Legislation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/superannuation-legislation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-19'
+  introduced: '2025-03-04'
+  last_updated: '2025-08-19'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-local-jobs-first-amendment-bill-2025
+  title: Local Jobs First Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/local-jobs-first-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-19'
+  introduced: '2025-06-18'
+  last_updated: '2025-08-19'
+  introducer: Hon Colin Brooks
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: CB
+- id: vic-financial-management-legislation-amendment-bill-2025
+  title: Financial Management Legislation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/financial-management-legislation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-19'
+  introduced: '2025-05-20'
+  last_updated: '2025-08-19'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-crimes-amendment-performance-crime-bill-2025
+  title: Crimes Amendment (Performance Crime) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/crimes-amendment-performance-crime-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-19'
+  introduced: '2025-06-17'
+  last_updated: '2025-08-19'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-corrections-legislation-amendment-bill-2025
+  title: Corrections Legislation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/corrections-legislation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-19'
+  introduced: '2025-05-13'
+  last_updated: '2025-08-19'
+  introducer: Hon Anthony Carbines
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: AC
+- id: vic-workplace-injury-rehabilitation-and-compensation-amendment-bill-2025
+  title: Workplace Injury Rehabilitation and Compensation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/workplace-injury-rehabilitation-and-compensation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-05'
+  introduced: '2025-03-04'
+  last_updated: '2025-08-05'
+  introducer: Hon Ben Carroll
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: BC
+- id: vic-transport-legislation-amendment-vehicle-sharing-scheme-safety-and-standards-bill-2025
+  title: Transport Legislation Amendment (Vehicle Sharing Scheme Safety and Standards) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/transport-legislation-amendment-vehicle-sharing-scheme-safety-and-standards-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-05'
+  introduced: '2025-02-18'
+  last_updated: '2025-08-05'
+  introducer: Hon Gabrielle Williams
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: GW
+- id: vic-roads-and-ports-legislation-amendment-road-safety-and-other-matters-bill-2025
+  title: Roads and Ports Legislation Amendment (Road Safety and Other Matters) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/roads-and-ports-legislation-amendment-road-safety-and-other-matters-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-08-05'
+  introduced: '2025-05-13'
+  last_updated: '2025-08-05'
+  introducer: Hon Melissa Horne
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MH
+- id: vic-state-taxation-acts-amendment-bill-2025
+  title: State Taxation Acts Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/state-taxation-acts-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-24'
+  introduced: '2025-05-20'
+  last_updated: '2025-06-24'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-gambling-legislation-amendment-bill-2025
+  title: Gambling Legislation Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/gambling-legislation-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-24'
+  introduced: '2025-04-01'
+  last_updated: '2025-06-24'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-appropriation-parliament-2025-2026-bill-2025
+  title: Appropriation (Parliament 2025-2026) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/appropriation-parliament-2025-2026-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-24'
+  introduced: '2025-05-20'
+  last_updated: '2025-06-24'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-appropriation-2025-2026-bill-2025
+  title: Appropriation (2025-2026) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/appropriation-2025-2026-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-24'
+  introduced: '2025-05-20'
+  last_updated: '2025-06-24'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-justice-legislation-amendment-miscellaneous-bill-2025
+  title: Justice Legislation Amendment (Miscellaneous) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/justice-legislation-amendment-miscellaneous-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-18'
+  introduced: '2025-04-01'
+  last_updated: '2025-06-18'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+- id: vic-building-legislation-amendment-buyer-protections-bill-2025
+  title: Building Legislation Amendment (Buyer Protections) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/building-legislation-amendment-buyer-protections-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-03'
+  introduced: '2025-03-04'
+  last_updated: '2025-06-03'
+  introducer: Hon Nick Staikos
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: NS
+- id: vic-fire-services-property-amendment-emergency-services-and-volunteers-fund-bill-2025
+  title: Fire Services Property Amendment (Emergency Services and Volunteers Fund) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/fire-services-property-amendment-emergency-services-and-volunteers-fund-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-05-27'
+  introduced: '2025-03-05'
+  last_updated: '2025-05-27'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-victorian-energy-efficiency-target-amendment-energy-upgrades-future-bill-2025
+  title: Victorian Energy Efficiency Target Amendment (Energy Upgrades for the Future) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/victorian-energy-efficiency-target-amendment-energy-upgrades-future-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-05-20'
+  introduced: '2025-03-19'
+  last_updated: '2025-05-20'
+  introducer: Hon Lily D'Ambrosio
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: LD
+- id: vic-regulatory-legislation-amendment-reform-bill-2025
+  title: Regulatory Legislation Amendment (Reform) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/regulatory-legislation-amendment-reform-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-05-20'
+  introduced: '2025-02-04'
+  last_updated: '2025-05-20'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-energy-and-land-legislation-amendment-energy-safety-bill-2025
+  title: Energy and Land Legislation Amendment (Energy Safety) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/energy-and-land-legislation-amendment-energy-safety-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-05-20'
+  introduced: '2025-02-04'
+  last_updated: '2025-05-20'
+  introducer: Hon Lily D'Ambrosio
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: LD
+- id: vic-safe-patient-care-nurse-patient-and-midwife-patient-ratios-amendment-bill-2025
+  title: Safe Patient Care (Nurse to Patient and Midwife to Patient Ratios) Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/safe-patient-care-nurse-patient-and-midwife-patient-ratios-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-04-08'
+  introduced: '2025-02-18'
+  last_updated: '2025-04-08'
+  introducer: Hon Mary-Anne Thomas
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MT
+- id: vic-help-buy-commonwealth-powers-bill-2025
+  title: Help to Buy (Commonwealth Powers) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/help-buy-commonwealth-powers-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-04-08'
+  introduced: '2025-02-18'
+  last_updated: '2025-04-08'
+  introducer: Hon Danny Pearson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: DP
+- id: vic-bail-amendment-tough-bail-bill-2025
+  title: Bail Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/bail-amendment-tough-bail-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-03-25'
+  introduced: '2025-03-18'
+  last_updated: '2025-03-25'
+  introducer: Hon Jacinta Allan
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: JA
+- id: vic-family-violence-protection-amendment-bill-2025
+  title: Family Violence Protection Amendment Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/family-violence-protection-amendment-bill-2025
+  origin: lower
+  stage: Passed and Assented to
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-03-18'
+  introduced: '2025-03-18'
+  last_updated: '2025-03-18'
+  introducer: Hon Sonya Kilkenny
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: SK
+failed:
+- id: vic-wrongs-amendment-vicarious-liability-bill-2025-0
+  title: Wrongs Amendment (Vicarious Liability) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/wrongs-amendment-vicarious-liability-bill-2025-0
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-02-19'
+  last_updated: '2026-11-03'
+  introducer: Ms Rachel Payne
+  type: null
+  summary: null
+  pdf_url: null
+  initials: RP
+- id: vic-worker-screening-amendment-safety-children-bill-2025
+  title: Worker Screening Amendment (Safety of Children) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/worker-screening-amendment-safety-children-bill-2025
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-07-30'
+  last_updated: '2026-11-03'
+  introducer: Georgie Crozier
+  type: null
+  summary: null
+  pdf_url: null
+  initials: GC
+- id: vic-voluntary-assisted-dying-amendment-equity-and-access-bill-2024
+  title: Voluntary Assisted Dying Amendment (Equity and Access) Bill 2024
+  url: https://www.legislation.vic.gov.au/bills/voluntary-assisted-dying-amendment-equity-and-access-bill-2024
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2024-10-30'
+  last_updated: '2026-11-03'
+  introducer: Sarah Mansfield
+  type: null
+  summary: null
+  pdf_url: null
+  initials: SM
+- id: vic-victorian-civil-and-administrative-tribunal-amendment-reporting-guardianship-and-administr
+  title: Victorian Civil and Administrative Tribunal Amendment (Reporting of Guardianship and Administration Proceedings) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/victorian-civil-and-administrative-tribunal-amendment-reporting-guardianship-and-administration
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-08-12'
+  last_updated: '2026-11-03'
+  introducer: Anasina Gray-Barberio
+  type: null
+  summary: null
+  pdf_url: null
+  initials: AG
+- id: vic-summary-offences-amendment-begging-bill-2025
+  title: Summary Offences Amendment (Begging) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/summary-offences-amendment-begging-bill-2025
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-10-29'
+  last_updated: '2026-11-03'
+  introducer: Ms Rachel Payne
+  type: null
+  summary: null
+  pdf_url: null
+  initials: RP
+- id: vic-sale-land-amendment-property-developer-integrity-bill-2026
+  title: Sale of Land Amendment (Property Developer Integrity) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/sale-land-amendment-property-developer-integrity-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-08-25'
+  last_updated: '2026-11-03'
+  introducer: Mr David Ettershank
+  type: null
+  summary: null
+  pdf_url: null
+  initials: DE
+- id: vic-roads-road-safety-and-ports-legislation-amendment-bill-2026
+  title: Roads, Road Safety and Ports Legislation Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/roads-road-safety-and-ports-legislation-amendment-bill-2026
+  origin: lower
+  stage: Lapsed
+  passed_origin: true
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-04-01'
+  last_updated: '2026-11-03'
+  introducer: Hon Melissa Horne
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: MH
+- id: vic-planning-and-environment-amendment-agricultural-land-and-food-security-bill-2026
+  title: Planning and Environment Amendment (Agricultural Land and Food Security) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/planning-and-environment-amendment-agricultural-land-and-food-security-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-08-11'
+  last_updated: '2026-11-03'
+  introducer: Ms Melina Bath
+  type: null
+  summary: null
+  pdf_url: null
+  initials: MB
+- id: vic-planning-amendment-restricting-new-fast-food-developments-bill-2026
+  title: Planning Amendment (Restricting New Fast Food Developments) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/planning-amendment-restricting-new-fast-food-developments-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-06-02'
+  last_updated: '2026-11-03'
+  introducer: David Ettershank
+  type: null
+  summary: null
+  pdf_url: null
+  initials: DE
+- id: vic-local-government-amendment-stability-councils-bill-2026
+  title: Local Government Amendment (Stability of Councils) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/local-government-amendment-stability-councils-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-08-11'
+  last_updated: '2026-11-03'
+  introducer: Mrs Bev McArthur
+  type: null
+  summary: null
+  pdf_url: null
+  initials: BM
+- id: vic-liquor-control-reform-and-other-acts-amendment-reducing-alcohol-related-harms-bill-2026
+  title: Liquor Control Reform and Other Acts Amendment (Reducing Alcohol-Related Harms) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/liquor-control-reform-and-other-acts-amendment-reducing-alcohol-related-harms-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-08-11'
+  last_updated: '2026-11-03'
+  introducer: Dr Sarah Mansfield
+  type: null
+  summary: null
+  pdf_url: null
+  initials: SM
+- id: vic-liability-climate-change-damage-make-polluters-pay-bill-2026
+  title: Liability for Climate Change Damage (Make Polluters Pay) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/liability-climate-change-damage-make-polluters-pay-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-09-09'
+  last_updated: '2026-11-03'
+  introducer: Dr Sarah Mansfield
+  type: null
+  summary: null
+  pdf_url: null
+  initials: SM
+- id: vic-independent-broad-based-anti-corruption-commission-amendment-functions-bill-2026
+  title: Independent Broad-based Anti-corruption Commission Amendment (Functions) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/independent-broad-based-anti-corruption-commission-amendment-functions-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-07-29'
+  last_updated: '2026-11-03'
+  introducer: Ms Rachel Payne
+  type: null
+  summary: null
+  pdf_url: null
+  initials: RP
+- id: vic-independent-broad-based-anti-corruption-commission-amendment-facilitating-timely-reporting
+  title: Independent Broad-based Anti-corruption Commission Amendment (Facilitating Timely Reporting) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/independent-broad-based-anti-corruption-commission-amendment-facilitating-timely-reporting-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-06-17'
+  last_updated: '2026-11-03'
+  introducer: Mr David Davis
+  type: null
+  summary: null
+  pdf_url: null
+  initials: DD
+- id: vic-independent-broad-based-anti-corruption-commission-amendment-ending-political-corruption-b
+  title: Independent Broad-based Anti-corruption Commission Amendment (Ending Political Corruption) Bill 2024
+  url: https://www.legislation.vic.gov.au/bills/independent-broad-based-anti-corruption-commission-amendment-ending-political-corruption-bill-2024
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2024-07-30'
+  last_updated: '2026-11-03'
+  introducer: Dr Sarah Mansfield
+  type: null
+  summary: null
+  pdf_url: null
+  initials: SM
+- id: vic-equal-opportunity-amendment-work-home-bill-2026
+  title: Equal Opportunity Amendment (Work from Home) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/equal-opportunity-amendment-work-home-bill-2026
+  origin: lower
+  stage: Lapsed
+  passed_origin: true
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-06-16'
+  last_updated: '2026-11-03'
+  introducer: Hon Jacinta Allan
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: JA
+- id: vic-equal-opportunity-amendment-medical-treatment-bill-2026
+  title: Equal Opportunity Amendment (Medical Treatment) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/equal-opportunity-amendment-medical-treatment-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-02-18'
+  last_updated: '2026-11-03'
+  introducer: Mr. David Ettershank
+  type: null
+  summary: null
+  pdf_url: null
+  initials: DE
+- id: vic-electoral-amendment-group-voting-and-vote-counting-bill-2026
+  title: Electoral Amendment (Group Voting and Vote Counting) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/electoral-amendment-group-voting-and-vote-counting-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-02-03'
+  last_updated: '2026-11-03'
+  introducer: Mr Aiv Puglielli
+  type: null
+  summary: null
+  pdf_url: null
+  initials: AP
+- id: vic-domestic-gas-choice-repeal-gas-appliance-ban-bill-2026
+  title: Domestic Gas Choice (Repeal of Gas Appliance Ban) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/domestic-gas-choice-repeal-gas-appliance-ban-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-08-25'
+  last_updated: '2026-11-03'
+  introducer: Mr David Davis
+  type: null
+  summary: null
+  pdf_url: null
+  initials: DD
+- id: vic-crimes-amendment-coercive-control-bill-2025
+  title: Crimes Amendment (Coercive Control) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/crimes-amendment-coercive-control-bill-2025
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-12-02'
+  last_updated: '2026-11-03'
+  introducer: Ms Georgie Crozier
+  type: null
+  summary: null
+  pdf_url: null
+  initials: GC
+- id: vic-control-weapons-amendment-establishing-jacks-law-use-electronic-metal-detection-devices-bi
+  title: Control of Weapons Amendment (Establishing Jack’s Law, Use of Electronic Metal Detection Devices) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/control-weapons-amendment-establishing-jacks-law-use-electronic-metal-detection-devices-bill-2025
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-11-18'
+  last_updated: '2026-11-03'
+  introducer: Evan Mulholland
+  type: null
+  summary: null
+  pdf_url: null
+  initials: EM
+- id: vic-constitution-amendment-abortion-bill-2024
+  title: Constitution Amendment (Abortion) Bill 2024
+  url: https://www.legislation.vic.gov.au/bills/constitution-amendment-abortion-bill-2024
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2024-11-12'
+  last_updated: '2026-11-03'
+  introducer: Dr Sarah Mansfield
+  type: null
+  summary: null
+  pdf_url: null
+  initials: SM
+- id: vic-charter-human-rights-and-responsibilities-amendment-right-housing-bill-2025
+  title: Charter of Human Rights and Responsibilities Amendment (Right to Housing) Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/charter-human-rights-and-responsibilities-amendment-right-housing-bill-2025
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-06-17'
+  last_updated: '2026-11-03'
+  introducer: Ms Gray-Barberio
+  type: null
+  summary: null
+  pdf_url: null
+  initials: G
+- id: vic-cannabis-legalisation-plebiscite-bill-2026
+  title: Cannabis Legalisation Plebiscite Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/cannabis-legalisation-plebiscite-bill-2026
+  origin: upper
+  stage: Lapsed
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-07-28'
+  last_updated: '2026-11-03'
+  introducer: Mr David Ettershank
+  type: null
+  summary: null
+  pdf_url: null
+  initials: DE
+- id: vic-associations-incorporation-reform-amendment-bill-2026
+  title: Associations Incorporation Reform Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/associations-incorporation-reform-amendment-bill-2026
+  origin: lower
+  stage: Lapsed
+  passed_origin: true
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-08-11'
+  last_updated: '2026-11-03'
+  introducer: Hon Tim Richardson
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: TR
+- id: vic-independent-broad-based-anti-corruption-commission-amendment-follow-money-bill-2026
+  title: Independent Broad-based Anti-corruption Commission Amendment (Follow the Money) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/independent-broad-based-anti-corruption-commission-amendment-follow-money-bill-2026
+  origin: upper
+  stage: Defeated
+  passed_origin: true
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-03-03'
+  last_updated: '2026-03-18'
+  introducer: Mr. Evan Mulholland
+  type: null
+  summary: null
+  pdf_url: null
+  initials: EM
+- id: vic-safer-protest-registration-system-and-ban-face-coverings-bill-2025
+  title: Safer Protest with a Registration System and a Ban on Face Coverings Bill 2025
+  url: https://www.legislation.vic.gov.au/bills/safer-protest-registration-system-and-ban-face-coverings-bill-2025
+  origin: upper
+  stage: Defeated
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-08-14'
+  last_updated: '2025-10-29'
+  introducer: Mr David Davis
+  type: null
+  summary: null
+  pdf_url: null
+  initials: DD

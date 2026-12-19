@@ -2,6 +2,10 @@
 kanban:
 	uv run python parliament-kanban/main.py
 
+.PHONY: states
+states:
+	cd parliament-kanban && uv run python -m states
+
 .PHONY: budget
 budget:
 	uv run python budget-daisy/generate_data.py

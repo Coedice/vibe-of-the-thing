@@ -1,0 +1,45 @@
+name: Update state bill data
+
+# Bills from the State and Territory parliaments (parliament-kanban/states).
+# WA, Tasmania, the ACT and Queensland refuse GitHub's addresses, so their pages
+# come through the public-things relay (token in VOTT_RELAY_TOKEN).
+
+on:
+  schedule:
+    - cron: '30 6 * * 1-5' # 17:30 AEDT (16:30 AEST), Mon-Fri
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-state-bill-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v5
+    - name: Set up Git
+      uses: actions4git/setup-git@v1
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.14"
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
+      with:
+        enable-cache: true
+    - name: Fetch the State and Territory boards
+      id: fetch
+      continue-on-error: true # a parliament that fails keeps its last data; still commit the rest
+      env:
+        VOTT_RELAY_TOKEN: ${{ secrets.VOTT_RELAY_TOKEN }}
+      run: make states
+    - name: Add, commit, and push any changes
+      run: |
+        git add _data/state_bills
+        git diff --cached --quiet || git commit -m "Update state bill data"
+        git push
+    - name: Fail if a parliament couldn't be fetched
+      if: steps.fetch.outcome == 'failure'
+      run: exit 1

@@ -1,0 +1,1210 @@
+code: tas
+name: Parliament of Tasmania
+lower: House of Assembly
+upper: Legislative Council
+source_url: https://www.parliament.tas.gov.au/bills
+note: null
+updated: '2026-12-20'
+pending:
+- id: tas-monetary-penalties-enforcement-amendment-bill-2026-16-of-2026
+  title: Monetary Penalties Enforcement Amendment Bill 2026 (16 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/monetary-penalties-enforcement-amendment-bill-2026-16-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-05'
+  last_updated: '2026-12-03'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0013/105322/16-of-2026.pdf
+  initials: null
+- id: tas-government-business-governance-reforms-bill-2026-44-of-2026
+  title: Government Business Governance Reforms Bill 2026 (44 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/government-business-governance-reforms-bill-2026-44-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-10'
+  last_updated: '2026-12-03'
+  introducer: the Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0012/111234/44-of-2026.pdf
+  initials: null
+- id: tas-commission-of-inquiry-miscellaneous-amendments-bill-2026-25-of-2026
+  title: Commission of Inquiry (Miscellaneous Amendments) Bill 2026 (25 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/commission-of-inquiry-miscellaneous-amendments-bill-2026-25-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-08-11'
+  last_updated: '2026-12-03'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0025/109672/25-of-2026.pdf
+  initials: null
+- id: tas-police-offences-amendment-knives-and-prohibited-weapons-bill-2026-51-of-2026
+  title: Police Offences Amendment (Knives and Prohibited Weapons) Bill 2026 (51 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/police-offences-amendment-knives-and-prohibited-weapons-bill-2026-51-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-11-18'
+  last_updated: '2026-11-26'
+  introducer: Minister for Police, Fire and Emergency Management
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0026/115577/51-of-2026.pdf
+  initials: null
+- id: tas-aboriginal-heritage-bill-2026-56-of-2026
+  title: Aboriginal Heritage Bill 2026 (56 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/aboriginal-heritage-bill-2026-56-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-11-26'
+  last_updated: '2026-11-26'
+  introducer: Minister for Aboriginal Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0016/116026/56-of-2026.pdf
+  initials: null
+- id: tas-legislation-and-regulatory-review-treasury-bill-2026-36-of-2026
+  title: Legislation and Regulatory Review (Treasury) Bill 2026 (36 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/legislation-and-regulatory-review-treasury-bill-2026-36-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-01'
+  last_updated: '2026-11-25'
+  introducer: the Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0020/110783/36-of-2026.pdf
+  initials: null
+- id: tas-legislation-and-regulatory-review-premier-and-cabinet-bill-2026-40-of-2026
+  title: Legislation and Regulatory Review (Premier and Cabinet) Bill 2026 (40 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/legislation-and-regulatory-review-premier-and-cabinet-bill-2026-40-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-01'
+  last_updated: '2026-11-25'
+  introducer: the Premier
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0018/110754/40-of-2026.pdf
+  initials: null
+- id: tas-legislation-and-regulatory-review-natural-resources-and-environment-tasmania-bill-2026-34-
+  title: Legislation and Regulatory Review (Natural Resources and Environment Tasmania) Bill 2026 (34 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/legislation-and-regulatory-review-natural-resources-and-environment-tasmania-bill-2026-34-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-01'
+  last_updated: '2026-11-25'
+  introducer: Minister for Environment and Climate Change
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0013/110740/34-of-2026.pdf
+  initials: null
+- id: tas-legislation-and-regulatory-review-justice-bill-2026-35-of-2026
+  title: Legislation and Regulatory Review (Justice) Bill 2026 (35 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/legislation-and-regulatory-review-justice-bill-2026-35-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-01'
+  last_updated: '2026-11-25'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0017/110762/35-of-2026.pdf
+  initials: null
+- id: tas-legislation-and-regulatory-review-health-bill-2026-37-of-2026
+  title: Legislation and Regulatory Review (Health) Bill 2026 (37 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/legislation-and-regulatory-review-health-bill-2026-37-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-01'
+  last_updated: '2026-11-25'
+  introducer: Minister for Health, Mental Health and Wellbeing
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0022/110776/37-of-2026.pdf
+  initials: null
+- id: tas-legislation-and-regulatory-review-education-bill-2026-38-of-2026
+  title: Legislation and Regulatory Review (Education) Bill 2026 (38 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/legislation-and-regulatory-review-education-bill-2026-38-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-01'
+  last_updated: '2026-11-25'
+  introducer: Minister for the Arts
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0020/110747/38-of-2026.pdf
+  initials: null
+- id: tas-legislation-and-regulatory-review-building-tasmania-bill-2026-39-of-2026
+  title: Legislation and Regulatory Review (Building Tasmania) Bill 2026 (39 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/legislation-and-regulatory-review-building-tasmania-bill-2026-39-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-01'
+  last_updated: '2026-11-25'
+  introducer: Minister for Business, Industry and Resources
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0024/110769/39-of-2026.pdf
+  initials: null
+- id: tas-family-violence-reforms-bill-2026-57-of-2026
+  title: Family Violence Reforms Bill 2026 (57 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/family-violence-reforms-bill-2026-57-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-11-25'
+  last_updated: '2026-11-25'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0022/115933/57-of-2026.pdf
+  initials: null
+- id: tas-dog-control-amendment-bill-2026-59-of-2026
+  title: Dog Control Amendment Bill 2026 (59 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/dog-control-amendment-bill-2026-59-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-11-25'
+  last_updated: '2026-11-25'
+  introducer: Minister for Primary Industries and Water
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0020/115940/59-of-2026.pdf
+  initials: null
+- id: tas-public-health-amendment-emergency-powers-bill-2026-31-of-2026
+  title: Public Health Amendment (Emergency Powers) Bill 2026 (31 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/public-health-amendment-emergency-powers-bill-2026-31-of-2026
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-02'
+  last_updated: '2026-11-17'
+  introducer: Minister for Health, Mental Health and Wellbeing
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0015/110850/31-of-2026.pdf
+  initials: null
+- id: tas-local-government-electoral-bill-2026-32-of-2026
+  title: Local Government Electoral Bill 2026 (32 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/local-government-electoral-bill-2026-32-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-03'
+  last_updated: '2026-11-17'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0017/110843/32-of-2026.pdf
+  initials: null
+- id: tas-local-government-amendment-electoral-reforms-bill-2026-33-of-2026
+  title: Local Government Amendment (Electoral Reforms) Bill 2026 (33 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/local-government-amendment-electoral-reforms-bill-2026-33-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-03'
+  last_updated: '2026-11-17'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0019/110836/33-of-2026.pdf
+  initials: null
+- id: tas-data-centre-safeguards-bill-2026-54-of-2026
+  title: Data Centre Safeguards Bill 2026 (54 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/data-centre-safeguards-bill-2026-54-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-11-17'
+  last_updated: '2026-11-17'
+  introducer: Peter George MP
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0019/115471/54-of-2026.pdf
+  initials: PG
+- id: tas-crown-lands-miscellaneous-amendments-bill-2026-46-of-2026
+  title: Crown Lands (Miscellaneous Amendments) Bill 2026 (46 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/crown-lands-miscellaneous-amendments-bill-2026-46-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-11-17'
+  last_updated: '2026-11-17'
+  introducer: Minister for the Arts
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0018/115461/46-of-2026.pdf
+  initials: null
+- id: tas-electoral-disclosure-and-funding-amendment-spending-limits-bill-2026-49-of-2026
+  title: Electoral Disclosure and Funding Amendment (Spending Limits) Bill 2026 (49 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/electoral-disclosure-and-funding-amendment-spending-limits-bill-2026-49-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-10-27'
+  last_updated: '2026-10-27'
+  introducer: Ms Ella Haddad MP
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0023/113747/49-of-2026.pdf
+  initials: EH
+- id: tas-justice-miscellaneous-prohibited-symbols-and-protection-of-worship-bill-2026-42-of-2026
+  title: Justice Miscellaneous (Prohibited Symbols and Protection of Worship) Bill 2026 (42 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/justice-miscellaneous-prohibited-symbols-and-protection-of-worship-bill-2026-42-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-08'
+  last_updated: '2026-09-08'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0017/111158/42-of-2026.pdf
+  initials: null
+- id: tas-forest-practices-amendment-bill-2026-41-of-2026
+  title: Forest Practices Amendment Bill 2026 (41 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/forest-practices-amendment-bill-2026-41-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-03'
+  last_updated: '2026-09-03'
+  introducer: Minister for Business, Industry and Resources
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0019/110791/41-of-2026.pdf
+  initials: null
+- id: tas-neighbourhood-disputes-about-plants-amendment-bill-2026-26-of-2026
+  title: Neighbourhood Disputes About Plants Amendment Bill 2026 (26 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/neighbourhood-disputes-about-plants-amendment-bill-2026-26-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-08-13'
+  last_updated: '2026-08-13'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0036/109899/26-of-2026.pdf
+  initials: null
+- id: tas-integrity-commission-amendment-bill-2026-23-of-2026
+  title: Integrity Commission Amendment Bill 2026 (23 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/integrity-commission-amendment-bill-2026-23-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-06-18'
+  last_updated: '2026-06-18'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0023/107339/23-of-2026.pdf
+  initials: null
+- id: tas-electoral-amendment-bill-2025-62-of-2025
+  title: Electoral Amendment Bill 2025 (62 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/electoral-amendment-bill-2025-62-of-2025
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-11-05'
+  last_updated: '2026-05-28'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0036/98478/62-of-2025.pdf
+  initials: null
+- id: tas-crown-lands-treasury-complex-bill-2026-17-of-2026
+  title: Crown Lands (Treasury Complex) Bill 2026 (17 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/crown-lands-treasury-complex-bill-2026-17-of-2026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-07'
+  last_updated: '2026-05-07'
+  introducer: Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0021/105537/17-of-2026.pdf
+  initials: null
+- id: tas-community-protection-offender-reporting-amendment-bill-2025-61-of-2025
+  title: Community Protection (Offender Reporting) Amendment Bill 2025 (61 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/community-protection-offender-reporting-amendment-bill-2025-61-of-2025
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-11-04'
+  last_updated: '2026-03-26'
+  introducer: Minister for Police, Fire and Emergency Management
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0029/98156/61-of-2025.pdf
+  initials: null
+- id: tas-superannuation-liability-gst-windfall-fund-bill-2025-70-of-2025
+  title: Superannuation Liability (GST Windfall Fund) Bill 2025 (70 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/superannuation-liability-gst-windfall-fund-bill-2025-70-of-2025
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-12-02'
+  last_updated: '2025-12-02'
+  introducer: Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0034/99790/70-of-2025.pdf
+  initials: null
+- id: tas-public-accounts-committee-amendment-bill-2025-49-of-2025
+  title: Public Accounts Committee Amendment Bill 2025 (49 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/public-accounts-committee-amendment-bill-2025-49-of-2025
+  origin: lower
+  stage: In the Legislative Council
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-09-11'
+  last_updated: '2025-09-23'
+  introducer: Premier
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0034/96667/49-of-2025.pdf
+  initials: null
+- id: tas-environmental-management-and-pollution-control-amendment-bill-2025-48-of-2025
+  title: Environmental Management and Pollution Control Amendment Bill 2025 (48 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/environmental-management-and-pollution-control-amendment-bill-2025-48-of-2025
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-09-09'
+  last_updated: '2025-09-09'
+  introducer: Mr Vica Bayley MP
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0030/96483/48-of-2025.pdf
+  initials: VB
+passed:
+- id: tas-tasmanian-homes-and-housing-bill-2026-48-of-2026
+  title: Tasmanian Homes and Housing Bill 2026 (48 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/tasmanian-homes-and-housing-bill-2026-48-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-18'
+  introduced: '2026-10-27'
+  last_updated: '2026-12-18'
+  introducer: the Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0016/113740/48-of-2026.pdf
+  initials: null
+- id: tas-statutory-holidays-amendment-central-coast-municipality-bill-2026-24-of-2026
+  title: Statutory Holidays Amendment (Central Coast Municipality) Bill 2026 (24 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/statutory-holidays-amendment-central-coast-municipality-bill-2026-24-of-2026
+  origin: upper
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-18'
+  introduced: '2026-08-11'
+  last_updated: '2026-12-18'
+  introducer: Hon Casey Hiscutt MLC
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0017/109403/24-of-2026.pdf
+  initials: CH
+- id: tas-housing-land-supply-miscellaneous-amendments-bill-2026-15-of-2026
+  title: Housing Land Supply (Miscellaneous Amendments) Bill 2026 (15 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/housing-land-supply-miscellaneous-amendments-bill-2026-15-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-18'
+  introduced: '2026-05-06'
+  last_updated: '2026-12-18'
+  introducer: Minister for Business, Industry and Resources
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0019/105373/15-of-2026.pdf
+  initials: null
+- id: tas-firearms-amendment-strengthening-firearms-security-bill-2026-30-of-2026
+  title: Firearms Amendment (Strengthening Firearms Security) Bill 2026 (30 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/firearms-amendment-strengthening-firearms-security-bill-2026-30-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-18'
+  introduced: '2026-08-20'
+  last_updated: '2026-12-18'
+  introducer: Minister for Police, Fire and Emergency Management
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0018/110196/30-of-2026.pdf
+  initials: null
+- id: tas-conversion-practices-prohibition-bill-2026-45-of-2026
+  title: Conversion Practices Prohibition Bill 2026 (45 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/conversion-practices-prohibition-bill-2026-45-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-18'
+  introduced: '2026-09-10'
+  last_updated: '2026-12-18'
+  introducer: Dr Rosalie Woodruff MP
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0021/111288/45-of-2026.pdf
+  initials: RW
+- id: tas-workplace-protection-order-bill-2026-53-of-2026
+  title: Workplace Protection Orders Bill 2026 (53 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/workplace-protection-order-bill-2026-53-of-2026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-11-17'
+  last_updated: '2026-12-03'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0020/115454/53-of-2026.pdf
+  initials: null
+- id: tas-modular-housing-finance-guarantee-bill-2026-47-of-2026
+  title: Modular Housing Finance Guarantee Bill 2026 (47 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/modular-housing-finance-guarantee-bill-2026-47-of-2026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-10-28'
+  last_updated: '2026-12-03'
+  introducer: the Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0018/113733/47-of-2026.pdf
+  initials: null
+- id: tas-sentencing-amendment-good-character-bill-2026-28-of-2026
+  title: Sentencing Amendment (Good Character) Bill 2026 (28 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/sentencing-amendment-good-character-bill-2026-28-of-2026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-08-18'
+  last_updated: '2026-12-02'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0007/110023/28-of-2026.pdf
+  initials: null
+- id: tas-tasmanian-community-fund-amendment-bill-2025-55-of-2025
+  title: Tasmanian Community Fund Amendment Bill 2025 (55 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/tasmanian-community-fund-amendment-bill-2025-55-of-2025
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2025-09-25'
+  last_updated: '2026-11-25'
+  introducer: Minister for Community and Multicultural Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0031/97267/55-of-2025.pdf
+  initials: null
+- id: tas-teachers-registration-bill-2026-27-of-2026
+  title: Teachers Registration Bill 2026 (27 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/teachers-registration-bill-2026-27-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-11-20'
+  introduced: '2026-08-12'
+  last_updated: '2026-11-20'
+  introducer: Minister for the Arts
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0031/109795/27-of-2026.pdf
+  initials: null
+- id: tas-sentencing-amendment-publication-of-criminal-activity-bill-2026-29-of-2026
+  title: Sentencing Amendment (Publication of Criminal Activity) Bill 2026 (29 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/sentencing-amendment-publication-of-criminal-activity-bill-2026-29-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-11-20'
+  introduced: '2026-08-19'
+  last_updated: '2026-11-20'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0005/110030/29-of-2026.pdf
+  initials: null
+- id: tas-land-use-planning-and-approvals-miscellaneous-amendments-bill-2026-22-of-2026
+  title: Land Use Planning and Approvals (Miscellaneous Amendments) Bill 2026 (22 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/land-use-planning-and-approvals-miscellaneous-amendments-bill-2026-22-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-11-20'
+  introduced: '2026-05-27'
+  last_updated: '2026-11-20'
+  introducer: Minister for Business, Industry and Resources
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0017/106343/22-of-2026.pdf
+  initials: null
+- id: tas-justice-and-related-legislation-miscellaneous-amendments-bill-2026-12-of-2026
+  title: Justice and Related Legislation (Miscellaneous Amendments) Bill 2026 (12 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/justice-and-related-legislation-miscellaneous-amendments-bill-2026-12-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-11-20'
+  introduced: '2026-04-14'
+  last_updated: '2026-11-20'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0019/104473/12-of-2026.pdf
+  initials: null
+- id: tas-statutory-holidays-amendment-bill-2026-14-of-2026
+  title: Statutory Holidays Amendment Bill 2026 (14 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/statutory-holidays-amendment-bill-2026-14-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-10-09'
+  introduced: '2026-04-14'
+  last_updated: '2026-10-09'
+  introducer: Hon Josh Willie MP
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0018/104481/14-of-2026.pdf
+  initials: JW
+- id: tas-charities-and-associations-law-miscellaneous-amendment-bill-2025-65-of-2025
+  title: Charities and Associations Law (Miscellaneous) Amendment Bill 2025 (65 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/charities-and-associations-law-miscellaneous-amendment-bill-2025-65-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-10-09'
+  introduced: '2025-11-05'
+  last_updated: '2026-10-09'
+  introducer: Minister for Small Business, Trade and Consumer Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0028/98470/65-of-2025.pdf
+  initials: null
+- id: tas-residential-tenancy-amendment-safety-modifications-bill-2025-59-of-2025
+  title: Residential Tenancy Amendment (Safety Modifications) Bill 2025 (59 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/residential-tenancy-amendment-safety-modifications-bill-2025-59-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-11'
+  introduced: '2025-09-25'
+  last_updated: '2026-09-11'
+  introducer: Minister for Small Business, Trade and Consumer Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0028/97246/59-of-2025.pdf
+  initials: null
+- id: tas-residential-parks-bill-2026-2-of-2026
+  title: Residential Parks Bill 2026 (2 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/residential-parks-bill-2026-2-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-11'
+  introduced: '2026-03-03'
+  last_updated: '2026-09-11'
+  introducer: Minister for Small Business, Trade and Consumer Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0023/102488/2-of-2026.pdf
+  initials: null
+- id: tas-police-offences-amendment-bill-2025-50-of-2025
+  title: Police Offences Amendment Bill 2025 (50 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/police-offences-amendment-bill-2025-50-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-11'
+  introduced: '2025-09-23'
+  last_updated: '2026-09-11'
+  introducer: Minister for Police, Fire and Emergency Management
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0019/97021/50-of-2025.pdf
+  initials: null
+- id: tas-police-offences-amendment-increased-penalties-for-damage-to-tasmanian-war-memorials-bill-2
+  title: Police Offences Amendment (Increased Penalties for Damage to Tasmanian War Memorials) Bill 2026 (5 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/police-offences-amendment-increased-penalties-for-damage-to-tasmanian-war-memorials-bill-2026-5-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-11'
+  introduced: '2026-03-05'
+  last_updated: '2026-09-11'
+  introducer: Mr Michael Ferguson MP
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0016/102661/5-of-2026.pdf
+  initials: MF
+- id: tas-occupational-licensing-amendment-bill-2026-6-of-2026
+  title: Occupational Licensing Amendment Bill 2026 (6 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/occupational-licensing-amendment-bill-2026-6-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-11'
+  introduced: '2026-03-17'
+  last_updated: '2026-09-11'
+  introducer: Minister for Small Business, Trade and Consumer Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0009/103131/6-of-2026.pdf
+  initials: null
+- id: tas-mt-lyell-acid-drainage-reduction-repeal-bill-2025-53-of-2025
+  title: Mt Lyell Acid Drainage Reduction (Repeal) Bill 2025 (53 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/mt-lyell-acid-drainage-reduction-repeal-bill-2025-53-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-11'
+  introduced: '2025-09-25'
+  last_updated: '2026-09-11'
+  introducer: Minister for Environment
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0033/97278/53-of-2025.pdf
+  initials: null
+- id: tas-local-government-amendment-targeted-reform-bill-2026-10-of-2026
+  title: Local Government Amendment (Targeted Reform) Bill 2026 (10 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/local-government-amendment-targeted-reform-bill-2026-10-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-08-21'
+  introduced: '2026-03-26'
+  last_updated: '2026-08-21'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0021/103764/10-of-2026.pdf
+  initials: null
+- id: tas-first-home-owner-grant-amendment-bill-2026-20-of-2026
+  title: First Home Owner Grant Amendment Bill 2026 (20 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/first-home-owner-grant-amendment-bill-2026-20-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-07-10'
+  introduced: '2026-05-20'
+  last_updated: '2026-07-10'
+  introducer: Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0030/105969/20-of-2026.pdf
+  initials: null
+- id: tas-help-to-buy-commonwealth-powers-bill-2026-9-of-2026
+  title: Help to Buy (Commonwealth Powers) Bill 2026 (9 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/help-to-buy-commonwealth-powers-bill-2026-9-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-05'
+  introduced: '2026-03-25'
+  last_updated: '2026-06-05'
+  introducer: Minister for Small Business, Trade and Consumer Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0018/103581/9-of-2026.pdf
+  initials: null
+- id: tas-grange-resources-tasmania-pty-ltd-alternative-application-period-bill-2026-3-of-2026
+  title: Grange Resources (Tasmania) Pty Ltd (Alternative Application Period) Bill 2026 (3 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/grange-resources-tasmania-pty-ltd-alternative-application-period-bill-2026-3-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-05'
+  introduced: '2026-03-05'
+  last_updated: '2026-06-05'
+  introducer: Minister for Business, Industry and Resources
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0017/102644/3-of-2026.pdf
+  initials: null
+- id: tas-education-and-care-services-national-law-application-amendment-bill-2026-7-of-2026
+  title: Education and Care Services National Law (Application) Amendment Bill 2026 (7 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/education-and-care-services-national-law-application-amendment-bill-2026-7-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-05'
+  introduced: '2026-03-18'
+  last_updated: '2026-06-05'
+  introducer: Minister for Innovation, Science and the Digital Economy
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0009/103212/7-of-2026.pdf
+  initials: null
+- id: tas-building-amendment-bill-2026-1-of-2026
+  title: Building Amendment Bill 2026 (1 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/building-amendment-bill-2026-1-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-05'
+  introduced: '2026-03-04'
+  last_updated: '2026-06-05'
+  introducer: Minister for Small Business, Trade and Consumer Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0017/102545/1-of-2026.pdf
+  initials: null
+- id: tas-university-of-tasmania-protection-of-land-bill-2025-58-of-2025
+  title: University of Tasmania (Protection of Land) Bill 2025 (58 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/university-of-tasmania-protection-of-land-bill-2025-58-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-28'
+  introduced: '2025-09-25'
+  last_updated: '2026-04-28'
+  introducer: Minister for Innovation, Science and the Digital Economy
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0024/97260/58-of-2025.pdf
+  initials: null
+- id: tas-petroleum-reporting-miscellaneous-amendments-bill-2026-11-of-2026
+  title: Petroleum Reporting (Miscellaneous Amendments) Bill 2026 (11 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/petroleum-reporting-miscellaneous-amendments-bill-2026-11-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-02'
+  introduced: '2026-03-26'
+  last_updated: '2026-04-02'
+  introducer: Minister for Small Business, Trade and Consumer Affairs
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0021/103773/11-of-2026.pdf
+  initials: null
+- id: tas-terrorism-legislation-extension-bill-2025-52-of-2025
+  title: Terrorism Legislation (Extension) Bill 2025 (52 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/terrorism-legislation-extension-bill-2025-52-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-23'
+  introduced: '2025-09-24'
+  last_updated: '2025-12-23'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0032/97178/52-of-2025.pdf
+  initials: null
+- id: tas-taxation-and-related-legislation-first-home-owner-and-payroll-relief-bill-2025-43-of-2025
+  title: Taxation and Related Legislation (First Home Owner and Payroll Relief) Bill 2025 (43 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/taxation-and-related-legislation-first-home-owner-and-payroll-relief-bill-2025-43-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-23'
+  introduced: '2025-08-19'
+  last_updated: '2025-12-23'
+  introducer: Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0023/96026/43-of-2025.pdf
+  initials: null
+- id: tas-sentencing-amendment-aggravating-factors-bill-2025-bill-41-of-2025
+  title: Sentencing Amendment (Aggravating Factors) Bill 2025 (Bill 41 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/sentencing-amendment-aggravating-factors-bill-2025-bill-41-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-23'
+  introduced: '2025-08-19'
+  last_updated: '2025-12-23'
+  introducer: Justice, Corrections and Rehabilitation
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0022/96061/41-of-2025.pdf
+  initials: JR
+- id: tas-poisons-amendment-interstate-prescriptions-bill-2025-45-of-2025
+  title: Poisons Amendment (Interstate Prescriptions) Bill 2025 (45 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/poisons-amendment-interstate-prescriptions-bill-2025-45-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-23'
+  introduced: '2025-09-10'
+  last_updated: '2025-12-23'
+  introducer: Minister for Health, Mental Health and Wellbeing
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0030/96555/45-of-2025.pdf
+  initials: null
+- id: tas-commission-for-children-and-young-people-bill-2025-54-of-2025
+  title: Commission for Children and Young People Bill 2025 (54 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/commission-for-children-and-young-people-bill-2025-54-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-23'
+  introduced: '2025-09-24'
+  last_updated: '2025-12-23'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0030/97185/54-of-2025.pdf
+  initials: null
+- id: tas-residential-tenancy-amendment-pets-bill-2025-40-of-2025
+  title: Residential Tenancy Amendment (Pets) Bill 2025 (40 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/residential-tenancy-amendment-pets-bill-2025-40-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-27'
+  introduced: '2025-08-19'
+  last_updated: '2025-11-27'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0019/96013/40-of-2025.pdf
+  initials: null
+- id: tas-registration-to-work-with-vulnerable-people-amendment-bill-2025-60-of-2025
+  title: Registration to Work with Vulnerable People Amendment Bill 2025 (60 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/registration-to-work-with-vulnerable-people-amendment-bill-2025-60-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-27'
+  introduced: '2025-11-04'
+  last_updated: '2025-11-27'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0026/98144/60-of-2025.pdf
+  initials: null
+- id: tas-government-business-governance-reforms-bill-2025-36-of-2025
+  title: Government Business Governance Reforms Bill 2025 (36 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/government-business-governance-reforms-bill-2025-36-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-27'
+  introduced: '2025-08-19'
+  last_updated: '2025-11-27'
+  introducer: Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0035/95984/36-of-2025.pdf
+  initials: null
+- id: tas-government-business-sale-reforms-bill-2025-42-of-2025
+  title: Government Business (Sale Reforms) Bill 2025 (42 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/government-business-sale-reforms-bill-2025-42-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-27'
+  introduced: '2025-08-19'
+  last_updated: '2025-11-27'
+  introducer: Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0017/96020/42-of-2025.pdf
+  initials: null
+- id: tas-expungement-of-historical-offences-amendment-bill-2025-51-of-2025
+  title: Expungement of Historical Offences Amendment Bill 2025 (51 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/expungement-of-historical-offences-amendment-bill-2025-51-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-27'
+  introduced: '2025-09-23'
+  last_updated: '2025-11-27'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0024/97026/51-of-2025.pdf
+  initials: null
+- id: tas-dangerous-criminals-and-high-risk-offenders-amendment-bill-2025-46-of-2025
+  title: Dangerous Criminals and High Risk Offenders Amendment Bill 2025 (46 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/dangerous-criminals-and-high-risk-offenders-amendment-bill-2025-46-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-27'
+  introduced: '2025-09-09'
+  last_updated: '2025-11-27'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0032/96476/46-of-2025.pdf
+  initials: null
+- id: tas-commissions-of-inquiry-amendment-private-sessions-information-bill-2025-37-of-2025
+  title: Commissions of Inquiry Amendment (Private Sessions Information) Bill 2025 (37 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/commissions-of-inquiry-amendment-private-sessions-information-bill-2025-37-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-27'
+  introduced: '2025-08-19'
+  last_updated: '2025-11-27'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0034/95992/37-of-2025.pdf
+  initials: null
+- id: tas-justice-and-related-legislation-miscellaneous-amendments-bill-2025-38-of-2025
+  title: Justice and Related Legislation (Miscellaneous Amendments) Bill 2025 (38 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/justice-and-related-legislation-miscellaneous-amendments-bill-2025-38-of-2025
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-10-20'
+  introduced: '2025-08-19'
+  last_updated: '2025-10-20'
+  introducer: Minister for Justice, Corrections and Rehabilitation
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0039/95997/38-of-2025.pdf
+  initials: null
+failed:
+- id: tas-greyhound-racing-legislation-amendments-phasing-out-reform-bill-2025-66-of-2025
+  title: Greyhound Racing Legislation Amendments (Phasing Out Reform) Bill 2025 (66 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/greyhound-racing-legislation-amendments-phasing-out-reform-bill-2025-66-of-2025
+  origin: lower
+  stage: Negatived
+  passed_origin: true
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-11-06'
+  last_updated: '2026-11-25'
+  introducer: Minister for Racing
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0035/98567/66-of-2025.pdf
+  initials: null
+- id: tas-short-stay-levy-bill-2026-13-of-2026
+  title: Short Stay Levy Bill 2026 (13 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/short-stay-levy-bill-2026-13-of-2026
+  origin: lower
+  stage: Negatived
+  passed_origin: true
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2026-04-16'
+  last_updated: '2026-09-09'
+  introducer: Treasurer
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0027/104778/13-of-2026.pdf
+  initials: null
+- id: tas-budget-accountability-and-oversight-committee-bill-2025-57-of-2025
+  title: Budget Accountability and Oversight Committee Bill 2025 (57 of 2025)
+  url: https://www.parliament.tas.gov.au/bills/bills2025/budget-accountability-and-oversight-committee-bill-2025-57-of-2025
+  origin: upper
+  stage: Negatived
+  passed_origin: false
+  passed_other: false
+  failed: true
+  assent: null
+  introduced: '2025-09-23'
+  last_updated: '2025-11-04'
+  introducer: Honourable Ruth Jane Forrest MLC
+  type: null
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0030/97077/57-of-2025.pdf
+  initials: HF

@@ -109,13 +109,18 @@ function filterByDate(start, end) {
 
 function toggleStar(billId, editCookie = true) {
   const billElement = document.getElementById(billId);
+  if (billElement == null) {
+    // Starred on another parliament's board: stars are shared across boards
+    return;
+  }
   const billAlreadyStarred = billElement.classList.contains("starred");
 
   // Determine cookie expiration date
   const expiraryDays = 365;
   const expiraryDate = new Date();
   expiraryDate.setTime(expiraryDate.getTime() + (expiraryDays*24*60*60*1000));
-  const expiryString = "expires=" + expiraryDate.toUTCString();
+  // One cookie for every board, so stars on the federal and state boards live together
+  const expiryString = "expires=" + expiraryDate.toUTCString() + "; path=/parliament-kanban/";
 
   // Modify UI
   if (billAlreadyStarred) {
@@ -126,21 +131,24 @@ function toggleStar(billId, editCookie = true) {
 
   // Update cookie
   if (editCookie) {
+    const starredBefore = getStarredBills();
+    // Retire the old path-less cookie; its stars are in starredBefore
+    document.cookie = "starred=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/parliament-kanban";
     if (billAlreadyStarred) {
       // Remove ticket from cookie
-      if (getStarredBills().length == 1) {
+      if (starredBefore.length == 1) {
         // Delete cookie if only one ticket is starred
-        document.cookie = "starred=; " + "; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+        document.cookie = "starred=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/parliament-kanban/";
       } else {
         // Remove ticket from list of starred tickets
-        document.cookie = "starred=" + getStarredBills().filter((starredBillId) => starredBillId != billId).join(",") + "; " + expiryString;
+        document.cookie = "starred=" + starredBefore.filter((starredBillId) => starredBillId != billId).join(",") + "; " + expiryString;
       }
     } else {
       // Append cookie to list of starred tickets
-      if (getStarredBills().length == 0) {
+      if (starredBefore.length == 0) {
         document.cookie = "starred=" + billId + "; " + expiryString;
       } else {
-        document.cookie = "starred=" + getStarredBills().join(",") + "," + billId + "; " + expiryString;
+        document.cookie = "starred=" + starredBefore.join(",") + "," + billId + "; " + expiryString;
       }
     }
   }
@@ -150,12 +158,19 @@ function toggleStar(billId, editCookie = true) {
 }
 
 function getStarredBills() {
+  // Before the State boards, the cookie was saved without a path (so the browser
+  // scoped it to /parliament-kanban); merge it with the shared one until it's rewritten.
+  const starred = [];
   for (const cookie of document.cookie.split(";")) {
     if (cookie.split("=")[0].trim() == "starred") {
-      return cookie.split("=")[1].split(",");
+      for (const billId of cookie.split("=")[1].split(",")) {
+        if (billId && !starred.includes(billId)) {
+          starred.push(billId);
+        }
+      }
     }
   }
-  return [];
+  return starred;
 }
 
 window.onload = () => {

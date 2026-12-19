@@ -1,0 +1,38 @@
+# Parliament Kanban boards, in switcher order. A parliament with `unavailable`
+# has no board and shows the reason instead.
+- code: federal
+  short: Federal
+  name: Parliament of Australia
+  url: /parliament-kanban/
+- code: nsw
+  short: NSW
+  name: Parliament of New South Wales
+  unavailable: The NSW Parliament website blocks automated access, so there is no board for it.
+- code: vic
+  short: VIC
+  name: Parliament of Victoria
+  url: /parliament-kanban/vic/
+- code: qld
+  short: QLD
+  name: Queensland Parliament
+  unavailable: The Queensland Parliament website is closed for maintenance over the summer break. Its board will be added when the site is back.
+- code: sa
+  short: SA
+  name: Parliament of South Australia
+  url: /parliament-kanban/sa/
+- code: wa
+  short: WA
+  name: Parliament of Western Australia
+  url: /parliament-kanban/wa/
+- code: tas
+  short: TAS
+  name: Parliament of Tasmania
+  url: /parliament-kanban/tas/
+- code: act
+  short: ACT
+  name: ACT Legislative Assembly
+  url: /parliament-kanban/act/
+- code: nt
+  short: NT
+  name: Legislative Assembly of the Northern Territory
+  unavailable: The NT Legislative Assembly website blocks automated access, so there is no board for it.

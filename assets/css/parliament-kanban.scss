@@ -200,11 +200,14 @@
                 object-position: 50% 25%;
             }
 
-            &.house-of-representatives {
+            // Lower houses green, upper houses red, as on the federal board
+            &.house-of-representatives,
+            &.lower {
                 border-color: var(--success);
             }
 
-            &.senate {
+            &.senate,
+            &.upper {
                 border-color: var(--danger);
             }
         }
@@ -446,4 +449,43 @@
         bottom: 3px;
         right: 3px;
     }
+}
+
+// Parliament switcher: federal board plus one per State and Territory
+.parliament-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+
+        &.active-filter {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        &--unavailable {
+            color: var(--text-muted);
+            border-style: dashed;
+            cursor: help;
+        }
+    }
+}
+
+.parliament-switcher__note {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--text-muted);
 }
