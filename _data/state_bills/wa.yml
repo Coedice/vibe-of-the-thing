@@ -4,7 +4,8 @@ lower: Legislative Assembly
 upper: Legislative Council
 source_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/screenBillsProgress
 note: null
-updated: '2026-12-19'
+updated: '2026-12-20'
+parties: []
 pending:
 - id: wa-96-energy-coordination-amendment-bill-2026
   title: Energy Coordination Amendment Bill 2026
@@ -18,6 +19,10 @@ pending:
   introduced: '2026-11-18'
   last_updated: '2026-11-26'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Energy Coordination Act 1994
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/4F43049D6BB629D548258EB2002CF564/$File/Bill%2B96-1.pdf
@@ -34,6 +39,10 @@ pending:
   introduced: '2026-10-21'
   last_updated: '2026-11-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to promote equality of opportunity in the State; and to provide statutory remedies for persons who are the subject of unlawful conduct; and to create a duty to take measures to eliminate certain unlawful conduct; and to establish the office of the Commissioner for Equal Opportunity; and to repeal the Equal Opportunity Act 1984 and the Equal Opportunity Regulations 1986; and to make consequential amendments to the Spent Convictions Act 1988 and to various other Acts; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/EC4FA3A7F05FB25948258E960019C6FE/$File/Bill%2B90-1B.pdf
@@ -50,6 +59,10 @@ pending:
   introduced: '2026-11-25'
   last_updated: '2026-11-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Animal Welfare Act 2002 and make consequential and related amendments to other Acts
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/D3DED48ED2747AB448258EB9001713D5/$File/Bill%2B95-1.pdf
@@ -66,6 +79,10 @@ pending:
   introduced: '2026-11-19'
   last_updated: '2026-11-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Duties Act 2008; and amend the Land Tax Assessment Act 2002; and amend the Pay-roll Tax Assessment Act 2002; and amend the Taxation Administration Act 2003; and repeal the Pay-roll Tax Rebate Act 2010; and repeal the Pay-roll Tax Rebate Act 2012; and make consequential amendments to other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/59B1DED622D8D93748258EB200234A21/$File/Bill%2B92-1.pdf
@@ -82,6 +99,10 @@ pending:
   introduced: '2026-11-19'
   last_updated: '2026-11-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Mining Act 1978 Private Members Bill introduced by Beckerling, Hon Jess
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/FDA5232B62CFEFAA48258EB20006B870/$File/Bill%2B98-1.pdf
@@ -98,6 +119,10 @@ pending:
   introduced: '2025-12-03'
   last_updated: '2026-11-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Crimes at Sea Act 2000.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/4D4F2DEDB25CF37748258D54000AFB61/$File/Bill%2B45-1.pdf
@@ -114,6 +139,10 @@ pending:
   introduced: '2026-11-18'
   last_updated: '2026-11-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Transfer of Land Act 1983 and the Family Court Act 1997.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/F310438CDD1C99DB48258EB2002F5D9B/$File/Bill%2B99-1.pdf
@@ -130,6 +159,10 @@ pending:
   introduced: '2026-11-18'
   last_updated: '2026-11-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amendment the Caravan Parks and Camping Grounds Act 1995 and to make consequential amendments to other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/59058727B1CD221B48258EB20029EA48/$File/Bill%2B97-1.pdf
@@ -146,6 +179,10 @@ pending:
   introduced: '2026-11-12'
   last_updated: '2026-11-12'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the High Risk Serious Offenders Act 2020 Private Members Bill introduced by Goiran, Hon Nick
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/3DD3AAF840F85AC148258EAB0005BDEA/$File/Bill%2B94-1.pdf
@@ -162,6 +199,10 @@ pending:
   introduced: '2026-11-11'
   last_updated: '2026-11-11'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is amend the Defamation Act 2005 and the Limitation Act 2005.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/9C93B9A092B169E548258EAB0012216F/$File/Bill%2B91-1.pdf
@@ -178,6 +219,10 @@ pending:
   introduced: '2026-10-21'
   last_updated: '2026-10-21'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the bill is amend the Adoption Act 1994 and the Births, Deaths and Marriages Registration Act 1998.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/DFDF22EAD7F3601148258E960017CBE5/$File/Bill%2B87-1.pdf
@@ -194,6 +239,10 @@ pending:
   introduced: '2026-10-15'
   last_updated: '2026-10-15'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill for an Act to amend the Coroners Act 1996 Private Members Bill introduced by Goiran, Hon Nick
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/B9CFDDE8DFFC54D348258E8E0026A446/$File/Bill%2B88-1.pdf
@@ -210,6 +259,10 @@ pending:
   introduced: '2026-10-14'
   last_updated: '2026-10-14'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: 'The purpose of the Bill is to: provide for policy costing services for members of Parliament; and provide for advisory services for members of Parliament and parliamentary committees; and prove for the appointment and functions of the Parliamentary Budget Officer; and establish the Parliamentary Budget Office; and provide for related matters; and make consequential amendments to other Acts. Private Members Bill introduced by Brewer, Ms Sandra'
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/8096FD601878F59C48258E8F00076CA1/$File/Bill%2B89-1.pdf
@@ -226,6 +279,10 @@ pending:
   introduced: '2026-10-14'
   last_updated: '2026-10-14'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Local Government Act 1995, to repeal the Local Government (Miscellaneous Provisions) Act 1960 and to make related and consequential amendments to other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/E81644397F6C8E6C48258E8F002490F8/$File/Bill%2B79-1.pdf
@@ -242,6 +299,10 @@ pending:
   introduced: '2026-05-13'
   last_updated: '2026-10-13'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Building Services (Complaint Resolution and Administration) Act 2011; and the Building Services (Registration) Act 2011; and Home Building Contracts Act 1991.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/8BD956600796A67248258DF50022F11F/$File/Bill%2B64-1%2B%282026%29.pdf
@@ -258,6 +319,10 @@ pending:
   introduced: '2026-03-11'
   last_updated: '2026-09-17'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to establish a State agency responsible for the planning, construction and development of a container terminal in and adjacent to the Port of Fremantle and of associated infrastructure and facilities; and to make consequential amendments to other written laws; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/04636F20E1F2894748258DB600191E42/$File/Bill%2B59-1.pdf
@@ -274,6 +339,10 @@ pending:
   introduced: '2026-09-16'
   last_updated: '2026-09-16'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Retail Trading Hours Act 1987. Private Members Bill introduced by Bolt, Mr David
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/C432072F3965DA9148258E72000A860E/$File/Bill%2B86-1.pdf
@@ -290,6 +359,10 @@ pending:
   introduced: '2026-06-17'
   last_updated: '2026-09-08'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to — to establish the Judicial Commission; and to provide for the suspension of judicial officers in certain circumstances; and to make consequential amendments to the Constitution Act 1889, the Coroners Act 1996, the District Court of Western Australia Act 1969 and the Supreme Court Act 1935 to provide for the removal of judicial officers and for related purposes; and to make other consequential amendments to other Acts; and for related matters.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/942213A3CDDDD7F548258E180026A549/$File/Bill%2B80-1%2B%282026%29.pdf
@@ -306,6 +379,10 @@ pending:
   introduced: '2026-08-20'
   last_updated: '2026-08-20'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Oaths, Affidavits and Statutory Declarations Act 2005 and to make a consequential amendment to the Evidence Act 2025.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/0B235FD72F840D7148258E57000CCEFA/$File/Bill%2B81-1.pdf
@@ -322,6 +399,10 @@ pending:
   introduced: '2026-08-20'
   last_updated: '2026-08-20'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Evidence Act 2025. Private Members Bill introduced by Goiran, Hon Nick
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/58329BFA0AD1043048258E58001487BB/$File/Bill%2B83-1.pdf
@@ -338,6 +419,10 @@ pending:
   introduced: '2025-09-18'
   last_updated: '2026-06-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to establish the Sports and Entertainment Trust; and to repeal the Western Australian Sports Centre Trust Act 1986 and the Western Australian Sports Centre Trust (Traffic) Regulations 2017; and to make consequential amendments to various Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/ED629AB2E188687248258D0800385504/$File/Bill%2B39-1.pdf
@@ -354,6 +439,10 @@ pending:
   introduced: '2026-06-10'
   last_updated: '2026-06-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Cambridge Endowment Lands Act 1920.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/B71BC239AF57DE5048258E1100229EC9/$File/Bill%2B73-1%2B%282026%29.pdf
@@ -370,6 +459,10 @@ pending:
   introduced: '2026-06-10'
   last_updated: '2026-06-17'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Rail Safety National Law Application Act 2024. Private Members Bill introduced by Love, Mr Shane
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/84230A11F279624448258E11002326A4/$File/Bill%2B74-1%2B%282026%29.pdf
@@ -386,6 +479,10 @@ pending:
   introduced: '2026-06-17'
   last_updated: '2026-06-17'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to establish Defence West as a statutory authority, to make consequential amendments to various Acts, and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/E7A509D509793E3148258E18000898FC/$File/Bill%2B76-1%2B%282026%29.pdf
@@ -402,6 +499,10 @@ pending:
   introduced: '2025-04-08'
   last_updated: '2026-06-16'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to repeal the Public Education Endowment Act 1909, to consequentially amend certain Acts and for related matters.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/75B038FCB82C267948258C65001C3E4C/$File/Bill%2B1-1%2B%282025%29.pdf
@@ -418,6 +519,10 @@ pending:
   introduced: '2025-08-21'
   last_updated: '2026-06-16'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Plumbers Licensing Act 1995 and to make consequential amendments to other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/FA942BA63C86CAE848258CEB001E04DD/$File/Bill%2B33-1.pdf
@@ -434,6 +539,10 @@ pending:
   introduced: '2026-06-10'
   last_updated: '2026-06-10'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Real Estate and Business Agents Act 1978 and the Settlement Agents Act 1981 and for related matters.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/6F8F5E56059C381C48258E110019EB37/$File/Bill%2B71-1%2B%282026%29.pdf
@@ -450,6 +559,10 @@ pending:
   introduced: '2026-06-10'
   last_updated: '2026-06-10'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend various Acts as a consequence of the enactment of the Administrative Review Tribunal Act 2024 (Cth) and its establishment of the Administrative Review Tribunal.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/67843EE932E3FF3948258E110021FB45/$File/Bill%2B72-1%2B%282026%29.pdf
@@ -466,6 +579,10 @@ pending:
   introduced: '2026-05-07'
   last_updated: '2026-05-07'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Residential Tenancies Act 1987. Private Members Bill introduced by Clifford, Hon Tim
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/F0601D510A1FA81E48258DEE0032DBE0/$File/Bill%2B70-1%2B%282026%29.pdf
@@ -482,6 +599,10 @@ pending:
   introduced: '2026-03-19'
   last_updated: '2026-03-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill for An Act to amend the Misuse of Drugs Act 1981, to make it lawful for an adult to possess small quantities of cannabis for personal use, make it lawful for an adult to cultivate not more than six cannabis plants for personal use, permit an adult lawfully in the possession of cannabis to give the cannabis by way of a gift to another adult, and for related purposes. Private Members Bill introduced by Walker, Hon Dr Brian
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/3A40421D77831BAC48258DBE000F38B8/$File/Bill%2B54-1.pdf
@@ -498,6 +619,10 @@ pending:
   introduced: '2025-12-03'
   last_updated: '2026-03-17'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Public Works Act 1902.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/AF4EA4922243B2BB48258D54000B639C/$File/Bill%2B49-1.pdf
@@ -514,6 +639,10 @@ pending:
   introduced: '2025-12-03'
   last_updated: '2026-03-17'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Gold Corporation Act 1987 and to make related and consequential amendments to other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/FFCC7193BCCAA70C48258D54000D1A20/$File/Bill%2B46-1.pdf
@@ -530,6 +659,10 @@ pending:
   introduced: '2026-03-12'
   last_updated: '2026-03-12'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill for an Act to amend the Criminal Law (Unlawful Consorting and Prohibited Insignia) Act 2021 Private Members Bill introduced by Goiran, Hon Nick
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/CCA3F1B69E38378448258DB8000941B3/$File/Bill%2B60-1.pdf
@@ -546,6 +679,10 @@ pending:
   introduced: '2026-03-11'
   last_updated: '2026-03-11'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill for an Act - to apply the Electronic Conveyancing National Law (with modifications) as a law of the State; and to repeal the Electronic Conveyancing Act 2014; and to make savings and transitional arrangements; and to make consequential amendments to other Acts; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/6BFE92104F1E890248258DB7000D41B9/$File/Bill%2B63-1.pdf
@@ -562,6 +699,10 @@ pending:
   introduced: '2026-02-18'
   last_updated: '2026-02-26'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend The Criminal Code and the Public Order in Streets Act 1984.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/DFB6A3CFA9EF40D248258DA10019D6D7/$File/Bill%2B055-1.pdf
@@ -578,6 +719,10 @@ pending:
   introduced: '2025-06-26'
   last_updated: '2026-02-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend The Criminal Code.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/4F74F26B7A18299C48258CB50017F757/$File/Bill%2B25-1.pdf
@@ -594,6 +739,10 @@ pending:
   introduced: '2025-12-11'
   last_updated: '2025-12-11'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill to amend the Public Health Act 2016 and to make consequential amendments to various Acts. Private Members Bill introduced by Groenewald, Hon Maryka
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/91DFC6EBC6DDC2C848258D5C0032A44F/$File/Bill%2B50-1%2B%282025%29.pdf
@@ -610,6 +759,10 @@ pending:
   introduced: '2025-12-03'
   last_updated: '2025-12-03'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Property Law Act 1969 and the Electronic Transactions Act 2011.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/8AB0B9339030D8A848258D54000DB6CD/$File/Bill%2B44-1.pdf
@@ -626,6 +779,10 @@ pending:
   introduced: '2025-08-14'
   last_updated: '2025-11-11'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to apply the Gene Technology Act 2000 (Commonwealth) and legislative instruments under that Act as laws of the State; and to repeal the Gene Technology Act 2006 and the Gene Technology Regulations 2007; and to make consequential amendments to the Agricultural and Veterinary Chemicals (Western Australia) Act 1995; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/603A7118795933E048258CE40025A1BB/$File/Bill%2B30-1.pdf
@@ -642,6 +799,10 @@ pending:
   introduced: '2025-08-14'
   last_updated: '2025-11-11'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Gene Technology (Western Australia) Act 2025.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/4A1C438621802A3648258CE5001C1837/$File/Bill%2B31-1.pdf
@@ -658,6 +819,10 @@ pending:
   introduced: '2025-09-18'
   last_updated: '2025-09-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Land Valuers Licensing Act 1978.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/7416F8632CDD9ECB48258D08002F10AF/$File/Bill%2B37-1.pdf
@@ -674,6 +839,10 @@ pending:
   introduced: '2025-09-18'
   last_updated: '2025-09-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Animal Welfare Act 2002 and to make consequential amendments to the Cat Act 2011; and the Dog Act 1976; and various other Acts. Private Members Bill introduced by Dorn, Hon Amanda
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/87C43A57E2A70C3248258D080081B074/$File/Bill%2B40-1.pdf
@@ -690,6 +859,10 @@ pending:
   introduced: '2025-06-26'
   last_updated: '2025-08-21'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to amend the Mineral Research Institute of Western Australia Act 2013 and make related and consequential amendments to other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/7484A704963FBB8D48258CB40019A17A/$File/Bill%2B27-1.pdf
@@ -706,6 +879,10 @@ pending:
   introduced: '2025-06-26'
   last_updated: '2025-08-20'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Land Tax Assessment Act 2002.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/DF582ED0FD7AB41548258CB300318CD4/$File/Bill%2B26-1.pdf
@@ -722,6 +899,10 @@ pending:
   introduced: '2025-05-29'
   last_updated: '2025-05-29'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Misuse of Drugs Act 1981. Private Members Bill introduced by Walker, Hon Dr Brian
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/8096F9C3A0024F6B48258C99000DD949/$File/Bill%2B18-1.pdf
@@ -738,6 +919,10 @@ pending:
   introduced: '2025-05-29'
   last_updated: '2025-05-29'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to provide for a referendum on the question of legalising cannabis in specific circumstances. Private Members Bill introduced by Walker, Hon Dr Brian
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/F9D7AD3D2A5347E948258C99000E3617/$File/Bill%2B10-1.pdf
@@ -754,6 +939,10 @@ pending:
   introduced: '2025-05-01'
   last_updated: '2025-05-01'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An act to support the reduction of greenhouse gas emissions attributable to Western Australia; and to provide for Western Australia's greenhouse gas emissions reduction targets; and to provide for an emissions reduction strategy, a climate adaptation strategy and sector adaptation plans; and to provide for annual reporting to the Parliament; and for related purposes. Private Members Bill introduced by Pettitt, Hon Dr Brad
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/0D30BC751C7E68A148258C7D001031A0/$File/Bill%2B17-1.pdf
@@ -771,6 +960,10 @@ passed:
   introduced: '2026-06-17'
   last_updated: '2026-11-30'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the bill is to amend the Industrial Relations Act 1979 and to make consequential amendment to the Long Service Leave Act 1958.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/0E15134DBF52232648258E180009DE87/$File/Bill%2B75-1%2B%282026%29.pdf
@@ -787,6 +980,10 @@ passed:
   introduced: '2026-02-25'
   last_updated: '2026-11-30'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Cat Act 2011.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/0267E3C49F8D5B6448258DA800209A4F/$File/Bill%2B053-1.pdf
@@ -803,6 +1000,10 @@ passed:
   introduced: '2025-10-23'
   last_updated: '2026-11-24'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Police Act 1892.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/4D120DC4DDCB999A48258D2B00183EFB/$File/Bill%2B41-1.pdf
@@ -819,6 +1020,10 @@ passed:
   introduced: '2026-08-20'
   last_updated: '2026-11-24'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Petroleum Products Pricing Act 1983.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/785BBA13E5AFFB6948258E57000D993E/$File/Bill%2B82-1.pdf
@@ -835,6 +1040,10 @@ passed:
   introduced: '2026-09-16'
   last_updated: '2026-11-24'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Fire and Emergency Services Superannuation Act 1985.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/94B45552276432DD48258E73000D363B/$File/Bill%2B84-1.pdf
@@ -851,6 +1060,10 @@ passed:
   introduced: '2025-11-12'
   last_updated: '2026-11-24'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Civil Liability Act 2002.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/06279DFE4938B8FC48258D3F000DDB1D/$File/Bill%2B43-1.pdf
@@ -867,6 +1080,10 @@ passed:
   introduced: '2026-09-16'
   last_updated: '2026-11-16'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to make provision in relation to the rail freight system in the State; and to amend the Rail Freight System Act 2000; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/62C562FFC0DDDDBD48258E73000D8A18/$File/Bill%2B85-1.pdf
@@ -883,6 +1100,10 @@ passed:
   introduced: '2025-06-26'
   last_updated: '2026-11-16'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to amend the Mining Act 1978 and to make consequential amendments to the Mining Legislation Amendment Act 2014.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/DF496173F89C5E1548258CB4002666F9/$File/Bill%2B28-1.pdf
@@ -899,6 +1120,10 @@ passed:
   introduced: '2026-02-25'
   last_updated: '2026-10-28'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Road Traffic Act 1974 and to make consequential amendments to other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/FCFDE769D6B4D5C048258DA80020761F/$File/Bill%2B057-1.pdf
@@ -915,6 +1140,10 @@ passed:
   introduced: '2025-09-18'
   last_updated: '2026-10-28'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Public and Bank Holidays Act 1972 and the Minimum Conditions of Employment Act 1993.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/BBE2E54905F318A948258D08002E4F0C/$File/Bill%2B38-1.pdf
@@ -931,6 +1160,10 @@ passed:
   introduced: '2025-12-03'
   last_updated: '2026-10-21'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to provide for orders to prevent people from committing retail violence or otherwise stalking or harassing retail workers by imposing restraints on their behaviour and activities; and to make related amendments to the Children’s Court of Western Australia Act 1988 and the Courts and Tribunals (Electronic Processes Facilitation) Act 2013; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/E606BBEDF543065648258D54000C0BF3/$File/Bill%2B47-1.pdf
@@ -947,6 +1180,10 @@ passed:
   introduced: '2026-06-17'
   last_updated: '2026-10-21'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: 'The purpose of the bill is to amend: the Duties Act 2008; and the First Home Owner Grant Act 2000; and the Rates and Charges (Rebates and Deferments) Act 1992.'
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/FA76A0BF7539F12948258E1800185E35/$File/Bill%2B78-1%2B%282026%29.pdf
@@ -963,6 +1200,10 @@ passed:
   introduced: '2026-02-25'
   last_updated: '2026-10-21'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Building and Construction Industry (Security of Payment) Act 2021 and to make amendments to the Building Services (Registration) Act 2011.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/A97052A7F3DF8F5548258DA800203E8B/$File/Bill%2B058-1.pdf
@@ -979,6 +1220,10 @@ passed:
   introduced: '2026-06-18'
   last_updated: '2026-09-16'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the bill is to give police officers special powers with respect to the Land Forces International Land Defence Exposition in Perth in 2026 and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/AEA659CCB5D329F848258E180008F7BB/$File/Bill%2B77-1%2B%282026%29.pdf
@@ -995,6 +1240,10 @@ passed:
   introduced: '2025-12-04'
   last_updated: '2026-08-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Working with Children (Screening) Act 2004.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/C0F2C2C73261AAE048258D54002EAF02/$File/Bill%2B48-1.pdf
@@ -1011,6 +1260,10 @@ passed:
   introduced: '2026-05-06'
   last_updated: '2026-08-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Electricity Industry Act 2004.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/AAD909496801557748258DEE00244B96/$File/Bill%2B65-1.pdf
@@ -1027,6 +1280,10 @@ passed:
   introduced: '2026-05-06'
   last_updated: '2026-08-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Electricity Industry Act 2004.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/8C377600FFEA419848258DEE00259A8E/$File/Bill%2B66-1.pdf
@@ -1043,6 +1300,10 @@ passed:
   introduced: '2026-05-07'
   last_updated: '2026-08-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to grant supply and to appropriate and apply out of the Consolidated Account certain sums for the recurrent services and purposed of the year ending 30 June 2027.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/5107DFD50A7DA2E448258DEE0026841D/$File/Bill%2B67-1.pdf
@@ -1059,6 +1320,10 @@ passed:
   introduced: '2026-05-07'
   last_updated: '2026-08-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to grant supply and to appropriate and apply out of the Consolidated Account certain sums for the capital purposes of the year ending 30 June 2027.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/C6A9A41FBD41F43248258DEE002BAAC5/$File/Bill%2B68-1.pdf
@@ -1075,6 +1340,10 @@ passed:
   introduced: '2026-02-19'
   last_updated: '2026-06-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Public Sector Management Act 1994.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/7741F9C2DAABFAF648258DA1001FC54E/$File/Bill%2B051-1.pdf
@@ -1091,6 +1360,10 @@ passed:
   introduced: '2025-06-26'
   last_updated: '2026-06-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to repeal the Pilbara Port Assets (Disposal) Act 2016.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/AEB5D2542E62CE0848258E1B00168D10/$File/Bill%2B20-1B.pdf
@@ -1107,6 +1380,10 @@ passed:
   introduced: '2025-10-23'
   last_updated: '2026-06-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to amend the Local Government Act 1995 and to make consequential amendments to the Petroleum Legislation Amendment Act 2024.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/3C6AE495F69939BC48258D2B00317D25/$File/Bill%2B42-1.pdf
@@ -1123,6 +1400,10 @@ passed:
   introduced: '2026-02-19'
   last_updated: '2026-06-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Land Tax Assessment 2002.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/CB31F100AF59348C48258DA1001F7C6C/$File/Bill%2B052-1.pdf
@@ -1139,6 +1420,10 @@ passed:
   introduced: '2026-02-25'
   last_updated: '2026-06-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Collie Coal (Griffin) Agreement Act 1979.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/DFA6A91F2F64FA1348258DA9000D8658/$File/Bill%2B61-1.pdf
@@ -1155,6 +1440,10 @@ passed:
   introduced: '2026-05-05'
   last_updated: '2026-05-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Fuel, Energy and Power Resources Act 1972.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/D5C914FE70A915F448258DED00150102/$File/Bill%2B69-1.pdf
@@ -1171,6 +1460,10 @@ passed:
   introduced: '2026-02-25'
   last_updated: '2026-05-11'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to authorise expenditure in the financial year ending on 30 June 2026 to make certain payments or to make advances for certain purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/D667A797272E2E2748258DA8001FC2B8/$File/Bill%2B062-1.pdf
@@ -1187,6 +1480,10 @@ passed:
   introduced: '2025-04-30'
   last_updated: '2026-03-31'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to apply the Education and Care Services National Law (with modifications) as a law of the State; and to repeal the Education and Care Services National Law (WA) Act 2012 and the Education and Care Services National Regulations 2012; and to make savings and transitional arrangements; and to make consequential amendments to various other Acts; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/E77E17DF59A74F1648258C7B000FAB02/$File/Bill%2B13-1.pdf
@@ -1203,6 +1500,10 @@ passed:
   introduced: '2026-02-18'
   last_updated: '2026-03-17'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Tobacco Products Control Act 2006 and to make a consequential amendment to the Misuse of Drugs Act 1981.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/89531C44FF12947E48258DA10024DDC7/$File/Bill%2B056-1.pdf
@@ -1219,6 +1520,10 @@ passed:
   introduced: '2025-09-10'
   last_updated: '2025-12-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this bill is to establish and make provision for the office of Coordinator General; and to provide a framework for the coordination, facilitation and promotion of development and activities of strategic or economic significance to the State; and to make related and consequential amendments to other Acts; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/58F9DABA0B07B8B848258D01000792F4/$File/Bill%2B36-1.pdf
@@ -1235,6 +1540,10 @@ passed:
   introduced: '2025-08-21'
   last_updated: '2025-12-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to adopt specified versions of the Help to Buy Act 2024 (Commonwealth) as originally enacted and as subsequently amended by any amendments enacted by the Parliament of the Commonwealth from time to time before the day on which this Act comes into operation for the purposes of section 51 (xxxvii) of the Constitution of the Commonwealth; and to refer certain matters relating to the provision of Commonwealth financial assistance under a Help to Buy arrangement for purposes of assisting individuals to buy a home to the Parliament of the Commonwealth for the purposes of section 51 (xxxvii) of the Constitution of the Commonwealth; and to make consequential amendments to the Duties Act 2008; and the First Home Owner Grant Act 2000; and to Keystart Act 2024; and the Land Tax Assessment Act 2002; and for related purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/FD10A96A287332B448258CED000412E5/$File/Bill%2B35-1.pdf
@@ -1251,6 +1560,10 @@ passed:
   introduced: '2025-08-13'
   last_updated: '2025-12-18'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is about the provision of assisted reproductive technology services and arrangement for surrogacy and related matters; and to establish the Assisted Reproductive Technology Advisory and Review Board; and to repeal the Artificial Conception Act 1985, the Human Reproductive Technology Act 1991, the Human Reproductive Technology Regulations 1993, the Surrogacy Act 2008 and the Surrogacy Regulations 2009 and to revoke the Human Reproductive Technology Directions 2021 and the Surrogacy Directions 2022; and to make consequential and related amendments to other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/D6D8D70CFDCFFF4448258CE40024470A/$File/Bill%2B32-1.pdf
@@ -1267,6 +1580,10 @@ passed:
   introduced: '2025-06-25'
   last_updated: '2025-12-12'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to amend the Liquor Control Act 1988 and other Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/AEC55AA0C520B26648258CB30026C683/$File/Bill%2B29-1.pdf
@@ -1283,6 +1600,10 @@ passed:
   introduced: '2025-05-21'
   last_updated: '2025-12-04'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Charitable Collections Act 1946.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/C0FC3C6ECDDEF3DA48258C910036A380/$File/Bill%2B16-1.pdf
@@ -1299,6 +1620,10 @@ passed:
   introduced: '2025-08-20'
   last_updated: '2025-11-27'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Terrorism (Extraordinary Powers) Act 2005 and the Terrorism (Preventative Detention) Act 2006.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/0988C34386CFEA1148258CEB001CDF59/$File/Bill%2B34-1.pdf
@@ -1315,6 +1640,10 @@ passed:
   introduced: '2025-04-09'
   last_updated: '2025-10-31'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill to repeal the Petroleum Retailers Rights and Liabilities Act 1982 and regulation made under that Act; and to make consequential amendments to the Petroleum Products Pricing Act 1983.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/3883424D81DC3D3F48258C6700336459/$File/Bill%2B5-1.pdf
@@ -1331,6 +1660,10 @@ passed:
   introduced: '2025-04-08'
   last_updated: '2025-09-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill is to repeal various obsolete Acts; repeal various obsolete Imperial Acts or provisions of them in so far as they are part of the law of Western Australia; and make minor amendments to various Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/DA82D61266F31B3348258C660035280D/$File/Bill%2B2-1.pdf
@@ -1347,6 +1680,10 @@ passed:
   introduced: '2025-04-09'
   last_updated: '2025-09-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill to reserve land for the purposes of national parks, conservation parks and other purposes; and to change classification or purpose of certain reserves; and to excise certain areas of land from reserves; and to effect other changes to land; and to amend the Reserves (National Parks, Conservation Parks, Nature Reserves and Other Reserves) Act 2004 consequentially.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/9E214DE71B6CDA2148258C670032A254/$File/Bill%2B8-1.pdf
@@ -1363,6 +1700,10 @@ passed:
   introduced: '2025-04-30'
   last_updated: '2025-09-25'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to provide for the law of evidence; and to repeal the Evidence Act 1906 and regulations made under that Act; and to make consequential amendments to various Acts.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/D7B5E303FE14B96148258C7B000E0124/$File/Bill%2B9-1.pdf
@@ -1379,6 +1720,10 @@ passed:
   introduced: '2025-06-26'
   last_updated: '2025-08-28'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Construction Industry Portable Paid Long Service Leave Act 1985 and to make consequential amendments to the Building and Construction Industry Training Fund and Levy Collection Act 1990.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/B9DC9BAC7318DF1A48258CB5001763C3/$File/Bill%2B24-1.pdf
@@ -1395,6 +1740,10 @@ passed:
   introduced: '2025-04-09'
   last_updated: '2025-08-22'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill to amend the Control of Vehicles (Off-road Areas) Act 1978.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/014CA9EC436B5DD448258C6700322C56/$File/Bill%2B7-1.pdf
@@ -1411,6 +1760,10 @@ passed:
   introduced: '2025-04-30'
   last_updated: '2025-08-22'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to amend the Associations Incorporation Act 2015 and the Co-operatives Act 2009.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/03D6C0514BBC1A1548258C7B000D786F/$File/Bill%2B11-1.pdf
@@ -1427,6 +1780,10 @@ passed:
   introduced: '2025-06-19'
   last_updated: '2025-08-22'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to grant supply and to appropriate and apply out of the Consolidated Account certain sums for the recurrent services and purposes of the year ending 30 June 2026.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/DCF4DF5DC0E0830D48258CAD000AAD61/$File/Bill%2B23-1.pdf
@@ -1443,6 +1800,10 @@ passed:
   introduced: '2025-06-19'
   last_updated: '2025-08-22'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to grant supply and to appropriate and apply out of the Consolidated Account certain sums for the capital purposes of the year ending 30 June 2026.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/D158EDE063FD6F7A48258CAD0009C194/$File/Bill%2B22-1.pdf
@@ -1459,6 +1820,10 @@ passed:
   introduced: '2025-04-30'
   last_updated: '2025-07-02'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to amend the Mining Act 1978 and the Taxation Administration Act 2003.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/05996DA962B8CE6E48258C7B000F30BB/$File/Bill%2B12-1.pdf
@@ -1475,6 +1840,10 @@ passed:
   introduced: '2025-04-30'
   last_updated: '2025-06-24'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: An Act to amend the Conservation and Land Management Act 1984.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/A48D907C4B5846F948258C7C0027F650/$File/Bill%2B15-1.pdf
@@ -1491,6 +1860,10 @@ passed:
   introduced: '2025-06-17'
   last_updated: '2025-06-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to amend the Salaries and Allowances Act 1975 and to make consequential amendment to the Constitution Acts Amendment Act 1899.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/EF00F59B0082D75B48258CAB0027ACAB/$File/Bill%2B21-1.pdf
@@ -1507,6 +1880,10 @@ passed:
   introduced: '2025-04-30'
   last_updated: '2025-06-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to amend the Railway (Roy Hill Infrastructure Pty Ltd) Agreement Act 2010.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/FCB464D1439F42F148258C7B001005C4/$File/Bill%2B14-1.pdf
@@ -1523,6 +1900,10 @@ passed:
   introduced: '2025-04-09'
   last_updated: '2025-06-19'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of this Bill is to amend the Duties Act 2008.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/D83AFDAC0B9A49D248258C67000BE0FE/$File/Bill%2B4-1%2B%282025%29.pdf
@@ -1539,6 +1920,10 @@ passed:
   introduced: '2025-04-09'
   last_updated: '2025-06-10'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: A Bill to amend the Architects Act 2004 and to make consequential amendments to various written laws.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/CA71B129873C59D448258C6700330CF4/$File/Bill%2B6-1.pdf
@@ -1555,6 +1940,10 @@ passed:
   introduced: '2025-04-09'
   last_updated: '2025-04-30'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: null
   summary: The purpose of the Bill is to authorise expenditure in the financial year ending on 30 June 2025 to make certain payments or to make advances for certain purposes.
   pdf_url: https://www.parliament.wa.gov.au/Parliament/Bills.nsf/5B9604E3E1CE72AE48258C65001DEB22/$File/Bill%2B3-1%2B%282025%29.pdf

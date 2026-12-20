@@ -1308,6 +1308,26 @@ passed:
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-010
   initials: JL
+- id: qld-bill-2025-022
+  title: Coroners (Mining and Resources Coroner) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-022
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-10-20'
+  introduced: '2025-06-12'
+  last_updated: '2025-10-20'
+  introducer: Deb Frecklington
+  introducer_role: Attorney- General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-022
+  initials: DF
 - id: qld-bill-2025-014
   title: Health Legislation Amendment Bill (No. 2) 2025
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-014
