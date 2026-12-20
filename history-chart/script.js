@@ -873,17 +873,6 @@ function drawTimeline(svgNode, data, state, width) {
     }
   }
 
-  /* Break a key label into lines that fit `room` pixels at the key's text size. */
-  function keyLines(text, room) {
-    const lines = [];
-    for (const word of String(text).split(" ")) {
-      const last = lines[lines.length - 1];
-      if (last !== undefined && textWidth(`${last} ${word}`, KEY_TEXT) <= room) lines[lines.length - 1] = `${last} ${word}`;
-      else lines.push(word);
-    }
-    return lines;
-  }
-
   /* One swatch: a colour block, or "Aa" in the text colour for keys about text. */
   function keySwatch(g, item, sx, sy) {
     g.append("rect").attr("x", sx).attr("y", sy).attr("width", KEY_SWATCH).attr("height", 10).attr("rx", 2)
@@ -897,23 +886,6 @@ function drawTimeline(svgNode, data, state, width) {
           .attr("paint-order", "stroke");
       }
     }
-  }
-
-  /* A colour key in the gutter, under a lane's name. Returns the height it takes. */
-  function gutterKey(items, top) {
-    const g = root.append("g").attr("class", "lane-key");
-    const textX = 12 + KEY_SWATCH + 5;
-    let ky = top;
-    items.forEach((item) => {
-      const lines = keyLines(item.label, LAYOUT.gutter - textX - 6);
-      keySwatch(g, item, 12, ky);
-      lines.forEach((line, i) => {
-        g.append("text").attr("class", "key-text").attr("x", textX).attr("y", ky + 5 + i * 11)
-          .attr("dy", "0.35em").text(line);
-      });
-      ky += lines.length * 11 + 3;
-    });
-    return ky - top;
   }
 
   /* A colour key that wraps across the plot under a lane. Returns its height. */
@@ -936,8 +908,7 @@ function drawTimeline(svgNode, data, state, width) {
     return items.length ? (row + 1) * 15 : 0;
   }
 
-  /* `legend`: { gutter: items } for a short key under the lane's name, or
-     { row: items } for a longer one across the plot under the bars. */
+  /* `legend`: { row: items }, a colour key across the plot under the bars. */
   function bandLane(id, label, terms, colour, textColour, tipFor, sub, extraFor = () => ({}), outlineFor = () => null,
     header = null, legend = null) {
     /* An outline round the name, for text that would sink into its background. */
@@ -954,14 +925,7 @@ function drawTimeline(svgNode, data, state, width) {
     const laneTop = y;
     const extra = header ? header.height : 0;
     let height = LAYOUT.band + extra;
-    const gutterItems = legend && legend.gutter && legend.gutter.length ? legend.gutter : null;
-    if (gutterItems) {
-      /* The name at the top, its key under it; the lane grows if the key needs room. */
-      laneLabel(label, laneTop, sub ? 26 : 16, sub);
-      height = Math.max(height, (sub ? 30 : 20) + gutterKey(gutterItems, laneTop + (sub ? 30 : 20)));
-    } else {
-      laneLabel(label, laneTop, LAYOUT.band + extra, sub);
-    }
+    laneLabel(label, laneTop, LAYOUT.band + extra, sub);
     if (legend && legend.row && legend.row.length) {
       height = Math.max(height, LAYOUT.band + extra + 6 + rowKey(legend.row, laneTop + LAYOUT.band + extra + 6));
     }
@@ -1019,9 +983,7 @@ function drawTimeline(svgNode, data, state, width) {
   const partyKey = (terms) => partiesIn(terms.filter(termInView)).map((p) => ({ label: p.label, fill: p.colour }));
   const houseKey = () => {
     const used = new Set(data.history.monarchs.filter(termInView).map((m) => m.house));
-    /* The lane's subtitle says "by royal house", so the key can drop "House of" */
-    return (data.history.houses || []).filter((h) => used.has(h.id))
-      .map((h) => ({ label: h.name.replace(/^House of /, ""), fill: h.colour }));
+    return (data.history.houses || []).filter((h) => used.has(h.id)).map((h) => ({ label: h.name, fill: h.colour }));
   };
   const ggKey = () => {
     const born = new Set(data.offices.governors_general.terms.filter(termInView)
@@ -1043,7 +1005,7 @@ function drawTimeline(svgNode, data, state, width) {
       })), (t, i) => (house(t) ? house(t).colour : neutral(t, i)), (t) => (house(t) ? house(t).text : dark()),
       termTip("Monarch", (term) => house(term)
         && `${house(term).name}${term.house_note ? ` (${term.house_note})` : ""}`),
-      "by royal house", undefined, undefined, null, { gutter: houseKey() });
+      null, undefined, undefined, null, { row: houseKey() });
     } else if (key === "gg") {
       const style = (term) => ggStyle(data.history, term);
       bandLane("gg", "Governor-General",
@@ -1052,7 +1014,7 @@ function drawTimeline(svgNode, data, state, width) {
         termTip((term) => ggNumber(term, data.handbook && data.handbook.gg_numbers) || "Governor-General",
           (term) => ggDetails(data.history, term).born),
         null, (term) => ({ chips: ggDetails(data.history, term).roles }),
-        (term) => (style(term) ? style(term).outline || null : null), null, { gutter: ggKey() });
+        (term) => (style(term) ? style(term).outline || null : null), null, { row: ggKey() });
     } else if (key === "pm") {
       bandLane("pm", "Prime Minister", data.offices.prime_ministers.terms, partyFill, partyText,
         termTip((term) => pmNumber(data.offices.prime_ministers.terms, term,
@@ -1072,7 +1034,7 @@ function drawTimeline(svgNode, data, state, width) {
             return names.length ? `Court ${names.length > 1 ? "phases" : "phase"}: ${names.join(", ")}` : null;
           }),
         "and the Court's phases", (term) => ({ tag: philosophy(term) && philosophy(term).name }), undefined,
-        { height: 18, draw: (top) => drawPhases(phases, top) }, { gutter: philosophyKey() });
+        { height: 18, draw: (top) => drawPhases(phases, top) }, { row: philosophyKey() });
     } else if (code) {
       bandLane(key, leaderTitle(code), data.offices.premiers[code].terms, partyFill, partyText,
         termTip(`${leaderTitle(code)} of ${STATE_NAMES[code]}`), code, undefined, undefined, null,
@@ -1304,12 +1266,12 @@ function drawTimeline(svgNode, data, state, width) {
     const rowCount = Math.max(...rowsOf) + 1;
     const rowHeight = 16;
     const top = y;
-    /* The name at the top and the purposes' colours under it, in the gutter. */
+    /* The purposes' colours, in a row under the bars. */
     const used = new Set(commissions.map((c) => (commissionPurpose(data.history, c) || {}).id));
     const purposes = (data.history.commission_purposes || []).filter((p) => used.has(p.id))
       .map((p) => ({ label: p.name, fill: p.colour }));
-    laneLabel("Royal commissions", top, 26, "letters patent to final report");
-    const height = Math.max(rowCount * rowHeight, 30 + gutterKey(purposes, top + 30));
+    laneLabel("Royal commissions", top, rowCount * rowHeight, "letters patent to final report");
+    const height = rowCount * rowHeight + 6 + rowKey(purposes, top + rowCount * rowHeight + 6);
     const g = root.append("g").attr("class", "lane lane-commissions");
     commissions.forEach((commission, i) => {
       const [left, right] = spans[i];
