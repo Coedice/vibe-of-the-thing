@@ -7,9 +7,13 @@ title and surname ("Mr Steel (Treasurer)"), or only a portfolio ("Minister for
 Justice, Corrections and Rehabilitation", "the Treasurer").
 """
 
+import hashlib
 import re
+import sys
 import unicodedata
 from dataclasses import dataclass, field
+from pathlib import Path
+from urllib.parse import urlsplit
 
 from .common import MINISTER, TITLES, Bill
 
@@ -172,3 +176,63 @@ def attach(bills: list[Bill], members: list[Member]) -> int:
             # A minister carrying a bill makes it a Government bill
             bill.type = "Government"
     return matched
+
+
+PHOTOS = Path(__file__).resolve().parents[1] / "assets" / "members"
+PHOTO_URL = "/parliament-kanban/assets/members/"
+# Wikimedia's robot policy asks automated clients to say who they are
+WIKIMEDIA = {
+    "User-Agent": "VibeOfTheThing-ParliamentKanban/1.0 (https://vibeofthething.com)"
+}
+
+
+def thumbnail(data: bytes) -> bytes:
+    """A JPEG at most 240px wide, from any image the parliament serves."""
+    import pymupdf
+
+    pix = pymupdf.Pixmap(data)
+    while pix.width > 240:
+        pix.shrink(1)  # halves each side
+    if pix.alpha:
+        # Transparent portraits sit on white, not black
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+        flat = pymupdf.Pixmap(pymupdf.csRGB, pix.irect, False)
+        flat.set_rect(flat.irect, (255, 255, 255))
+        doc = pymupdf.open()
+        page = doc.new_page(width=pix.width, height=pix.height)
+        page.insert_image(page.rect, pixmap=pix)
+        pix = page.get_pixmap()
+    return pix.tobytes("jpg", jpg_quality=80)
+
+
+def save_photos(bills: list[Bill], code: str, get) -> None:
+    """Keep a small copy of each member photo in the site rather than hotlinking
+    the parliament's: smaller, and the board doesn't depend on their servers or
+    their attitude to other sites' pages. Copies are kept between runs, and ones
+    no bill uses any more are removed."""
+    folder = PHOTOS / code
+    folder.mkdir(parents=True, exist_ok=True)
+    used = set()
+    for bill in bills:
+        if not bill.photo:
+            continue
+        if bill.photo.startswith(PHOTO_URL):
+            used.add(bill.photo.rsplit("/", 1)[1])
+            continue
+        name = hashlib.sha1(bill.photo.encode()).hexdigest()[:16] + ".jpg"
+        path = folder / name
+        if not path.exists():
+            host = urlsplit(bill.photo).netloc
+            headers = (
+                WIKIMEDIA if host.endswith(("wikimedia.org", "wikipedia.org")) else None
+            )
+            try:
+                path.write_bytes(thumbnail(get(bill.photo, headers=headers).content))
+            except Exception as error:  # noqa: BLE001 - keep the link instead
+                print(f"{code}: photo {bill.photo}: {error}", file=sys.stderr)
+                continue
+        bill.photo = PHOTO_URL + f"{code}/{name}"
+        used.add(name)
+    for old in folder.glob("*.jpg"):
+        if old.name not in used:
+            old.unlink()

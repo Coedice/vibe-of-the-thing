@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 from .common import Bill, Board, clean, latest, parse_date, slug
 from .members import Member, attach, party_name
+from .wikidata import fill_photos
 
 ROOT = "https://www.parliament.act.gov.au"
 BILLS = ROOT + "/parliamentary-business/in-the-chamber/bills"
@@ -18,7 +19,12 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
 def key(title: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+    """Titles as the two pages both write them: no "[Act Citation: ...]", "No. 2" as
+    "no 2", and plurals ignored ("Firearm Prohibition Orders" on one page is
+    "Firearms Prohibition Orders" on the other)."""
+    title = re.sub(r"\[Act Citation:.*?\]", " ", title, flags=re.IGNORECASE)
+    words = re.sub(r"[^a-z0-9]+", " ", title.lower()).split()
+    return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words)
 
 
 def docx_tables(data: bytes) -> list[list[list[str]]]:
@@ -56,7 +62,8 @@ def from_bills_list(tables: list[list[list[str]]]) -> list[Bill]:
         for cells in rows[1:]:
             if len(cells) < 3 or not cells[0]:
                 continue
-            title = cells[0].strip()
+            # The Bills List adds the Act's name once passed: "[Act Citation: ...]"
+            title = clean(re.sub(r"\[Act Citation:.*?\]", "", cells[0])) or cells[0]
             flags = cells[1]
             introduced = parse_date(cells[2])
             other = [parse_date(c) for c in cells[3:]]
@@ -113,13 +120,24 @@ def summaries(html: str) -> dict[str, dict]:
         presented = h4.find_next("p")
         synopsis = presented.find_next("p") if presented else None
         who = presenter(clean(presented.get_text(" ")) or "") if presented else None
+        text = clean(presented.get_text(" ")) or "" if presented else ""
+        # "This bill was originally the ... [No. 2] and was divided by a resolution"
+        parent = re.search(r"originally the (.+?) and was divided", text)
+        if who is None and out.get(key(title), {}).get("presenter"):
+            continue  # "[No. 2]" and its divided "(No 2)" share a key; keep the presented one
         out[key(title)] = {
             "url": link["href"] if link else None,
             "presenter": who,
+            "parent": key(parent[1]) if parent and not who else None,
             "summary": clean(synopsis.get_text(" "))
             if synopsis and not synopsis.find("strong")
             else None,
         }
+    # A bill split from another was presented by whoever presented that one
+    for info in out.values():
+        parent = info.pop("parent", None)
+        if parent in out and not info["presenter"]:
+            info["presenter"] = out[parent]["presenter"]
     return out
 
 
@@ -149,6 +167,7 @@ def fetch(get) -> Board:
     )
     board.bills = bills
     attach(board.bills, members(get))
+    fill_photos(get, board.bills, ["Q6814365"])
     return board
 
 

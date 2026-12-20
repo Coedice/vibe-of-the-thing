@@ -51,8 +51,11 @@ class Getter:
         self.token = os.environ.get("VOTT_RELAY_TOKEN", "") if token is None else token
         self._last = 0.0
 
-    def __call__(self, url: str, **kwargs) -> requests.Response:
-        target, headers = relay_route(url, self.token)
+    def __call__(
+        self, url: str, headers: dict | None = None, **kwargs
+    ) -> requests.Response:
+        target, relay_headers = relay_route(url, self.token)
+        headers = {**relay_headers, **(headers or {})}
         for attempt in range(3):
             wait = self.delay - (time.monotonic() - self._last)
             if wait > 0:

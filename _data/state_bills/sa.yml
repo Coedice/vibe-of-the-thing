@@ -3,10 +3,11 @@ name: Parliament of South Australia
 lower: House of Assembly
 upper: Legislative Council
 source_url: https://www.legislation.sa.gov.au/legislation/bills/current
-note: The South Australian Legislation site names a sponsor only for private members' bills, so government bills show no minister.
+note: The South Australian Legislation site names a sponsor only for private members' bills, so a government bill shows the minister responsible for the Act it amends, or for its portfolio; new Acts show no minister.
 updated: '2026-12-20'
 parties:
 - Greens
+- Labor
 - Liberal
 - One Nation
 pending:
@@ -41,15 +42,15 @@ pending:
   assent: null
   introduced: '2026-11-26'
   last_updated: '2026-11-26'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/summary-offences-evidence-of-interviews-amendment-bill-2026/b_as-introduced-in-lc/summary-interviews-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-statutes-amendment-energy-and-mining-reforms-bill-2026
   title: Statutes Amendment (Energy and Mining Reforms) Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(energy%20and%20mining%20reforms)%20bill%202026
@@ -61,15 +62,15 @@ pending:
   assent: null
   introduced: '2026-05-06'
   last_updated: '2026-11-26'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Tom Koutsantonis
+  introducer_role: Minister for Energy and Mining
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=633
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/633.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-energy-and-mining-reforms-bill-2026/b_as-introduced-in-ha/statutes-mining-reforms-bill-2026.un.pdf
-  initials: null
+  initials: TK
 - id: sa-education-and-childrens-services-sex-education-amendment-bill-2026-chantelle-thomas-mp
   title: Education and Children's Services (Sex Education) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/education%20and%20childrens%20services%20(sex%20education)%20amendment%20bill%202026_chantelle%20thomas%20mp
@@ -141,15 +142,15 @@ pending:
   assent: null
   introduced: null
   last_updated: '2026-11-12'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Minister for Aboriginal Affairs
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/aboriginal-heritage-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/aboriginal-miscellaneous-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-road-traffic-parking-offences-amendment-bill-2026-hon-carlos-quaremba-mlc
   title: Road Traffic (Parking Offences) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/road%20traffic%20(parking%20offences)%20amendment%20bill%202026_hon%20carlos%20quaremba%20mlc
@@ -461,15 +462,15 @@ pending:
   assent: null
   introduced: '2026-05-21'
   last_updated: '2026-08-20'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-criminal-procedure-and-evidence-bill-2026/b_as-introduced-in-lc/statutes-and-evidence-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-public-finance-transparency-bill-2026-ashton-hurn-mp
   title: Public Finance Transparency Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/public%20finance%20transparency%20bill%202026_ashton%20hurn%20mp
@@ -521,15 +522,15 @@ pending:
   assent: null
   introduced: '2026-05-07'
   last_updated: '2026-06-17'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/evidence-pre-trial-special-hearings-amendment-bill-2026/b_as-introduced-in-lc/evidence-hearings-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-termination-of-pregnancy-restriction-on-terminations-after-24-weeks-and-6-days-amendment-b
   title: Termination of Pregnancy (Restrictions on Terminations After 24 Weeks and 6 Days) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/termination%20of%20pregnancy%20(restriction%20on%20terminations%20after%2024%20weeks%20and%206%20days)%20amendment%20bill%202026_hon%20sarah%20game%20mlc
@@ -561,15 +562,15 @@ pending:
   assent: null
   introduced: '2026-05-20'
   last_updated: '2026-05-20'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Tom Koutsantonis
+  introducer_role: Minister for Energy and Mining
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=633
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/633.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/energy-resources-regulated-activities-amendment-bill-2026/b_as-introduced-in-ha/energy-activities-amendment-bill-2026.un.pdf
-  initials: null
+  initials: TK
 - id: sa-passenger-transport-free-public-transport-amendment-bill-2026-hon-robert-simms-mlc
   title: Passenger Transport (Free Public Transport) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/passenger%20transport%20(free%20public%20transport)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
@@ -622,15 +623,15 @@ passed:
   assent: null
   introduced: '2026-11-25'
   last_updated: '2026-11-26'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Emily Bourke
+  introducer_role: Minister for Climate, Environment and Water
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=5413
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/5413.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/environment-protection-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/environment-miscellaneous-amendment-bill-2026.un.pdf
-  initials: null
+  initials: EB
 - id: sa-statutes-amendment-industrial-relations-portfolio-no-3-bill-2026
   title: Statutes Amendment (Industrial Relations Portfolio) (No 3) Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(industrial%20relations%20portfolio)%20(no%203)%20bill%202026
@@ -642,15 +643,15 @@ passed:
   assent: null
   introduced: '2026-11-12'
   last_updated: '2026-11-24'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Minister for Industrial Relations
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-industrial-relations-portfolio-no-3-bill-2026/b_as-introduced-in-lc/statutes-no-3-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-statutes-amendment-attorney-generals-portfolio-no-2-bill-2026
   title: Statutes Amendment (Attorney-General's Portfolio) (No 2) Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(attorney-generals%20portfolio)%20(no%202)%20bill%202026
@@ -662,15 +663,15 @@ passed:
   assent: null
   introduced: '2026-10-15'
   last_updated: '2026-11-12'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-attorney-generals-portfolio-no-2-bill-2026/b_as-introduced-in-lc/statutes-no-2-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-tobacco-and-e-cigarette-products-enforcement-amendment-bill-2026
   title: Tobacco and E-Cigarette Products (Enforcement) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/tobacco%20and%20e-cigarette%20products%20(enforcement)%20amendment%20bill%202026
@@ -682,8 +683,8 @@ passed:
   assent: null
   introduced: '2026-10-14'
   last_updated: '2026-11-11'
-  introducer: null
-  introducer_role: null
+  introducer: Minister for Health and Wellbeing
+  introducer_role: Minister for Health and Wellbeing
   introducer_url: null
   party: null
   photo: null
@@ -702,15 +703,15 @@ passed:
   assent: null
   introduced: '2026-09-03'
   last_updated: '2026-11-10'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Special Minister of State
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/electoral-appointments-and-expiry-of-part-13a-modifications-amendment-bill-2026/b_as-introduced-in-lc/electoral-modifications-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-statutes-amendment-industrial-relations-portfolio-no-2-bill-2026
   title: Statutes Amendment (Industrial Relations Portfolio) (No 2) Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(industrial%20relations%20portfolio)%20(no%202)%20bill%202026
@@ -722,15 +723,15 @@ passed:
   assent: null
   introduced: '2026-09-03'
   last_updated: '2026-10-29'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Minister for Industrial Relations
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-industrial-relations-portfolio-no-2-bill-2026/b_as-introduced-in-lc/statutes-no-2-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-education-and-childrens-services-miscellaneous-amendment-bill-2026
   title: Education and Children's Services (Miscellaneous) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/education%20and%20childrens%20services%20(miscellaneous)%20amendment%20bill%202026
@@ -742,15 +743,15 @@ passed:
   assent: null
   introduced: '2026-10-14'
   last_updated: '2026-10-29'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Lucy Hood
+  introducer_role: Minister for Education, Training and Skills
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6895
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/6895.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/education-and-childrens-services-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/education-miscellaneous-amendment-bill-2026.un.pdf
-  initials: null
+  initials: LH
 - id: sa-work-health-and-safety-health-and-safety-fund-amendment-bill-2026
   title: Work Health and Safety (Health and Safety Fund) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/work%20health%20and%20safety%20(health%20and%20safety%20fund)%20amendment%20bill%202026
@@ -762,15 +763,15 @@ passed:
   assent: null
   introduced: '2026-09-02'
   last_updated: '2026-10-15'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Minister for Industrial Relations
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/work-health-and-safety-health-and-safety-fund-amendment-bill-2026/b_as-introduced-in-ha/work-fund-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-statutes-amendment-state-sponsors-of-terrorism-bill-2026
   title: Statutes Amendment (State Sponsors of Terrorism) Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(state%20sponsors%20of%20terrorism)%20bill%202026
@@ -782,15 +783,15 @@ passed:
   assent: null
   introduced: '2026-08-20'
   last_updated: '2026-10-15'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-state-sponsors-of-terrorism-bill-2026/b_as-introduced-in-lc/statutes-of-terrorism-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-statutes-amendment-attorney-generals-portfolio-and-related-matters-bill-2026
   title: Statutes Amendment (Attorney-General's Portfolio and Related Matters) Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(attorney-generals%20portfolio%20and%20related%20matters)%20bill%202026
@@ -802,15 +803,15 @@ passed:
   assent: null
   introduced: '2026-08-20'
   last_updated: '2026-10-15'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-attorney-generals-portfolio-and-related-matters-bill-2026/b_as-introduced-in-lc/statutes-related-matters-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-criminal-procedure-child-protection-restraining-orders-amendment-bill-2026
   title: Criminal Procedure (Child Protection Restraining Orders) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/criminal%20procedure%20(child%20protection%20restraining%20orders)%20amendment%20bill%202026
@@ -822,15 +823,15 @@ passed:
   assent: null
   introduced: '2026-09-03'
   last_updated: '2026-10-15'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/criminal-procedure-child-protection-restraining-orders-amendment-bill-2026/b_as-introduced-in-lc/criminal-orders-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-local-government-transition-out-of-administration-amendment-bill-2026
   title: Local Government (Transition Out of Administration) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/local%20government%20(transition%20out%20of%20administration)%20amendment%20bill%202026
@@ -842,15 +843,15 @@ passed:
   assent: null
   introduced: '2026-09-16'
   last_updated: '2026-10-14'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Rhiannon Pearce
+  introducer_role: Minister for Local Government
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6894
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/6894.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/local-government-transition-out-of-administration-amendment-bill-2026/b_as-introduced-in-ha/local-administration-amendment-bill-2026.un.pdf
-  initials: null
+  initials: RP
 - id: sa-stamp-duties-residential-purposes-and-residential-land-amendment-bill-2026
   title: Stamp Duties (Residential Purposes and Residential Land) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/stamp%20duties%20(residential%20purposes%20and%20residential%20land)%20amendment%20bill%202026
@@ -862,15 +863,15 @@ passed:
   assent: null
   introduced: null
   last_updated: '2026-09-16'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Tom Koutsantonis
+  introducer_role: Treasurer
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=633
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/633.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/stamp-duties-residential-purposes-and-residential-land-amendment-bill-2026/b_as-introduced-in-ha/stamp-land-amendment-bill-2026.un.pdf
-  initials: null
+  initials: TK
 - id: sa-national-gas-south-australia-application-of-rules-amendment-bill-2026
   title: National Gas (South Australia) (Application of Rules) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/national%20gas%20(south%20australia)%20(application%20of%20rules)%20amendment%20bill%202026
@@ -882,15 +883,15 @@ passed:
   assent: null
   introduced: '2026-08-19'
   last_updated: '2026-09-03'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Tom Koutsantonis
+  introducer_role: Minister for Energy and Mining
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=633
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/633.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/national-gas-south-australia-application-of-rules-amendment-bill-2026/b_as-introduced-in-ha/national-rules-amendment-bill-2026.un.pdf
-  initials: null
+  initials: TK
 - id: sa-liquor-licensing-royal-commission-recommendations-amendment-bill-2026
   title: Liquor Licensing (Royal Commission Recommendations) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/liquor%20licensing%20(royal%20commission%20recommendations)%20amendment%20bill%202026
@@ -902,15 +903,15 @@ passed:
   assent: null
   introduced: '2026-08-19'
   last_updated: '2026-09-02'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Michael Brown
+  introducer_role: Minister for Consumer and Business Affairs
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=5387
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/5387.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/liquor-licensing-royal-commission-recommendations-amendment-bill-2026/b_as-introduced-in-ha/liquor-recommendations-amendment-bill-2026.un.pdf
-  initials: null
+  initials: MB
 - id: sa-northern-water-project-land-and-infrastructure-bill-2026
   title: Northern Water Project (Land and Infrastructure) Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/northern%20water%20project%20(land%20and%20infrastructure)%20bill%202026
@@ -942,15 +943,15 @@ passed:
   assent: null
   introduced: '2026-05-07'
   last_updated: '2026-08-20'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-attorney-generals-portfolio-bill-2026/b_as-introduced-in-lc/statutes-attorney-generals-portfolio-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-burial-and-cremation-interment-rights-amendment-bill-2026
   title: Burial and Cremation (Interment Rights) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/burial%20and%20cremation%20(interment%20rights)%20amendment%20bill%202026
@@ -962,15 +963,15 @@ passed:
   assent: null
   introduced: '2026-06-17'
   last_updated: '2026-08-20'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/burial-and-cremation-interment-rights-amendment-bill-2026/b_as-introduced-in-lc/burial-rights-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-appropriation-bill-2026
   title: Appropriation Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/appropriation%20bill%202026
@@ -982,15 +983,15 @@ passed:
   assent: null
   introduced: '2026-06-04'
   last_updated: '2026-08-19'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Tom Koutsantonis
+  introducer_role: Treasurer
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=633
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/633.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/appropriation-bill-2026/b_as-introduced-in-ha/appropriation-bill-2026.un.pdf
-  initials: null
+  initials: TK
 - id: sa-statutes-amendment-industrial-relations-portfolio-bill-2026
   title: Statutes Amendment (Industrial Relations Portfolio) Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(industrial%20relations%20portfolio)%20bill%202026
@@ -1002,15 +1003,15 @@ passed:
   assent: null
   introduced: '2026-06-17'
   last_updated: '2026-08-18'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Minister for Industrial Relations
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-industrial-relations-portfolio-bill-2026/b_as-introduced-in-lc/statutes-relations-portfolio-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-employment-agents-bill-2026
   title: Employment Agents Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/employment%20agents%20bill%202026
@@ -1042,15 +1043,15 @@ passed:
   assent: null
   introduced: '2026-05-21'
   last_updated: '2026-06-17'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Attorney-General
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/supreme-court-vexatious-litigants-amendment-bill-2026/b_as-introduced-in-lc/supreme-litigants-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 - id: sa-local-government-elections-periodic-elections-amendment-bill-2026
   title: Local Government (Elections) (Periodic Elections) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/local%20government%20(elections)%20(periodic%20elections)%20amendment%20bill%202026
@@ -1062,15 +1063,15 @@ passed:
   assent: null
   introduced: null
   last_updated: '2026-06-17'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Rhiannon Pearce
+  introducer_role: Minister for Local Government
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6894
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/6894.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/local-government-elections-periodic-elections-amendment-bill-2026/b_as-introduced-in-ha/local-elections-amendment-bill-2026.un.pdf
-  initials: null
+  initials: RP
 - id: sa-supply-bill-2026
   title: Supply Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/supply%20bill%202026
@@ -1082,15 +1083,15 @@ passed:
   assent: null
   introduced: '2026-05-05'
   last_updated: '2026-06-03'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Tom Koutsantonis
+  introducer_role: Treasurer
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=633
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/633.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/supply-bill-2026/b_as-introduced-in-ha/supply-bill-2026.un.pdf
-  initials: null
+  initials: TK
 - id: sa-births-deaths-and-marriages-registration-birth-certificates-amendment-bill-2026-hon-robert
   title: Births, Deaths and Marriages Registration (Birth Certificates) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/births%20deaths%20and%20marriages%20registration%20(birth%20certificates)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
@@ -1162,15 +1163,15 @@ passed:
   assent: null
   introduced: '2026-05-06'
   last_updated: '2026-05-21'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Michael Brown
+  introducer_role: Minister for Consumer and Business Affairs
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=5387
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/5387.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/fair-trading-fuel-pricing-information-penalties-amendment-bill-2026/b_as-introduced-in-ha/fair-penalties-amendment-bill-2026.un.pdf
-  initials: null
+  initials: MB
 - id: sa-return-to-work-presumptive-firefighter-injuries-amendment-bill-2026
   title: Return to Work (Presumptive Firefighter Injuries) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/return%20to%20work%20(presumptive%20firefighter%20injuries)%20amendment%20bill%202026
@@ -1182,13 +1183,13 @@ passed:
   assent: null
   introduced: '2026-05-07'
   last_updated: '2026-05-19'
-  introducer: null
-  introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer: Kyam Maher
+  introducer_role: Minister for Industrial Relations
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=4697
+  party: Labor
+  photo: /parliament-kanban/assets/members/sa/4697.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/return-to-work-presumptive-firefighter-injuries-amendment-bill-2026/b_as-introduced-in-lc/return-injuries-amendment-bill-2026.un.pdf
-  initials: null
+  initials: KM
 failed: []

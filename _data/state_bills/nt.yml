@@ -3,9 +3,11 @@ name: Legislative Assembly of the Northern Territory
 lower: Legislative Assembly
 upper: null
 source_url: https://legislation.nt.gov.au/en/LegislationPortal/Bills/By-Session
-note: The Assembly's own website blocks automated access, so there are no member photos or parties here.
+note: The Assembly's own website blocks automated access, so members' parties and photos come from Wikidata and Wikipedia.
 updated: '2026-12-20'
-parties: []
+parties:
+- Country Liberal Party
+- Independent
 pending:
 - id: nt-youth-justice-and-other-legislation-amendment-bill-2026
   title: Youth Justice and Other Legislation Amendment Bill 2026
@@ -18,15 +20,15 @@ pending:
   assent: null
   introduced: '2026-11-25'
   last_updated: '2026-11-25'
-  introducer: Mr Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19413
-  initials: M
+  initials: GM
 - id: nt-sentencing-and-sexual-offences-evidence-and-procedure-amendment-bill-2026
   title: Sentencing and Sexual Offences (Evidence and Procedure) Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=E6277F910EA6441A95D5A7B7C7C20441&_z=z
@@ -38,15 +40,15 @@ pending:
   assent: null
   introduced: '2026-11-25'
   last_updated: '2026-11-25'
-  introducer: Ms Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19412
-  initials: B
+  initials: MB
 - id: nt-private-security-amendment-bill-2026
   title: Private Security Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=AA077F52434E42AC8C13DAEC9CD67CDC&_z=z
@@ -58,15 +60,15 @@ pending:
   assent: null
   introduced: '2026-11-25'
   last_updated: '2026-11-25'
-  introducer: Ms Cahill
+  introducer: Robyn Cahill
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Robyn_Cahill
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/bb5f444b746fcce4.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19411
-  initials: C
+  initials: RC
 - id: nt-racing-and-wagering-amendment-harm-prevention-bill-2026
   title: Racing and Wagering Amendment (Harm Prevention) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=673D289F074F413FB06458DB2C193B33&_z=z
@@ -78,15 +80,15 @@ pending:
   assent: null
   introduced: '2026-10-14'
   last_updated: '2026-10-14'
-  introducer: Ms Davis
+  introducer: Justine Davis
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Justine_Davis
+  party: Independent
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19408
-  initials: D
+  initials: JD
 passed:
 - id: nt-environment-and-water-legislation-amendment-bill-2026
   title: Environment and Water Legislation Amendment Bill 2026
@@ -99,15 +101,15 @@ passed:
   assent: null
   introduced: '2026-10-21'
   last_updated: '2026-11-26'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19409
-  initials: B
+  initials: JB
 - id: nt-weapons-control-legislation-amendment-legalising-controlled-oc-spray-bill-2026
   title: Weapons Control Legislation Amendment (Legalising Controlled OC Spray) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=C1109A55A2B64FAC9922969481370B75&_z=z
@@ -119,15 +121,15 @@ passed:
   assent: null
   introduced: '2026-10-14'
   last_updated: '2026-11-24'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19407
-  initials: F
+  initials: LF
 - id: nt-private-hospitals-amendment-bill-2026
   title: Private Hospitals Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=2028CE3EECAA4D9C8D9037A6E88E0439&_z=z
@@ -139,15 +141,15 @@ passed:
   assent: null
   introduced: '2026-10-22'
   last_updated: '2026-11-24'
-  introducer: Edgington
+  introducer: Steve Edgington
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Steve_Edgington
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19410
-  initials: E
+  initials: SE
 - id: nt-marine-facilities-access-and-pricing-bill-2026
   title: Marine Facilities (Access and Pricing) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=1BC412B9C6CE484B8F09EDEDC622B572&_z=z
@@ -159,15 +161,15 @@ passed:
   assent: null
   introduced: '2026-08-26'
   last_updated: '2026-10-22'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19403
-  initials: Y
+  initials: BY
 - id: nt-environment-legislation-amendment-safe-air-bill-2026
   title: Environment Legislation Amendment (Safe Air) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=C23FB5CF42A14E088A4EC3995F911AF9&_z=z
@@ -179,15 +181,15 @@ passed:
   assent: null
   introduced: '2026-08-26'
   last_updated: '2026-10-22'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19404
-  initials: B
+  initials: JB
 - id: nt-associations-legislation-amendment-bill-2026
   title: Associations Legislation Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=90FE31CCB3BC4F8493464DC4F8AF797C&_z=z
@@ -199,15 +201,15 @@ passed:
   assent: null
   introduced: '2026-08-26'
   last_updated: '2026-10-21'
-  introducer: Cahill
+  introducer: Robyn Cahill
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Robyn_Cahill
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/bb5f444b746fcce4.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19406
-  initials: C
+  initials: RC
 - id: nt-national-electricity-northern-territory-national-uniform-legislation-legislation-amendment
   title: National Electricity (Northern Territory) (National Uniform Legislation) Legislation Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=673D220B50364DA18B23FC69B9DA872E&_z=z
@@ -219,15 +221,15 @@ passed:
   assent: null
   introduced: '2026-08-26'
   last_updated: '2026-10-20'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19400
-  initials: M
+  initials: GM
 - id: nt-lands-and-planning-legislation-amendment-red-tape-reduction-bill-2026
   title: Lands and Planning Legislation Amendment (Red Tape Reduction) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=A8F8043EB27747CB88C199B165704353&_z=z
@@ -239,15 +241,15 @@ passed:
   assent: null
   introduced: '2026-08-26'
   last_updated: '2026-10-20'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19405
-  initials: B
+  initials: JB
 - id: nt-motor-vehicles-legislation-amendment-digital-licences-bill-2026
   title: Motor Vehicles Legislation Amendment (Digital Licences) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=1FA99E1366D94F6991F0A5A9F636426C&_z=z
@@ -259,15 +261,15 @@ passed:
   assent: null
   introduced: '2026-08-26'
   last_updated: '2026-10-15'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19402
-  initials: Y
+  initials: BY
 - id: nt-liquor-amendment-bill-2026
   title: Liquor Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=C1E6C452492F4016825E0645D882C371&_z=z
@@ -279,15 +281,15 @@ passed:
   assent: null
   introduced: '2026-07-23'
   last_updated: '2026-10-15'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19399
-  initials: B
+  initials: MB
 - id: nt-traffic-legislation-amendment-drink-and-drug-driving-and-hooning-bill-2026
   title: Traffic Legislation Amendment (Drink and Drug Driving and Hooning) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=E34F98B8C87F4A579DBF09FCE3633C75&_z=z
@@ -299,15 +301,15 @@ passed:
   assent: null
   introduced: '2026-08-26'
   last_updated: '2026-10-13'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19401
-  initials: Y
+  initials: BY
 - id: nt-education-standards-and-registration-board-bill-2026
   title: Education Standards and Registration Board Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=804C279843B345BFAF8B210F6B67FB5A&_z=z
@@ -319,15 +321,15 @@ passed:
   assent: null
   introduced: '2026-07-22'
   last_updated: '2026-10-13'
-  introducer: Hersey
+  introducer: Jo Hersey
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Jo_Hersey
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19397
-  initials: H
+  initials: JH
 - id: nt-rights-of-the-terminally-ill-bill-2026
   title: Rights of the Terminally Ill Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=EBD33A287B5F496FBF9D3DE24A9FD373&_z=z
@@ -339,15 +341,15 @@ passed:
   assent: null
   introduced: '2026-07-23'
   last_updated: '2026-08-27'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19398
-  initials: B
+  initials: MB
 - id: nt-consumer-affairs-and-essential-goods-and-services-legislation-amendment-bill-2026
   title: Consumer Affairs and Essential Goods and Services Legislation Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=0152355BD8A642EF9D8D7095D77F019A&_z=z
@@ -359,15 +361,15 @@ passed:
   assent: null
   introduced: '2026-05-13'
   last_updated: '2026-07-23'
-  introducer: Cahill
+  introducer: Robyn Cahill
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Robyn_Cahill
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/bb5f444b746fcce4.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19395
-  initials: C
+  initials: RC
 - id: nt-attorney-general-legislation-amendment-boards-committees-and-statutory-offices-bill-2026
   title: Attorney-General Legislation Amendment (Boards, Committees and Statutory Offices) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=EF9DF14B3DE243A5B7BA168ED6BD255E&_z=z
@@ -379,15 +381,15 @@ passed:
   assent: null
   introduced: '2026-05-13'
   last_updated: '2026-07-23'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19394
-  initials: B
+  initials: MB
 - id: nt-youth-justice-and-criminal-code-amendment-bill-2026
   title: Youth Justice and Criminal Code Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=25EC70AECBD945ECAAB39DB48D8EA1F3&_z=z
@@ -399,15 +401,15 @@ passed:
   assent: null
   introduced: '2026-05-13'
   last_updated: '2026-07-22'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19396
-  initials: M
+  initials: GM
 - id: nt-care-and-protection-of-children-legislation-amendment-every-child-matters-bill-2026
   title: Care and Protection of Children Legislation Amendment (Every Child Matters) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=920E67AA4C0C40DF9B16EDD905E3C125&_z=z
@@ -419,15 +421,15 @@ passed:
   assent: null
   introduced: '2026-05-13'
   last_updated: '2026-07-21'
-  introducer: Cahill
+  introducer: Robyn Cahill
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Robyn_Cahill
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/bb5f444b746fcce4.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19393
-  initials: C
+  initials: RC
 - id: nt-treasury-legislation-amendment-bill-2026
   title: Treasury Legislation Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=CB90F46288CB4E56B0579839C1E8B726&_z=z
@@ -439,15 +441,15 @@ passed:
   assent: null
   introduced: '2026-05-05'
   last_updated: '2026-06-18'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19392
-  initials: Y
+  initials: BY
 - id: nt-appropriation-2026-2027-bill-2026
   title: Appropriation (2026-2027) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=E000A888B3814681BC0102DF35FC251E&_z=z
@@ -459,15 +461,15 @@ passed:
   assent: null
   introduced: '2026-05-05'
   last_updated: '2026-06-18'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19391
-  initials: Y
+  initials: BY
 - id: nt-pipelines-and-petroleum-legislation-amendment-industry-development-bill-2026
   title: Pipelines and Petroleum Legislation Amendment (Industry Development) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=EFF4ADFDFFB84BD4BAA1842D931D521E&_z=z
@@ -479,15 +481,15 @@ passed:
   assent: null
   introduced: '2026-03-18'
   last_updated: '2026-05-14'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19387
-  initials: M
+  initials: GM
 - id: nt-mineral-titles-legislation-amendment-bill-2026
   title: Mineral Titles Legislation Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=F3D83B110486472183649CF64E41D175&_z=z
@@ -499,15 +501,15 @@ passed:
   assent: null
   introduced: '2026-03-18'
   last_updated: '2026-05-14'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19386
-  initials: M
+  initials: GM
 - id: nt-heritage-amendment-bill-2026
   title: Heritage Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=3B9474568B29452BB911BC941BEA48A6&_z=z
@@ -519,15 +521,15 @@ passed:
   assent: null
   introduced: '2026-03-18'
   last_updated: '2026-05-14'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19385
-  initials: B
+  initials: JB
 - id: nt-racing-and-wagering-amendment-bill-2026
   title: Racing and Wagering Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=C4F76A20B3934D4BB82DFA92BCABB54B&_z=z
@@ -539,15 +541,15 @@ passed:
   assent: null
   introduced: '2026-03-18'
   last_updated: '2026-05-12'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19390
-  initials: B
+  initials: MB
 - id: nt-liquor-legislation-amendment-fast-track-approvals-bill-2026
   title: Liquor Legislation Amendment (Fast Track Approvals) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=6CE0E09B61304C3FB545FB534F0A059C&_z=z
@@ -559,15 +561,15 @@ passed:
   assent: null
   introduced: '2026-03-18'
   last_updated: '2026-05-12'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19389
-  initials: B
+  initials: MB
 - id: nt-criminal-procedure-legislation-amendment-bill-2026
   title: Criminal Procedure Legislation Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=30B636C93AF14FA79F54662266D9DA5B&_z=z
@@ -579,15 +581,15 @@ passed:
   assent: null
   introduced: '2026-03-18'
   last_updated: '2026-05-07'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19388
-  initials: B
+  initials: MB
 - id: nt-firearms-amendment-bill-2026
   title: Firearms Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=D261015132D447FE89524EAEFF4BFAA4&_z=z
@@ -599,15 +601,15 @@ passed:
   assent: null
   introduced: '2026-03-18'
   last_updated: '2026-05-05'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19384
-  initials: F
+  initials: LF
 - id: nt-electrical-safety-amendment-bill-2026
   title: Electrical Safety Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=8DD80053C7F3499DAB38F9485AC34971&_z=z
@@ -619,15 +621,15 @@ passed:
   assent: null
   introduced: '2026-02-04'
   last_updated: '2026-03-19'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19379
-  initials: B
+  initials: MB
 - id: nt-local-government-legislation-amendment-code-of-conduct-and-other-matters-bill-2026
   title: Local Government Legislation Amendment (Code of Conduct and Other Matters) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=7D32933EA4FB40E788B1C0A165265C78&_z=z
@@ -639,15 +641,15 @@ passed:
   assent: null
   introduced: '2026-02-05'
   last_updated: '2026-03-17'
-  introducer: Edgington
+  introducer: Steve Edgington
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Steve_Edgington
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19381
-  initials: E
+  initials: SE
 - id: nt-commercial-passenger-road-transport-legislation-amendment-licensing-bill-2026
   title: Commercial Passenger (Road) Transport Legislation Amendment (Licensing) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=A1F4EC33A0E74C729760960833DAD93D&_z=z
@@ -659,15 +661,15 @@ passed:
   assent: null
   introduced: '2026-02-05'
   last_updated: '2026-03-12'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19382
-  initials: Y
+  initials: BY
 - id: nt-bail-amendment-bill-2026
   title: Bail Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=270988AC43014A4AA008DB8960B10BFF&_z=z
@@ -679,15 +681,15 @@ passed:
   assent: null
   introduced: '2026-02-05'
   last_updated: '2026-03-11'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19383
-  initials: B
+  initials: MB
 - id: nt-sentencing-amendment-murder-bill-2026
   title: Sentencing Amendment (Murder) Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=2965F90F46B147C38B727F9E933B7350&_z=z
@@ -699,15 +701,15 @@ passed:
   assent: null
   introduced: '2026-02-04'
   last_updated: '2026-03-10'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19380
-  initials: B
+  initials: MB
 - id: nt-trade-business-and-asian-relations-legislation-amendment-streamlining-licensing-schemes-an
   title: Trade, Business and Asian Relations Legislation Amendment (Streamlining Licensing Schemes and Other Matters) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=4A9E64891D8E47B19215CFD558C89685&_z=z
@@ -719,15 +721,15 @@ passed:
   assent: null
   introduced: '2025-11-27'
   last_updated: '2026-02-05'
-  introducer: Cahill
+  introducer: Robyn Cahill
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Robyn_Cahill
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/bb5f444b746fcce4.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19377
-  initials: C
+  initials: RC
 - id: nt-statute-law-revision-and-repeals-bill-2025
   title: Statute Law Revision and Repeals Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=06507343CF054252859E2F97AB2E6B6D&_z=z
@@ -739,15 +741,15 @@ passed:
   assent: null
   introduced: '2025-10-16'
   last_updated: '2026-02-05'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19368
-  initials: B
+  initials: MB
 - id: nt-housing-amendment-bill-2026
   title: Housing Amendment Bill 2026
   url: https://legislation.nt.gov.au/~/link.aspx?_id=5B5D528B171B4F339EFB4402214EE621&_z=z
@@ -759,15 +761,15 @@ passed:
   assent: null
   introduced: '2026-02-04'
   last_updated: '2026-02-05'
-  introducer: Edgington
+  introducer: Steve Edgington
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Steve_Edgington
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19378
-  initials: E
+  initials: SE
 - id: nt-care-and-protection-of-children-amendment-worker-screening-bill-2025
   title: Care and Protection of Children Amendment (Worker Screening) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=1A70956FA3304BE69FDA92D50A1925E7&_z=z
@@ -779,15 +781,15 @@ passed:
   assent: null
   introduced: '2025-11-26'
   last_updated: '2026-02-03'
-  introducer: Cahill
+  introducer: Robyn Cahill
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Robyn_Cahill
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/bb5f444b746fcce4.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19375
-  initials: C
+  initials: RC
 - id: nt-housing-transport-and-surveillance-devices-legislation-amendment-police-public-safety-offi
   title: Housing, Transport and Surveillance Devices Legislation Amendment (Police Public Safety Officers) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=465FF89F23AC4EC1A814AA45A24E42CA&_z=z
@@ -799,15 +801,15 @@ passed:
   assent: null
   introduced: '2025-10-23'
   last_updated: '2025-11-27'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19373
-  initials: F
+  initials: LF
 - id: nt-attorney-general-and-police-legislation-amendment-bill-2025
   title: Attorney-General and Police Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=3DF7F4B1DBB741879BBEDC05DB8284B6&_z=z
@@ -819,15 +821,15 @@ passed:
   assent: null
   introduced: '2025-10-23'
   last_updated: '2025-11-27'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19374
-  initials: B
+  initials: MB
 - id: nt-alcohol-harm-reduction-amendment-banned-drinker-orders-bill-2025
   title: Alcohol Harm Reduction Amendment (Banned Drinker Orders) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=BF2BA6C6BBBC4768ADB93D9A1A71859D&_z=z
@@ -839,15 +841,15 @@ passed:
   assent: null
   introduced: '2025-11-27'
   last_updated: '2025-11-27'
-  introducer: Edgington
+  introducer: Steve Edgington
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Steve_Edgington
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19376
-  initials: E
+  initials: SE
 - id: nt-tourism-nt-amendment-integration-of-ntmec-bill-2025
   title: Tourism NT Amendment (Integration of NTMEC) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=97C78A97D1B74518A92790064E1CD208&_z=z
@@ -859,15 +861,15 @@ passed:
   assent: null
   introduced: '2025-10-16'
   last_updated: '2025-11-26'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19370
-  initials: B
+  initials: MB
 - id: nt-teacher-registration-northern-territory-legislation-amendment-bill-2025
   title: Teacher Registration (Northern Territory) Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=064C5FC9FBDA4E6F829B1712AD49285F&_z=z
@@ -879,15 +881,15 @@ passed:
   assent: null
   introduced: '2025-10-16'
   last_updated: '2025-11-25'
-  introducer: Hersey
+  introducer: Jo Hersey
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Jo_Hersey
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19369
-  initials: H
+  initials: JH
 - id: nt-integrity-and-ethics-commissioner-bill-2025
   title: Integrity and Ethics Commissioner Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=E6BDDA4812F0415E851BA3A726FBEEF7&_z=z
@@ -899,15 +901,15 @@ passed:
   assent: null
   introduced: '2025-10-23'
   last_updated: '2025-11-25'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19372
-  initials: F
+  initials: LF
 - id: nt-building-legislation-amendment-fidelity-fund-bill-2025
   title: Building Legislation Amendment (Fidelity Fund) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=1C52DD6A26C34D6FAC71C3FBCDA6649D&_z=z
@@ -919,15 +921,15 @@ passed:
   assent: null
   introduced: '2025-10-22'
   last_updated: '2025-11-25'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19371
-  initials: B
+  initials: JB
 - id: nt-electricity-system-and-market-operator-bill-2025
   title: Electricity System and Market Operator Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=ED5F3EAA39074819B22BF90B217A1792&_z=z
@@ -939,15 +941,15 @@ passed:
   assent: null
   introduced: '2025-09-03'
   last_updated: '2025-10-23'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19363
-  initials: M
+  initials: GM
 - id: nt-electricity-legislation-amendment-market-reform-bill-2025
   title: Electricity Legislation Amendment (Market Reform) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=241F1EC267344FA1969BBFFDBC89F288&_z=z
@@ -959,15 +961,15 @@ passed:
   assent: null
   introduced: '2025-09-03'
   last_updated: '2025-10-23'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19364
-  initials: M
+  initials: GM
 - id: nt-first-home-owner-grant-amendment-extension-of-scheme-bill-2025
   title: First Home Owner Grant Amendment (Extension of Scheme) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=9B49FEC55C944D60BB092B764A717BCF&_z=z
@@ -979,15 +981,15 @@ passed:
   assent: null
   introduced: '2025-09-03'
   last_updated: '2025-10-21'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19366
-  initials: Y
+  initials: BY
 - id: nt-anti-discrimination-amendment-bill-2025
   title: Anti-Discrimination Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=AF92C56CA0444E02854B67F968762F60&_z=z
@@ -999,15 +1001,15 @@ passed:
   assent: null
   introduced: '2025-07-30'
   last_updated: '2025-10-16'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19360
-  initials: B
+  initials: MB
 - id: nt-environment-protection-beverage-containers-and-plastic-bags-legislation-amendment-expansio
   title: Environment Protection (Beverage Containers and Plastic Bags) Legislation Amendment (Expansion of CDS and Other Matters) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=A13A2B0D399843298257965220FCDBAA&_z=z
@@ -1019,15 +1021,15 @@ passed:
   assent: null
   introduced: '2025-09-03'
   last_updated: '2025-10-15'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19365
-  initials: B
+  initials: JB
 - id: nt-police-administration-amendment-police-public-safety-officers-bill-2025
   title: Police Administration Amendment (Police Public Safety Officers) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=906052900DCD4EB9BB5897F69305F08B&_z=z
@@ -1039,15 +1041,15 @@ passed:
   assent: null
   introduced: '2025-09-04'
   last_updated: '2025-09-04'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19367
-  initials: F
+  initials: LF
 - id: nt-lands-planning-and-environment-legislation-amendment-bill-2025
   title: Lands, Planning and Environment Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=2F64FD4EEDF64FAE87CB3EA8647E8A5D&_z=z
@@ -1059,15 +1061,15 @@ passed:
   assent: null
   introduced: '2025-07-30'
   last_updated: '2025-09-03'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19361
-  initials: B
+  initials: JB
 - id: nt-transport-legislation-amendment-bill-2025
   title: Transport Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=4C77E3563A4A47DF9CFC1AEE31F242CB&_z=z
@@ -1079,15 +1081,15 @@ passed:
   assent: null
   introduced: '2025-07-30'
   last_updated: '2025-09-02'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19362
-  initials: Y
+  initials: BY
 - id: nt-gaming-control-amendment-community-benefit-fund-bill-2025
   title: Gaming Control Amendment (Community Benefit Fund) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=5F899F13BEC045C399A8D151BFF22F3D&_z=z
@@ -1099,15 +1101,15 @@ passed:
   assent: null
   introduced: '2025-07-30'
   last_updated: '2025-09-02'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19359
-  initials: B
+  initials: MB
 - id: nt-animal-protection-and-related-legislation-amendment-bill-2025
   title: Animal Protection and Related Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=756454C1CD164AA98197F162AC348D7E&_z=z
@@ -1119,15 +1121,15 @@ passed:
   assent: null
   introduced: '2025-07-30'
   last_updated: '2025-09-02'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19358
-  initials: M
+  initials: GM
 - id: nt-youth-justice-legislation-amendment-bill-2025
   title: Youth Justice Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=B306457A4A004E2CB9952B640A5750F4&_z=z
@@ -1139,15 +1141,15 @@ passed:
   assent: null
   introduced: '2025-07-30'
   last_updated: '2025-07-31'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19357
-  initials: M
+  initials: GM
 - id: nt-defamation-legislation-amendment-bill-2025
   title: Defamation Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=C6E00CC99F764DAD8D24EB03BC444698&_z=z
@@ -1159,15 +1161,15 @@ passed:
   assent: null
   introduced: '2025-02-13'
   last_updated: '2025-07-31'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19343
-  initials: B
+  initials: MB
 - id: nt-racing-and-wagering-amendment-bill-2025
   title: Racing and Wagering Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=140342D3D8FF4C109C139214891FFA1F&_z=z
@@ -1179,15 +1181,15 @@ passed:
   assent: null
   introduced: '2025-05-22'
   last_updated: '2025-07-29'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19356
-  initials: B
+  initials: MB
 - id: nt-public-information-amendment-bill-2025
   title: Public Information Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=F7343A4430F3493EA2894BB43A0CAAD2&_z=z
@@ -1199,15 +1201,15 @@ passed:
   assent: null
   introduced: '2025-05-22'
   last_updated: '2025-07-29'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19355
-  initials: F
+  initials: LF
 - id: nt-revenue-legislation-amendment-bill-2025
   title: Revenue Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=5DB74A20AF244211BF6811E1FC39A87B&_z=z
@@ -1219,15 +1221,15 @@ passed:
   assent: null
   introduced: '2025-05-13'
   last_updated: '2025-06-19'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19354
-  initials: Y
+  initials: BY
 - id: nt-appropriation-2025-2026-bill-2025
   title: Appropriation (2025-2026) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=D946B4970A4344F19B91D8C489C46C3F&_z=z
@@ -1239,15 +1241,15 @@ passed:
   assent: null
   introduced: '2025-05-13'
   last_updated: '2025-06-19'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19353
-  initials: Y
+  initials: BY
 - id: nt-local-government-legislation-amendment-bill-2025
   title: Local Government Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=B17A8799A7594B85A31E1E866C1335C5&_z=z
@@ -1259,15 +1261,15 @@ passed:
   assent: null
   introduced: '2025-03-19'
   last_updated: '2025-05-22'
-  introducer: Edgington
+  introducer: Steve Edgington
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Steve_Edgington
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19346
-  initials: E
+  initials: SE
 - id: nt-attorney-general-legislation-amendment-bill-2025
   title: Attorney-General Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=C0B14BF1ED2D4DF89E85EF8C61EC4711&_z=z
@@ -1279,15 +1281,15 @@ passed:
   assent: null
   introduced: '2025-03-19'
   last_updated: '2025-05-21'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19345
-  initials: B
+  initials: MB
 - id: nt-water-amendment-aboriginal-water-reserves-bill-2025
   title: Water Amendment (Aboriginal Water Reserves) Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=0CA7AA1BDC4F446D93EC16713BC2AC7F&_z=z
@@ -1299,15 +1301,15 @@ passed:
   assent: null
   introduced: '2025-03-27'
   last_updated: '2025-05-20'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19350
-  initials: B
+  initials: JB
 - id: nt-domestic-and-family-violence-and-victims-legislation-amendment-bill-2025
   title: Domestic and Family Violence and Victims Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=9C0A097EF59E4142B65FA9417400E060&_z=z
@@ -1319,15 +1321,15 @@ passed:
   assent: null
   introduced: '2025-03-26'
   last_updated: '2025-05-20'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19349
-  initials: B
+  initials: MB
 - id: nt-northern-territory-aboriginal-sacred-sites-legislation-amendment-bill-2025
   title: Northern Territory Aboriginal Sacred Sites Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=C978C59E52D849F78BB68D459548F697&_z=z
@@ -1339,15 +1341,15 @@ passed:
   assent: null
   introduced: '2025-03-27'
   last_updated: '2025-05-15'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19351
-  initials: B
+  initials: JB
 - id: nt-portable-long-service-leave-community-services-sector-repeal-bill-2025
   title: Portable Long Service Leave (Community Services Sector) Repeal Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=8BA6574B5053441F8A2D857683817E61&_z=z
@@ -1359,15 +1361,15 @@ passed:
   assent: null
   introduced: '2025-03-19'
   last_updated: '2025-05-13'
-  introducer: Hersey
+  introducer: Jo Hersey
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Jo_Hersey
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19348
-  initials: H
+  initials: JH
 - id: nt-bail-and-youth-justice-legislation-amendment-bill-2025
   title: Bail and Youth Justice Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=61F7B0B50CDE450CA2F068614F05DB54&_z=z
@@ -1379,15 +1381,15 @@ passed:
   assent: null
   introduced: '2025-04-30'
   last_updated: '2025-04-30'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19352
-  initials: F
+  initials: LF
 - id: nt-police-administration-legislation-amendment-bill-2025
   title: Police Administration Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=48B23CD291644F8BA753CFDFF593A19C&_z=z
@@ -1399,15 +1401,15 @@ passed:
   assent: null
   introduced: '2025-02-13'
   last_updated: '2025-03-27'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19342
-  initials: F
+  initials: LF
 - id: nt-petroleum-planning-and-water-legislation-amendment-bill-2025
   title: Petroleum, Planning and Water Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=CA34BAEF0C514DB794A0C3C022DC3CCE&_z=z
@@ -1419,15 +1421,15 @@ passed:
   assent: null
   introduced: '2025-02-12'
   last_updated: '2025-03-25'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19341
-  initials: B
+  initials: JB
 - id: nt-fiscal-integrity-and-transparency-amendment-bill-2025
   title: Fiscal Integrity and Transparency Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=3BB88AEA6680457697F46594D2A8D5A3&_z=z
@@ -1439,15 +1441,15 @@ passed:
   assent: null
   introduced: '2025-02-12'
   last_updated: '2025-03-20'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19340
-  initials: Y
+  initials: BY
 - id: nt-education-legislation-amendment-bill-2025
   title: Education Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=BED52469B8D74199BE588E9F7C8EAF9B&_z=z
@@ -1459,15 +1461,15 @@ passed:
   assent: null
   introduced: '2025-02-13'
   last_updated: '2025-03-20'
-  introducer: Hersey
+  introducer: Jo Hersey
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Jo_Hersey
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19344
-  initials: H
+  initials: JH
 - id: nt-territory-coordinator-bill-2025
   title: Territory Coordinator Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=28B8DAC0BB244199B8E08B4172AE0EA9&_z=z
@@ -1479,15 +1481,15 @@ passed:
   assent: null
   introduced: '2025-02-12'
   last_updated: '2025-03-19'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19338
-  initials: F
+  initials: LF
 - id: nt-correctional-services-legislation-amendment-bill-2025
   title: Correctional Services Legislation Amendment Bill 2025
   url: https://legislation.nt.gov.au/~/link.aspx?_id=E695E6F8743E47E39C14C48EE4C9466C&_z=z
@@ -1499,15 +1501,15 @@ passed:
   assent: null
   introduced: '2025-02-12'
   last_updated: '2025-02-13'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19339
-  initials: M
+  initials: GM
 - id: nt-payroll-tax-amendment-bill-2024
   title: Payroll Tax Amendment Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=083E614B5CF64D639F35D085B8EABA76&_z=z
@@ -1519,15 +1521,15 @@ passed:
   assent: null
   introduced: '2024-10-24'
   last_updated: '2025-02-11'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19335
-  initials: Y
+  initials: BY
 - id: nt-liquor-legislation-amendment-repeal-of-minimum-pricing-bill-2024
   title: Liquor Legislation Amendment (Repeal of Minimum Pricing) Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=92F3A220D3B148C4AF88613EAAFB06D3&_z=z
@@ -1539,15 +1541,15 @@ passed:
   assent: null
   introduced: '2024-11-28'
   last_updated: '2025-02-11'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19337
-  initials: B
+  initials: MB
 - id: nt-fines-and-penalties-recovery-legislation-amendment-bill-2024
   title: Fines and Penalties (Recovery) Legislation Amendment Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=98684BAAF66C44FE814E3B1781A78FC9&_z=z
@@ -1559,15 +1561,15 @@ passed:
   assent: null
   introduced: '2024-11-27'
   last_updated: '2024-11-28'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19336
-  initials: B
+  initials: JB
 - id: nt-fines-and-penalties-recovery-amendment-validation-bill-2024
   title: Fines and Penalties (Recovery) Amendment (Validation) Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=18606776B726498D9C9B0EC067B6D3F5&_z=z
@@ -1579,15 +1581,15 @@ passed:
   assent: null
   introduced: '2024-10-24'
   last_updated: '2024-11-28'
-  introducer: Burgoyne
+  introducer: Joshua Burgoyne
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Joshua_Burgoyne
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19334
-  initials: B
+  initials: JB
 - id: nt-first-home-owner-grant-amendment-bill-2024
   title: First Home Owner Grant Amendment Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=D87D9CA07746475086C6CB10D14FC77C&_z=z
@@ -1599,15 +1601,15 @@ passed:
   assent: null
   introduced: '2024-10-22'
   last_updated: '2024-11-26'
-  introducer: Yan
+  introducer: Bill Yan
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Bill_Yan
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19333
-  initials: Y
+  initials: BY
 - id: nt-sentencing-amendment-bill-2024
   title: Sentencing Amendment Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=A57C9955D8BE4E5DAE10CCA04D421850&_z=z
@@ -1619,15 +1621,15 @@ passed:
   assent: null
   introduced: '2024-10-16'
   last_updated: '2024-10-24'
-  introducer: Boothby
+  introducer: Marie-Clare Boothby
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Marie-Clare_Boothby
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19331
-  initials: B
+  initials: MB
 - id: nt-liquor-legislation-further-amendment-bill-2024
   title: Liquor Legislation Further Amendment Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=4949195F3AD148CF9746167B309F470B&_z=z
@@ -1639,15 +1641,15 @@ passed:
   assent: null
   introduced: '2024-10-16'
   last_updated: '2024-10-22'
-  introducer: Edgington
+  introducer: Steve Edgington
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Steve_Edgington
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19332
-  initials: E
+  initials: SE
 - id: nt-criminal-code-amendment-bill-2024
   title: Criminal Code Amendment Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=60EA2C41976F4554A6D9F10B5C99AF27&_z=z
@@ -1659,15 +1661,15 @@ passed:
   assent: null
   introduced: '2024-10-16'
   last_updated: '2024-10-17'
-  introducer: Maley
+  introducer: Gerard Maley
   introducer_role: null
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Gerard_Maley
+  party: Country Liberal Party
   photo: null
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19329
-  initials: M
+  initials: GM
 - id: nt-police-administration-amendment-bill-2024
   title: Police Administration Amendment Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=A295934B62D94AFAAA10BE475E210747&_z=z
@@ -1679,15 +1681,15 @@ passed:
   assent: null
   introduced: '2024-10-16'
   last_updated: '2024-10-16'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19330
-  initials: F
+  initials: LF
 - id: nt-bail-legislation-amendment-bill-2024
   title: Bail Legislation Amendment Bill 2024
   url: https://legislation.nt.gov.au/~/link.aspx?_id=254AEDA367144D4DB3BBCB9589C8C7BA&_z=z
@@ -1699,13 +1701,13 @@ passed:
   assent: null
   introduced: '2024-10-16'
   last_updated: '2024-10-16'
-  introducer: Finocchiaro
+  introducer: Lia Finocchiaro
   introducer_role: null
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Lia_Finocchiaro
+  party: Country Liberal Party
+  photo: /parliament-kanban/assets/members/nt/5fb55c9db840faf8.jpg
   type: null
   summary: null
   pdf_url: https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19328
-  initials: F
+  initials: LF
 failed: []
