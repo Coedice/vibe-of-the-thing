@@ -79,6 +79,21 @@ def bare_name(text: str) -> str:
     return " ".join(words)
 
 
+def unshout(word: str) -> str:
+    """'BEAZLEY' -> 'Beazley', 'McGURK' -> 'McGurk', "O'BRIEN" -> "O'Brien" (WA's
+    lists set surnames in capitals)."""
+    if (
+        len(word) < 2
+        or not word.isupper()
+        and not re.match(r"^(Mc|Mac|O')[A-Z]{2,}", word)
+    ):
+        return word
+    if m := re.match(r"^(Mc|MC|Mac|O')(.+)$", word):
+        prefix = {"MC": "Mc"}.get(m[1], m[1])
+        return prefix + m[2].capitalize()
+    return "-".join(part.capitalize() for part in word.split("-"))
+
+
 def display_name(text: str) -> str:
     """'The Hon. Benjamin Alan Carroll' -> 'Benjamin Alan Carroll',
     'Henry Peter Zwar (OBE)' -> 'Henry Peter Zwar', 'Peter George MP' -> 'Peter George'."""
@@ -95,7 +110,7 @@ def display_name(text: str) -> str:
         "qc",
     }:
         words.pop()
-    return " ".join(words)
+    return " ".join(unshout(w) for w in words)
 
 
 def role_of(text: str) -> str | None:

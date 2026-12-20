@@ -823,3 +823,59 @@ class ACTTitles(unittest.TestCase):
             about[act.key("Workplace Bill 2025 (No 3)")]["presenter"],
             "Mr Pettersson (Minister for Skills)",
         )
+
+
+class WesternAustralianIntroducers(unittest.TestCase):
+    def test_private_members_bill(self):
+        html = (
+            "<p>Synopsis An Act to amend the Mining Act 1978 Private Members Bill introduced by "
+            "Beckerling, Hon Jess Status Legislative Council Second Reading</p>"
+            "<p>Acts Amended by this Bill (Blue Bills)</p><a href='/x'>Mining Act 1978 - MUPA 1</a>"
+            "<a href='/y'>Related Committee Activity</a>"
+        )
+        info = wa.details(html)
+        self.assertEqual(info["summary"], "An Act to amend the Mining Act 1978")
+        self.assertEqual(info["sponsor"], "Jess Beckerling")
+        self.assertEqual(info["amended"], ["Mining Act 1978"])
+
+    def test_portfolios(self):
+        self.assertEqual(
+            wa.portfolios(
+                "Deputy Premier; Treasurer; Minister for Transport; Sport and Recreation"
+            ),
+            [
+                "Deputy Premier",
+                "Treasurer",
+                "Minister for Transport",
+                "Minister for Sport and Recreation",
+            ],
+        )
+        # A parliamentary secretary holds none of the portfolios they assist with
+        self.assertEqual(
+            wa.portfolios(
+                "Parliamentary Secretary to the Treasurer; Minister for Commerce"
+            ),
+            [
+                "Parliamentary Secretary to the Treasurer",
+                "Parliamentary Secretary to the Minister for Commerce",
+            ],
+        )
+
+    def test_shared_act_goes_to_the_matching_portfolio(self):
+        html = (
+            "<table><tr><th>Portfolios:</th><td>Minister for Finance<br/>"
+            "Minister for Mines, Petroleum and Exploration</td></tr></table>"
+        )
+        self.assertEqual(
+            wa.act_portfolio(html, "Mining Act 1978"),
+            "Minister for Mines, Petroleum and Exploration",
+        )
+        single = "<table><tr><th>Portfolio:</th><td>Minister for Emergency Services</td></tr></table>"
+        self.assertEqual(
+            wa.act_portfolio(single, "Fire Brigades Act 1942"),
+            "Minister for Emergency Services",
+        )
+
+    def test_capitalised_surnames(self):
+        self.assertEqual(display_name("Simone McGURK"), "Simone McGurk")
+        self.assertEqual(display_name("Amber-Jade SANDERSON"), "Amber-Jade Sanderson")
