@@ -13,6 +13,7 @@ import sys
 
 from .common import Bill, Board, clean, parse_date, previous, slug, today
 from .members import display_name
+from .wikidata import attach_from
 
 ROOT = "https://www.legislation.qld.gov.au"
 DATA = ROOT + "/projectdata"
@@ -107,7 +108,7 @@ def fetch(get) -> Board:
         source_url=ROOT + "/browse/bills",
         note=(
             "The Parliament's own site is closed for maintenance, and this source lists bills introduced and Acts passed "
-            "but not bills that were defeated or withdrawn, so those stay in Pending. No member photos or parties yet."
+            "but not bills that were defeated or withdrawn, so those stay in Pending. Members' parties and photos come from Wikidata and Wikipedia."
         ),
     )
     for record in bills_data:
@@ -130,4 +131,5 @@ def fetch(get) -> Board:
                     file=sys.stderr,
                 )
         board.bills.append(bill)
+    attach_from(get, board.bills, ["Q18526194"])
     return board

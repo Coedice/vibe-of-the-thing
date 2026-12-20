@@ -129,7 +129,51 @@ def first_reading_at(get, url: str) -> str | None:
         return None
 
 
+def amended_act(pdf: bytes) -> str | None:
+    """'Part 2—Amendment of Summary Offences Act 1953' -> 'Summary Offences Act 1953'."""
+    import pymupdf
+
+    with pymupdf.open(stream=pdf, filetype="pdf") as doc:
+        text = " ".join(clean(page.get_text()) for page in list(doc)[:4])
+    m = re.search(r"Amendment of (?:the )?([A-Z][\w ,'’()-]*? Act \d{4})", text)
+    return m[1] if m else None
+
+
+def responsible_minister(get, act: str) -> str | None:
+    """The Act's page: 'Responsible Minister Attorney-General: Gazette ...'."""
+    try:
+        # The site's paths drop apostrophes and commas: "childrens services"
+        path = re.sub(r"['’,]", "", act.lower())
+        html = get(ROOT + "/lz?path=/c/a/" + quote(path)).text
+    except requests.HTTPError:
+        return None
+    text = clean(BeautifulSoup(html, "html.parser").get_text(" "))
+    m = re.search(r"Responsible Minister\s+(.+?):", text)
+    return m[1].strip() if m else None
+
+
+def portfolio(get, bill: Bill, pdf: str | None) -> str | None:
+    """The minister a government bill belongs to, which the legislation site doesn't
+    name: money bills are the Treasurer's, a portfolio statutes amendment names its
+    portfolio, and any other amending bill belongs to the minister responsible for
+    the Act it amends."""
+    if re.match(r"(Appropriation|Supply) Bill", bill.title):
+        return "Treasurer"
+    if m := re.search(r"\((.+?)['’]s Portfolio", bill.title):
+        return m[1]  # "Attorney-General's Portfolio"
+    if m := re.search(r"\((.+?) Portfolio", bill.title):
+        return f"Minister for {m[1]}"
+    if not pdf:
+        return None
+    try:
+        act = amended_act(get(pdf).content)
+    except requests.HTTPError:
+        return None
+    return act and responsible_minister(get, act)
+
+
 MEMBERS = "https://membersapp.parliament.sa.gov.au/api/members"
+TITLED = r"(Minister|Special Minister|Premier|Deputy Premier|Treasurer|Attorney|Leader|Deputy Leader|Speaker|President|Whip|Government Whip|Parliamentary Secretary|Assistant Minister)\b"
 MEMBER_PAGE = "https://www.parliament.sa.gov.au/Search/Member?type=member&id="
 PHOTOS = Path(__file__).resolve().parents[1] / "assets" / "members" / "sa"
 PHOTO_URL = "/parliament-kanban/assets/members/sa/"
@@ -149,17 +193,44 @@ def members(get) -> list[Member]:
         "speakerPremierFilter": None,
     }
     rows = get.session.post(MEMBERS, json=query, timeout=60).json()
-    return [
-        Member(
-            name=f"{clean(r['pm_FirstName'])} {clean(r['pm_LastName'])}",
-            party=party_name(r.get("pp_name")),
-            roles=[r["pm_Position"]]
-            if r.get("pm_Position") and r["pm_Position"] != "Member"
-            else [],
-            url=MEMBER_PAGE + str(r["pm_Id"]),
+    out = []
+    for r in rows:
+        url = MEMBER_PAGE + str(r["pm_Id"])
+        roles = (
+            [r["pm_Position"]] if r.get("pm_Position") not in (None, "Member") else []
         )
-        for r in rows
-    ]
+        if any(re.search(r"Minister|Premier", role) for role in roles):
+            # The list says only "Minister"; the member's page has the portfolios
+            # (some pages drop the "Minister for": "Police", "Consumer and Business Affairs")
+            roles = [
+                role if re.match(TITLED, role) else f"Minister for {role}"
+                for role in positions(get(url).text)
+            ] or roles
+        out.append(
+            Member(
+                name=f"{clean(r['pm_FirstName'])} {clean(r['pm_LastName'])}",
+                party=party_name(r.get("pp_name")),
+                roles=roles,
+                url=url,
+            )
+        )
+    return out
+
+
+def positions(html: str) -> list[str]:
+    """'Attorney-General', 'Minister for Arts', ... from a member page's Positions row."""
+    soup = BeautifulSoup(html, "html.parser")
+    for row in soup.select(".detail-row"):
+        label = row.select_one(".detail-label")
+        if label and label.get_text(strip=True) == "Positions":
+            value = row.select_one(".detail-value")
+            if not value:
+                return []
+            # One position a line; a portfolio can be a link inside its line
+            for br in value.find_all("br"):
+                br.replace_with("\n")
+            return [clean(s) for s in value.get_text().split("\n") if clean(s)]
+    return []
 
 
 def save_photo(get, member_url: str) -> str | None:
@@ -195,7 +266,10 @@ def fetch(get) -> Board:
         lower="House of Assembly",
         upper="Legislative Council",
         source_url=ROOT + "/legislation/bills/current",
-        note="The South Australian Legislation site names a sponsor only for private members' bills, so government bills show no minister.",
+        note=(
+            "The South Australian Legislation site names a sponsor only for private members' bills, so a government bill "
+            "shows the minister responsible for the Act it amends, or for its portfolio; new Acts show no minister."
+        ),
     )
     before = previous("sa")
     for title, url in sorted(links.items()):
@@ -206,10 +280,16 @@ def fetch(get) -> Board:
         if old and old.get("stage") == bill.stage and old.get("introduced"):
             # Same versions as last run: the dates on their covers haven't changed
             bill.introduced, bill.last_updated = old["introduced"], old["last_updated"]
+            if not bill.introducer:
+                bill.introducer_role = old.get("introducer_role")
         else:
             dates = [first_reading_at(get, pdf) for pdf in pdfs]
             bill.introduced = dates[0] if dates and dates[0] and pdfs else None
             bill.last_updated = latest(*dates)
+        if not bill.introducer and not bill.introducer_role:
+            bill.introducer_role = portfolio(get, bill, pdfs[0] if pdfs else None)
+        if not bill.introducer and bill.introducer_role:
+            bill.introducer = bill.introducer_role  # matched to its holder below
         board.bills.append(bill)
     people = members(get)
     attach(board.bills, people)

@@ -28,7 +28,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/steve-dimopoulos/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af1eb/contentassets/71ba1c52443d4328aebbe66e15857a3f/member-photo/5.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/85c686f31733fc15.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -48,7 +48,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -68,7 +68,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -88,7 +88,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/paul-hamer/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af41a/contentassets/7ad2d0c1e05f423892d9d22cb6f995ba/member-photo/1734.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2a01493a1c448d9f.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -108,7 +108,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -128,7 +128,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -148,7 +148,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -168,7 +168,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/067cd580fa58dce9.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -188,7 +188,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9ba5fa33dc025662.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -208,7 +208,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/paul-edbrooke/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af3f7/contentassets/7dea0a633dba4bc6810c39735b69bdd2/member-photo/99.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e9d4866b8d10b73a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -228,7 +228,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -248,7 +248,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/melissa-horne/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af412/contentassets/71357f71effc4df390bf4daf5a8e1934/member-photo/1725.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/279452a1c7d33452.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -268,7 +268,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -288,7 +288,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -308,7 +308,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/paul-hamer/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af41a/contentassets/7ad2d0c1e05f423892d9d22cb6f995ba/member-photo/1734.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2a01493a1c448d9f.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -328,7 +328,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/steve-dimopoulos/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af1eb/contentassets/71ba1c52443d4328aebbe66e15857a3f/member-photo/5.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/85c686f31733fc15.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -348,7 +348,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -368,7 +368,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -388,7 +388,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -408,7 +408,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/melissa-horne/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af412/contentassets/71357f71effc4df390bf4daf5a8e1934/member-photo/1725.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/279452a1c7d33452.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -428,7 +428,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -448,7 +448,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -468,7 +468,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -488,7 +488,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/nick-staikos/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af3f3/contentassets/e5a5f25069024f67b5eecacf76a9f6a7/member-photo/98.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bf0459962a9ec791.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -508,7 +508,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -528,7 +528,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -548,7 +548,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -568,7 +568,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/067cd580fa58dce9.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -588,7 +588,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/067cd580fa58dce9.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -608,7 +608,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ros-spence/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af3fc/contentassets/16060f33e04546fab30d74f57e9b269a/member-photo/6.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/f54514108c9f6d68.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -628,7 +628,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -648,7 +648,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -668,7 +668,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -688,7 +688,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -708,7 +708,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -728,7 +728,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9ba5fa33dc025662.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -748,7 +748,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9ba5fa33dc025662.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -768,7 +768,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -788,7 +788,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -808,7 +808,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -828,7 +828,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -848,7 +848,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -868,7 +868,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -888,7 +888,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9ba5fa33dc025662.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -908,7 +908,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/natalie-hutchins/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae168/contentassets/08c2782372814f88b7e7cdce47c1115a/member-photo/90.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/7208e2bfa2dfa016.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -928,7 +928,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -948,7 +948,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -968,7 +968,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/067cd580fa58dce9.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -988,7 +988,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1008,7 +1008,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1028,7 +1028,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1048,7 +1048,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1068,7 +1068,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1088,7 +1088,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1108,7 +1108,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1128,7 +1128,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1148,7 +1148,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/steve-dimopoulos/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af1eb/contentassets/71ba1c52443d4328aebbe66e15857a3f/member-photo/5.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/85c686f31733fc15.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1168,7 +1168,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/nick-staikos/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af3f3/contentassets/e5a5f25069024f67b5eecacf76a9f6a7/member-photo/98.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bf0459962a9ec791.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1188,7 +1188,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/jacinta-allan/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ad4fb/contentassets/905755e903134fbab98f7c36a45025e8/member-photo/1.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/dc714c9f4c47d285.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1208,7 +1208,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1228,7 +1228,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1248,7 +1248,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ros-spence/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af3fc/contentassets/16060f33e04546fab30d74f57e9b269a/member-photo/6.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/f54514108c9f6d68.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1268,7 +1268,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1288,7 +1288,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1308,7 +1308,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/steve-dimopoulos/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af1eb/contentassets/71ba1c52443d4328aebbe66e15857a3f/member-photo/5.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/85c686f31733fc15.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1328,7 +1328,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9ba5fa33dc025662.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1348,7 +1348,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1368,7 +1368,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/nick-staikos/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af3f3/contentassets/e5a5f25069024f67b5eecacf76a9f6a7/member-photo/98.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bf0459962a9ec791.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1388,7 +1388,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1408,7 +1408,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1428,7 +1428,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1448,7 +1448,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1468,7 +1468,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/colin-brooks/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af1f1/contentassets/a6e0b8324c4440b0bf0a95256172e53b/member-photo/75.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/7c60919ee7fb0473.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1488,7 +1488,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1508,7 +1508,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1528,7 +1528,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/2b0be8791b1946aa.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1548,7 +1548,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/83ab9b79ff48f55a.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1568,7 +1568,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/067cd580fa58dce9.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1588,7 +1588,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/melissa-horne/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af412/contentassets/71357f71effc4df390bf4daf5a8e1934/member-photo/1725.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/279452a1c7d33452.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1608,7 +1608,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1628,7 +1628,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1648,7 +1648,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1668,7 +1668,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1688,7 +1688,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1708,7 +1708,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/nick-staikos/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af3f3/contentassets/e5a5f25069024f67b5eecacf76a9f6a7/member-photo/98.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bf0459962a9ec791.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1728,7 +1728,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1748,7 +1748,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9ba5fa33dc025662.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1768,7 +1768,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1788,7 +1788,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9ba5fa33dc025662.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1808,7 +1808,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/ae2744a6f47e2ac8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1828,7 +1828,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/bd65f7e54d53772b.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1848,7 +1848,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/jacinta-allan/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ad4fb/contentassets/905755e903134fbab98f7c36a45025e8/member-photo/1.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/dc714c9f4c47d285.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1868,7 +1868,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e96eb45978fe6fc4.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -1889,7 +1889,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/rachel-payne/
   party: Legalise Cannabis
-  photo: https://www.parliament.vic.gov.au/4af87c/contentassets/530baeda5d1a4826916f4748f85b32d0/member-photo/1802.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/c5ca837d7b745326.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -1909,7 +1909,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/georgie-crozier/
   party: Liberal
-  photo: https://www.parliament.vic.gov.au/4af831/contentassets/f0efebcce8bb407b844446cdf36cb2d9/member-photo/102.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/8b5ce2a98990bb7c.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -1929,7 +1929,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
   party: Greens
-  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/901ae93165d4cbfa.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -1949,7 +1949,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anasina-gray-barberio/
   party: Greens
-  photo: https://www.parliament.vic.gov.au/4afa31/contentassets/6f6840aa20484368a78f6cf875f8445f/member-photo/1816.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/0325829233ed6ae3.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -1969,7 +1969,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/rachel-payne/
   party: Legalise Cannabis
-  photo: https://www.parliament.vic.gov.au/4af87c/contentassets/530baeda5d1a4826916f4748f85b32d0/member-photo/1802.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/c5ca837d7b745326.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -1989,7 +1989,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/david-ettershank/
   party: Legalise Cannabis
-  photo: https://www.parliament.vic.gov.au/4ad567/contentassets/017a4ec00fd5481486d1c3dd2fcd7b96/member-photo/1808.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/f228965d7090f15b.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2009,7 +2009,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/melissa-horne/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af412/contentassets/71357f71effc4df390bf4daf5a8e1934/member-photo/1725.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/279452a1c7d33452.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -2029,7 +2029,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/melina-bath/
   party: Nationals
-  photo: https://www.parliament.vic.gov.au/4af84f/contentassets/bae60fb58b8b4a958c0966eff9d66ede/member-photo/121.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/35af06bacae0e44a.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2049,7 +2049,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/david-ettershank/
   party: Legalise Cannabis
-  photo: https://www.parliament.vic.gov.au/4ad567/contentassets/017a4ec00fd5481486d1c3dd2fcd7b96/member-photo/1808.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/f228965d7090f15b.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2069,7 +2069,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/bev-mcarthur/
   party: Liberal
-  photo: https://www.parliament.vic.gov.au/4af861/contentassets/296f6f9201e44ad68bd864c6dbacaa0f/member-photo/1758.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/1d70ee07fbe2159e.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2089,7 +2089,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
   party: Greens
-  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/901ae93165d4cbfa.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2109,7 +2109,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
   party: Greens
-  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/901ae93165d4cbfa.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2129,7 +2129,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/rachel-payne/
   party: Legalise Cannabis
-  photo: https://www.parliament.vic.gov.au/4af87c/contentassets/530baeda5d1a4826916f4748f85b32d0/member-photo/1802.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/c5ca837d7b745326.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2149,7 +2149,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/david-davis/
   party: Liberal
-  photo: https://www.parliament.vic.gov.au/4af82a/contentassets/85207c87e9284c85911a2b08f51e4f14/member-photo/12.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e380f91c060b338c.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2169,7 +2169,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
   party: Greens
-  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/901ae93165d4cbfa.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2189,7 +2189,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/jacinta-allan/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4ad4fb/contentassets/905755e903134fbab98f7c36a45025e8/member-photo/1.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/dc714c9f4c47d285.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -2209,7 +2209,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/david-ettershank/
   party: Legalise Cannabis
-  photo: https://www.parliament.vic.gov.au/4ad567/contentassets/017a4ec00fd5481486d1c3dd2fcd7b96/member-photo/1808.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/f228965d7090f15b.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2229,7 +2229,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/aiv-puglielli/
   party: Greens
-  photo: https://www.parliament.vic.gov.au/4af88a/contentassets/37d9add3dffd44119d1c79f3ff9f91ac/member-photo/1795.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/841aec705df6141a.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2249,7 +2249,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/david-davis/
   party: Liberal
-  photo: https://www.parliament.vic.gov.au/4af82a/contentassets/85207c87e9284c85911a2b08f51e4f14/member-photo/12.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e380f91c060b338c.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2269,7 +2269,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/georgie-crozier/
   party: Liberal
-  photo: https://www.parliament.vic.gov.au/4af831/contentassets/f0efebcce8bb407b844446cdf36cb2d9/member-photo/102.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/8b5ce2a98990bb7c.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2289,7 +2289,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/evan-mulholland/
   party: Liberal
-  photo: https://www.parliament.vic.gov.au/4af88e/contentassets/d65c0244c5914e488f891a892d0c3d53/member-photo/1796.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9c6a24b296973dd8.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2309,7 +2309,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
   party: Greens
-  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/901ae93165d4cbfa.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2329,7 +2329,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/anasina-gray-barberio/
   party: Greens
-  photo: https://www.parliament.vic.gov.au/4afa31/contentassets/6f6840aa20484368a78f6cf875f8445f/member-photo/1816.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/0325829233ed6ae3.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2349,7 +2349,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/david-ettershank/
   party: Legalise Cannabis
-  photo: https://www.parliament.vic.gov.au/4ad567/contentassets/017a4ec00fd5481486d1c3dd2fcd7b96/member-photo/1808.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/f228965d7090f15b.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2369,7 +2369,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/tim-richardson/
   party: Labor
-  photo: https://www.parliament.vic.gov.au/4af3ef/contentassets/9a586f4cb9f948d1882c4559c8502657/member-photo/97.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e2289792b9e8436f.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -2389,7 +2389,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/evan-mulholland/
   party: Liberal
-  photo: https://www.parliament.vic.gov.au/4af88e/contentassets/d65c0244c5914e488f891a892d0c3d53/member-photo/1796.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/9c6a24b296973dd8.jpg
   type: Private member's
   summary: null
   pdf_url: null
@@ -2409,7 +2409,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/david-davis/
   party: Liberal
-  photo: https://www.parliament.vic.gov.au/4af82a/contentassets/85207c87e9284c85911a2b08f51e4f14/member-photo/12.jpg?width=120&height=120&rmode=crop
+  photo: /parliament-kanban/assets/members/vic/e380f91c060b338c.jpg
   type: Private member's
   summary: null
   pdf_url: null

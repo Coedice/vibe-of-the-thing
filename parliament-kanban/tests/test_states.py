@@ -3,6 +3,7 @@ parliament's real pages. Run from parliament-kanban/:
 uv run python -m unittest discover -s tests -t .
 """
 
+import typing
 import unittest
 
 from states import act, sa, tas, vic, wa
@@ -630,3 +631,195 @@ class NorthernTerritory(unittest.TestCase):
         self.assertEqual((done.column, done.last_updated), ("passed", "2026-11-24"))
         failed = nt.to_bill(pending, {"status": "Negatived", "date": "2026-11-26"})
         self.assertEqual(failed.column, "failed")
+
+
+from states import wikidata
+
+
+class FakeResponse:
+    def __init__(self, data=None, text="", content=b""):
+        self._data, self.text, self.content = data, text, content
+
+    def json(self):
+        return self._data
+
+
+def binding(**values):
+    return {k: {"value": v} for k, v in values.items()}
+
+
+class Wikidata(unittest.TestCase):
+    ROWS: typing.ClassVar = [
+        # A sitting minister with a seat group; older party and a newer one
+        binding(
+            p="Q1",
+            name="Gerard Maley",
+            start="2024-08-24T00:00:00Z",
+            group="Country Liberal Party",
+            party="Labor",
+            partyStart="2000-01-01",
+            article="https://en.wikipedia.org/wiki/Gerard_Maley",
+        ),
+        binding(
+            p="Q1",
+            name="Gerard Maley",
+            start="2024-08-24T00:00:00Z",
+            group="Country Liberal Party",
+            party="Country Liberal Party",
+            partyStart="2016-01-01",
+            article="https://en.wikipedia.org/wiki/Gerard_Maley",
+        ),
+        # No end date recorded, but sat long ago: not counted as sitting
+        binding(
+            p="Q2",
+            name="Old Maley",
+            start="1990-01-01T00:00:00Z",
+            party="Labor",
+            img="http://commons.wikimedia.org/wiki/Special:FilePath/Old.jpg",
+        ),
+    ]
+
+    def get(self, url, params=None, headers=None):
+        self.headers = headers
+        if "sparql" in url:
+            return FakeResponse({"results": {"bindings": self.ROWS}})
+        return FakeResponse(
+            {
+                "query": {
+                    "pages": {
+                        "1": {
+                            "title": "Gerard Maley",
+                            "thumbnail": {"source": "https://upload/maley.jpg"},
+                        }
+                    }
+                }
+            }
+        )
+
+    def test_members(self):
+        people = {m.name: m for m in wikidata.members(self.get, ["Q26998278"])}
+        maley = people["Gerard Maley"]
+        self.assertEqual((maley.party, maley.current), ("Country Liberal Party", True))
+        self.assertEqual(
+            maley.photo, "https://upload/maley.jpg"
+        )  # the article's lead image
+        old = people["Old Maley"]
+        self.assertFalse(old.current)
+        self.assertEqual(
+            old.photo,
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Old.jpg?width=240",
+        )
+        self.assertIn(
+            "VibeOfTheThing", self.headers["User-Agent"]
+        )  # Wikimedia's robot policy
+
+    def test_surname_only_introducer_prefers_sitting_member(self):
+        bill = Bill(id="nt-x", title="X Bill 2026", url="u", introducer="Mr Maley")
+        wikidata.attach_from(self.get, [bill], ["Q26998278"])
+        self.assertEqual(
+            (bill.introducer, bill.party), ("Gerard Maley", "Country Liberal Party")
+        )
+
+    def test_federal_liberal_is_the_merged_party(self):
+        rows = [
+            binding(
+                p="Q3",
+                name="Tim Nicholls",
+                start="2024-10-26T00:00:00Z",
+                party="Liberal Party of Australia",
+            )
+        ]
+        get = lambda url, params=None, headers=None: FakeResponse(
+            {"results": {"bindings": rows}}
+        )
+        self.assertEqual(
+            wikidata.members(get, ["Q18526194"])[0].party, "Liberal National Party"
+        )
+        self.assertEqual(
+            wikidata.members(get, ["Q20165902"])[0].party, "Liberal"
+        )  # WA keeps them apart
+
+
+class SouthAustralianMinisters(unittest.TestCase):
+    def test_portfolio_from_title(self):
+        bill = lambda t: Bill(id="sa-x", title=t, url="u")
+        self.assertEqual(
+            sa.portfolio(None, bill("Supply Bill 2026"), None), "Treasurer"
+        )
+        self.assertEqual(
+            sa.portfolio(
+                None,
+                bill("Statutes Amendment (Attorney-General's Portfolio) Bill 2026"),
+                None,
+            ),
+            "Attorney-General",
+        )
+        self.assertEqual(
+            sa.portfolio(
+                None,
+                bill(
+                    "Statutes Amendment (Industrial Relations Portfolio) (No 2) "
+                    "Bill 2026"
+                ),
+                None,
+            ),
+            "Minister for Industrial Relations",
+        )
+
+    def test_responsible_minister(self):
+        seen = []
+
+        def get(url):
+            seen.append(url)
+            return FakeResponse(
+                text="<p>Formerly Police Offences Act. Responsible Minister "
+                "Attorney-General: Gazette 14.12.1993 p2965</p>"
+            )
+
+        self.assertEqual(
+            sa.responsible_minister(get, "Education and Children's Services Act 2019"),
+            "Attorney-General",
+        )
+        self.assertTrue(
+            seen[0].endswith("/c/a/education%20and%20childrens%20services%20act%202019")
+        )
+
+    def test_positions(self):
+        html = (
+            '<div class="detail-row"><div class="detail-label">Positions</div>'
+            '<div class="detail-value">Attorney-General<br>Minister for <a>Arts</a><br>Police</div></div>'
+        )
+        self.assertEqual(
+            sa.positions(html), ["Attorney-General", "Minister for Arts", "Police"]
+        )
+
+
+class ACTTitles(unittest.TestCase):
+    def test_key_matches_both_pages(self):
+        self.assertEqual(
+            act.key(
+                "Crimes Legislation Amendment Bill 2025 (No 2) [Act Citation: Crimes Act 2025]"
+            ),
+            act.key("Crimes Legislation Amendment Bill 2025 (No. 2)"),
+        )
+        self.assertEqual(
+            act.key("Firearms (Firearm Prohibition Orders) Amendment Bill 2026"),
+            act.key("Firearms (Firearms Prohibition Orders) Amendment Bill 2026"),
+        )
+
+    def test_divided_bill_takes_its_parents_presenter(self):
+        html = """
+        <h4>Workplace Bill 2025 [No. 2]</h4><p>Presented by Mr Pettersson (Minister for Skills)—2 September 2025</p>
+        <h4>Workplace Bill 2025 (No 2)</h4><p>This bill was originally the Workplace Bill 2025 [No. 2] and was
+        divided by a resolution of the Assembly.</p>
+        <h4>Workplace Bill 2025 (No 3)</h4><p>This bill was originally the Workplace Bill 2025 [No. 2] and was
+        divided by a resolution of the Assembly.</p>"""
+        about = act.summaries(html)
+        self.assertEqual(
+            about[act.key("Workplace Bill 2025 (No 2)")]["presenter"],
+            "Mr Pettersson (Minister for Skills)",
+        )
+        self.assertEqual(
+            about[act.key("Workplace Bill 2025 (No 3)")]["presenter"],
+            "Mr Pettersson (Minister for Skills)",
+        )

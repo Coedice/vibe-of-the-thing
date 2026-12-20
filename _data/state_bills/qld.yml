@@ -3,9 +3,14 @@ name: Queensland Parliament
 lower: Legislative Assembly
 upper: null
 source_url: https://www.legislation.qld.gov.au/browse/bills
-note: The Parliament's own site is closed for maintenance, and this source lists bills introduced and Acts passed but not bills that were defeated or withdrawn, so those stay in Pending. No member photos or parties yet.
+note: The Parliament's own site is closed for maintenance, and this source lists bills introduced and Acts passed but not bills that were defeated or withdrawn, so those stay in Pending. Members' parties and photos come from Wikidata and Wikipedia.
 updated: '2026-12-20'
-parties: []
+parties:
+- Greens
+- Independent
+- Katter's Australian Party
+- Labor
+- Liberal National Party
 pending:
 - id: qld-bill-2025-048
   title: Building Legislation (Making it Easier to Build) Amendment Bill 2026
@@ -20,9 +25,9 @@ pending:
   last_updated: '2026-12-03'
   introducer: Samuel O’Connor
   introducer_role: Minister for Housing and Public Works and Minister for Youth
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Sam_O%27Connor
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/0f927e6a989d41d7.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-048
@@ -38,10 +43,10 @@ pending:
   assent: null
   introduced: '2026-12-02'
   last_updated: '2026-12-02'
-  introducer: Linus Power MP
+  introducer: Linus Power
   introducer_role: Shadow Minister for Natural Resources and Mines
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Linus_Power
+  party: Labor
   photo: null
   type: Private member's
   summary: null
@@ -58,11 +63,11 @@ pending:
   assent: null
   introduced: '2026-12-02'
   last_updated: '2026-12-02'
-  introducer: Andrew Powell MP
+  introducer: Andrew Powell
   introducer_role: Minister for the Environment and Tourism and Minister for Science and Innovation
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Andrew_Powell_%28politician%29
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4442993b21c8e810.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-011
@@ -78,11 +83,11 @@ pending:
   assent: null
   introduced: '2026-12-02'
   last_updated: '2026-12-02'
-  introducer: Sandy Bolton MP
+  introducer: Sandy Bolton
   introducer_role: Member for Noosa
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Sandy_Bolton
+  party: Independent
+  photo: /parliament-kanban/assets/members/qld/b860c5659aadb110.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-047
@@ -118,11 +123,11 @@ pending:
   assent: null
   introduced: '2026-12-01'
   last_updated: '2026-12-01'
-  introducer: Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-048
@@ -138,15 +143,15 @@ pending:
   assent: null
   introduced: '2026-11-19'
   last_updated: '2026-11-19'
-  introducer: Honourable Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-043
-  initials: HF
+  initials: DF
 - id: qld-bill-2026-033
   title: Liquor and Other Legislation Amendment Bill 2026
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-033
@@ -160,9 +165,9 @@ pending:
   last_updated: '2026-11-17'
   introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-033
@@ -180,9 +185,9 @@ pending:
   last_updated: '2026-10-28'
   introducer: Dale Last
   introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing and Minister for Regional and Rural Development
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Dale_Last
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/5e3ba59419cb6de9.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-029
@@ -198,11 +203,11 @@ pending:
   assent: null
   introduced: '2026-10-28'
   last_updated: '2026-10-28'
-  introducer: Meaghan Scanlon MP
+  introducer: Meaghan Scanlon
   introducer_role: Shadow Attorney-General, Shadow Minister for Justice, Shadow Minister for Housing, Homelessness and Home Ownership
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Meaghan_Scanlon
+  party: Labor
+  photo: /parliament-kanban/assets/members/qld/153fb656259da78c.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-050
@@ -218,11 +223,11 @@ pending:
   assent: null
   introduced: '2026-10-27'
   last_updated: '2026-10-27'
-  introducer: Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-037
@@ -238,15 +243,15 @@ pending:
   assent: null
   introduced: '2026-10-13'
   last_updated: '2026-10-13'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-039
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2026-040
   title: Appropriation (Parliament) (Supplementary 2025–2026) Bill 2026
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-040
@@ -258,15 +263,15 @@ pending:
   assent: null
   introduced: '2026-10-13'
   last_updated: '2026-10-13'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-040
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2026-021
   title: Education Legislation (Registration of Early Childhood Teachers) Amendment Bill 2026
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-021
@@ -278,11 +283,11 @@ pending:
   assent: null
   introduced: '2026-09-17'
   last_updated: '2026-09-17'
-  introducer: John-Paul Langbroek MP
+  introducer: John-Paul Langbroek
   introducer_role: Minister for Education and the Arts
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/John-Paul_Langbroek
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/ff9e4efe575d6971.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-021
@@ -298,15 +303,15 @@ pending:
   assent: null
   introduced: '2026-09-15'
   last_updated: '2026-09-15'
-  introducer: Honourable Dale Last MP
+  introducer: Dale Last
   introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing, and Minister for Regional and Rural Development
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Dale_Last
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/5e3ba59419cb6de9.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-018
-  initials: HL
+  initials: DL
 - id: qld-bill-2026-026
   title: Brisbane Airport Rail Link (Airtrain) Buy Back Amendment Bill 2026
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-026
@@ -320,9 +325,9 @@ pending:
   last_updated: '2026-08-26'
   introducer: Michael Berkman
   introducer_role: Member for Maiwar
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Michael_Berkman
+  party: Greens
+  photo: /parliament-kanban/assets/members/qld/35c197cc2b19a6cd.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-026
@@ -338,11 +343,11 @@ pending:
   assent: null
   introduced: '2026-05-13'
   last_updated: '2026-05-13'
-  introducer: Shannon Fentiman MP
+  introducer: Shannon Fentiman
   introducer_role: Shadow Treasurer and Shadow Minister for Women
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Shannon_Fentiman
+  party: Labor
+  photo: /parliament-kanban/assets/members/qld/83df71db588068bb.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-016
@@ -358,11 +363,11 @@ pending:
   assent: null
   introduced: '2026-05-13'
   last_updated: '2026-05-13'
-  introducer: Shannon Fentiman MP
+  introducer: Shannon Fentiman
   introducer_role: Shadow Treasurer and Shadow Minister for Women
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Shannon_Fentiman
+  party: Labor
+  photo: /parliament-kanban/assets/members/qld/83df71db588068bb.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-015
@@ -380,9 +385,9 @@ pending:
   last_updated: '2026-05-13'
   introducer: Shane Knuth
   introducer_role: Member for Hill
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Shane_Knuth
+  party: Katter's Australian Party
+  photo: /parliament-kanban/assets/members/qld/c1f382d761f13d69.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-017
@@ -400,9 +405,9 @@ pending:
   last_updated: '2026-04-22'
   introducer: Robbie Katter
   introducer_role: Member for Traeger
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Robbie_Katter
+  party: Katter's Australian Party
+  photo: /parliament-kanban/assets/members/qld/4ee0b4ea9a10b71f.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-005
@@ -418,11 +423,11 @@ pending:
   assent: null
   introduced: '2026-04-22'
   last_updated: '2026-04-22'
-  introducer: Meaghan Scanlon MP
+  introducer: Meaghan Scanlon
   introducer_role: Shadow Attorney-General, Shadow Minister for Justice, Shadow Minister for Housing, Homelessness and Home Ownership
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Meaghan_Scanlon
+  party: Labor
+  photo: /parliament-kanban/assets/members/qld/153fb656259da78c.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-056
@@ -440,9 +445,9 @@ pending:
   last_updated: '2026-03-04'
   introducer: Robbie Katter
   introducer_role: Member for Traeger
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Robbie_Katter
+  party: Katter's Australian Party
+  photo: /parliament-kanban/assets/members/qld/4ee0b4ea9a10b71f.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-067
@@ -458,11 +463,11 @@ pending:
   assent: null
   introduced: '2026-02-11'
   last_updated: '2026-02-11'
-  introducer: Bart Mellish MP
+  introducer: Bart Mellish
   introducer_role: Shadow Minister for Transport and Main Roads and Shadow Minister for Veterans
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Bart_Mellish
+  party: Labor
+  photo: /parliament-kanban/assets/members/qld/6f87510e10723684.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-023
@@ -480,9 +485,9 @@ pending:
   last_updated: '2025-04-03'
   introducer: Laura Gerber
   introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Laura_Gerber
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4cc1360e23a1f0c8.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-026
@@ -500,9 +505,9 @@ pending:
   last_updated: '2025-02-20'
   introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-003
@@ -518,11 +523,11 @@ pending:
   assent: null
   introduced: '2025-02-19'
   last_updated: '2025-02-19'
-  introducer: Steven Miles MP
+  introducer: Steven Miles
   introducer_role: Leader of the Opposition
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Steven_Miles
+  party: Labor
+  photo: /parliament-kanban/assets/members/qld/0bec4ec0de49cbff.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-002
@@ -540,9 +545,9 @@ pending:
   last_updated: '2025-02-19'
   introducer: Shane Knuth
   introducer_role: Member for Hill
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Shane_Knuth
+  party: Katter's Australian Party
+  photo: /parliament-kanban/assets/members/qld/c1f382d761f13d69.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-008
@@ -561,9 +566,9 @@ passed:
   last_updated: '2026-12-15'
   introducer: Jarrod Bleijie
   introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Jarrod_Bleijie
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/8859584474010644.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-034
@@ -581,9 +586,9 @@ passed:
   last_updated: '2026-12-07'
   introducer: Laura Gerber
   introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Laura_Gerber
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4cc1360e23a1f0c8.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-077
@@ -599,11 +604,11 @@ passed:
   assent: '2026-11-25'
   introduced: '2026-09-16'
   last_updated: '2026-11-25'
-  introducer: Laura Gerber MP
+  introducer: Laura Gerber
   introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Laura_Gerber
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4cc1360e23a1f0c8.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-041
@@ -619,11 +624,11 @@ passed:
   assent: '2026-11-25'
   introduced: '2026-05-12'
   last_updated: '2026-11-25'
-  introducer: Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-012
@@ -641,9 +646,9 @@ passed:
   last_updated: '2026-11-25'
   introducer: Deb Frecklington
   introducer_role: Attorney- General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-032
@@ -659,11 +664,11 @@ passed:
   assent: '2026-11-05'
   introduced: '2026-08-27'
   last_updated: '2026-11-05'
-  introducer: Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-036
@@ -679,11 +684,11 @@ passed:
   assent: '2026-10-22'
   introduced: '2026-08-26'
   last_updated: '2026-10-22'
-  introducer: Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-024
@@ -699,11 +704,11 @@ passed:
   assent: '2026-10-22'
   introduced: '2026-03-04'
   last_updated: '2026-10-22'
-  introducer: Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-055
@@ -721,8 +726,8 @@ passed:
   last_updated: '2026-10-22'
   introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -739,11 +744,11 @@ passed:
   assent: '2026-09-21'
   introduced: '2026-06-25'
   last_updated: '2026-09-21'
-  introducer: Laura Gerber MP
+  introducer: Laura Gerber
   introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Laura_Gerber
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4cc1360e23a1f0c8.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-020
@@ -759,11 +764,11 @@ passed:
   assent: '2026-09-21'
   introduced: '2026-03-26'
   last_updated: '2026-09-21'
-  introducer: Andrew Powell MP
+  introducer: Andrew Powell
   introducer_role: Minister for the Environment and Tourism and Minister for Science and Innovation
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Andrew_Powell_%28politician%29
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4442993b21c8e810.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-078
@@ -779,15 +784,15 @@ passed:
   assent: '2026-09-21'
   introduced: '2026-06-26'
   last_updated: '2026-09-21'
-  introducer: Honourable Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General, Minister for Justice, and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-008
-  initials: HF
+  initials: DF
 - id: qld-bill-2026-006
   title: State Development and Public Works Organisation (Critical Minerals) and Other Legislation Amendment Bill 2026
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-006
@@ -801,9 +806,9 @@ passed:
   last_updated: '2026-09-03'
   introducer: Jarrod Bleijie
   introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Jarrod_Bleijie
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/8859584474010644.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-006
@@ -821,8 +826,8 @@ passed:
   last_updated: '2026-06-29'
   introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -839,11 +844,11 @@ passed:
   assent: '2026-06-29'
   introduced: '2026-03-25'
   last_updated: '2026-06-29'
-  introducer: Jarrod Bleijie MP
+  introducer: Jarrod Bleijie
   introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Jarrod_Bleijie
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/8859584474010644.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-076
@@ -859,11 +864,11 @@ passed:
   assent: '2026-06-29'
   introduced: '2026-04-23'
   last_updated: '2026-06-29'
-  introducer: John-Paul Langbroek MP
+  introducer: John-Paul Langbroek
   introducer_role: Minister for Education and the Arts
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/John-Paul_Langbroek
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/ff9e4efe575d6971.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-072
@@ -879,11 +884,11 @@ passed:
   assent: '2026-06-16'
   introduced: '2026-03-25'
   last_updated: '2026-06-16'
-  introducer: Brent Mickelberg MP
+  introducer: Brent Mickelberg
   introducer_role: Minister for Transport and Main Roads
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Brent_Mickelberg
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/c44ef94d2079b66f.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-014
@@ -899,11 +904,11 @@ passed:
   assent: '2026-06-16'
   introduced: '2025-11-20'
   last_updated: '2026-06-16'
-  introducer: Andrew Powell MP
+  introducer: Andrew Powell
   introducer_role: Minister for the Environment and Tourism and Minister for Science and Innovation
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Andrew_Powell_%28politician%29
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4442993b21c8e810.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-033
@@ -919,11 +924,11 @@ passed:
   assent: '2026-05-26'
   introduced: '2026-03-04'
   last_updated: '2026-05-26'
-  introducer: Brent Mickelberg MP
+  introducer: Brent Mickelberg
   introducer_role: Minister for Transport and Main Roads
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Brent_Mickelberg
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/c44ef94d2079b66f.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-070
@@ -939,15 +944,15 @@ passed:
   assent: '2026-05-26'
   introduced: '2026-03-03'
   last_updated: '2026-05-26'
-  introducer: Honourable Dale Last MP
+  introducer: Dale Last
   introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing, Minister for Regional and Rural Development
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Dale_Last
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/5e3ba59419cb6de9.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-069
-  initials: HL
+  initials: DL
 - id: qld-bill-2025-079
   title: Expanding Adult Crime, Adult Time and Taking a Strong Stance on Drugs and Anti-Social Behaviour Amendment Bill 2026
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-079
@@ -959,11 +964,11 @@ passed:
   assent: '2026-04-30'
   introduced: '2026-03-03'
   last_updated: '2026-04-30'
-  introducer: Laura Gerber MP
+  introducer: Laura Gerber
   introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Laura_Gerber
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4cc1360e23a1f0c8.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-079
@@ -979,15 +984,15 @@ passed:
   assent: '2026-04-30'
   introduced: '2025-10-30'
   last_updated: '2026-04-30'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-057
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2025-058
   title: Appropriation (Parliament) (Supplementary 2024–2025) Bill 2025
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-058
@@ -999,15 +1004,15 @@ passed:
   assent: '2026-04-30'
   introduced: '2025-10-30'
   last_updated: '2026-04-30'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-058
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2025-007
   title: Local Government (Empowering Councils) and Other Legislation Amendment Bill 2025
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-007
@@ -1019,10 +1024,10 @@ passed:
   assent: '2026-03-11'
   introduced: '2025-11-20'
   last_updated: '2026-03-11'
-  introducer: Ann Leahy MP
+  introducer: Ann Leahy
   introducer_role: Minister for Local Government and Water and Minister for Fire, Disaster Recovery and Volunteers
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Ann_Leahy
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1039,10 +1044,10 @@ passed:
   assent: '2026-03-11'
   introduced: '2026-02-10'
   last_updated: '2026-03-11'
-  introducer: Daniel Purdie MP
+  introducer: Daniel Purdie
   introducer_role: Minister for Police and Emergency Services
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Dan_Purdie
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1059,11 +1064,11 @@ passed:
   assent: '2026-02-19'
   introduced: '2025-12-10'
   last_updated: '2026-02-19'
-  introducer: Laura Gerber MP
+  introducer: Laura Gerber
   introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Laura_Gerber
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4cc1360e23a1f0c8.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-065
@@ -1079,10 +1084,10 @@ passed:
   assent: '2026-02-19'
   introduced: '2025-08-26'
   last_updated: '2026-02-19'
-  introducer: Tim Mander MP
+  introducer: Tim Mander
   introducer_role: Minister for Sport and Racing and Minister for the Olympic and Paralympic Games
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Mander
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1101,9 +1106,9 @@ passed:
   last_updated: '2026-02-19'
   introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-044
@@ -1119,11 +1124,11 @@ passed:
   assent: '2025-12-19'
   introduced: '2025-10-14'
   last_updated: '2025-12-19'
-  introducer: Timothy Nicholls MP
+  introducer: Timothy Nicholls
   introducer_role: Minister for Health and Ambulance Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Nicholls
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/33de55b137223049.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-040
@@ -1141,9 +1146,9 @@ passed:
   last_updated: '2025-12-19'
   introducer: Dale Last
   introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing and Minister for Regional and Rural Development
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Dale_Last
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/5e3ba59419cb6de9.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-004
@@ -1159,15 +1164,15 @@ passed:
   assent: '2025-12-19'
   introduced: '2025-10-16'
   last_updated: '2025-12-19'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-000
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2025-038
   title: Defamation and Other Legislation Amendment Bill 2025
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-038
@@ -1181,9 +1186,9 @@ passed:
   last_updated: '2025-12-19'
   introducer: Deb Frecklington
   introducer_role: Attorney- General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-038
@@ -1199,11 +1204,11 @@ passed:
   assent: '2025-11-24'
   introduced: '2025-09-16'
   last_updated: '2025-11-24'
-  introducer: Tim Nicholls MP
+  introducer: Tim Nicholls
   introducer_role: Minister for Health and Ambulance Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Nicholls
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/33de55b137223049.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-031
@@ -1221,9 +1226,9 @@ passed:
   last_updated: '2025-11-24'
   introducer: Samuel O’Connor
   introducer_role: Minister for Housing and Public Works and Minister for Youth
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Sam_O%27Connor
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/0f927e6a989d41d7.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-029
@@ -1239,11 +1244,11 @@ passed:
   assent: '2025-11-24'
   introduced: '2025-08-26'
   last_updated: '2025-11-24'
-  introducer: Brent Mickelberg MP
+  introducer: Brent Mickelberg
   introducer_role: Minister for Transport and Main Roads
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Brent_Mickelberg
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/c44ef94d2079b66f.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-037
@@ -1259,10 +1264,10 @@ passed:
   assent: '2025-11-06'
   introduced: '2025-08-27'
   last_updated: '2025-11-06'
-  introducer: Dan Purdie MP
+  introducer: Dan Purdie
   introducer_role: Minister for Police and Emergency Services
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Dan_Purdie
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1279,11 +1284,11 @@ passed:
   assent: '2025-10-24'
   introduced: '2025-05-22'
   last_updated: '2025-10-24'
-  introducer: Timothy Nicholls MP
+  introducer: Timothy Nicholls
   introducer_role: Minister for Health and Ambulance Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Nicholls
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/33de55b137223049.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-001
@@ -1299,35 +1304,15 @@ passed:
   assent: '2025-10-24'
   introduced: '2025-03-14'
   last_updated: '2025-10-24'
-  introducer: John-Paul Langbroek MP
+  introducer: John-Paul Langbroek
   introducer_role: Minister for Education and the Arts
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/John-Paul_Langbroek
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/ff9e4efe575d6971.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-010
   initials: JL
-- id: qld-bill-2025-022
-  title: Coroners (Mining and Resources Coroner) Amendment Bill 2025
-  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-022
-  origin: lower
-  stage: Assented
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: '2025-10-20'
-  introduced: '2025-06-12'
-  last_updated: '2025-10-20'
-  introducer: Deb Frecklington
-  introducer_role: Attorney- General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-022
-  initials: DF
 - id: qld-bill-2025-014
   title: Health Legislation Amendment Bill (No. 2) 2025
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-014
@@ -1339,11 +1324,11 @@ passed:
   assent: '2025-09-23'
   introduced: '2025-05-22'
   last_updated: '2025-09-23'
-  introducer: Tim Nicholls MP
+  introducer: Tim Nicholls
   introducer_role: Minister for Health and Ambulance Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Nicholls
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/33de55b137223049.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-014
@@ -1359,11 +1344,11 @@ passed:
   assent: '2025-09-19'
   introduced: '2025-05-20'
   last_updated: '2025-09-19'
-  introducer: Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-018
@@ -1379,11 +1364,11 @@ passed:
   assent: '2025-09-04'
   introduced: '2025-03-12'
   last_updated: '2025-09-04'
-  introducer: Andrew Powell MP
+  introducer: Andrew Powell
   introducer_role: Minister for the Environment and Tourism and Minister for Science and Innovation
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Andrew_Powell_%28politician%29
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4442993b21c8e810.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-056
@@ -1399,10 +1384,10 @@ passed:
   assent: '2025-09-04'
   introduced: '2026-09-17'
   last_updated: '2025-09-04'
-  introducer: Amanda Camm MP
+  introducer: Amanda Camm
   introducer_role: Minister for Families, Seniors and Disability Services and Minister for Child Safety and the Prevention of Domestic and Family Violence
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Amanda_Camm
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1419,10 +1404,10 @@ passed:
   assent: '2025-09-04'
   introduced: '2025-04-30'
   last_updated: '2025-09-04'
-  introducer: Amanda Camm MP
+  introducer: Amanda Camm
   introducer_role: Minister for Families, Seniors and Disability Services and Minister for Child Safety and the Prevention of Domestic and Family Violence
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Amanda_Camm
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1439,11 +1424,11 @@ passed:
   assent: '2025-06-30'
   introduced: '2025-05-01'
   last_updated: '2025-06-30'
-  introducer: Jarrod Bleijie MP
+  introducer: Jarrod Bleijie
   introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Jarrod_Bleijie
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/8859584474010644.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-011
@@ -1459,10 +1444,10 @@ passed:
   assent: '2025-06-16'
   introduced: '2025-04-02'
   last_updated: '2025-06-16'
-  introducer: Daniel Purdie MP
+  introducer: Daniel Purdie
   introducer_role: Minister for Police and Emergency Services
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Dan_Purdie
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1479,11 +1464,11 @@ passed:
   assent: '2025-06-16'
   introduced: '2026-06-04'
   last_updated: '2025-06-16'
-  introducer: Timothy Nicholls MP
+  introducer: Timothy Nicholls
   introducer_role: Minister for Health and Ambulance Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Nicholls
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/33de55b137223049.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-002
@@ -1501,9 +1486,9 @@ passed:
   last_updated: '2025-06-16'
   introducer: Timothy Nicholls
   introducer_role: Minister for Health and Ambulance Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Nicholls
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/33de55b137223049.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-057
@@ -1521,9 +1506,9 @@ passed:
   last_updated: '2025-05-23'
   introducer: Laura Gerber
   introducer_role: MP, Minister for Youth Justice and Victim Support and Minister for Corrective Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Laura_Gerber
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4cc1360e23a1f0c8.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-028
@@ -1541,9 +1526,9 @@ passed:
   last_updated: '2025-05-19'
   introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-055
@@ -1559,10 +1544,10 @@ passed:
   assent: '2025-05-19'
   introduced: '2025-02-18'
   last_updated: '2025-05-19'
-  introducer: Tim Mander MP
+  introducer: Tim Mander
   introducer_role: Minister for Sport and Racing and Minister for the Olympic and Paralympic Games
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Mander
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1579,11 +1564,11 @@ passed:
   assent: '2025-04-09'
   introduced: '2025-02-20'
   last_updated: '2025-04-09'
-  introducer: Laura Gerber MP
+  introducer: Laura Gerber
   introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Laura_Gerber
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/4cc1360e23a1f0c8.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-005
@@ -1599,11 +1584,11 @@ passed:
   assent: '2025-04-09'
   introduced: '2024-12-12'
   last_updated: '2025-04-09'
-  introducer: Timothy Nicholls MP
+  introducer: Timothy Nicholls
   introducer_role: Minister for Health and Ambulance Services
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Tim_Nicholls
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/33de55b137223049.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-052
@@ -1619,15 +1604,15 @@ passed:
   assent: '2025-03-26'
   introduced: '2024-12-10'
   last_updated: '2025-03-26'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-045
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2024-046
   title: Appropriation (Parliament) (Supplementary 2023–2024) Bill 2024
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-046
@@ -1639,15 +1624,15 @@ passed:
   assent: '2025-03-26'
   introduced: '2024-12-10'
   last_updated: '2025-03-26'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-046
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2024-047
   title: Queensland Productivity Commission Bill 2024
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-047
@@ -1661,8 +1646,8 @@ passed:
   last_updated: '2025-03-17'
   introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1679,10 +1664,10 @@ passed:
   assent: '2025-02-28'
   introduced: '2024-12-12'
   last_updated: '2025-02-28'
-  introducer: David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1699,11 +1684,11 @@ passed:
   assent: '2024-12-13'
   introduced: '2024-11-28'
   last_updated: '2024-12-13'
-  introducer: Deb Frecklington MP
+  introducer: Deb Frecklington
   introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Deb_Frecklington
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/f97bc29a172c8dfa.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-043
@@ -1719,15 +1704,15 @@ passed:
   assent: '2024-11-29'
   introduced: '2024-11-28'
   last_updated: '2024-11-29'
-  introducer: Honourable Jarrod Bleijie MP
+  introducer: Jarrod Bleijie
   introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Jarrod_Bleijie
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/8859584474010644.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-042
-  initials: HB
+  initials: JB
 - id: qld-bill-2025-051
   title: Electrical Safety and Other Legislation Amendment Bill 2025
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-051
@@ -1739,11 +1724,11 @@ passed:
   assent: '2024-08-30'
   introduced: '2025-10-28'
   last_updated: '2024-08-30'
-  introducer: Jarrod Bleijie MP
+  introducer: Jarrod Bleijie
   introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Jarrod_Bleijie
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/8859584474010644.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-051
@@ -1761,8 +1746,8 @@ passed:
   last_updated: '2024-08-30'
   introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1779,15 +1764,15 @@ passed:
   assent: '2024-08-30'
   introduced: '2025-06-24'
   last_updated: '2024-08-30'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-035
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2026-023
   title: Appropriation (Parliament) Bill 2026
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-023
@@ -1801,8 +1786,8 @@ passed:
   last_updated: '2024-08-30'
   introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1819,15 +1804,15 @@ passed:
   assent: '2024-08-30'
   introduced: '2025-06-24'
   last_updated: '2024-08-30'
-  introducer: Honourable David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-036
-  initials: HJ
+  initials: DJ
 - id: qld-bill-2025-034
   title: Revenue and Other Legislation Amendment Bill 2025
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-034
@@ -1839,10 +1824,10 @@ passed:
   assent: '2024-06-18'
   introduced: '2025-06-24'
   last_updated: '2024-06-18'
-  introducer: David Janetzki MP
+  introducer: David Janetzki
   introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
-  introducer_url: null
-  party: null
+  introducer_url: https://en.wikipedia.org/wiki/David_Janetzki
+  party: Liberal National Party
   photo: null
   type: Government
   summary: null
@@ -1859,15 +1844,15 @@ passed:
   assent: '2024-04-26'
   introduced: '2026-12-03'
   last_updated: '2024-04-26'
-  introducer: Honourable Dale Last MP
+  introducer: Dale Last
   introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing and Minister for Regional and Rural Development
-  introducer_url: null
-  party: null
-  photo: null
+  introducer_url: https://en.wikipedia.org/wiki/Dale_Last
+  party: Liberal National Party
+  photo: /parliament-kanban/assets/members/qld/5e3ba59419cb6de9.jpg
   type: Government
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-030
-  initials: HL
+  initials: DL
 - id: qld-bill-2025-020
   title: Transport and Other Legislation Amendment Bill 2026
   url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-020

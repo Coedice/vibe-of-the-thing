@@ -12,6 +12,7 @@ import re
 from bs4 import BeautifulSoup
 
 from .common import Bill, Board, clean, parse_date, previous, slug
+from .wikidata import attach_from
 
 ROOT = "https://legislation.nt.gov.au"
 BY_SESSION = ROOT + "/en/LegislationPortal/Bills/By-Session"
@@ -114,7 +115,7 @@ def fetch(get) -> Board:
         lower="Legislative Assembly",
         upper=None,
         source_url=BY_SESSION,
-        note="The Assembly's own website blocks automated access, so there are no member photos or parties here.",
+        note="The Assembly's own website blocks automated access, so members' parties and photos come from Wikidata and Wikipedia.",
     )
     for row in rows(get(BY_SESSION).text):
         old = before.get("nt-" + slug(row["title"]))
@@ -129,4 +130,5 @@ def fetch(get) -> Board:
         else:
             info = details(get(row["url"]).text)
         board.bills.append(to_bill(row, info))
+    attach_from(get, board.bills, ["Q26998278"])
     return board
