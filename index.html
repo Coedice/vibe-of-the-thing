@@ -14,12 +14,10 @@ body_class: home
         {% assign tools = site.data.tools | default: empty %}
         {% for tool in tools %}
             <a href="{{ tool.url | relative_url }}" class="tool-card">
-                <div class="tool-card__top">
-                    <div class="tool-icon">{{ tool.emoji }}</div>
-                    <div>
-                        <h2>{{ tool.title }}</h2>
-                        <p>{{ tool.description }}</p>
-                    </div>
+                {% include tool-icon.html path=tool.icon %}
+                <div>
+                    <h2>{{ tool.title }}</h2>
+                    <p>{{ tool.description }}</p>
                 </div>
             </a>
         {% endfor %}

@@ -2,9 +2,6 @@
 ---
 // Report Search
 
-.report-search .logo {
-    background: linear-gradient(135deg, rgba(39, 174, 96, 0.12), rgba(46, 204, 113, 0.18));
-}
 
 .visually-hidden {
     position: absolute;
@@ -120,7 +117,7 @@
     place-items: center;
     min-width: 20px;
     padding: 0 6px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--accent);
     color: #fff;
     font-size: 12px;
@@ -249,7 +246,7 @@
 
     .kind {
         padding: 0 8px;
-        border-radius: 999px;
+        border-radius: var(--radius-sm);
         background: var(--bg-soft);
     }
 }
@@ -398,7 +395,7 @@
         gap: 6px;
         padding: 5px 12px;
         border: 1px solid var(--border);
-        border-radius: 999px;
+        border-radius: var(--radius-sm);
         background: var(--card);
         color: var(--text);
         font-size: 14px;

@@ -57,7 +57,6 @@
     flex-direction: column;
     gap: 10px;
     flex: 1 0 360px;
-    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
 
     h2 {
         font-size: 18px;
@@ -92,7 +91,7 @@
     align-items: center;
     gap: 6px;
     padding: 6px 10px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--bg-soft);
     border: 1px solid var(--border);
     font-size: 12px;
@@ -110,15 +109,12 @@
     position: relative;
     border: 1px solid var(--border);
     min-height: 50px;
-    background: #f9fafc;
-    transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, background 140ms ease;
+    background: var(--card);
+    transition: border-color 120ms ease, background 120ms ease;
 
     &:hover {
         cursor: pointer;
-        transform: translateY(-2px);
-        box-shadow: 0 14px 28px rgba(17, 24, 39, 0.1);
-        border-color: #d2d8e6;
-        background: #ffffff;
+        background: #fafbfc;
     }
 
     &.starred {
@@ -303,22 +299,21 @@
     gap: 6px;
     background: var(--bg-soft);
     border: 1px solid var(--border);
-    padding: 8px 12px;
-    border-radius: 999px;
+    padding: 7px 11px;
+    border-radius: var(--radius-sm);
     color: var(--text);
-    transition: background 120ms ease, transform 120ms ease, border-color 120ms ease;
+    transition: background 120ms ease, border-color 120ms ease;
 
     &:hover {
         cursor: pointer;
-        background: #e8ecf5;
-        transform: translateY(-1px);
+        background: #eceff3;
     }
 
     &.active-filter {
-        background: linear-gradient(120deg, var(--accent), #1d6ad8);
+        background: var(--accent);
         color: #ffffff;
-        border-color: transparent;
-        font-weight: 700;
+        border-color: var(--accent);
+        font-weight: 600;
     }
 }
 
@@ -388,7 +383,7 @@
 
     .filter-count:not(:empty) {
         padding: 2px 8px;
-        border-radius: 999px;
+        border-radius: var(--radius-sm);
         background: var(--accent);
         color: #fff;
         font-size: 12px;
@@ -425,7 +420,7 @@
 
     .tab-count {
         padding: 1px 7px;
-        border-radius: 999px;
+        border-radius: var(--radius-sm);
         background: var(--bg-soft);
         color: var(--text-light);
         font-size: 12px;
@@ -459,33 +454,40 @@
 }
 
 // Parliament switcher: federal board plus one per State and Territory
+// Tabs along a rule, the chosen one underlined
 .parliament-switcher {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 8px;
+    gap: 4px;
+    margin: 0 0 12px;
+    border-bottom: 1px solid var(--border);
 
     .pill {
         display: inline-flex;
         align-items: center;
-        padding: 6px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--border);
-        background: var(--bg);
-        color: var(--text);
+        padding: 10px 12px;
+        margin-bottom: -1px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        color: var(--text-light);
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 500;
         text-decoration: none;
 
+        &:hover {
+            color: var(--text);
+            text-decoration: none;
+        }
+
         &.active-filter {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
+            border-bottom-color: var(--accent);
+            color: var(--text);
+            font-weight: 600;
         }
 
         &--unavailable {
             color: var(--text-muted);
-            border-style: dashed;
             cursor: help;
         }
     }

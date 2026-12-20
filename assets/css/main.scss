@@ -2,20 +2,20 @@
 ---
 // Primary colors
 $primary: #141924;
-$accent: #1660cc;
+$accent: #1d4fb8;
 $accent-secondary: #7dd3fc;
 $accent-tertiary: #a78bfa;
 
 // Backgrounds
-$bg: #f8f9fc;
-$bg-soft: #eef0f6;
+$bg: #ffffff;
+$bg-soft: #f4f6f8;
 $card: #fff;
 $card-dark: rgba(255, 255, 255, 0.06);
 
 // Text
-$text: #141924;
-$text-light: #56606f;
-$text-muted: #5f6b7e;
+$text: #16191f;
+$text-light: #4b5260;
+$text-muted: #586070;
 
 // Semantic
 $success: #27ae60;
@@ -23,19 +23,20 @@ $warning: #f39c12;
 $danger: #e74c3c;
 
 // Borders & Shadows
-$border: #e1e4ec;
+$border: #e3e6eb;
 $border-light: rgba(255, 255, 255, 0.08);
-$shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-$shadow-lg: 0 10px 30px rgba(17, 24, 39, 0.08);
+// Flat: borders do the work shadows used to
+$shadow: none;
+$shadow-lg: none;
 
 // Spacing & Sizing
-$radius-sm: 10px;
-$radius-md: 12px;
-$radius-lg: 14px;
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 8px;
 
 // Typography
-$font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-$font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+$font-display: $font-sans;
 $font-mono: "Menlo", "Monaco", "Courier New", monospace;
 
 // CSS Custom Properties
@@ -166,7 +167,7 @@ a {
 }
 
 .page-content {
-    padding: 48px 0 64px;
+    padding: 32px 0 64px;
 }
 
 // ============================================================
@@ -176,8 +177,7 @@ a {
 .site-header {
     background: var(--card);
     border-bottom: 1px solid var(--border);
-    padding: 20px 0;
-    box-shadow: var(--shadow);
+    padding: 14px 0;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -196,8 +196,8 @@ a {
 
 .site-title {
     font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 700;
     letter-spacing: -0.01em;
     margin: 0;
     flex-shrink: 0;
@@ -221,15 +221,10 @@ a {
 }
 
 .pylon-icon {
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
     color: var(--text);
     flex-shrink: 0;
-    transition: color 0.3s ease;
-
-    &:hover {
-        color: var(--accent);
-    }
 }
 
 .menu-toggle {
@@ -285,7 +280,7 @@ nav {
         }
 
         &.active {
-            color: var(--accent);
+            color: var(--text);
             font-weight: 600;
         }
     }
@@ -309,17 +304,12 @@ button {
     font-weight: 600;
     font-size: 14px;
     cursor: pointer;
-    transition: all 120ms ease;
+    transition: background 120ms ease, border-color 120ms ease;
     white-space: nowrap;
 
     &:hover {
-        transform: translateY(-1px);
-        box-shadow: var(--shadow-lg);
-        border-color: #d2d8e6;
-    }
-
-    &:active {
-        transform: translateY(0);
+        background: var(--bg-soft);
+        border-color: #cdd2da;
     }
 
     &:disabled {
@@ -329,12 +319,13 @@ button {
 }
 
 .button-primary {
-    background: linear-gradient(120deg, var(--accent), #1d6ad8);
+    background: var(--accent);
     color: #fff;
-    border: none;
+    border-color: var(--accent);
 
     &:hover {
-        box-shadow: 0 12px 32px rgba(45, 127, 249, 0.30);
+        background: #163f94;
+        border-color: #163f94;
     }
 }
 
@@ -367,25 +358,16 @@ button {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 24px;
-    box-shadow: var(--shadow);
-    transition: all 120ms ease;
-
-    &:hover {
-        box-shadow: var(--shadow-lg);
-        border-color: #d2d8e6;
-    }
 }
 
+// A page's title block: plain type over a rule, not a card
 .hero {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 40px;
-    box-shadow: var(--shadow);
+    padding: 0 0 28px;
+    border-bottom: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin-bottom: 40px;
+    gap: 12px;
+    margin-bottom: 28px;
 
     h1 {
         margin-bottom: 0px;
@@ -409,19 +391,19 @@ button {
 .feedback-btn {
     align-self: flex-start;
     display: inline-block;
-    padding: 8px 16px;
-    background: var(--accent);
-    color: white;
+    padding: 7px 14px;
+    border: 1px solid #cdd2da;
+    color: var(--text);
     text-decoration: none;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     font-size: 14px;
     font-weight: 500;
-    transition: background 0.2s;
-    margin-top: 8px;
+    transition: background 120ms ease;
 
     &:hover {
-        background: #0f4fa8;
-        color: white;
+        background: var(--bg-soft);
+        color: var(--text);
+        text-decoration: none;
     }
 }
 
@@ -456,13 +438,7 @@ button {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 24px;
-    box-shadow: var(--shadow);
-    transition: all 120ms ease;
     height: 100%;
-
-    &:hover {
-        box-shadow: var(--shadow-lg);
-    }
 }
 
 .panel-header {
@@ -500,31 +476,17 @@ button {
     gap: 14px;
 }
 
-.logo,
-.tool-icon {
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    min-height: 46px;
-    flex-shrink: 0;
-    border-radius: var(--radius-md);
-    background: linear-gradient(135deg, rgba(125, 211, 252, 0.18), rgba(167, 139, 250, 0.22));
-    border: 1px solid var(--border);
-    display: inline-block;
-    display: grid;
-    place-items: center;
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--text);
-    font-size: 28px;
+.hero .tool-icon {
+    width: 34px;
+    height: 34px;
 }
 
-a .tool-icon,
-a:hover .tool-icon,
-a:focus .tool-icon,
-a:active .tool-icon {
-    text-decoration: none !important;
+// A tool's line icon (_includes/tool-icon.html)
+.tool-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    color: var(--accent);
 }
 
 .layout {
@@ -546,49 +508,48 @@ a:active .tool-icon {
 // HOME GRID
 // ============================================================
 
+// The home page's tools: a ruled list, three across
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
-    margin: 32px 0 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: 32px;
+    margin: 8px 0 20px;
 }
 
 .tool-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 28px;
-    box-shadow: var(--shadow);
-    transition: all 140ms ease;
     display: flex;
-    flex-direction: column;
+    align-items: flex-start;
     gap: 14px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
     color: inherit;
     text-decoration: none;
 
-    &:hover {
-        box-shadow: var(--shadow-lg);
-        border-color: #d2d8e6;
-        transform: translateY(-3px);
-        text-decoration: none;
+    .tool-icon {
+        width: 24px;
+        height: 24px;
+        margin-top: 3px;
     }
 
     h2 {
         margin: 0;
-        font-size: 24px;
+        font-size: 18px;
         letter-spacing: -0.01em;
     }
 
     p {
-        margin: 0;
+        margin: 4px 0 0;
+        font-size: 15px;
         color: var(--text-light);
     }
-}
 
-.tool-card__top {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
+    &:hover {
+        text-decoration: none;
+
+        h2 {
+            color: var(--accent);
+        }
+    }
 }
 
 // ============================================================
@@ -650,7 +611,7 @@ textarea {
     &:focus {
         outline: none;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(45, 127, 249, 0.10);
+        box-shadow: 0 0 0 3px rgba(29, 79, 184, 0.15);
     }
 
     &:disabled {
@@ -707,20 +668,19 @@ textarea {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 12px;
+    padding: 6px 10px;
     border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--bg-soft);
+    border-radius: var(--radius-sm);
+    background: var(--card);
     color: var(--text-light);
-    font-weight: 600;
-    font-size: 12px;
-    transition: all 120ms ease;
+    font-weight: 500;
+    font-size: 13px;
+    transition: background 120ms ease;
 
     &:hover {
         cursor: pointer;
-        background: #e8ecf5;
+        background: var(--bg-soft);
         color: var(--text);
-        transform: translateY(-1px);
     }
 
     &.active {
