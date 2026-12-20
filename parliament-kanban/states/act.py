@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 from bs4 import BeautifulSoup
 
 from .common import Bill, Board, clean, latest, parse_date, slug
+from .members import Member, attach, party_name
 
 ROOT = "https://www.parliament.act.gov.au"
 BILLS = ROOT + "/parliamentary-business/in-the-chamber/bills"
@@ -87,6 +88,19 @@ def from_bills_list(tables: list[list[list[str]]]) -> list[Bill]:
     return bills
 
 
+def presenter(text: str) -> str | None:
+    """'Presented by Ms Cheyne (Attorney-General)—5 June 2026' -> 'Ms Cheyne (Attorney-General)'.
+    With two presenters, or one on behalf of another, the first is who stood up."""
+    m = re.match(r"Presented by (.+?)\s*(?:—|–|\s-\s)\s*\d", text)
+    if not m:
+        return None
+    who = re.split(r"\s+(?:and|on behalf of)\s+(?=(?:Mr|Ms|Mrs|Miss|Dr|Mx)\b)", m[1])[0]
+    who = clean(who)
+    if who and who.count("(") > who.count(")"):  # the page sometimes drops the ")"
+        who += ")"
+    return who
+
+
 def summaries(html: str) -> dict[str, dict]:
     """{title key: {url, presenter, date, summary}} from the Summary of Bills page."""
     soup = BeautifulSoup(html, "html.parser")
@@ -98,17 +112,10 @@ def summaries(html: str) -> dict[str, dict]:
         link = h4.find("a", href=True)
         presented = h4.find_next("p")
         synopsis = presented.find_next("p") if presented else None
-        who = (
-            re.match(
-                r"Presented by (.+?)\s*[—-]\s*(.+)$",
-                clean(presented.get_text(" ")) or "",
-            )
-            if presented
-            else None
-        )
+        who = presenter(clean(presented.get_text(" ")) or "") if presented else None
         out[key(title)] = {
             "url": link["href"] if link else None,
-            "presenter": clean(who[1]) if who else None,
+            "presenter": who,
             "summary": clean(synopsis.get_text(" "))
             if synopsis and not synopsis.find("strong")
             else None,
@@ -141,4 +148,64 @@ def fetch(get) -> Board:
         source_url=BILLS,
     )
     board.bills = bills
+    attach(board.bills, members(get))
     return board
+
+
+def parse_members(html: str) -> list[Member]:
+    """The current members table: photo and name, role, electorate, party."""
+    found = []
+    for row in BeautifulSoup(html, "html.parser").find_all("tr"):
+        cells = row.find_all("td")
+        link = cells[0].find("a", href=True) if cells else None
+        if len(cells) < 3 or not link or "/members/current/" not in link["href"]:
+            continue
+        photo = link.find("img")
+        role = cells[0].find("span")
+        found.append(
+            Member(
+                name=clean(link.get_text(" ")),
+                party=party_name(
+                    "".join(cells[2].get_text().split()).replace("⬤", "")
+                ),  # "⬤ I ndependent"
+                photo=photo["src"] if photo else None,
+                roles=[
+                    clean(r)
+                    for r in re.split(r",| and ", role.get_text(" "))
+                    if clean(r)
+                ]
+                if role
+                else [],
+                url=link["href"],
+            )
+        )
+    return found
+
+
+def parse_former(html: str) -> list[Member]:
+    """The former members table (no photos): name, assemblies, electorate, party."""
+    found = []
+    for row in BeautifulSoup(html, "html.parser").find_all("tr"):
+        cells = row.find_all("td")
+        if len(cells) < 4 or not cells[0].find("strong"):
+            continue
+        parties = [
+            p
+            for p in "".join(cells[3].get_text().split()).replace("then", "").split("⬤")
+            if p.strip(", ")
+        ]
+        found.append(
+            Member(
+                name=clean(cells[0].get_text(" ")),
+                party=party_name(parties[-1].strip(", "))
+                if parties
+                else None,  # the latest
+                current=False,
+            )
+        )
+    return found
+
+
+def members(get) -> list[Member]:
+    current = parse_members(get(ROOT + "/members/current").text)
+    return current + parse_former(get(ROOT + "/members/former").text)

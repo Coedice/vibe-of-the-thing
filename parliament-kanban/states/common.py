@@ -11,9 +11,14 @@ import re
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import requests
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]  # the site
+DATA = ROOT / "_data" / "state_bills"
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
 
@@ -83,6 +88,10 @@ class Bill:
     introduced: str | None = None
     last_updated: str | None = None
     introducer: str | None = None
+    introducer_role: str | None = None  # "Treasurer", when the bill pages give one
+    introducer_url: str | None = None  # their member page
+    party: str | None = None  # as in _data/parties.yml
+    photo: str | None = None
     type: str | None = None  # "Government", "Private member's" or None if unknown
     summary: str | None = None
     pdf_url: str | None = None
@@ -126,6 +135,7 @@ class Board:
             "source_url": self.source_url,
             "note": self.note,
             "updated": today.isoformat(),
+            "parties": sorted({b.party for b in self.bills if b.party}),
             **columns,
         }
 
@@ -204,7 +214,13 @@ MINISTER = re.compile(
 def government_if_minister(introducer: str | None) -> str | None:
     """'Government' when a minister brought the bill in; otherwise unknown (None),
     since a named member can also be carrying a government bill."""
-    return "Government" if introducer and MINISTER.search(introducer) else None
+    if (
+        introducer
+        and MINISTER.search(introducer)
+        and "shadow" not in introducer.lower()
+    ):
+        return "Government"
+    return None
 
 
 TITLES = {
@@ -239,3 +255,15 @@ def initials(introducer: str | None) -> str | None:
     if not words:
         return None
     return (words[0][0] + (words[-1][0] if len(words) > 1 else "")).upper()
+
+
+def previous(code: str) -> dict[str, dict]:
+    """Last run's bills by id, so slow per-bill lookups (PDFs, bill pages) for
+    bills that haven't changed can be reused rather than fetched every run."""
+    path = DATA / f"{code}.yml"
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text()) or {}
+    return {
+        b["id"]: b for c in ("pending", "passed", "failed") for b in data.get(c) or []
+    }

@@ -108,7 +108,7 @@ class Tasmania(unittest.TestCase):
         self.assertEqual(bill.id, "tas-data-centre-safeguards-bill-2026-54-of-2026")
         self.assertEqual(bill.title, "Data Centre Safeguards Bill 2026 (54 of 2026)")
         self.assertEqual(bill.introducer, "Peter George MP")
-        self.assertIsNone(bill.type)
+        self.assertEqual(bill.type, "Private member's")
         self.assertEqual(
             (bill.origin, bill.passed_origin, bill.passed_other), ("lower", True, False)
         )
@@ -265,7 +265,7 @@ class Victoria(unittest.TestCase):
         bill = vic.to_bill(record)
         self.assertEqual(
             (bill.origin, bill.column, bill.introducer, bill.type),
-            ("upper", "failed", "Georgie Crozier", None),
+            ("upper", "failed", "Georgie Crozier", "Private member's"),
         )
 
 
@@ -345,3 +345,288 @@ class ACT(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ---------- Members, and the Queensland and NT boards ----------
+
+from states import nt, qld
+from states.members import Member, attach, display_name, find, party_name
+
+
+class Members(unittest.TestCase):
+    MEMBERS = (
+        Member(name="The Hon. Jacinta Marie Allan", party="Labor", current=False),
+        Member(name="John Allan", party="Nationals", current=False),
+        Member(
+            name="The Hon. Benjamin Alan Carroll",
+            party="Labor",
+            photo="https://x/carroll.jpg",
+            current=False,
+        ),
+        Member(
+            name="Guy Barnett",
+            party="Liberal",
+            roles=[
+                "Attorney-General",
+                "Minister for Justice, Corrections and Rehabilitation",
+            ],
+        ),
+        Member(name="Eric Abetz", party="Liberal", roles=["Treasurer"]),
+        Member(name="Chris Steel", party="Labor", roles=["Treasurer"]),
+        Member(name="Henry Steel", party=None, current=False),
+    )
+
+    def test_names(self):
+        self.assertEqual(
+            display_name("The Hon. Benjamin Alan Carroll"), "Benjamin Alan Carroll"
+        )
+        self.assertEqual(display_name("Peter George MP"), "Peter George")
+        self.assertEqual(display_name("Henry Peter Zwar (OBE)"), "Henry Peter Zwar")
+        self.assertEqual(display_name("Jeremy Hanson CSC"), "Jeremy Hanson")
+
+    def test_first_names_must_agree(self):
+        self.assertEqual(
+            find("Hon Jacinta Allan", self.MEMBERS).name, "Jacinta Marie Allan"
+        )
+        self.assertEqual(
+            find("Hon Ben Carroll", self.MEMBERS).name, "Benjamin Alan Carroll"
+        )
+        self.assertIsNone(find("Hon Jane Allan", self.MEMBERS))
+
+    def test_surname_prefers_sitting_members(self):
+        self.assertEqual(find("Mr Steel (Treasurer)", self.MEMBERS).name, "Chris Steel")
+
+    def test_portfolios(self):
+        tas = self.MEMBERS[3:5]
+        self.assertEqual(
+            find("Minister for Justice, Corrections and Rehabilitation", tas).name,
+            "Guy Barnett",
+        )
+        self.assertEqual(
+            find("Justice, Corrections and Rehabilitation", tas).name, "Guy Barnett"
+        )
+        self.assertEqual(find("the Treasurer", tas).name, "Eric Abetz")
+        self.assertIsNone(
+            find("the Treasurer", self.MEMBERS)
+        )  # two Treasurers: don't guess
+
+    def test_attach(self):
+        bills = [
+            Bill("a", "A", "u", introducer="Hon Ben Carroll"),
+            Bill("b", "B", "u", introducer="the Treasurer"),
+        ]
+        self.assertEqual(attach(bills, self.MEMBERS[2:5]), 2)
+        self.assertEqual(
+            (bills[0].introducer, bills[0].party, bills[0].photo),
+            ("Ben Carroll", "Labor", "https://x/carroll.jpg"),
+        )
+        self.assertEqual(
+            (bills[1].introducer, bills[1].introducer_role, bills[1].type),
+            ("Eric Abetz", "Treasurer", "Government"),
+        )
+
+    def test_parties(self):
+        self.assertEqual(party_name("Australian Labor Party"), "Labor")
+        self.assertEqual(
+            party_name("Liberal National Party of Queensland"), "Liberal National Party"
+        )
+        self.assertEqual(party_name("Greens SA"), "Greens")
+        self.assertEqual(party_name("Pauline Hanson's One Nation"), "One Nation")
+        self.assertIsNone(party_name("Represented multiple parties"))
+
+    def test_shadow_ministers_are_not_government(self):
+        self.assertIsNone(government_if_minister("Shadow Minister for Health"))
+
+
+ACT_MEMBERS = """<table><tr><td><a href="https://www.parliament.act.gov.au/members/current/barr"><img src="https://www.parliament.act.gov.au/x/Barr.png"/>Andrew <strong>Barr</strong></a><br><span style="color: grey">Chief Minister</span></td>
+<td>Kurrajong</td><td><span style="color: red">⬤</span> Labor</td><td>phone</td></tr>
+<tr><td><a href="https://www.parliament.act.gov.au/members/current/castley"><img src="https://www.parliament.act.gov.au/x/Castley.png"/>Leanne <strong>Castley</strong></a></td>
+<td>Yerrabi</td><td><span style="color: grey">⬤</span> I<span>ndependent</span></td><td>phone</td></tr></table>"""
+ACT_FORMER = """<table><tr><td>Shane <strong>Rattenbury</strong></td><td>Seventh to Eleventh</td><td>Kurrajong</td><td>⬤ Green</td><td>2008 to 2026</td></tr>
+<tr><td>Ted <strong>Quinlan</strong></td><td>Fourth</td><td>Molonglo</td><td>⬤ Independent, then ⬤ Liberal</td><td>1989 to 1992</td></tr></table>"""
+
+
+class ACTMembers(unittest.TestCase):
+    def test_current_and_former(self):
+        current = act.parse_members(ACT_MEMBERS)
+        self.assertEqual(
+            [(m.name, m.party, m.roles) for m in current],
+            [
+                ("Andrew Barr", "Labor", ["Chief Minister"]),
+                ("Leanne Castley", "Independent", []),
+            ],
+        )
+        self.assertTrue(current[0].photo.endswith("Barr.png"))
+        former = act.parse_former(ACT_FORMER)
+        self.assertEqual(
+            [(m.name, m.party, m.current) for m in former],
+            [("Shane Rattenbury", "Greens", False), ("Ted Quinlan", "Liberal", False)],
+        )
+
+    def test_presenters(self):
+        self.assertEqual(
+            act.presenter("Presented by Ms Cheyne (Attorney-General)—5 June 2026"),
+            "Ms Cheyne (Attorney-General)",
+        )
+        self.assertEqual(
+            act.presenter(
+                "Presented by Ms Stephen-Smith (Minister for Health—3 December 2024"
+            ),
+            "Ms Stephen-Smith (Minister for Health)",
+        )
+        self.assertEqual(
+            act.presenter(
+                "Presented by Dr Paterson (Minister for Police) and Ms Cheyne (Attorney-General)—6 February 2025"
+            ),
+            "Dr Paterson (Minister for Police)",
+        )
+        self.assertEqual(
+            act.presenter("Presented by Ms Clay on behalf of Mr Rattenbury—1 May 2025"),
+            "Ms Clay",
+        )
+
+
+TAS_MEMBER = """<main><h1>Lovell, The Honourable Sarah Elizabeth</h1><div class="ui three column stackable grid">
+<div class="column"><img class="ui large image" src="/__data/assets/image/0024/14667/sarahlovell.png"/></div>
+<div class="column"><p><a href="#">Members website</a></p><p>Labor member for <a href="#">Rumney</a></p></div>
+<div class="column"><ul><li>Shadow Minister for Health</li><li>Shadow Minister for Women</li></ul></div></div></main>"""
+
+
+class TasmanianMembers(unittest.TestCase):
+    def test_member_page(self):
+        member = tas.parse_member(
+            TAS_MEMBER,
+            "https://www.parliament.tas.gov.au/legislative-council/members/sarah-lovell",
+        )
+        self.assertEqual(
+            (member.name, member.party), ("Sarah Elizabeth Lovell", "Labor")
+        )
+        self.assertEqual(
+            member.photo,
+            "https://www.parliament.tas.gov.au/__data/assets/image/0024/14667/sarahlovell.png",
+        )
+        self.assertEqual(
+            member.roles, ["Shadow Minister for Health", "Shadow Minister for Women"]
+        )
+        independent = tas.parse_member(
+            TAS_MEMBER.replace("Labor member for", "member for"), "u"
+        )
+        self.assertEqual(independent.party, "Independent")
+
+
+class VictorianMembers(unittest.TestCase):
+    def test_search_hit(self):
+        hit = {
+            "title": "The Hon. Jacinta Marie Allan",
+            "url": "/members/jacinta-allan/",
+            "image": {"src": "/x/member-photo/1.jpg?width=120"},
+            "memberships": [
+                {"title": "House", "details": ["Legislative Assembly"]},
+                {"title": "Party", "details": ["Australian Labor Party"]},
+            ],
+        }
+        member = vic.to_member(hit, current=False)
+        self.assertEqual(
+            (member.name, member.party, member.current),
+            ("Jacinta Marie Allan", "Labor", False),
+        )
+        self.assertEqual(
+            member.photo,
+            "https://www.parliament.vic.gov.au/x/member-photo/1.jpg?width=120",
+        )
+
+
+class Queensland(unittest.TestCase):
+    def test_bill_and_act_titles_match(self):
+        self.assertEqual(
+            qld.short_title("Land Amendment Bill 2026*"),
+            qld.short_title("Land Amendment Act 2026"),
+        )
+        self.assertEqual(
+            qld.short_title("Building (Making it Easier) Amendment Bill 2025"),
+            qld.short_title("Building (Making it Easier) Amendment Act 2026"),
+        )
+        self.assertNotEqual(
+            qld.short_title("Appropriation Bill 2026"),
+            qld.short_title("Appropriation (No. 2) Act 2026"),
+        )
+
+    def test_record(self):
+        record = {
+            "id": {"__value__": "bill-2026-055"},
+            "title_v": {"__value__": "Workplace Safety Amendment Bill 2026*"},
+            "publication.date": "2026-12-02T00:00:00",
+        }
+        act_record = {
+            "title": {"__value__": "Workplace Safety Amendment Act 2026"},
+            "publication.date": "2026-12-15T00:00:00",
+        }
+        pending = qld.to_bill(record, {})
+        self.assertEqual(
+            (pending.title, pending.type, pending.column, pending.introduced),
+            (
+                "Workplace Safety Amendment Bill 2026",
+                "Private member's",
+                "pending",
+                "2026-12-02",
+            ),
+        )
+        passed = qld.to_bill(
+            record, {qld.short_title("Workplace Safety Amendment Act 2026"): act_record}
+        )
+        self.assertEqual(
+            (passed.column, passed.assent, passed.last_updated),
+            ("passed", "2026-12-15", "2026-12-15"),
+        )
+
+    def test_statement_author(self):
+        text = "In accordance with section 38 of the Human Rights Act 2019 (HR Act), I, the Honourable Dale Last MP, Minister for Natural Resources and Mines, make this statement of compatibility"
+        self.assertEqual(
+            qld.author(text), ("Dale Last", "Minister for Natural Resources and Mines")
+        )
+        self.assertEqual(
+            qld.author(
+                "I, Linus Power MP, Shadow Minister for Natural Resources and Mines make this statement"
+            )[0],
+            "Linus Power",
+        )
+
+
+NT_SESSION = """<table><tr><th></th><th>Serial No</th><th>Bill</th><th>Introduced</th><th>Passed</th><th>Amended</th><th>Remarks</th></tr>
+<tr><td><button></button></td><td>85</td><td><a href="~/link.aspx?_id=E627&amp;amp;_z=z">Sentencing Amendment Bill 2026</a></td><td>25/11/2026</td><td></td><td></td><td></td></tr>
+<tr><td><button></button></td><td>82</td><td><a href="~/link.aspx?_id=AB12&amp;amp;_z=z">Private Hospitals Amendment Bill 2026</a></td><td>22/10/2026</td><td>24/11/2026</td><td>No</td><td></td></tr></table>"""
+NT_BILL = """<div>Details</div><div>Sentencing Amendment Bill 2026</div><div>Serial No:</div><div>85</div><div>Sponsor:</div><div>Ms Boothby</div>
+<div>Remarks:</div><div>Introduced:</div><div>25/11/2026</div><div>Status:</div><div>Date:</div><div>Amended:</div><a href="/api/sitecore/Bill/BPDF?id=19402">Download</a>"""
+
+
+class NorthernTerritory(unittest.TestCase):
+    def test_session_table_and_bill_page(self):
+        pending, passed = nt.rows(NT_SESSION)
+        self.assertEqual(
+            pending["url"], "https://legislation.nt.gov.au/~/link.aspx?_id=E627&_z=z"
+        )
+        info = nt.details(NT_BILL)
+        self.assertEqual(
+            info,
+            {
+                "sponsor": "Ms Boothby",
+                "status": None,
+                "date": None,
+                "pdf": "https://legislation.nt.gov.au/api/sitecore/Bill/BPDF?id=19402",
+            },
+        )
+        bill = nt.to_bill(pending, info)
+        self.assertEqual(
+            (
+                bill.column,
+                bill.introducer,
+                bill.initials if hasattr(bill, "initials") else None,
+            ),
+            ("pending", "Ms Boothby", None),
+        )
+        done = nt.to_bill(
+            passed, {"sponsor": "Mr Maley", "status": "Passed", "date": "2026-11-24"}
+        )
+        self.assertEqual((done.column, done.last_updated), ("passed", "2026-11-24"))
+        failed = nt.to_bill(pending, {"status": "Negatived", "date": "2026-11-26"})
+        self.assertEqual(failed.column, "failed")

@@ -1,0 +1,1871 @@
+code: qld
+name: Queensland Parliament
+lower: Legislative Assembly
+upper: null
+source_url: https://www.legislation.qld.gov.au/browse/bills
+note: The Parliament's own site is closed for maintenance, and this source lists bills introduced and Acts passed but not bills that were defeated or withdrawn, so those stay in Pending. No member photos or parties yet.
+updated: '2026-12-20'
+parties: []
+pending:
+- id: qld-bill-2025-048
+  title: Building Legislation (Making it Easier to Build) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-048
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-12-03'
+  last_updated: '2026-12-03'
+  introducer: Samuel O’Connor
+  introducer_role: Minister for Housing and Public Works and Minister for Youth
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-048
+  initials: SO
+- id: qld-bill-2026-055
+  title: Workplace Safety Legislation (Ensuring Mining Companies Face Full Penalties for Industrial Manslaughter) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-055
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-12-02'
+  last_updated: '2026-12-02'
+  introducer: Linus Power MP
+  introducer_role: Shadow Minister for Natural Resources and Mines
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-055
+  initials: LP
+- id: qld-bill-2026-011
+  title: Queensland Environment Trust Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-011
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-12-02'
+  last_updated: '2026-12-02'
+  introducer: Andrew Powell MP
+  introducer_role: Minister for the Environment and Tourism and Minister for Science and Innovation
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-011
+  initials: AP
+- id: qld-bill-2026-047
+  title: Parliament of Queensland (Improving Democracy and Accountability) and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-047
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-12-02'
+  last_updated: '2026-12-02'
+  introducer: Sandy Bolton MP
+  introducer_role: Member for Noosa
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-047
+  initials: SB
+- id: qld-bill-2026-042
+  title: Transport and Other Legislation Amendment Bill (No. 2) 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-042
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-12-01'
+  last_updated: '2026-12-01'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-042
+  initials: null
+- id: qld-bill-2026-048
+  title: Fair Trading (Red Tape Reduction) and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-048
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-12-01'
+  last_updated: '2026-12-01'
+  introducer: Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-048
+  initials: DF
+- id: qld-bill-2026-043
+  title: Criminal Code and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-043
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-11-19'
+  last_updated: '2026-11-19'
+  introducer: Honourable Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-043
+  initials: HF
+- id: qld-bill-2026-033
+  title: Liquor and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-033
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-11-17'
+  last_updated: '2026-11-17'
+  introducer: Deb Frecklington
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-033
+  initials: DF
+- id: qld-bill-2026-029
+  title: Rural and Regional Adjustment Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-029
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-10-28'
+  last_updated: '2026-10-28'
+  introducer: Dale Last
+  introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing and Minister for Regional and Rural Development
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-029
+  initials: DL
+- id: qld-bill-2026-050
+  title: Criminal Code (Non-fatal Strangulation) and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-050
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-10-28'
+  last_updated: '2026-10-28'
+  introducer: Meaghan Scanlon MP
+  introducer_role: Shadow Attorney-General, Shadow Minister for Justice, Shadow Minister for Housing, Homelessness and Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-050
+  initials: MS
+- id: qld-bill-2026-037
+  title: Criminal Code (Non-consensual Creation of Intimate Images and Audio Material) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-037
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-10-27'
+  last_updated: '2026-10-27'
+  introducer: Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-037
+  initials: DF
+- id: qld-bill-2026-039
+  title: Appropriation (Supplementary 2025–2026) Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-039
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-10-13'
+  last_updated: '2026-10-13'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-039
+  initials: HJ
+- id: qld-bill-2026-040
+  title: Appropriation (Parliament) (Supplementary 2025–2026) Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-040
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-10-13'
+  last_updated: '2026-10-13'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-040
+  initials: HJ
+- id: qld-bill-2026-021
+  title: Education Legislation (Registration of Early Childhood Teachers) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-021
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-17'
+  last_updated: '2026-09-17'
+  introducer: John-Paul Langbroek MP
+  introducer_role: Minister for Education and the Arts
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-021
+  initials: JL
+- id: qld-bill-2026-018
+  title: Mineral Resources and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-018
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-15'
+  last_updated: '2026-09-15'
+  introducer: Honourable Dale Last MP
+  introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing, and Minister for Regional and Rural Development
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-018
+  initials: HL
+- id: qld-bill-2026-026
+  title: Brisbane Airport Rail Link (Airtrain) Buy Back Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-026
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-08-26'
+  last_updated: '2026-08-26'
+  introducer: Michael Berkman
+  introducer_role: Member for Maiwar
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-026
+  initials: MB
+- id: qld-bill-2026-016
+  title: Strengthening Protections for Queensland Workers Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-016
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-13'
+  last_updated: '2026-05-13'
+  introducer: Shannon Fentiman MP
+  introducer_role: Shadow Treasurer and Shadow Minister for Women
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-016
+  initials: SF
+- id: qld-bill-2026-015
+  title: Strengthening Protections Against Violent Workplace Incidents Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-015
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-13'
+  last_updated: '2026-05-13'
+  introducer: Shannon Fentiman MP
+  introducer_role: Shadow Treasurer and Shadow Minister for Women
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-015
+  initials: SF
+- id: qld-bill-2026-017
+  title: Liquid Fuel Supply (Ethanol and Other Biofuels Mandate) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-017
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-13'
+  last_updated: '2026-05-13'
+  introducer: Shane Knuth
+  introducer_role: Member for Hill
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-017
+  initials: SK
+- id: qld-bill-2026-005
+  title: Summary Offences (Protection of the Australian Flag) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-005
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-04-22'
+  last_updated: '2026-04-22'
+  introducer: Robbie Katter
+  introducer_role: Member for Traeger
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-005
+  initials: RK
+- id: qld-bill-2025-056
+  title: Civil Liability (Holding Institutions Accountable for Child Abuse) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-056
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-04-22'
+  last_updated: '2026-04-22'
+  introducer: Meaghan Scanlon MP
+  introducer_role: Shadow Attorney-General, Shadow Minister for Justice, Shadow Minister for Housing, Homelessness and Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-056
+  initials: MS
+- id: qld-bill-2025-067
+  title: Criminal Code (Defence of Dwellings and Other Premises—Castle Law) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-067
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-03-04'
+  last_updated: '2026-03-04'
+  introducer: Robbie Katter
+  introducer_role: Member for Traeger
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-067
+  initials: RK
+- id: qld-bill-2025-023
+  title: Transport Affordability Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-023
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-02-11'
+  last_updated: '2026-02-11'
+  introducer: Bart Mellish MP
+  introducer_role: Shadow Minister for Transport and Main Roads and Shadow Minister for Veterans
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-023
+  initials: BM
+- id: qld-bill-2025-026
+  title: Corrective Services (Parole Board) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-026
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-04-03'
+  last_updated: '2025-04-03'
+  introducer: Laura Gerber
+  introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-026
+  initials: LG
+- id: qld-bill-2025-003
+  title: Crime and Corruption (Restoring Reporting Powers) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-003
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-02-20'
+  last_updated: '2025-02-20'
+  introducer: Deb Frecklington
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-003
+  initials: DF
+- id: qld-bill-2025-002
+  title: Locking in Cost of Living Support (50 Cent Fares Forever) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-002
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-02-19'
+  last_updated: '2025-02-19'
+  introducer: Steven Miles MP
+  introducer_role: Leader of the Opposition
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-002
+  initials: SM
+- id: qld-bill-2025-008
+  title: Crocodile Control and Conservation Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-008
+  origin: lower
+  stage: Before the Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2025-02-19'
+  last_updated: '2025-02-19'
+  introducer: Shane Knuth
+  introducer_role: Member for Hill
+  introducer_url: null
+  party: null
+  photo: null
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-008
+  initials: SK
+passed:
+- id: qld-bill-2026-034
+  title: Industrial Relations and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-034
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-15'
+  introduced: '2026-10-14'
+  last_updated: '2026-12-15'
+  introducer: Jarrod Bleijie
+  introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-034
+  initials: JB
+- id: qld-bill-2025-077
+  title: Protecting Queenslanders from Dangerous Prisoners and Strengthening Victims’ Rights Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-077
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-07'
+  introduced: '2026-09-15'
+  last_updated: '2026-12-07'
+  introducer: Laura Gerber
+  introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-077
+  initials: LG
+- id: qld-bill-2026-041
+  title: Victims of Crime Assistance (Victims' Advocate Service) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-041
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-11-25'
+  introduced: '2026-09-16'
+  last_updated: '2026-11-25'
+  introducer: Laura Gerber MP
+  introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-041
+  initials: LG
+- id: qld-bill-2026-012
+  title: Legal Profession (Strengthening Disciplinary Matters) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-012
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-11-25'
+  introduced: '2026-05-12'
+  last_updated: '2026-11-25'
+  introducer: Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-012
+  initials: DF
+- id: qld-bill-2026-032
+  title: Justice Legislation (Strengthening Victims’ Rights) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-032
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-11-25'
+  introduced: '2026-09-16'
+  last_updated: '2026-11-25'
+  introducer: Deb Frecklington
+  introducer_role: Attorney- General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-032
+  initials: DF
+- id: qld-bill-2026-036
+  title: Breach Bail, Go to Jail and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-036
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-11-05'
+  introduced: '2026-08-27'
+  last_updated: '2026-11-05'
+  introducer: Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-036
+  initials: DF
+- id: qld-bill-2026-024
+  title: Queensland Protection Commission Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-024
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-10-22'
+  introduced: '2026-08-26'
+  last_updated: '2026-10-22'
+  introducer: Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-024
+  initials: DF
+- id: qld-bill-2025-055
+  title: Justice and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-055
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-10-22'
+  introduced: '2026-03-04'
+  last_updated: '2026-10-22'
+  introducer: Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-055
+  initials: DF
+- id: qld-bill-2026-010
+  title: Home Ownership and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-010
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-10-22'
+  introduced: '2026-04-23'
+  last_updated: '2026-10-22'
+  introducer: David Janetzki
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-010
+  initials: DJ
+- id: qld-bill-2026-020
+  title: Youth Justice (Circuit Breaker) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-020
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-21'
+  introduced: '2026-06-25'
+  last_updated: '2026-09-21'
+  introducer: Laura Gerber MP
+  introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-020
+  initials: LG
+- id: qld-bill-2025-078
+  title: Waste Reduction and Recycling (Strengthening the Container Refund Scheme) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-078
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-21'
+  introduced: '2026-03-26'
+  last_updated: '2026-09-21'
+  introducer: Andrew Powell MP
+  introducer_role: Minister for the Environment and Tourism and Minister for Science and Innovation
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-078
+  initials: AP
+- id: qld-bill-2026-008
+  title: Criminal Code (Dangerous Driving) and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-008
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-21'
+  introduced: '2026-06-26'
+  last_updated: '2026-09-21'
+  introducer: Honourable Deb Frecklington MP
+  introducer_role: Attorney-General, Minister for Justice, and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-008
+  initials: HF
+- id: qld-bill-2026-006
+  title: State Development and Public Works Organisation (Critical Minerals) and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-006
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-09-03'
+  introduced: '2026-06-02'
+  last_updated: '2026-09-03'
+  introducer: Jarrod Bleijie
+  introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-006
+  initials: JB
+- id: qld-bill-2026-025
+  title: Revenue (Cost of Living Relief Locked-in Law) and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-025
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-29'
+  introduced: '2026-06-23'
+  last_updated: '2026-06-29'
+  introducer: David Janetzki
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-025
+  initials: DJ
+- id: qld-bill-2025-076
+  title: Regional Planning Interests (Condamine Alluvium) and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-076
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-29'
+  introduced: '2026-03-25'
+  last_updated: '2026-06-29'
+  introducer: Jarrod Bleijie MP
+  introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-076
+  initials: JB
+- id: qld-bill-2025-072
+  title: Education and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-072
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-29'
+  introduced: '2026-04-23'
+  last_updated: '2026-06-29'
+  introducer: John-Paul Langbroek MP
+  introducer_role: Minister for Education and the Arts
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-072
+  initials: JL
+- id: qld-bill-2026-014
+  title: Transport and Other Legislation (Managing E-mobility Use and Protecting Our Communities) Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-014
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-16'
+  introduced: '2026-03-25'
+  last_updated: '2026-06-16'
+  introducer: Brent Mickelberg MP
+  introducer_role: Minister for Transport and Main Roads
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-014
+  initials: BM
+- id: qld-bill-2025-033
+  title: Environmental Protection (Efficiency and Streamlining) and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-033
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-06-16'
+  introduced: '2025-11-20'
+  last_updated: '2026-06-16'
+  introducer: Andrew Powell MP
+  introducer_role: Minister for the Environment and Tourism and Minister for Science and Innovation
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-033
+  initials: AP
+- id: qld-bill-2025-070
+  title: Sunshine Coast Waterways Authority Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-070
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-05-26'
+  introduced: '2026-03-04'
+  last_updated: '2026-05-26'
+  introducer: Brent Mickelberg MP
+  introducer_role: Minister for Transport and Main Roads
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-070
+  initials: BM
+- id: qld-bill-2025-069
+  title: Resources Safety and Health Queensland and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-069
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-05-26'
+  introduced: '2026-03-03'
+  last_updated: '2026-05-26'
+  introducer: Honourable Dale Last MP
+  introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing, Minister for Regional and Rural Development
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-069
+  initials: HL
+- id: qld-bill-2025-079
+  title: Expanding Adult Crime, Adult Time and Taking a Strong Stance on Drugs and Anti-Social Behaviour Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-079
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-30'
+  introduced: '2026-03-03'
+  last_updated: '2026-04-30'
+  introducer: Laura Gerber MP
+  introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-079
+  initials: LG
+- id: qld-bill-2025-057
+  title: Appropriation (Supplementary 2024–2025) Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-057
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-30'
+  introduced: '2025-10-30'
+  last_updated: '2026-04-30'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-057
+  initials: HJ
+- id: qld-bill-2025-058
+  title: Appropriation (Parliament) (Supplementary 2024–2025) Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-058
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-04-30'
+  introduced: '2025-10-30'
+  last_updated: '2026-04-30'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-058
+  initials: HJ
+- id: qld-bill-2025-007
+  title: Local Government (Empowering Councils) and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-007
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-03-11'
+  introduced: '2025-11-20'
+  last_updated: '2026-03-11'
+  introducer: Ann Leahy MP
+  introducer_role: Minister for Local Government and Water and Minister for Fire, Disaster Recovery and Volunteers
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-007
+  initials: AL
+- id: qld-bill-2026-003
+  title: Fighting Antisemitism and Keeping Guns out of the Hands of Terrorists and Criminals Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-003
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-03-11'
+  introduced: '2026-02-10'
+  last_updated: '2026-03-11'
+  introducer: Daniel Purdie MP
+  introducer_role: Minister for Police and Emergency Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-003
+  initials: DP
+- id: qld-bill-2025-065
+  title: Youth Justice (Electronic Monitoring) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-065
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-02-19'
+  introduced: '2025-12-10'
+  last_updated: '2026-02-19'
+  introducer: Laura Gerber MP
+  introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-065
+  initials: LG
+- id: qld-bill-2025-039
+  title: Major Sports Facilities and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-039
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-02-19'
+  introduced: '2025-08-26'
+  last_updated: '2026-02-19'
+  introducer: Tim Mander MP
+  introducer_role: Minister for Sport and Racing and Minister for the Olympic and Paralympic Games
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-039
+  initials: TM
+- id: qld-bill-2025-044
+  title: Electoral Laws (Restoring Electoral Fairness) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-044
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-02-19'
+  introduced: '2025-12-11'
+  last_updated: '2026-02-19'
+  introducer: Deb Frecklington
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-044
+  initials: DF
+- id: qld-bill-2025-040
+  title: Health Legislation Amendment Bill (No. 3) 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-040
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-19'
+  introduced: '2025-10-14'
+  last_updated: '2025-12-19'
+  introducer: Timothy Nicholls MP
+  introducer_role: Minister for Health and Ambulance Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-040
+  initials: TN
+- id: qld-bill-2025-004
+  title: Greenhouse Gas Storage Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-004
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-19'
+  introduced: '2025-08-26'
+  last_updated: '2025-12-19'
+  introducer: Dale Last
+  introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing and Minister for Regional and Rural Development
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-004
+  initials: DL
+- id: qld-bill-2025-000
+  title: Energy Roadmap Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-000
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-19'
+  introduced: '2025-10-16'
+  last_updated: '2025-12-19'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-000
+  initials: HJ
+- id: qld-bill-2025-038
+  title: Defamation and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-038
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-12-19'
+  introduced: '2025-10-14'
+  last_updated: '2025-12-19'
+  introducer: Deb Frecklington
+  introducer_role: Attorney- General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-038
+  initials: DF
+- id: qld-bill-2025-031
+  title: Tobacco and Other Smoking Products (Dismantling Illegal Trade) and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-031
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-24'
+  introduced: '2025-09-16'
+  last_updated: '2025-11-24'
+  introducer: Tim Nicholls MP
+  introducer_role: Minister for Health and Ambulance Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-031
+  initials: TN
+- id: qld-bill-2025-029
+  title: Queensland Building and Construction Commission and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-029
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-24'
+  introduced: '2025-06-27'
+  last_updated: '2025-11-24'
+  introducer: Samuel O’Connor
+  introducer_role: Minister for Housing and Public Works and Minister for Youth
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-029
+  initials: SO
+- id: qld-bill-2025-037
+  title: Heavy Vehicle National Law Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-037
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-24'
+  introduced: '2025-08-26'
+  last_updated: '2025-11-24'
+  introducer: Brent Mickelberg MP
+  introducer_role: Minister for Transport and Main Roads
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-037
+  initials: BM
+- id: qld-bill-2025-042
+  title: Community Protection and Public Child Sex Offender Register (Daniel’s Law) Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-042
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-11-06'
+  introduced: '2025-08-27'
+  last_updated: '2025-11-06'
+  introducer: Dan Purdie MP
+  introducer_role: Minister for Police and Emergency Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-042
+  initials: DP
+- id: qld-bill-2025-001
+  title: Queensland Institute of Medical Research Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-001
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-10-24'
+  introduced: '2025-05-22'
+  last_updated: '2025-10-24'
+  introducer: Timothy Nicholls MP
+  introducer_role: Minister for Health and Ambulance Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-001
+  initials: TN
+- id: qld-bill-2025-010
+  title: Education (General Provisions) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-010
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-10-24'
+  introduced: '2025-03-14'
+  last_updated: '2025-10-24'
+  introducer: John-Paul Langbroek MP
+  introducer_role: Minister for Education and the Arts
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-010
+  initials: JL
+- id: qld-bill-2025-014
+  title: Health Legislation Amendment Bill (No. 2) 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-014
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-23'
+  introduced: '2025-05-22'
+  last_updated: '2025-09-23'
+  introducer: Tim Nicholls MP
+  introducer_role: Minister for Health and Ambulance Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-014
+  initials: TN
+- id: qld-bill-2025-018
+  title: Penalties and Sentences (Sexual Offences) and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-018
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-19'
+  introduced: '2025-05-20'
+  last_updated: '2025-09-19'
+  introducer: Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-018
+  initials: DF
+- id: qld-bill-2024-056
+  title: Nature Conservation and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-056
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-04'
+  introduced: '2025-03-12'
+  last_updated: '2025-09-04'
+  introducer: Andrew Powell MP
+  introducer_role: Minister for the Environment and Tourism and Minister for Science and Innovation
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-056
+  initials: AP
+- id: qld-bill-2026-035
+  title: Domestic and Family Violence Protection and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-035
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-04'
+  introduced: '2026-09-17'
+  last_updated: '2025-09-04'
+  introducer: Amanda Camm MP
+  introducer_role: Minister for Families, Seniors and Disability Services and Minister for Child Safety and the Prevention of Domestic and Family Violence
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-035
+  initials: AC
+- id: qld-bill-2025-024
+  title: Domestic and Family Violence Protection and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-024
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-09-04'
+  introduced: '2025-04-30'
+  last_updated: '2025-09-04'
+  introducer: Amanda Camm MP
+  introducer_role: Minister for Families, Seniors and Disability Services and Minister for Child Safety and the Prevention of Domestic and Family Violence
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-024
+  initials: AC
+- id: qld-bill-2025-011
+  title: Planning (Social Impact and Community Benefit) and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-011
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-30'
+  introduced: '2025-05-01'
+  last_updated: '2025-06-30'
+  introducer: Jarrod Bleijie MP
+  introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-011
+  initials: JB
+- id: qld-bill-2025-017
+  title: Police Powers and Responsibilities (Making Jack’s Law Permanent) and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-017
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-16'
+  introduced: '2025-04-02'
+  last_updated: '2025-06-16'
+  introducer: Daniel Purdie MP
+  introducer_role: Minister for Police and Emergency Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-017
+  initials: DP
+- id: qld-bill-2026-002
+  title: Health Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-002
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-16'
+  introduced: '2026-06-04'
+  last_updated: '2025-06-16'
+  introducer: Timothy Nicholls MP
+  introducer_role: Minister for Health and Ambulance Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-002
+  initials: TN
+- id: qld-bill-2024-057
+  title: Health Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-057
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-06-16'
+  introduced: '2025-03-14'
+  last_updated: '2025-06-16'
+  introducer: Timothy Nicholls
+  introducer_role: Minister for Health and Ambulance Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-057
+  initials: TN
+- id: qld-bill-2025-028
+  title: Making Queensland Safer (Adult Crime, Adult Time) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-028
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-05-23'
+  introduced: '2025-04-01'
+  last_updated: '2025-05-23'
+  introducer: Laura Gerber
+  introducer_role: MP, Minister for Youth Justice and Victim Support and Minister for Corrective Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-028
+  initials: LG
+- id: qld-bill-2024-055
+  title: Trusts Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-055
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-05-19'
+  introduced: '2025-02-18'
+  last_updated: '2025-05-19'
+  introducer: Deb Frecklington
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-055
+  initials: DF
+- id: qld-bill-2024-054
+  title: Queensland Academy of Sport Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-054
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-05-19'
+  introduced: '2025-02-18'
+  last_updated: '2025-05-19'
+  introducer: Tim Mander MP
+  introducer_role: Minister for Sport and Racing and Minister for the Olympic and Paralympic Games
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-054
+  initials: TM
+- id: qld-bill-2025-005
+  title: Youth Justice (Monitoring Devices) Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-005
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-04-09'
+  introduced: '2025-02-20'
+  last_updated: '2025-04-09'
+  introducer: Laura Gerber MP
+  introducer_role: Minister for Youth Justice and Victim Support and Minister for Corrective Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-005
+  initials: LG
+- id: qld-bill-2024-052
+  title: Health Practitioner Regulation National Law and Other Legislation Amendment Bill 2024
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-052
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-04-09'
+  introduced: '2024-12-12'
+  last_updated: '2025-04-09'
+  introducer: Timothy Nicholls MP
+  introducer_role: Minister for Health and Ambulance Services
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-052
+  initials: TN
+- id: qld-bill-2024-045
+  title: Appropriation (Supplementary 2023–2024) Bill 2024
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-045
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-03-26'
+  introduced: '2024-12-10'
+  last_updated: '2025-03-26'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-045
+  initials: HJ
+- id: qld-bill-2024-046
+  title: Appropriation (Parliament) (Supplementary 2023–2024) Bill 2024
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-046
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-03-26'
+  introduced: '2024-12-10'
+  last_updated: '2025-03-26'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-046
+  initials: HJ
+- id: qld-bill-2024-047
+  title: Queensland Productivity Commission Bill 2024
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-047
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-03-17'
+  introduced: '2024-11-28'
+  last_updated: '2025-03-17'
+  introducer: David Janetzki
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-047
+  initials: DJ
+- id: qld-bill-2024-053
+  title: Revenue Legislation Amendment Bill 2024
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-053
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2025-02-28'
+  introduced: '2024-12-12'
+  last_updated: '2025-02-28'
+  introducer: David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-053
+  initials: DJ
+- id: qld-bill-2024-043
+  title: Making Queensland Safer Bill 2024
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-043
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-12-13'
+  introduced: '2024-11-28'
+  last_updated: '2024-12-13'
+  introducer: Deb Frecklington MP
+  introducer_role: Attorney-General and Minister for Justice and Minister for Integrity
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-043
+  initials: DF
+- id: qld-bill-2024-042
+  title: Brisbane Olympic and Paralympic Games Arrangements and Other Legislation Amendment Bill 2024
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2024-042
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-11-29'
+  introduced: '2024-11-28'
+  last_updated: '2024-11-29'
+  introducer: Honourable Jarrod Bleijie MP
+  introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2024-042
+  initials: HB
+- id: qld-bill-2025-051
+  title: Electrical Safety and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-051
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-08-30'
+  introduced: '2025-10-28'
+  last_updated: '2024-08-30'
+  introducer: Jarrod Bleijie MP
+  introducer_role: Deputy Premier, Minister for State Development, Infrastructure and Planning and Minister for Industrial Relations
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-051
+  initials: JB
+- id: qld-bill-2026-022
+  title: Appropriation Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-022
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-08-30'
+  introduced: '2026-06-23'
+  last_updated: '2024-08-30'
+  introducer: David Janetzki
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-022
+  initials: DJ
+- id: qld-bill-2025-035
+  title: Appropriation Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-035
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-08-30'
+  introduced: '2025-06-24'
+  last_updated: '2024-08-30'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-035
+  initials: HJ
+- id: qld-bill-2026-023
+  title: Appropriation (Parliament) Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-023
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-08-30'
+  introduced: '2026-06-23'
+  last_updated: '2024-08-30'
+  introducer: David Janetzki
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-023
+  initials: DJ
+- id: qld-bill-2025-036
+  title: Appropriation (Parliament) Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-036
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-08-30'
+  introduced: '2025-06-24'
+  last_updated: '2024-08-30'
+  introducer: Honourable David Janetzki MP
+  introducer_role: Treasurer Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-036
+  initials: HJ
+- id: qld-bill-2025-034
+  title: Revenue and Other Legislation Amendment Bill 2025
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-034
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-06-18'
+  introduced: '2025-06-24'
+  last_updated: '2024-06-18'
+  introducer: David Janetzki MP
+  introducer_role: Treasurer, Minister for Energy and Minister for Home Ownership
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-034
+  initials: DJ
+- id: qld-bill-2026-030
+  title: Land and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2026-030
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-04-26'
+  introduced: '2026-12-03'
+  last_updated: '2024-04-26'
+  introducer: Honourable Dale Last MP
+  introducer_role: Minister for Natural Resources and Mines, Minister for Manufacturing and Minister for Regional and Rural Development
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2026-030
+  initials: HL
+- id: qld-bill-2025-020
+  title: Transport and Other Legislation Amendment Bill 2026
+  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-020
+  origin: lower
+  stage: Assented
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2024-02-19'
+  introduced: '2026-06-26'
+  last_updated: '2024-02-19'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-020
+  initials: null
+failed: []

@@ -3,13 +3,17 @@ Australian Legislation site (one list page per letter), each bill's progress rea
 from the versions published for it: "As introduced in ...", "As received in ...",
 "As passed both Houses". The site gives no dates or sponsors."""
 
+import base64
 import re
 import string
+from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
+import requests
 from bs4 import BeautifulSoup
 
-from .common import Bill, Board, clean, slug
+from .common import Bill, Board, clean, latest, parse_date, previous, slug
+from .members import Member, attach, party_name
 
 ROOT = "https://www.legislation.sa.gov.au"
 LIST = (
@@ -96,6 +100,91 @@ def parse_bill(html: str, title: str, url: str) -> Bill:
     )
 
 
+def pdf_links(html: str) -> list[str]:
+    """Every version's PDF, first (as introduced) to last."""
+    soup = BeautifulSoup(html, "html.parser")
+    links = []
+    for a in soup.find_all("a", href=True):
+        if a["href"].lower().endswith(".pdf"):
+            href = ROOT + a["href"] if a["href"].startswith("/") else a["href"]
+            if href not in links:
+                links.append(href)
+    return links
+
+
+def first_reading(pdf: bytes) -> str | None:
+    """'As introduced and read a first time, 26 November 2026' on a bill's cover."""
+    import pymupdf
+
+    with pymupdf.open(stream=pdf, filetype="pdf") as doc:
+        text = clean(doc[0].get_text()) if len(doc) else ""
+    m = re.search(r"read a first time,? (\d{1,2} [A-Z][a-z]+ \d{4})", text or "")
+    return parse_date(m[1]) if m else None
+
+
+def first_reading_at(get, url: str) -> str | None:
+    try:
+        return first_reading(get(url).content)
+    except requests.HTTPError:  # a version listed but not published
+        return None
+
+
+MEMBERS = "https://membersapp.parliament.sa.gov.au/api/members"
+MEMBER_PAGE = "https://www.parliament.sa.gov.au/Search/Member?type=member&id="
+PHOTOS = Path(__file__).resolve().parents[1] / "assets" / "members" / "sa"
+PHOTO_URL = "/parliament-kanban/assets/members/sa/"
+
+
+def members(get) -> list[Member]:
+    query = {
+        "firstname": None,
+        "lastname": None,
+        "party": None,
+        "house": None,
+        "electorate": None,
+        "portfolio": None,
+        "parliament": None,
+        "formerMembers": 1,
+        "memberType": "current",
+        "speakerPremierFilter": None,
+    }
+    rows = get.session.post(MEMBERS, json=query, timeout=60).json()
+    return [
+        Member(
+            name=f"{clean(r['pm_FirstName'])} {clean(r['pm_LastName'])}",
+            party=party_name(r.get("pp_name")),
+            roles=[r["pm_Position"]]
+            if r.get("pm_Position") and r["pm_Position"] != "Member"
+            else [],
+            url=MEMBER_PAGE + str(r["pm_Id"]),
+        )
+        for r in rows
+    ]
+
+
+def save_photo(get, member_url: str) -> str | None:
+    """The member page embeds its photo as a data: URI, which can't be hotlinked,
+    so keep a small copy in the site (once; it's reused after that)."""
+    member_id = member_url.rsplit("=", 1)[-1]
+    path = PHOTOS / f"{member_id}.jpg"
+    if not path.exists():
+        img = BeautifulSoup(get(member_url).text, "html.parser").find(
+            "img", alt=re.compile(r"^Profile picture")
+        )
+        if not img or "base64," not in img.get("src", ""):
+            return None
+        import pymupdf
+
+        pix = pymupdf.Pixmap(base64.b64decode(img["src"].split("base64,", 1)[1]))
+        while pix.width > 240:
+            pix.shrink(1)  # halves each side
+        if pix.alpha:
+            pix = pymupdf.Pixmap(pix, 0)
+        PHOTOS.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(pix.tobytes("jpg", jpg_quality=80))
+    return PHOTO_URL + path.name
+
+
 def fetch(get) -> Board:
     links: dict[str, str] = {}
     for letter in string.ascii_uppercase:
@@ -106,9 +195,25 @@ def fetch(get) -> Board:
         lower="House of Assembly",
         upper="Legislative Council",
         source_url=ROOT + "/legislation/bills/current",
-        note="The South Australian Legislation site publishes each bill's versions but not their dates, and names a sponsor only for private members' bills.",
+        note="The South Australian Legislation site names a sponsor only for private members' bills, so government bills show no minister.",
     )
-    board.bills = [
-        parse_bill(get(url).text, title, url) for title, url in sorted(links.items())
-    ]
+    before = previous("sa")
+    for title, url in sorted(links.items()):
+        html = get(url).text
+        bill = parse_bill(html, title, url)
+        pdfs = pdf_links(html)
+        old = before.get(bill.id)
+        if old and old.get("stage") == bill.stage and old.get("introduced"):
+            # Same versions as last run: the dates on their covers haven't changed
+            bill.introduced, bill.last_updated = old["introduced"], old["last_updated"]
+        else:
+            dates = [first_reading_at(get, pdf) for pdf in pdfs]
+            bill.introduced = dates[0] if dates and dates[0] and pdfs else None
+            bill.last_updated = latest(*dates)
+        board.bills.append(bill)
+    people = members(get)
+    attach(board.bills, people)
+    for bill in board.bills:
+        if bill.introducer_url and not bill.photo:
+            bill.photo = save_photo(get, bill.introducer_url)
     return board

@@ -8,15 +8,13 @@ board; the run still exits non-zero so the failure shows in Actions.
 import importlib
 import sys
 import traceback
-from pathlib import Path
 
 import yaml
 
+from .common import DATA as OUT
 from .common import Getter, today
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "_data" / "state_bills"
-CODES = ["vic", "sa", "wa", "tas", "act"]
+CODES = ["vic", "qld", "sa", "wa", "tas", "act", "nt"]
 
 
 def main(argv: list[str]) -> int:
