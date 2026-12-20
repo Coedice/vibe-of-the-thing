@@ -14,7 +14,7 @@ scripts:
 <div class="page">
     <header class="hero">
         <div class="brand">
-            <div class="logo">{{ tool.emoji }}</div>
+            {% include tool-icon.html path=tool.icon %}
             <div>
                 <h1>{{ tool.title }}</h1>
             </div>

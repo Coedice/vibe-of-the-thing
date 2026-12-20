@@ -1,7 +1,7 @@
 {% assign tool = site.data.tools | where: "id", include.nav | first %}
 <header class="hero">
     <div class="brand">
-        <div class="logo">{{ tool.emoji | default: include.emoji }}</div>
+        {% include tool-icon.html path=tool.icon %}
         <div>
             <h1>{{ tool.title | default: include.title }}</h1>
         </div>
