@@ -329,12 +329,13 @@ button {
     }
 }
 
+// Secondary buttons look like the rest: white, a grey border
 .button-secondary {
-    background: var(--bg-soft);
-    border-color: transparent;
+    background: var(--card);
+    border-color: #cdd2da;
 
     &:hover {
-        background: #e8ecf5;
+        background: var(--bg-soft);
     }
 }
 
