@@ -9,7 +9,7 @@
   title: Parliament Kanban
   url: /parliament-kanban/
   emoji: "📋"
-  description: "A Kanban view of all federal parliament bills. Track legislation through Pending, Passed, or Failed, and filter by party and status."
+  description: "A Kanban view of all parliament bills. Track legislation through Pending, Passed, or Failed, and filter by party and status."
   data_source_url: "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation"
   data_source_label: "Australian Parliament"
 - id: when-talk

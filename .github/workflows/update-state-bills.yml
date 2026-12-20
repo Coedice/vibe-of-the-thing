@@ -1,7 +1,7 @@
 name: Update state bill data
 
 # Bills from the State and Territory parliaments (parliament-kanban/states).
-# WA, Tasmania, the ACT and Queensland refuse GitHub's addresses, so their pages
+# WA, Tasmania and the ACT refuse GitHub's addresses, so their pages
 # come through the public-things relay (token in VOTT_RELAY_TOKEN).
 
 on:
@@ -37,7 +37,7 @@ jobs:
       run: make states
     - name: Add, commit, and push any changes
       run: |
-        git add _data/state_bills
+        git add _data/state_bills parliament-kanban/assets/members
         git diff --cached --quiet || git commit -m "Update state bill data"
         git push
     - name: Fail if a parliament couldn't be fetched

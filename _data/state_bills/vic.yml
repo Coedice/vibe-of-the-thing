@@ -4,7 +4,13 @@ lower: Legislative Assembly
 upper: Legislative Council
 source_url: https://www.legislation.vic.gov.au/bills/in-parliament
 note: No bills are before the new Parliament yet, so this shows the bills of the last two sitting years; those still unfinished at the election have lapsed.
-updated: '2026-12-19'
+updated: '2026-12-20'
+parties:
+- Greens
+- Labor
+- Legalise Cannabis
+- Liberal
+- Nationals
 pending: []
 passed:
 - id: vic-workplace-legislation-amendment-accident-compensation-and-other-matters-bill-2026
@@ -18,7 +24,11 @@ passed:
   assent: '2026-10-01'
   introduced: '2026-08-11'
   last_updated: '2026-10-01'
-  introducer: Hon Steve Dimopoulos
+  introducer: Steve Dimopoulos
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/steve-dimopoulos/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af1eb/contentassets/71ba1c52443d4328aebbe66e15857a3f/member-photo/5.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -34,7 +44,11 @@ passed:
   assent: '2026-10-01'
   introduced: '2026-09-08'
   last_updated: '2026-10-01'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -50,7 +64,11 @@ passed:
   assent: '2026-10-01'
   introduced: '2026-09-08'
   last_updated: '2026-10-01'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -66,7 +84,11 @@ passed:
   assent: '2026-09-29'
   introduced: '2026-06-17'
   last_updated: '2026-09-29'
-  introducer: Hon Paul Hamer
+  introducer: Paul Hamer
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/paul-hamer/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af41a/contentassets/7ad2d0c1e05f423892d9d22cb6f995ba/member-photo/1734.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -82,7 +104,11 @@ passed:
   assent: '2026-09-22'
   introduced: '2026-08-11'
   last_updated: '2026-09-22'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -98,7 +124,11 @@ passed:
   assent: '2026-09-15'
   introduced: '2026-07-28'
   last_updated: '2026-09-15'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -114,7 +144,11 @@ passed:
   assent: '2026-09-15'
   introduced: '2026-06-17'
   last_updated: '2026-09-15'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -130,7 +164,11 @@ passed:
   assent: '2026-09-15'
   introduced: '2026-08-11'
   last_updated: '2026-09-15'
-  introducer: Hon Gabrielle Williams
+  introducer: Gabrielle Williams
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -146,7 +184,11 @@ passed:
   assent: '2026-09-08'
   introduced: '2026-06-17'
   last_updated: '2026-09-08'
-  introducer: Hon Lily D'Ambrosio
+  introducer: Lily D'Ambrosio
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -162,7 +204,11 @@ passed:
   assent: '2026-09-08'
   introduced: '2026-06-03'
   last_updated: '2026-09-08'
-  introducer: Hon Paul Edbrooke
+  introducer: Paul Edbrooke
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/paul-edbrooke/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af3f7/contentassets/7dea0a633dba4bc6810c39735b69bdd2/member-photo/99.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -178,7 +224,11 @@ passed:
   assent: '2026-09-01'
   introduced: '2026-07-29'
   last_updated: '2026-09-01'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -194,7 +244,11 @@ passed:
   assent: '2026-09-01'
   introduced: '2026-07-28'
   last_updated: '2026-09-01'
-  introducer: Hon Melissa Horne
+  introducer: Melissa Horne
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/melissa-horne/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af412/contentassets/71357f71effc4df390bf4daf5a8e1934/member-photo/1725.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -210,7 +264,11 @@ passed:
   assent: '2026-09-01'
   introduced: '2026-06-02'
   last_updated: '2026-09-01'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -226,7 +284,11 @@ passed:
   assent: '2026-09-01'
   introduced: '2026-06-17'
   last_updated: '2026-09-01'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -242,7 +304,11 @@ passed:
   assent: '2026-09-01'
   introduced: '2026-06-17'
   last_updated: '2026-09-01'
-  introducer: Hon Paul Hamer
+  introducer: Paul Hamer
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/paul-hamer/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af41a/contentassets/7ad2d0c1e05f423892d9d22cb6f995ba/member-photo/1734.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -258,7 +324,11 @@ passed:
   assent: '2026-08-25'
   introduced: '2026-04-01'
   last_updated: '2026-08-25'
-  introducer: Hon Steve Dimopoulos
+  introducer: Steve Dimopoulos
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/steve-dimopoulos/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af1eb/contentassets/71ba1c52443d4328aebbe66e15857a3f/member-photo/5.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -274,7 +344,11 @@ passed:
   assent: '2026-08-18'
   introduced: '2026-06-17'
   last_updated: '2026-08-18'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -290,7 +364,11 @@ passed:
   assent: '2026-08-18'
   introduced: '2026-07-28'
   last_updated: '2026-08-18'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -306,7 +384,11 @@ passed:
   assent: '2026-08-04'
   introduced: '2026-03-31'
   last_updated: '2026-08-04'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -322,7 +404,11 @@ passed:
   assent: '2026-08-04'
   introduced: '2026-06-02'
   last_updated: '2026-08-04'
-  introducer: Hon Melissa Horne
+  introducer: Melissa Horne
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/melissa-horne/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af412/contentassets/71357f71effc4df390bf4daf5a8e1934/member-photo/1725.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -338,7 +424,11 @@ passed:
   assent: '2026-08-04'
   introduced: '2026-04-01'
   last_updated: '2026-08-04'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -354,7 +444,11 @@ passed:
   assent: '2026-08-04'
   introduced: '2026-03-31'
   last_updated: '2026-08-04'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -370,7 +464,11 @@ passed:
   assent: '2026-06-23'
   introduced: '2026-05-12'
   last_updated: '2026-06-23'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -386,7 +484,11 @@ passed:
   assent: '2026-06-23'
   introduced: '2026-05-12'
   last_updated: '2026-06-23'
-  introducer: Hon Nick Staikos
+  introducer: Nick Staikos
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/nick-staikos/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af3f3/contentassets/e5a5f25069024f67b5eecacf76a9f6a7/member-photo/98.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -402,7 +504,11 @@ passed:
   assent: '2026-06-23'
   introduced: '2026-05-05'
   last_updated: '2026-06-23'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -418,7 +524,11 @@ passed:
   assent: '2026-06-10'
   introduced: '2026-05-05'
   last_updated: '2026-06-10'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -434,7 +544,11 @@ passed:
   assent: '2026-06-09'
   introduced: '2026-06-02'
   last_updated: '2026-06-09'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -450,7 +564,11 @@ passed:
   assent: '2026-05-19'
   introduced: '2026-03-17'
   last_updated: '2026-05-19'
-  introducer: Hon Gabrielle Williams
+  introducer: Gabrielle Williams
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -466,7 +584,11 @@ passed:
   assent: '2026-05-19'
   introduced: '2026-03-17'
   last_updated: '2026-05-19'
-  introducer: Hon Gabrielle Williams
+  introducer: Gabrielle Williams
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -482,7 +604,11 @@ passed:
   assent: '2026-04-14'
   introduced: '2026-03-04'
   last_updated: '2026-04-14'
-  introducer: Hon Ros Spence
+  introducer: Ros Spence
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ros-spence/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af3fc/contentassets/16060f33e04546fab30d74f57e9b269a/member-photo/6.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -498,7 +624,11 @@ passed:
   assent: '2026-04-14'
   introduced: '2026-02-17'
   last_updated: '2026-04-14'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -514,7 +644,11 @@ passed:
   assent: '2026-04-14'
   introduced: '2025-11-18'
   last_updated: '2026-04-14'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -530,7 +664,11 @@ passed:
   assent: '2026-04-14'
   introduced: '2025-12-03'
   last_updated: '2026-04-14'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -546,7 +684,11 @@ passed:
   assent: '2026-04-14'
   introduced: '2026-02-04'
   last_updated: '2026-04-14'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -562,7 +704,11 @@ passed:
   assent: '2026-03-31'
   introduced: '2025-12-04'
   last_updated: '2026-03-31'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -578,7 +724,11 @@ passed:
   assent: '2026-03-24'
   introduced: '2025-12-02'
   last_updated: '2026-03-24'
-  introducer: Hon Lily D'Ambrosio
+  introducer: Lily D'Ambrosio
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -594,7 +744,11 @@ passed:
   assent: '2026-03-11'
   introduced: '2026-02-03'
   last_updated: '2026-03-11'
-  introducer: Hon Lily D'Ambrosio
+  introducer: Lily D'Ambrosio
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -610,7 +764,11 @@ passed:
   assent: '2026-03-11'
   introduced: '2026-03-03'
   last_updated: '2026-03-11'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -626,7 +784,11 @@ passed:
   assent: '2026-03-11'
   introduced: '2025-12-02'
   last_updated: '2026-03-11'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -642,7 +804,11 @@ passed:
   assent: '2026-03-11'
   introduced: '2025-10-28'
   last_updated: '2026-03-11'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -658,7 +824,11 @@ passed:
   assent: '2026-02-24'
   introduced: '2025-11-18'
   last_updated: '2026-02-24'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -674,7 +844,11 @@ passed:
   assent: '2026-02-24'
   introduced: '2025-12-02'
   last_updated: '2026-02-24'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -690,7 +864,11 @@ passed:
   assent: '2026-02-17'
   introduced: '2025-10-28'
   last_updated: '2026-02-17'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -706,7 +884,11 @@ passed:
   assent: '2026-02-10'
   introduced: '2025-10-28'
   last_updated: '2026-02-10'
-  introducer: Hon Lily D'Ambrosio
+  introducer: Lily D'Ambrosio
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -722,7 +904,11 @@ passed:
   assent: '2026-02-10'
   introduced: '2025-11-13'
   last_updated: '2026-02-10'
-  introducer: Hon Natalie Hutchins
+  introducer: Natalie Hutchins
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/natalie-hutchins/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae168/contentassets/08c2782372814f88b7e7cdce47c1115a/member-photo/90.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -738,7 +924,11 @@ passed:
   assent: '2025-12-16'
   introduced: '2025-11-12'
   last_updated: '2025-12-16'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -754,7 +944,11 @@ passed:
   assent: '2025-12-16'
   introduced: '2025-10-14'
   last_updated: '2025-12-16'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -770,7 +964,11 @@ passed:
   assent: '2025-12-09'
   introduced: '2025-10-14'
   last_updated: '2025-12-09'
-  introducer: Hon Gabrielle Williams
+  introducer: Gabrielle Williams
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -786,7 +984,11 @@ passed:
   assent: '2025-12-09'
   introduced: '2025-11-12'
   last_updated: '2025-12-09'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -802,7 +1004,11 @@ passed:
   assent: '2025-12-09'
   introduced: '2025-12-02'
   last_updated: '2025-12-09'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -818,7 +1024,11 @@ passed:
   assent: '2025-12-09'
   introduced: '2025-11-12'
   last_updated: '2025-12-09'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -834,7 +1044,11 @@ passed:
   assent: '2025-12-09'
   introduced: '2025-11-14'
   last_updated: '2025-12-09'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -850,7 +1064,11 @@ passed:
   assent: '2025-12-02'
   introduced: '2025-10-29'
   last_updated: '2025-12-02'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -866,7 +1084,11 @@ passed:
   assent: '2025-11-25'
   introduced: '2025-10-14'
   last_updated: '2025-11-25'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -882,7 +1104,11 @@ passed:
   assent: '2025-11-25'
   introduced: '2025-10-28'
   last_updated: '2025-11-25'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -898,7 +1124,11 @@ passed:
   assent: '2025-11-25'
   introduced: '2025-10-14'
   last_updated: '2025-11-25'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -914,7 +1144,11 @@ passed:
   assent: '2025-11-25'
   introduced: '2025-09-10'
   last_updated: '2025-11-25'
-  introducer: Hon Steve Dimopoulos
+  introducer: Steve Dimopoulos
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/steve-dimopoulos/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af1eb/contentassets/71ba1c52443d4328aebbe66e15857a3f/member-photo/5.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -930,7 +1164,11 @@ passed:
   assent: '2025-11-25'
   introduced: '2025-10-15'
   last_updated: '2025-11-25'
-  introducer: Hon Nick Staikos
+  introducer: Nick Staikos
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/nick-staikos/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af3f3/contentassets/e5a5f25069024f67b5eecacf76a9f6a7/member-photo/98.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -946,7 +1184,11 @@ passed:
   assent: '2025-11-13'
   introduced: '2025-09-09'
   last_updated: '2025-11-13'
-  introducer: Hon Jacinta Allan
+  introducer: Jacinta Allan
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/jacinta-allan/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ad4fb/contentassets/905755e903134fbab98f7c36a45025e8/member-photo/1.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -962,7 +1204,11 @@ passed:
   assent: '2025-11-13'
   introduced: '2025-09-10'
   last_updated: '2025-11-13'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -978,7 +1224,11 @@ passed:
   assent: '2025-11-13'
   introduced: '2025-09-10'
   last_updated: '2025-11-13'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -994,7 +1244,11 @@ passed:
   assent: '2025-11-05'
   introduced: '2025-08-12'
   last_updated: '2025-11-05'
-  introducer: Hon Ros Spence
+  introducer: Ros Spence
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ros-spence/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af3fc/contentassets/16060f33e04546fab30d74f57e9b269a/member-photo/6.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1010,7 +1264,11 @@ passed:
   assent: '2025-10-21'
   introduced: '2025-05-27'
   last_updated: '2025-10-21'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1026,7 +1284,11 @@ passed:
   assent: '2025-10-21'
   introduced: '2025-08-26'
   last_updated: '2025-10-21'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1042,7 +1304,11 @@ passed:
   assent: '2025-10-21'
   introduced: '2025-08-13'
   last_updated: '2025-10-21'
-  introducer: Hon Steve Dimopoulos
+  introducer: Steve Dimopoulos
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/steve-dimopoulos/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af1eb/contentassets/71ba1c52443d4328aebbe66e15857a3f/member-photo/5.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1058,7 +1324,11 @@ passed:
   assent: '2025-09-16'
   introduced: '2025-06-18'
   last_updated: '2025-09-16'
-  introducer: Hon Lily D'Ambrosio
+  introducer: Lily D'Ambrosio
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1074,7 +1344,11 @@ passed:
   assent: '2025-09-16'
   introduced: '2025-07-30'
   last_updated: '2025-09-16'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1090,7 +1364,11 @@ passed:
   assent: '2025-09-16'
   introduced: '2025-06-18'
   last_updated: '2025-09-16'
-  introducer: Hon Nick Staikos
+  introducer: Nick Staikos
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/nick-staikos/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af3f3/contentassets/e5a5f25069024f67b5eecacf76a9f6a7/member-photo/98.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1106,7 +1384,11 @@ passed:
   assent: '2025-09-02'
   introduced: '2025-04-01'
   last_updated: '2025-09-02'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1122,7 +1404,11 @@ passed:
   assent: '2025-09-02'
   introduced: '2025-07-29'
   last_updated: '2025-09-02'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1138,7 +1424,11 @@ passed:
   assent: '2025-08-27'
   introduced: '2025-08-26'
   last_updated: '2025-08-27'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1154,7 +1444,11 @@ passed:
   assent: '2025-08-19'
   introduced: '2025-03-04'
   last_updated: '2025-08-19'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1170,7 +1464,11 @@ passed:
   assent: '2025-08-19'
   introduced: '2025-06-18'
   last_updated: '2025-08-19'
-  introducer: Hon Colin Brooks
+  introducer: Colin Brooks
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/colin-brooks/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af1f1/contentassets/a6e0b8324c4440b0bf0a95256172e53b/member-photo/75.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1186,7 +1484,11 @@ passed:
   assent: '2025-08-19'
   introduced: '2025-05-20'
   last_updated: '2025-08-19'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1202,7 +1504,11 @@ passed:
   assent: '2025-08-19'
   introduced: '2025-06-17'
   last_updated: '2025-08-19'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1218,7 +1524,11 @@ passed:
   assent: '2025-08-19'
   introduced: '2025-05-13'
   last_updated: '2025-08-19'
-  introducer: Hon Anthony Carbines
+  introducer: Anthony Carbines
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anthony-carbines/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40f/contentassets/a16e1c1368c54fcba8bf7ed41add1579/member-photo/96.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1234,7 +1544,11 @@ passed:
   assent: '2025-08-05'
   introduced: '2025-03-04'
   last_updated: '2025-08-05'
-  introducer: Hon Ben Carroll
+  introducer: Ben Carroll
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/ben-carroll/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af401/contentassets/76e507a386604ef1b540a99a549d298a/member-photo/108.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1250,7 +1564,11 @@ passed:
   assent: '2025-08-05'
   introduced: '2025-02-18'
   last_updated: '2025-08-05'
-  introducer: Hon Gabrielle Williams
+  introducer: Gabrielle Williams
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/gabrielle-williams/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4afc3e/contentassets/82b17a1159e749c6bde8a59f92f51c9b/member-photo/15.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1266,7 +1584,11 @@ passed:
   assent: '2025-08-05'
   introduced: '2025-05-13'
   last_updated: '2025-08-05'
-  introducer: Hon Melissa Horne
+  introducer: Melissa Horne
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/melissa-horne/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af412/contentassets/71357f71effc4df390bf4daf5a8e1934/member-photo/1725.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1282,7 +1604,11 @@ passed:
   assent: '2025-06-24'
   introduced: '2025-05-20'
   last_updated: '2025-06-24'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1298,7 +1624,11 @@ passed:
   assent: '2025-06-24'
   introduced: '2025-04-01'
   last_updated: '2025-06-24'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1314,7 +1644,11 @@ passed:
   assent: '2025-06-24'
   introduced: '2025-05-20'
   last_updated: '2025-06-24'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1330,7 +1664,11 @@ passed:
   assent: '2025-06-24'
   introduced: '2025-05-20'
   last_updated: '2025-06-24'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1346,7 +1684,11 @@ passed:
   assent: '2025-06-18'
   introduced: '2025-04-01'
   last_updated: '2025-06-18'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1362,7 +1704,11 @@ passed:
   assent: '2025-06-03'
   introduced: '2025-03-04'
   last_updated: '2025-06-03'
-  introducer: Hon Nick Staikos
+  introducer: Nick Staikos
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/nick-staikos/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af3f3/contentassets/e5a5f25069024f67b5eecacf76a9f6a7/member-photo/98.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1378,7 +1724,11 @@ passed:
   assent: '2025-05-27'
   introduced: '2025-03-05'
   last_updated: '2025-05-27'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1394,7 +1744,11 @@ passed:
   assent: '2025-05-20'
   introduced: '2025-03-19'
   last_updated: '2025-05-20'
-  introducer: Hon Lily D'Ambrosio
+  introducer: Lily D'Ambrosio
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1410,7 +1764,11 @@ passed:
   assent: '2025-05-20'
   introduced: '2025-02-04'
   last_updated: '2025-05-20'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1426,7 +1784,11 @@ passed:
   assent: '2025-05-20'
   introduced: '2025-02-04'
   last_updated: '2025-05-20'
-  introducer: Hon Lily D'Ambrosio
+  introducer: Lily D'Ambrosio
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/lily-dambrosio/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae172/contentassets/04e34adefb4c4796b8658750b48e346e/member-photo/38.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1442,7 +1804,11 @@ passed:
   assent: '2025-04-08'
   introduced: '2025-02-18'
   last_updated: '2025-04-08'
-  introducer: Hon Mary-Anne Thomas
+  introducer: Mary-Anne Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/mary-anne-thomas/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae167/contentassets/0b8c1c521dad41ada46fa1899ec6e770/member-photo/7.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1458,7 +1824,11 @@ passed:
   assent: '2025-04-08'
   introduced: '2025-02-18'
   last_updated: '2025-04-08'
-  introducer: Hon Danny Pearson
+  introducer: Danny Pearson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/danny-pearson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ae37b/contentassets/e028c9e255c045c9b599d3a2a1543451/member-photo/14.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1474,7 +1844,11 @@ passed:
   assent: '2025-03-25'
   introduced: '2025-03-18'
   last_updated: '2025-03-25'
-  introducer: Hon Jacinta Allan
+  introducer: Jacinta Allan
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/jacinta-allan/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ad4fb/contentassets/905755e903134fbab98f7c36a45025e8/member-photo/1.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1490,7 +1864,11 @@ passed:
   assent: '2025-03-18'
   introduced: '2025-03-18'
   last_updated: '2025-03-18'
-  introducer: Hon Sonya Kilkenny
+  introducer: Sonya Kilkenny
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sonya-kilkenny/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af40b/contentassets/d565b3b8ff024793b156d989c899b601/member-photo/79.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1507,8 +1885,12 @@ failed:
   assent: null
   introduced: '2025-02-19'
   last_updated: '2026-11-03'
-  introducer: Ms Rachel Payne
-  type: null
+  introducer: Rachel Payne
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/rachel-payne/
+  party: Legalise Cannabis
+  photo: https://www.parliament.vic.gov.au/4af87c/contentassets/530baeda5d1a4826916f4748f85b32d0/member-photo/1802.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: RP
@@ -1524,7 +1906,11 @@ failed:
   introduced: '2025-07-30'
   last_updated: '2026-11-03'
   introducer: Georgie Crozier
-  type: null
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/georgie-crozier/
+  party: Liberal
+  photo: https://www.parliament.vic.gov.au/4af831/contentassets/f0efebcce8bb407b844446cdf36cb2d9/member-photo/102.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: GC
@@ -1540,7 +1926,11 @@ failed:
   introduced: '2024-10-30'
   last_updated: '2026-11-03'
   introducer: Sarah Mansfield
-  type: null
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
+  party: Greens
+  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: SM
@@ -1556,7 +1946,11 @@ failed:
   introduced: '2025-08-12'
   last_updated: '2026-11-03'
   introducer: Anasina Gray-Barberio
-  type: null
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anasina-gray-barberio/
+  party: Greens
+  photo: https://www.parliament.vic.gov.au/4afa31/contentassets/6f6840aa20484368a78f6cf875f8445f/member-photo/1816.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: AG
@@ -1571,8 +1965,12 @@ failed:
   assent: null
   introduced: '2025-10-29'
   last_updated: '2026-11-03'
-  introducer: Ms Rachel Payne
-  type: null
+  introducer: Rachel Payne
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/rachel-payne/
+  party: Legalise Cannabis
+  photo: https://www.parliament.vic.gov.au/4af87c/contentassets/530baeda5d1a4826916f4748f85b32d0/member-photo/1802.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: RP
@@ -1587,8 +1985,12 @@ failed:
   assent: null
   introduced: '2026-08-25'
   last_updated: '2026-11-03'
-  introducer: Mr David Ettershank
-  type: null
+  introducer: David Ettershank
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/david-ettershank/
+  party: Legalise Cannabis
+  photo: https://www.parliament.vic.gov.au/4ad567/contentassets/017a4ec00fd5481486d1c3dd2fcd7b96/member-photo/1808.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: DE
@@ -1603,7 +2005,11 @@ failed:
   assent: null
   introduced: '2026-04-01'
   last_updated: '2026-11-03'
-  introducer: Hon Melissa Horne
+  introducer: Melissa Horne
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/melissa-horne/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af412/contentassets/71357f71effc4df390bf4daf5a8e1934/member-photo/1725.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1619,8 +2025,12 @@ failed:
   assent: null
   introduced: '2026-08-11'
   last_updated: '2026-11-03'
-  introducer: Ms Melina Bath
-  type: null
+  introducer: Melina Bath
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/melina-bath/
+  party: Nationals
+  photo: https://www.parliament.vic.gov.au/4af84f/contentassets/bae60fb58b8b4a958c0966eff9d66ede/member-photo/121.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: MB
@@ -1636,7 +2046,11 @@ failed:
   introduced: '2026-06-02'
   last_updated: '2026-11-03'
   introducer: David Ettershank
-  type: null
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/david-ettershank/
+  party: Legalise Cannabis
+  photo: https://www.parliament.vic.gov.au/4ad567/contentassets/017a4ec00fd5481486d1c3dd2fcd7b96/member-photo/1808.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: DE
@@ -1651,8 +2065,12 @@ failed:
   assent: null
   introduced: '2026-08-11'
   last_updated: '2026-11-03'
-  introducer: Mrs Bev McArthur
-  type: null
+  introducer: Bev McArthur
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/bev-mcarthur/
+  party: Liberal
+  photo: https://www.parliament.vic.gov.au/4af861/contentassets/296f6f9201e44ad68bd864c6dbacaa0f/member-photo/1758.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: BM
@@ -1667,8 +2085,12 @@ failed:
   assent: null
   introduced: '2026-08-11'
   last_updated: '2026-11-03'
-  introducer: Dr Sarah Mansfield
-  type: null
+  introducer: Sarah Mansfield
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
+  party: Greens
+  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: SM
@@ -1683,8 +2105,12 @@ failed:
   assent: null
   introduced: '2026-09-09'
   last_updated: '2026-11-03'
-  introducer: Dr Sarah Mansfield
-  type: null
+  introducer: Sarah Mansfield
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
+  party: Greens
+  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: SM
@@ -1699,8 +2125,12 @@ failed:
   assent: null
   introduced: '2026-07-29'
   last_updated: '2026-11-03'
-  introducer: Ms Rachel Payne
-  type: null
+  introducer: Rachel Payne
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/rachel-payne/
+  party: Legalise Cannabis
+  photo: https://www.parliament.vic.gov.au/4af87c/contentassets/530baeda5d1a4826916f4748f85b32d0/member-photo/1802.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: RP
@@ -1715,8 +2145,12 @@ failed:
   assent: null
   introduced: '2026-06-17'
   last_updated: '2026-11-03'
-  introducer: Mr David Davis
-  type: null
+  introducer: David Davis
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/david-davis/
+  party: Liberal
+  photo: https://www.parliament.vic.gov.au/4af82a/contentassets/85207c87e9284c85911a2b08f51e4f14/member-photo/12.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: DD
@@ -1731,8 +2165,12 @@ failed:
   assent: null
   introduced: '2024-07-30'
   last_updated: '2026-11-03'
-  introducer: Dr Sarah Mansfield
-  type: null
+  introducer: Sarah Mansfield
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
+  party: Greens
+  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: SM
@@ -1747,7 +2185,11 @@ failed:
   assent: null
   introduced: '2026-06-16'
   last_updated: '2026-11-03'
-  introducer: Hon Jacinta Allan
+  introducer: Jacinta Allan
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/jacinta-allan/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4ad4fb/contentassets/905755e903134fbab98f7c36a45025e8/member-photo/1.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1763,8 +2205,12 @@ failed:
   assent: null
   introduced: '2026-02-18'
   last_updated: '2026-11-03'
-  introducer: Mr. David Ettershank
-  type: null
+  introducer: David Ettershank
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/david-ettershank/
+  party: Legalise Cannabis
+  photo: https://www.parliament.vic.gov.au/4ad567/contentassets/017a4ec00fd5481486d1c3dd2fcd7b96/member-photo/1808.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: DE
@@ -1779,8 +2225,12 @@ failed:
   assent: null
   introduced: '2026-02-03'
   last_updated: '2026-11-03'
-  introducer: Mr Aiv Puglielli
-  type: null
+  introducer: Aiv Puglielli
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/aiv-puglielli/
+  party: Greens
+  photo: https://www.parliament.vic.gov.au/4af88a/contentassets/37d9add3dffd44119d1c79f3ff9f91ac/member-photo/1795.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: AP
@@ -1795,8 +2245,12 @@ failed:
   assent: null
   introduced: '2026-08-25'
   last_updated: '2026-11-03'
-  introducer: Mr David Davis
-  type: null
+  introducer: David Davis
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/david-davis/
+  party: Liberal
+  photo: https://www.parliament.vic.gov.au/4af82a/contentassets/85207c87e9284c85911a2b08f51e4f14/member-photo/12.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: DD
@@ -1811,8 +2265,12 @@ failed:
   assent: null
   introduced: '2025-12-02'
   last_updated: '2026-11-03'
-  introducer: Ms Georgie Crozier
-  type: null
+  introducer: Georgie Crozier
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/georgie-crozier/
+  party: Liberal
+  photo: https://www.parliament.vic.gov.au/4af831/contentassets/f0efebcce8bb407b844446cdf36cb2d9/member-photo/102.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: GC
@@ -1828,7 +2286,11 @@ failed:
   introduced: '2025-11-18'
   last_updated: '2026-11-03'
   introducer: Evan Mulholland
-  type: null
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/evan-mulholland/
+  party: Liberal
+  photo: https://www.parliament.vic.gov.au/4af88e/contentassets/d65c0244c5914e488f891a892d0c3d53/member-photo/1796.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: EM
@@ -1843,8 +2305,12 @@ failed:
   assent: null
   introduced: '2024-11-12'
   last_updated: '2026-11-03'
-  introducer: Dr Sarah Mansfield
-  type: null
+  introducer: Sarah Mansfield
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/sarah-mansfield/
+  party: Greens
+  photo: https://www.parliament.vic.gov.au/4af88f/contentassets/2f10688cd8e44d59b4bc02969718df01/member-photo/1811.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: SM
@@ -1859,11 +2325,15 @@ failed:
   assent: null
   introduced: '2025-06-17'
   last_updated: '2026-11-03'
-  introducer: Ms Gray-Barberio
-  type: null
+  introducer: Anasina Gray-Barberio
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/anasina-gray-barberio/
+  party: Greens
+  photo: https://www.parliament.vic.gov.au/4afa31/contentassets/6f6840aa20484368a78f6cf875f8445f/member-photo/1816.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
-  initials: G
+  initials: AG
 - id: vic-cannabis-legalisation-plebiscite-bill-2026
   title: Cannabis Legalisation Plebiscite Bill 2026
   url: https://www.legislation.vic.gov.au/bills/cannabis-legalisation-plebiscite-bill-2026
@@ -1875,8 +2345,12 @@ failed:
   assent: null
   introduced: '2026-07-28'
   last_updated: '2026-11-03'
-  introducer: Mr David Ettershank
-  type: null
+  introducer: David Ettershank
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/david-ettershank/
+  party: Legalise Cannabis
+  photo: https://www.parliament.vic.gov.au/4ad567/contentassets/017a4ec00fd5481486d1c3dd2fcd7b96/member-photo/1808.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: DE
@@ -1891,7 +2365,11 @@ failed:
   assent: null
   introduced: '2026-08-11'
   last_updated: '2026-11-03'
-  introducer: Hon Tim Richardson
+  introducer: Tim Richardson
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/tim-richardson/
+  party: Labor
+  photo: https://www.parliament.vic.gov.au/4af3ef/contentassets/9a586f4cb9f948d1882c4559c8502657/member-photo/97.jpg?width=120&height=120&rmode=crop
   type: Government
   summary: null
   pdf_url: null
@@ -1907,8 +2385,12 @@ failed:
   assent: null
   introduced: '2026-03-03'
   last_updated: '2026-03-18'
-  introducer: Mr. Evan Mulholland
-  type: null
+  introducer: Evan Mulholland
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/evan-mulholland/
+  party: Liberal
+  photo: https://www.parliament.vic.gov.au/4af88e/contentassets/d65c0244c5914e488f891a892d0c3d53/member-photo/1796.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: EM
@@ -1923,8 +2405,12 @@ failed:
   assent: null
   introduced: '2025-08-14'
   last_updated: '2025-10-29'
-  introducer: Mr David Davis
-  type: null
+  introducer: David Davis
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/david-davis/
+  party: Liberal
+  photo: https://www.parliament.vic.gov.au/4af82a/contentassets/85207c87e9284c85911a2b08f51e4f14/member-photo/12.jpg?width=120&height=120&rmode=crop
+  type: Private member's
   summary: null
   pdf_url: null
   initials: DD

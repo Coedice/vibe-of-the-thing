@@ -3,6 +3,7 @@ introduced this year and last, each bill read from its own page (introducer and
 the date of every stage in both houses)."""
 
 import re
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
@@ -16,6 +17,7 @@ from .common import (
     slug,
     today,
 )
+from .members import Member, attach, party_name
 
 ROOT = "https://www.parliament.tas.gov.au"
 LISTS = ["/bills", "/bills/bills-introduced-into-parliament-{year}"]
@@ -119,7 +121,11 @@ def parse_bill(html: str, url: str) -> tuple[Bill, int | None]:
         introduced=min((d for d in (ha_first, lc_first) if d), default=None),
         last_updated=latest(*dated),
         introducer=clean(introducer[1]) if introducer else None,
-        type=government_if_minister(clean(introducer[1]) if introducer else None),
+        # Government bills name the portfolio ("Minister for ..."); a bill
+        # introduced by a named member is a private member's bill
+        type=(government_if_minister(clean(introducer[1])) or "Private member's")
+        if introducer
+        else None,
         pdf_url=pdf,
     )
     return bill, int(parliament[1]) if parliament else None
@@ -143,4 +149,58 @@ def fetch(get) -> Board:
         source_url=ROOT + "/bills",
     )
     board.bills = [bill for bill, n in parsed if n is None or n == current]
+    attach(board.bills, members(get))
     return board
+
+
+MEMBER_LISTS = ["/house-of-assembly/currentmembers", "/legislative-council/members"]
+
+
+def member_links(html: str, path: str) -> list[str]:
+    soup = BeautifulSoup(html, "html.parser")
+    links = []
+    for a in soup.find_all("a", href=True):
+        href = urljoin(ROOT, a["href"]).split("#")[0].rstrip("/")
+        if (
+            href.startswith(ROOT + path + "/")
+            and href.count("/") == (ROOT + path).count("/") + 1
+            and href not in links
+        ):
+            links.append(href)
+    return links
+
+
+def parse_member(html: str, url: str) -> Member | None:
+    main = BeautifulSoup(html, "html.parser").find("main")
+    heading = main.find("h1") if main else None
+    if not heading:
+        return None
+    name = clean(heading.get_text(" "))
+    if "," in name:  # Council pages: "Lovell, The Honourable Sarah Elizabeth"
+        surname, rest = name.split(",", 1)
+        name = f"{rest.strip()} {surname.strip()}"
+    photo = main.find("img")
+    party = None
+    for para in main.find_all("p"):
+        text = clean(para.get_text(" ")) or ""
+        if m := re.match(r"(?:(.+?) )?member for ", text, re.IGNORECASE):
+            # Council independents' pages just say "member for Montgomery"
+            party = party_name(m[1]) if m[1] else "Independent"
+            break
+    roles = [clean(li.get_text(" ")) for li in main.select(".column ul li")]
+    return Member(
+        name=name,
+        party=party,
+        photo=urljoin(ROOT, photo["src"]) if photo and photo.get("src") else None,
+        roles=[r for r in roles if r],
+        url=url,
+    )
+
+
+def members(get) -> list[Member]:
+    found = []
+    for path in MEMBER_LISTS:
+        for link in member_links(get(ROOT + path).text, path):
+            if member := parse_member(get(link).text, link):
+                found.append(member)
+    return found
