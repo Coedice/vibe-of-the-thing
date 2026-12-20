@@ -14,7 +14,7 @@
   url: https://online.lnp.org.au
 - name: Country Liberal Party
   color: "#f8981d"
-  icon: "https://upload.wikimedia.org/wikipedia/en/4/47/Logo_of_the_Country_Liberal_Party_%28CLP%29_of_the_Northern_Territory.png"
+  icon: "https://upload.wikimedia.org/wikipedia/en/a/a2/Logo_of_the_Country_Liberal_Party.svg"
   url: https://www.clp.org.au
 - name: Nationals
   long_name: National Party
@@ -53,3 +53,12 @@
   color: "#740631"
   icon: "https://upload.wikimedia.org/wikipedia/en/9/9e/Australia%27sVoice.png"
   url: https://australiasvoice.com.au
+- name: Legalise Cannabis
+  long_name: Legalise Cannabis Australia
+  color: "#00a651"
+  icon: "https://upload.wikimedia.org/wikipedia/en/1/10/Legalise_Party_logo.png"
+  url: https://legalisecannabis.org.au
+- name: Animal Justice Party
+  color: "#33cccc"
+  icon: "https://upload.wikimedia.org/wikipedia/en/3/30/Animal_Justice_Party_logo.png"
+  url: https://www.animaljusticeparty.org
