@@ -1,8 +1,5 @@
 ---
 ---
-.history-chart .logo {
-    background: linear-gradient(135deg, rgba(222, 53, 51, 0.14), rgba(0, 71, 171, 0.16));
-}
 
 .timeline-controls {
     grid-template-columns: repeat(3, minmax(260px, 1fr));
@@ -41,7 +38,7 @@
     gap: 6px;
     padding: 6px 10px;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--bg-soft);
     font-weight: 500;
     font-size: 13px;
@@ -443,7 +440,7 @@ $categories: #257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17, #6a4ce2;
     float: right;
     margin: 1px 0 4px 10px;
     padding: 1px 7px;
-    border-radius: 999px;
+    border-radius: var(--radius-sm);
     background: var(--border-light);
     color: var(--text-secondary);
     font-size: 10px;
@@ -594,7 +591,7 @@ $categories: #257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17, #6a4ce2;
     span {
         padding: 1px 8px;
         border: 1px solid #d5dae2;
-        border-radius: 999px;
+        border-radius: var(--radius-sm);
         background: #eef1f5;
         color: #1d2433;
         font-size: 11px;

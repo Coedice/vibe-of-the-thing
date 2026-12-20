@@ -1,8 +1,5 @@
 ---
 ---
-.preference-flows .logo {
-    background: linear-gradient(135deg, rgba(231, 111, 81, 0.14), rgba(38, 70, 83, 0.2));
-}
 
 .preference-controls {
     grid-template-columns: repeat(3, minmax(250px, 1fr));
@@ -35,7 +32,7 @@
     overflow-x: auto;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    background: linear-gradient(180deg, rgba(248, 249, 252, 1), rgba(238, 240, 246, 0.65));
+    background: var(--card);
     padding: 10px;
 }
 
@@ -274,7 +271,6 @@
         background: var(--bg-soft);
         border-top: 1px solid var(--border);
         border-bottom: 0;
-        box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.06);
     }
 
     th {

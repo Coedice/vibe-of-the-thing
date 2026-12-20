@@ -1,36 +1,36 @@
 - id: budget-daisy
   title: Budget Daisy
   url: /budget-daisy/
-  emoji: "🌼"
+  icon: "M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"
   description: "Where federal money goes and where it comes from, by purpose, from 1964-65 to the latest Budget estimates. Click or tap a slice to see what's inside."
   data_source_url: "https://www.pbo.gov.au/publications-and-data/data-and-tools/data-portal/historical-fiscal-data"
   data_source_label: "Parliamentary Budget Office"
 - id: parliament-kanban
   title: Parliament Kanban
   url: /parliament-kanban/
-  emoji: "📋"
+  icon: "M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z"
   description: "A Kanban view of all parliament bills. Track legislation through Pending, Passed, or Failed, and filter by party and status."
   data_source_url: "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation"
   data_source_label: "Australian Parliament"
 - id: when-talk
   title: When Talk
   url: /when-talk/
-  emoji: "⏱️"
+  icon: "M12 8v5l3 2M9 2h6M12 4a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17"
   description: "Estimate speaking times for parliamentary proceedings. Enter a bill and expected speakers to estimate when each person will talk."
   data_source_url: "https://www.aph.gov.au/Parliamentary_Business/Chamber_documents/Live_Minutes"
   data_source_label: "Australian Parliament"
 - id: report-search
   title: Report Search
   url: /report-search/
-  emoji: "🔍"
+  icon: "M10.5 3.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M15.5 15.5 21 21"
   description: "Search across reports from think tanks. Find insights and data across multiple organisations in seconds."
 - id: preference-flows
   title: Preference Flows
   url: /preference-flows/
-  emoji: "🗳️"
+  icon: "M3 6h6l6 12h6M3 18h6l2-4M15 6h6"
   description: "Model election preference flows with IRV/STV counting. Add your own candidates, ballots, and seats to see round-by-round vote transfers."
 - id: history-chart
   title: History Chart
   url: /history-chart/
-  emoji: "🕰️"
+  icon: "M3 20h18M3 6h9M6 11h11M9 16h8"
   description: "Australian history on one chart: prime ministers and their parties, premiers and chief ministers, elections, wars and key events, with graphs of the economy and population lined up underneath."
