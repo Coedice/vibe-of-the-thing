@@ -772,6 +772,10 @@ const LAYOUT = {
   panelGap: 28
 };
 
+/* Colour keys drawn in the chart: swatch width and text size. */
+const KEY_SWATCH = 16;
+const KEY_TEXT = 10;
+
 /* Break a label into lines of at most `width` characters, at spaces. */
 function wrapWords(text, width) {
   const lines = [];
@@ -869,8 +873,73 @@ function drawTimeline(svgNode, data, state, width) {
     }
   }
 
+  /* Break a key label into lines that fit `room` pixels at the key's text size. */
+  function keyLines(text, room) {
+    const lines = [];
+    for (const word of String(text).split(" ")) {
+      const last = lines[lines.length - 1];
+      if (last !== undefined && textWidth(`${last} ${word}`, KEY_TEXT) <= room) lines[lines.length - 1] = `${last} ${word}`;
+      else lines.push(word);
+    }
+    return lines;
+  }
+
+  /* One swatch: a colour block, or "Aa" in the text colour for keys about text. */
+  function keySwatch(g, item, sx, sy) {
+    g.append("rect").attr("x", sx).attr("y", sy).attr("width", KEY_SWATCH).attr("height", 10).attr("rx", 2)
+      .attr("fill", item.fill);
+    if (item.text) {
+      const aa = g.append("text").attr("x", sx + KEY_SWATCH / 2).attr("y", sy + 5).attr("dy", "0.35em")
+        .attr("text-anchor", "middle").attr("fill", item.text).style("font-size", "8px").style("font-weight", 700)
+        .text("Aa");
+      if (item.outline) {
+        aa.attr("stroke", item.outline).attr("stroke-width", 2).attr("stroke-linejoin", "round")
+          .attr("paint-order", "stroke");
+      }
+    }
+  }
+
+  /* A colour key in the gutter, under a lane's name. Returns the height it takes. */
+  function gutterKey(items, top) {
+    const g = root.append("g").attr("class", "lane-key");
+    const textX = 12 + KEY_SWATCH + 5;
+    let ky = top;
+    items.forEach((item) => {
+      const lines = keyLines(item.label, LAYOUT.gutter - textX - 6);
+      keySwatch(g, item, 12, ky);
+      lines.forEach((line, i) => {
+        g.append("text").attr("class", "key-text").attr("x", textX).attr("y", ky + 5 + i * 11)
+          .attr("dy", "0.35em").text(line);
+      });
+      ky += lines.length * 11 + 3;
+    });
+    return ky - top;
+  }
+
+  /* A colour key that wraps across the plot under a lane. Returns its height. */
+  function rowKey(items, top) {
+    const g = root.append("g").attr("class", "lane-key");
+    let kx = x0;
+    let row = 0;
+    items.forEach((item) => {
+      const w = KEY_SWATCH + 4 + textWidth(item.label, KEY_TEXT) + 14;
+      if (kx > x0 && kx + w > x1) {
+        kx = x0;
+        row += 1;
+      }
+      const ky = top + row * 15;
+      keySwatch(g, item, kx, ky);
+      g.append("text").attr("class", "key-text").attr("x", kx + KEY_SWATCH + 4).attr("y", ky + 5)
+        .attr("dy", "0.35em").text(item.label);
+      kx += w;
+    });
+    return items.length ? (row + 1) * 15 : 0;
+  }
+
+  /* `legend`: { gutter: items } for a short key under the lane's name, or
+     { row: items } for a longer one across the plot under the bars. */
   function bandLane(id, label, terms, colour, textColour, tipFor, sub, extraFor = () => ({}), outlineFor = () => null,
-    header = null) {
+    header = null, legend = null) {
     /* An outline round the name, for text that would sink into its background. */
     const outline = (text, term) => {
       const colour = outlineFor(term);
@@ -884,7 +953,18 @@ function drawTimeline(svgNode, data, state, width) {
     if (!visible.length) return;
     const laneTop = y;
     const extra = header ? header.height : 0;
-    laneLabel(label, laneTop, LAYOUT.band + extra, sub);
+    let height = LAYOUT.band + extra;
+    const gutterItems = legend && legend.gutter && legend.gutter.length ? legend.gutter : null;
+    if (gutterItems) {
+      /* The name at the top, its key under it; the lane grows if the key needs room. */
+      laneLabel(label, laneTop, sub ? 26 : 16, sub);
+      height = Math.max(height, (sub ? 30 : 20) + gutterKey(gutterItems, laneTop + (sub ? 30 : 20)));
+    } else {
+      laneLabel(label, laneTop, LAYOUT.band + extra, sub);
+    }
+    if (legend && legend.row && legend.row.length) {
+      height = Math.max(height, LAYOUT.band + extra + 6 + rowKey(legend.row, laneTop + LAYOUT.band + extra + 6));
+    }
     if (header) header.draw(laneTop);
     const top = laneTop + extra;
     const g = root.append("g").attr("class", `lane lane-${id}`).attr("clip-path", "url(#plot-clip)");
@@ -918,8 +998,8 @@ function drawTimeline(svgNode, data, state, width) {
         if (label.squeeze) text.attr("textLength", label.squeeze).attr("lengthAdjust", "spacingAndGlyphs");
       }
     });
-    laneRows.push({ id, top: laneTop, height: LAYOUT.band + extra });
-    y += LAYOUT.band + extra + LAYOUT.laneGap;
+    laneRows.push({ id, top: laneTop, height });
+    y += height + LAYOUT.laneGap;
   }
 
   const neutral = (_t, i) => (i % 2 ? "#d5dae2" : "#e6e9ef");
@@ -934,6 +1014,26 @@ function drawTimeline(svgNode, data, state, width) {
   const partyFill = (term) => partyColour(term);
   const partyText = (term) => textOn(partyColour(term));
 
+  /* The colour keys, each listing only what's in view. */
+  const termInView = (t) => inView(...span(t));
+  const partyKey = (terms) => partiesIn(terms.filter(termInView)).map((p) => ({ label: p.label, fill: p.colour }));
+  const houseKey = () => {
+    const used = new Set(data.history.monarchs.filter(termInView).map((m) => m.house));
+    /* The lane's subtitle says "by royal house", so the key can drop "House of" */
+    return (data.history.houses || []).filter((h) => used.has(h.id))
+      .map((h) => ({ label: h.name.replace(/^House of /, ""), fill: h.colour }));
+  };
+  const ggKey = () => {
+    const born = new Set(data.offices.governors_general.terms.filter(termInView)
+      .map((t) => (data.history.gg_profiles[t.name] || {}).born_in));
+    return ["AU", "UK"].filter((k) => born.has(k)).map((k) => ({ label: GG_COLOURS[k].label, fill: GG_COLOURS[k].fill,
+      text: GG_COLOURS[k].text, outline: GG_COLOURS[k].outline }));
+  };
+  const philosophyKey = () => {
+    const used = new Set(data.history.chief_justices.filter(termInView).map((j) => j.philosophy));
+    return (data.history.cj_philosophies || []).filter((p) => used.has(p.id)).map((p) => ({ label: p.name, fill: p.colour }));
+  };
+
   function drawLane(key) {
     const code = key.startsWith("premier-") ? key.slice(8).toUpperCase() : null;
     if (key === "monarch") {
@@ -942,7 +1042,8 @@ function drawTimeline(svgNode, data, state, width) {
         ...m, wiki: data.portraits && data.portraits.monarchs[m.name]
       })), (t, i) => (house(t) ? house(t).colour : neutral(t, i)), (t) => (house(t) ? house(t).text : dark()),
       termTip("Monarch", (term) => house(term)
-        && `${house(term).name}${term.house_note ? ` (${term.house_note})` : ""}`));
+        && `${house(term).name}${term.house_note ? ` (${term.house_note})` : ""}`),
+      "by royal house", undefined, undefined, null, { gutter: houseKey() });
     } else if (key === "gg") {
       const style = (term) => ggStyle(data.history, term);
       bandLane("gg", "Governor-General",
@@ -951,12 +1052,13 @@ function drawTimeline(svgNode, data, state, width) {
         termTip((term) => ggNumber(term, data.handbook && data.handbook.gg_numbers) || "Governor-General",
           (term) => ggDetails(data.history, term).born),
         null, (term) => ({ chips: ggDetails(data.history, term).roles }),
-        (term) => (style(term) ? style(term).outline || null : null));
+        (term) => (style(term) ? style(term).outline || null : null), null, { gutter: ggKey() });
     } else if (key === "pm") {
       bandLane("pm", "Prime Minister", data.offices.prime_ministers.terms, partyFill, partyText,
         termTip((term) => pmNumber(data.offices.prime_ministers.terms, term,
           data.handbook && data.handbook.pm_numbers) || "Prime Minister",
-        (term) => howBecamePM(data.offices.prime_ministers.terms, term, data.history.pm_paths)));
+        (term) => howBecamePM(data.offices.prime_ministers.terms, term, data.history.pm_paths)),
+        null, undefined, undefined, null, { row: partyKey(data.offices.prime_ministers.terms) });
     } else if (key === "court") {
       const justices = data.history.chief_justices;
       const phases = data.history.court_phases;
@@ -970,10 +1072,11 @@ function drawTimeline(svgNode, data, state, width) {
             return names.length ? `Court ${names.length > 1 ? "phases" : "phase"}: ${names.join(", ")}` : null;
           }),
         "and the Court's phases", (term) => ({ tag: philosophy(term) && philosophy(term).name }), undefined,
-        { height: 18, draw: (top) => drawPhases(phases, top) });
+        { height: 18, draw: (top) => drawPhases(phases, top) }, { gutter: philosophyKey() });
     } else if (code) {
       bandLane(key, leaderTitle(code), data.offices.premiers[code].terms, partyFill, partyText,
-        termTip(`${leaderTitle(code)} of ${STATE_NAMES[code]}`), code);
+        termTip(`${leaderTitle(code)} of ${STATE_NAMES[code]}`), code, undefined, undefined, null,
+        { row: partyKey(data.offices.premiers[code].terms) });
     } else if (key === "elections") {
       drawElections();
     } else if (key === "parties") {
@@ -1201,7 +1304,12 @@ function drawTimeline(svgNode, data, state, width) {
     const rowCount = Math.max(...rowsOf) + 1;
     const rowHeight = 16;
     const top = y;
-    laneLabel("Royal commissions", top, rowCount * rowHeight, "letters patent to final report");
+    /* The name at the top and the purposes' colours under it, in the gutter. */
+    const used = new Set(commissions.map((c) => (commissionPurpose(data.history, c) || {}).id));
+    const purposes = (data.history.commission_purposes || []).filter((p) => used.has(p.id))
+      .map((p) => ({ label: p.name, fill: p.colour }));
+    laneLabel("Royal commissions", top, 26, "letters patent to final report");
+    const height = Math.max(rowCount * rowHeight, 30 + gutterKey(purposes, top + 30));
     const g = root.append("g").attr("class", "lane lane-commissions");
     commissions.forEach((commission, i) => {
       const [left, right] = spans[i];
@@ -1224,8 +1332,8 @@ function drawTimeline(svgNode, data, state, width) {
         commission.end && duration({ start: commission.start, end: commission.end }),
         href && commissionLinkText(commission)], null, { tag: purpose && purpose.name });
     });
-    laneRows.push({ id: "commissions", top, height: rowCount * rowHeight });
-    y += rowCount * rowHeight + LAYOUT.laneGap;
+    laneRows.push({ id: "commissions", top, height });
+    y += height + LAYOUT.laneGap;
   }
 
   function drawEvents() {
@@ -1619,68 +1727,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     metricBox.appendChild(group);
   });
 
-  const legend = document.getElementById("partyLegend");
-  function renderLegend() {
-    const inRange = (t) => {
-      const [start, end] = span(t);
-      return end > state.from && start < state.to;
-    };
-    const terms = [];
-    if (state.lanes.includes("pm")) terms.push(...offices.prime_ministers.terms.filter(inRange));
-    premierStatesShown(state).forEach((code) => terms.push(...offices.premiers[code].terms.filter(inRange)));
-    legend.innerHTML = "";
-    /* One group per colour scheme on the chart, each under its own heading. */
-    const group = (heading, items) => {
-      if (!items.length) return;
-      const wrap = document.createElement("div");
-      wrap.className = "legend-group";
-      const title = document.createElement("strong");
-      title.textContent = heading;
-      wrap.appendChild(title);
-      items.forEach(({ label, fill, text, outline }) => {
-        const item = document.createElement("span");
-        item.className = "legend-item";
-        const swatch = document.createElement("span");
-        swatch.className = text ? "swatch swatch-text" : "swatch";
-        swatch.style.background = fill;
-        if (text) {
-          swatch.style.color = text;
-          swatch.textContent = "Aa";
-          if (outline) swatch.classList.add("swatch-outline");
-        }
-        item.append(swatch, label);
-        wrap.appendChild(item);
-      });
-      legend.appendChild(wrap);
-    };
-    group("Parties", partiesIn(terms).map((party) => ({ label: party.label, fill: party.colour })));
-    if (state.lanes.includes("gg")) {
-      const born = new Set(offices.governors_general.terms.filter(inRange)
-        .map((t) => (historyData.gg_profiles[t.name] || {}).born_in));
-      group("Governors-General", ["AU", "UK"].filter((k) => born.has(k))
-        .map((k) => ({ label: GG_COLOURS[k].label, fill: GG_COLOURS[k].fill, text: GG_COLOURS[k].text,
-          outline: GG_COLOURS[k].outline })));
-    }
-    if (state.lanes.includes("court")) {
-      const used = new Set(historyData.chief_justices.filter(inRange).map((j) => j.philosophy));
-      group("Judicial philosophy", (historyData.cj_philosophies || [])
-        .filter((p) => used.has(p.id)).map((p) => ({ label: p.name, fill: p.colour })));
-    }
-    if (state.lanes.includes("commissions")) {
-      const purposes = new Set(((data.handbook && data.handbook.royal_commissions) || [])
-        .filter((c) => inRange({ start: c.start, end: c.end || c.start }))
-        .map((c) => (historyData.commission_purpose || {})[c.name]));
-      group("Royal commissions", (historyData.commission_purposes || [])
-        .filter((p) => purposes.has(p.id)).map((p) => ({ label: p.name, fill: p.colour })));
-    }
-    if (state.lanes.includes("monarch")) {
-      const houses = new Set(historyData.monarchs.filter(inRange).map((m) => m.house));
-      group("Royal houses", (historyData.houses || []).filter((h) => houses.has(h.id))
-        .map((h) => ({ label: h.name, fill: h.colour })));
-    }
-    legend.hidden = !legend.childElementCount;
-  }
-
   function syncControls() {
     laneBox.querySelectorAll("input").forEach((input) => {
       input.checked = state.lanes.includes(input.value);
@@ -1722,7 +1768,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     attachHover();
     attachBrush();
     attachReorder();
-    renderLegend();
   }
 
   function attachHover() {
