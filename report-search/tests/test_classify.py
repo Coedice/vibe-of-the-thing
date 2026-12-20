@@ -97,6 +97,13 @@ class Dates(unittest.TestCase):
             date(2026, 6, 1),
         )
 
+    def test_day_first_when_year_first_is_too_late(self):
+        # "_270125" is 27 Jan 2025 in a file uploaded that month, not 25 Jan 2027
+        name = "2024-National-AOD-Data-Report_270125.pdf"
+        self.assertEqual(date_in(name, date(2025, 1, 31)), date(2025, 1, 27))
+        self.assertEqual(date_in("SB-231020-PWDA-Submission", date(2020, 12, 31)), date(2020, 10, 23))
+        self.assertIsNone(date_in("Report MARCH-2026", date(2025, 3, 31)))
+
     def test_drupal_upload_month(self):
         url = "https://crawford.anu.edu.au/sites/default/files/2026-06/WP%2014-2026%20Family.pdf"
         self.assertEqual(upload_month(url), date(2026, 6, 1))
