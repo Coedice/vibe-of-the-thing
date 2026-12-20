@@ -13,6 +13,7 @@ import yaml
 
 from .common import DATA as OUT
 from .common import Getter, today
+from .members import save_photos
 
 CODES = ["vic", "qld", "sa", "wa", "tas", "act", "nt"]
 
@@ -24,7 +25,9 @@ def main(argv: list[str]) -> int:
     for code in codes:
         try:
             module = importlib.import_module(f".{code}", __package__)
-            board = module.fetch(Getter())
+            get = Getter()
+            board = module.fetch(get)
+            save_photos(board.bills, code, get)
             data = board.as_data(today())
             if not any(data[c] for c in ("pending", "passed", "failed")):
                 raise RuntimeError("no bills found")
