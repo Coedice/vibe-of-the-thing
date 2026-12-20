@@ -3,25 +3,13 @@ name: Parliament of South Australia
 lower: House of Assembly
 upper: Legislative Council
 source_url: https://www.legislation.sa.gov.au/legislation/bills/current
-note: The South Australian Legislation site publishes each bill's versions but not their dates, and names a sponsor only for private members' bills.
-updated: '2026-12-19'
+note: The South Australian Legislation site names a sponsor only for private members' bills, so government bills show no minister.
+updated: '2026-12-20'
+parties:
+- Greens
+- Liberal
+- One Nation
 pending:
-- id: sa-termination-of-pregnancy-restriction-on-terminations-after-24-weeks-and-6-days-amendment-b
-  title: Termination of Pregnancy (Restrictions on Terminations After 24 Weeks and 6 Days) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/termination%20of%20pregnancy%20(restriction%20on%20terminations%20after%2024%20weeks%20and%206%20days)%20amendment%20bill%202026_hon%20sarah%20game%20mlc
-  origin: upper
-  stage: In the House of Assembly
-  passed_origin: true
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Sarah Game MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/termination-of-pregnancy-restriction-on-terminations-after-24-weeks-and-6-days-amendment-bill-2026_hon-sarah-game-mlc/b_as-introduced-in-lc/termination-days-amendment-bill-2026.un.pdf
-  initials: SG
 - id: sa-summary-offences-smart-glasses-amendment-bill-2026-hon-robert-simms-mlc
   title: Summary Offences (Smart Glasses) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/summary%20offences%20(smart%20glasses)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
@@ -31,9 +19,13 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Robert Simms MLC
+  introduced: '2026-11-11'
+  last_updated: '2026-11-26'
+  introducer: Robert Simms
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6802
+  party: Greens
+  photo: /parliament-kanban/assets/members/sa/6802.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/summary-offences-smart-glasses-amendment-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/summary-glasses-amendment-bill-2026.un.pdf
@@ -47,9 +39,13 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-11-26'
+  last_updated: '2026-11-26'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/summary-offences-evidence-of-interviews-amendment-bill-2026/b_as-introduced-in-lc/summary-interviews-amendment-bill-2026.un.pdf
@@ -63,77 +59,57 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-05-06'
+  last_updated: '2026-11-26'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-energy-and-mining-reforms-bill-2026/b_as-introduced-in-ha/statutes-mining-reforms-bill-2026.un.pdf
   initials: null
-- id: sa-statutes-amendment-criminal-procedure-and-evidence-bill-2026
-  title: Statutes Amendment (Criminal Procedure and Evidence) Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(criminal%20procedure%20and%20evidence)%20bill%202026
-  origin: upper
+- id: sa-education-and-childrens-services-sex-education-amendment-bill-2026-chantelle-thomas-mp
+  title: Education and Children's Services (Sex Education) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/education%20and%20childrens%20services%20(sex%20education)%20amendment%20bill%202026_chantelle%20thomas%20mp
+  origin: lower
   stage: In the House of Assembly
-  passed_origin: true
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-criminal-procedure-and-evidence-bill-2026/b_as-introduced-in-lc/statutes-and-evidence-bill-2026.un.pdf
-  initials: null
-- id: sa-rural-industry-adjustment-and-development-loan-interest-amendment-bill-2026-hon-nicola-cen
-  title: Rural Industry Adjustment and Development (Loan Interest) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/rural%20industry%20adjustment%20and%20development%20(loan%20interest)%20amendment%20bill%202026_hon%20nicola%20centofanti%20mlc
-  origin: upper
-  stage: In the House of Assembly
-  passed_origin: true
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Nicola Centofanti MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/rural-industry-adjustment-and-development-loan-interest-amendment-bill-2026_hon-nicola-centofanti-mlc/b_as-introduced-in-lc/rural-interest-amendment-bill-2026.un.pdf
-  initials: NC
-- id: sa-road-traffic-parking-offences-amendment-bill-2026-hon-carlos-quaremba-mlc
-  title: Road Traffic (Parking Offences) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/road%20traffic%20(parking%20offences)%20amendment%20bill%202026_hon%20carlos%20quaremba%20mlc
-  origin: upper
-  stage: In the Legislative Council
   passed_origin: false
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Carlos Quaremba MLC
+  introduced: '2026-11-25'
+  last_updated: '2026-11-25'
+  introducer: Chantelle Thomas
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=7353
+  party: One Nation
+  photo: /parliament-kanban/assets/members/sa/7353.jpg
   type: Private member's
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/road-traffic-parking-offences-amendment-bill-2026_hon-carlos-quaremba-mlc/b_as-introduced-in-lc/road-offences-amendment-bill-2026.un.pdf
-  initials: CQ
-- id: sa-residential-tenancies-rent-control-amendment-bill-2026-hon-robert-simms-mlc
-  title: Residential Tenancies (Rent Control) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/residential%20tenancies%20(rent%20control)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
-  origin: upper
-  stage: In the Legislative Council
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/education-and-childrens-services-sex-education-amendment-bill-2026_chantelle-thomas-mp/b_as-introduced-in-ha/education-education-amendment-bill-2026.un.pdf
+  initials: CT
+- id: sa-constitution-scrutiny-of-bills-amendment-bill-2026-josh-teague-mp
+  title: Constitution (Scrutiny of Bills) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/constitution%20(scrutiny%20of%20bills)%20amendment%20bill%202026_josh%20teague%20mp
+  origin: lower
+  stage: In the House of Assembly
   passed_origin: false
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Robert Simms MLC
+  introduced: '2026-11-25'
+  last_updated: '2026-11-25'
+  introducer: Josh Teague
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=5381
+  party: Liberal
+  photo: /parliament-kanban/assets/members/sa/5381.jpg
   type: Private member's
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/residential-tenancies-rent-control-amendment-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/residential-control-amendment-bill-2026.un.pdf
-  initials: RS
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/constitution-scrutiny-of-bills-amendment-bill-2026_josh-teague-mp/b_as-introduced-in-ha/constitution-bills-amendment-bill-2026.un.pdf
+  initials: JT
 - id: sa-rail-safety-national-law-south-australia-miscellaneous-amendment-bill-2026
   title: Rail Safety National Law (South Australia) (Miscellaneous) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/rail%20safety%20national%20law%20(south%20australia)%20(miscellaneous)%20amendment%20bill%202026
@@ -143,76 +119,56 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-10-14'
+  last_updated: '2026-11-24'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/rail-safety-national-law-south-australia-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/rail-miscellaneous-amendment-bill-2026.un.pdf
   initials: null
-- id: sa-public-finance-transparency-bill-2026-ashton-hurn-mp
-  title: Public Finance Transparency Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/public%20finance%20transparency%20bill%202026_ashton%20hurn%20mp
+- id: sa-aboriginal-heritage-miscellaneous-amendment-bill-2026
+  title: Aboriginal Heritage (Miscellaneous) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/aboriginal%20heritage%20(miscellaneous)%20amendment%20bill%202026
   origin: lower
-  stage: In the House of Assembly
-  passed_origin: false
+  stage: In the Legislative Council
+  passed_origin: true
   passed_other: false
   failed: false
   assent: null
   introduced: null
-  last_updated: null
-  introducer: Ashton Hurn MP
-  type: Private member's
+  last_updated: '2026-11-12'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/public-finance-transparency-bill-2026_ashton-hurn-mp/b_as-introduced-in-ha/public-finance-transparency-bill-2026.un.pdf
-  initials: AH
-- id: sa-planning-development-and-infrastructure-gas-infrastructure-amendment-bill-2026-hon-melanie
-  title: Planning, Development and Infrastructure (Gas Infrastructure) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/planning%20development%20and%20infrastructure%20(gas%20infrastructure)%20amendment%20bill%202026_hon%20melanie%20selwood%20mlc
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/aboriginal-heritage-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/aboriginal-miscellaneous-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-road-traffic-parking-offences-amendment-bill-2026-hon-carlos-quaremba-mlc
+  title: Road Traffic (Parking Offences) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/road%20traffic%20(parking%20offences)%20amendment%20bill%202026_hon%20carlos%20quaremba%20mlc
   origin: upper
   stage: In the Legislative Council
   passed_origin: false
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Melanie Selwood MLC
+  introduced: '2026-11-11'
+  last_updated: '2026-11-11'
+  introducer: Carlos Quaremba
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=7379
+  party: One Nation
+  photo: /parliament-kanban/assets/members/sa/7379.jpg
   type: Private member's
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/planning-development-and-infrastructure-gas-infrastructure-amendment-bill-2026_hon-melanie-selwood-mlc/b_as-introduced-in-lc/planning-infrastructure-amendment-bill-2026.un.pdf
-  initials: MS
-- id: sa-passenger-transport-free-public-transport-amendment-bill-2026-hon-robert-simms-mlc
-  title: Passenger Transport (Free Public Transport) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/passenger%20transport%20(free%20public%20transport)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
-  origin: upper
-  stage: In the Legislative Council
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Robert Simms MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/passenger-transport-free-public-transport-amendment-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/passenger-transport-amendment-bill-2026.un.pdf
-  initials: RS
-- id: sa-local-government-role-of-council-amendment-bill-2026-hon-carlos-quaremba-mlc
-  title: Local Government (Role of Council) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/local%20government%20(role%20of%20council)%20amendment%20bill%202026_hon%20carlos%20quaremba%20mlc
-  origin: upper
-  stage: In the Legislative Council
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Carlos Quaremba MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/local-government-role-of-council-amendment-bill-2026_hon-carlos-quaremba-mlc/b_as-introduced-in-lc/local-council-amendment-bill-2026.un.pdf
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/road-traffic-parking-offences-amendment-bill-2026_hon-carlos-quaremba-mlc/b_as-introduced-in-lc/road-offences-amendment-bill-2026.un.pdf
   initials: CQ
 - id: sa-infrastructure-sa-prescribed-major-projects-amendment-bill-2026-hon-carlos-quaremba-mlc
   title: Infrastructure SA (Prescribed Major Projects) Amendment Bill 2026
@@ -223,141 +179,17 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Carlos Quaremba MLC
+  introduced: '2026-11-11'
+  last_updated: '2026-11-11'
+  introducer: Carlos Quaremba
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=7379
+  party: One Nation
+  photo: /parliament-kanban/assets/members/sa/7379.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/infrastructure-sa-prescribed-major-projects-amendment-bill-2026_hon-carlos-quaremba-mlc/b_as-introduced-in-lc/infrastructure-projects-amendment-bill-2026.un.pdf
   initials: CQ
-- id: sa-heritage-places-adelaide-park-lands-amendment-bill-2026-hon-robert-simms-mlc
-  title: Heritage Places (Adelaide Park Lands) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/heritage%20places%20(adelaide%20park%20lands)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
-  origin: upper
-  stage: In the House of Assembly
-  passed_origin: true
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Robert Simms MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/heritage-places-adelaide-park-lands-amendment-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/heritage-lands-amendment-bill-2026.un.pdf
-  initials: RS
-- id: sa-health-practitioner-regulation-national-law-south-australia-childhood-gender-dysphoria-ame
-  title: Health Practitioner Regulation National Law (South Australia) (Childhood Gender Dysphoria) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/health%20practitioner%20regulation%20national%20law%20(south%20australia)%20(childhood%20gender%20dysphoria)%20amendment%20bill%202026_hon%20cory%20bernardi%20mlc
-  origin: upper
-  stage: In the Legislative Council
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Cory Bernardi MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/health-practitioner-regulation-national-law-south-australia-childhood-gender-dysphoria-amendment-bill-2026_hon-cory-bernardi-mlc/b_as-introduced-in-lc/health-dysphoria-amendment-bill-2026.un.pdf
-  initials: CB
-- id: sa-government-advertising-bill-2026-hon-robert-simms-mlc
-  title: Government Advertising Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/government%20advertising%20bill%202026_hon%20robert%20simms%20mlc
-  origin: upper
-  stage: In the House of Assembly
-  passed_origin: true
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Robert Simms MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/government-advertising-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/government-advertising-bill-2026.un.pdf
-  initials: RS
-- id: sa-first-nations-voice-repeal-bill-2026-hon-nicola-centofanti-mlc
-  title: First Nations Voice Repeal Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/first%20nations%20voice%20repeal%20bill%202026_hon%20nicola%20centofanti%20mlc
-  origin: upper
-  stage: In the Legislative Council
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Nicola Centofanti MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/first-nations-voice-repeal-bill-2026_hon-nicola-centofanti-mlc/b_as-introduced-in-lc/first-voice-repeal-bill-2026.un.pdf
-  initials: NC
-- id: sa-evidence-pre-trial-special-hearings-amendment-bill-2026
-  title: Evidence (Pre-trial Special Hearings) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/evidence%20(pre-trial%20special%20hearings)%20amendment%20bill%202026
-  origin: upper
-  stage: In the House of Assembly
-  passed_origin: true
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/evidence-pre-trial-special-hearings-amendment-bill-2026/b_as-introduced-in-lc/evidence-hearings-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-energy-resources-regulated-activities-amendment-bill-2026
-  title: Energy Resources (Regulated Activities) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/energy%20resources%20(regulated%20activities)%20amendment%20bill%202026
-  origin: lower
-  stage: In the House of Assembly
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/energy-resources-regulated-activities-amendment-bill-2026/b_as-introduced-in-ha/energy-activities-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-energy-resources-ban-on-hydraulic-fracturing-amendment-bill-2026-hon-melanie-selwood-mlc
-  title: Energy Resources (Ban on Hydraulic Fracturing) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/energy%20resources%20(ban%20on%20hydraulic%20fracturing)%20amendment%20bill%202026_hon%20melanie%20selwood%20mlc
-  origin: upper
-  stage: In the House of Assembly
-  passed_origin: true
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Melanie Selwood MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/energy-resources-ban-on-hydraulic-fracturing-amendment-bill-2026_hon-melanie-selwood-mlc/b_as-introduced-in-lc/energy-fracturing-amendment-bill-2026.un.pdf
-  initials: MS
-- id: sa-education-and-childrens-services-sex-education-amendment-bill-2026-chantelle-thomas-mp
-  title: Education and Children's Services (Sex Education) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/education%20and%20childrens%20services%20(sex%20education)%20amendment%20bill%202026_chantelle%20thomas%20mp
-  origin: lower
-  stage: In the House of Assembly
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Chantelle Thomas MP
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/education-and-childrens-services-sex-education-amendment-bill-2026_chantelle-thomas-mp/b_as-introduced-in-ha/education-education-amendment-bill-2026.un.pdf
-  initials: CT
 - id: sa-education-and-childrens-services-parental-primacy-amendment-bill-2026-hon-sarah-game-mlc
   title: Education and Children's Services (Parental Primacy) Amendment Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/education%20and%20childrens%20services%20(parental%20primacy)%20amendment%20bill%202026_hon%20sarah%20game%20mlc
@@ -367,9 +199,13 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Sarah Game MLC
+  introduced: '2026-11-11'
+  last_updated: '2026-11-11'
+  introducer: Sarah Game
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6929
+  party: null
+  photo: /parliament-kanban/assets/members/sa/6929.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/education-and-childrens-services-parental-primacy-amendment-bill-2026_hon-sarah-game-mlc/b_as-introduced-in-lc/education-primacy-amendment-bill-2026.un.pdf
@@ -383,9 +219,13 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Jack Batty MP
+  introduced: '2026-11-11'
+  last_updated: '2026-11-11'
+  introducer: Jack Batty
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6982
+  party: Liberal
+  photo: /parliament-kanban/assets/members/sa/6982.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/criminal-law-consolidation-aggravated-offences-war-memorials-amendment-bill-2026_jack-batty-mp/b_as-introduced-in-ha/criminal-memorials-amendment-bill-2026.un.pdf
@@ -399,29 +239,17 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Sarah Game MLC
+  introduced: '2026-11-11'
+  last_updated: '2026-11-11'
+  introducer: Sarah Game
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6929
+  party: null
+  photo: /parliament-kanban/assets/members/sa/6929.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/correctional-services-transgender-prisoners-female-prisons-amendment-bill-2026_hon-sarah-game-mlc/b_as-introduced-in-lc/correctional-prisons-amendment-bill-2026.un.pdf
   initials: SG
-- id: sa-construction-industry-training-fund-application-of-fund-amendment-bill-2026-hon-heidi-giro
-  title: Construction Industry Training Fund (Application of Fund) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/construction%20industry%20training%20fund%20(application%20of%20fund)%20amendment%20bill%202026_hon%20heidi%20girolamo%20mlc
-  origin: upper
-  stage: In the Legislative Council
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Heidi Girolamo MLC
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/construction-industry-training-fund-application-of-fund-amendment-bill-2026_hon-heidi-girolamo-mlc/b_as-introduced-in-lc/construction-fund-amendment-bill-2026.un.pdf
-  initials: HG
 - id: sa-construction-industry-commissioner-bill-2026-ashton-hurn-mp
   title: Construction Industry Commissioner Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/construction%20industry%20commissioner%20bill%202026_ashton%20hurn%20mp
@@ -431,29 +259,177 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Ashton Hurn MP
+  introduced: '2026-11-11'
+  last_updated: '2026-11-11'
+  introducer: Ashton Hurn
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6887
+  party: Liberal
+  photo: /parliament-kanban/assets/members/sa/6887.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/construction-industry-commissioner-bill-2026_ashton-hurn-mp/b_as-introduced-in-ha/construction-industry-commissioner-bill-2026.un.pdf
   initials: AH
-- id: sa-constitution-scrutiny-of-bills-amendment-bill-2026-josh-teague-mp
-  title: Constitution (Scrutiny of Bills) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/constitution%20(scrutiny%20of%20bills)%20amendment%20bill%202026_josh%20teague%20mp
-  origin: lower
+- id: sa-government-advertising-bill-2026-hon-robert-simms-mlc
+  title: Government Advertising Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/government%20advertising%20bill%202026_hon%20robert%20simms%20mlc
+  origin: upper
   stage: In the House of Assembly
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-10-14'
+  last_updated: '2026-10-29'
+  introducer: Robert Simms
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6802
+  party: Greens
+  photo: /parliament-kanban/assets/members/sa/6802.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/government-advertising-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/government-advertising-bill-2026.un.pdf
+  initials: RS
+- id: sa-energy-resources-ban-on-hydraulic-fracturing-amendment-bill-2026-hon-melanie-selwood-mlc
+  title: Energy Resources (Ban on Hydraulic Fracturing) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/energy%20resources%20(ban%20on%20hydraulic%20fracturing)%20amendment%20bill%202026_hon%20melanie%20selwood%20mlc
+  origin: upper
+  stage: In the House of Assembly
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-08-19'
+  last_updated: '2026-10-29'
+  introducer: Melanie Selwood
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=7378
+  party: Greens
+  photo: /parliament-kanban/assets/members/sa/7378.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/energy-resources-ban-on-hydraulic-fracturing-amendment-bill-2026_hon-melanie-selwood-mlc/b_as-introduced-in-lc/energy-fracturing-amendment-bill-2026.un.pdf
+  initials: MS
+- id: sa-rural-industry-adjustment-and-development-loan-interest-amendment-bill-2026-hon-nicola-cen
+  title: Rural Industry Adjustment and Development (Loan Interest) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/rural%20industry%20adjustment%20and%20development%20(loan%20interest)%20amendment%20bill%202026_hon%20nicola%20centofanti%20mlc
+  origin: upper
+  stage: In the House of Assembly
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-02'
+  last_updated: '2026-10-15'
+  introducer: Nicola Centofanti
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6706
+  party: Liberal
+  photo: /parliament-kanban/assets/members/sa/6706.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/rural-industry-adjustment-and-development-loan-interest-amendment-bill-2026_hon-nicola-centofanti-mlc/b_as-introduced-in-lc/rural-interest-amendment-bill-2026.un.pdf
+  initials: NC
+- id: sa-heritage-places-adelaide-park-lands-amendment-bill-2026-hon-robert-simms-mlc
+  title: Heritage Places (Adelaide Park Lands) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/heritage%20places%20(adelaide%20park%20lands)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
+  origin: upper
+  stage: In the House of Assembly
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-06'
+  last_updated: '2026-10-15'
+  introducer: Robert Simms
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6802
+  party: Greens
+  photo: /parliament-kanban/assets/members/sa/6802.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/heritage-places-adelaide-park-lands-amendment-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/heritage-lands-amendment-bill-2026.un.pdf
+  initials: RS
+- id: sa-construction-industry-training-fund-application-of-fund-amendment-bill-2026-hon-heidi-giro
+  title: Construction Industry Training Fund (Application of Fund) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/construction%20industry%20training%20fund%20(application%20of%20fund)%20amendment%20bill%202026_hon%20heidi%20girolamo%20mlc
+  origin: upper
+  stage: In the Legislative Council
   passed_origin: false
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Josh Teague MP
+  introduced: '2026-10-14'
+  last_updated: '2026-10-14'
+  introducer: Heidi Girolamo
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6827
+  party: Liberal
+  photo: /parliament-kanban/assets/members/sa/6827.jpg
   type: Private member's
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/constitution-scrutiny-of-bills-amendment-bill-2026_josh-teague-mp/b_as-introduced-in-ha/constitution-bills-amendment-bill-2026.un.pdf
-  initials: JT
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/construction-industry-training-fund-application-of-fund-amendment-bill-2026_hon-heidi-girolamo-mlc/b_as-introduced-in-lc/construction-fund-amendment-bill-2026.un.pdf
+  initials: HG
+- id: sa-local-government-role-of-council-amendment-bill-2026-hon-carlos-quaremba-mlc
+  title: Local Government (Role of Council) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/local%20government%20(role%20of%20council)%20amendment%20bill%202026_hon%20carlos%20quaremba%20mlc
+  origin: upper
+  stage: In the Legislative Council
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-03'
+  last_updated: '2026-09-03'
+  introducer: Carlos Quaremba
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=7379
+  party: One Nation
+  photo: /parliament-kanban/assets/members/sa/7379.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/local-government-role-of-council-amendment-bill-2026_hon-carlos-quaremba-mlc/b_as-introduced-in-lc/local-council-amendment-bill-2026.un.pdf
+  initials: CQ
+- id: sa-residential-tenancies-rent-control-amendment-bill-2026-hon-robert-simms-mlc
+  title: Residential Tenancies (Rent Control) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/residential%20tenancies%20(rent%20control)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
+  origin: upper
+  stage: In the Legislative Council
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-02'
+  last_updated: '2026-09-02'
+  introducer: Robert Simms
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6802
+  party: Greens
+  photo: /parliament-kanban/assets/members/sa/6802.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/residential-tenancies-rent-control-amendment-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/residential-control-amendment-bill-2026.un.pdf
+  initials: RS
+- id: sa-planning-development-and-infrastructure-gas-infrastructure-amendment-bill-2026-hon-melanie
+  title: Planning, Development and Infrastructure (Gas Infrastructure) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/planning%20development%20and%20infrastructure%20(gas%20infrastructure)%20amendment%20bill%202026_hon%20melanie%20selwood%20mlc
+  origin: upper
+  stage: In the Legislative Council
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-09-02'
+  last_updated: '2026-09-02'
+  introducer: Melanie Selwood
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=7378
+  party: Greens
+  photo: /parliament-kanban/assets/members/sa/7378.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/planning-development-and-infrastructure-gas-infrastructure-amendment-bill-2026_hon-melanie-selwood-mlc/b_as-introduced-in-lc/planning-infrastructure-amendment-bill-2026.un.pdf
+  initials: MS
 - id: sa-arts-culture-and-creative-industries-bill-2026
   title: Arts, Culture and Creative Industries Bill 2026
   url: https://www.legislation.sa.gov.au/lz?path=/b/current/arts%20culture%20and%20creative%20industries%20bill%202026
@@ -463,125 +439,197 @@ pending:
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-09-02'
+  last_updated: '2026-09-02'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/arts-culture-and-creative-industries-bill-2026/b_as-introduced-in-ha/arts-creative-industries-bill-2026.un.pdf
   initials: null
-- id: sa-aboriginal-heritage-miscellaneous-amendment-bill-2026
-  title: Aboriginal Heritage (Miscellaneous) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/aboriginal%20heritage%20(miscellaneous)%20amendment%20bill%202026
-  origin: lower
-  stage: In the Legislative Council
+- id: sa-statutes-amendment-criminal-procedure-and-evidence-bill-2026
+  title: Statutes Amendment (Criminal Procedure and Evidence) Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(criminal%20procedure%20and%20evidence)%20bill%202026
+  origin: upper
+  stage: In the House of Assembly
   passed_origin: true
   passed_other: false
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-05-21'
+  last_updated: '2026-08-20'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/aboriginal-heritage-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/aboriginal-miscellaneous-amendment-bill-2026.un.pdf
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-criminal-procedure-and-evidence-bill-2026/b_as-introduced-in-lc/statutes-and-evidence-bill-2026.un.pdf
   initials: null
+- id: sa-public-finance-transparency-bill-2026-ashton-hurn-mp
+  title: Public Finance Transparency Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/public%20finance%20transparency%20bill%202026_ashton%20hurn%20mp
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-06-17'
+  last_updated: '2026-06-17'
+  introducer: Ashton Hurn
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6887
+  party: Liberal
+  photo: /parliament-kanban/assets/members/sa/6887.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/public-finance-transparency-bill-2026_ashton-hurn-mp/b_as-introduced-in-ha/public-finance-transparency-bill-2026.un.pdf
+  initials: AH
+- id: sa-health-practitioner-regulation-national-law-south-australia-childhood-gender-dysphoria-ame
+  title: Health Practitioner Regulation National Law (South Australia) (Childhood Gender Dysphoria) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/health%20practitioner%20regulation%20national%20law%20(south%20australia)%20(childhood%20gender%20dysphoria)%20amendment%20bill%202026_hon%20cory%20bernardi%20mlc
+  origin: upper
+  stage: In the Legislative Council
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-06-17'
+  last_updated: '2026-06-17'
+  introducer: Cory Bernardi
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=7377
+  party: One Nation
+  photo: /parliament-kanban/assets/members/sa/7377.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/health-practitioner-regulation-national-law-south-australia-childhood-gender-dysphoria-amendment-bill-2026_hon-cory-bernardi-mlc/b_as-introduced-in-lc/health-dysphoria-amendment-bill-2026.un.pdf
+  initials: CB
+- id: sa-evidence-pre-trial-special-hearings-amendment-bill-2026
+  title: Evidence (Pre-trial Special Hearings) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/evidence%20(pre-trial%20special%20hearings)%20amendment%20bill%202026
+  origin: upper
+  stage: In the House of Assembly
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-07'
+  last_updated: '2026-06-17'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/evidence-pre-trial-special-hearings-amendment-bill-2026/b_as-introduced-in-lc/evidence-hearings-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-termination-of-pregnancy-restriction-on-terminations-after-24-weeks-and-6-days-amendment-b
+  title: Termination of Pregnancy (Restrictions on Terminations After 24 Weeks and 6 Days) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/termination%20of%20pregnancy%20(restriction%20on%20terminations%20after%2024%20weeks%20and%206%20days)%20amendment%20bill%202026_hon%20sarah%20game%20mlc
+  origin: upper
+  stage: In the House of Assembly
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-20'
+  last_updated: '2026-05-20'
+  introducer: Sarah Game
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6929
+  party: null
+  photo: /parliament-kanban/assets/members/sa/6929.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/termination-of-pregnancy-restriction-on-terminations-after-24-weeks-and-6-days-amendment-bill-2026_hon-sarah-game-mlc/b_as-introduced-in-lc/termination-days-amendment-bill-2026.un.pdf
+  initials: SG
+- id: sa-energy-resources-regulated-activities-amendment-bill-2026
+  title: Energy Resources (Regulated Activities) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/energy%20resources%20(regulated%20activities)%20amendment%20bill%202026
+  origin: lower
+  stage: In the House of Assembly
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-20'
+  last_updated: '2026-05-20'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/energy-resources-regulated-activities-amendment-bill-2026/b_as-introduced-in-ha/energy-activities-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-passenger-transport-free-public-transport-amendment-bill-2026-hon-robert-simms-mlc
+  title: Passenger Transport (Free Public Transport) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/passenger%20transport%20(free%20public%20transport)%20amendment%20bill%202026_hon%20robert%20simms%20mlc
+  origin: upper
+  stage: In the Legislative Council
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-06'
+  last_updated: '2026-05-06'
+  introducer: Robert Simms
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6802
+  party: Greens
+  photo: /parliament-kanban/assets/members/sa/6802.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/passenger-transport-free-public-transport-amendment-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/passenger-transport-amendment-bill-2026.un.pdf
+  initials: RS
+- id: sa-first-nations-voice-repeal-bill-2026-hon-nicola-centofanti-mlc
+  title: First Nations Voice Repeal Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/first%20nations%20voice%20repeal%20bill%202026_hon%20nicola%20centofanti%20mlc
+  origin: upper
+  stage: In the Legislative Council
+  passed_origin: false
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-05-06'
+  last_updated: '2026-05-06'
+  introducer: Nicola Centofanti
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6706
+  party: Liberal
+  photo: /parliament-kanban/assets/members/sa/6706.jpg
+  type: Private member's
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/first-nations-voice-repeal-bill-2026_hon-nicola-centofanti-mlc/b_as-introduced-in-lc/first-voice-repeal-bill-2026.un.pdf
+  initials: NC
 passed:
-- id: sa-work-health-and-safety-health-and-safety-fund-amendment-bill-2026
-  title: Work Health and Safety (Health and Safety Fund) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/work%20health%20and%20safety%20(health%20and%20safety%20fund)%20amendment%20bill%202026
+- id: sa-environment-protection-miscellaneous-amendment-bill-2026
+  title: Environment Protection (Miscellaneous) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/environment%20protection%20(miscellaneous)%20amendment%20bill%202026
   origin: lower
   stage: Passed both houses
   passed_origin: true
   passed_other: true
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-11-25'
+  last_updated: '2026-11-26'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/work-health-and-safety-health-and-safety-fund-amendment-bill-2026/b_as-introduced-in-ha/work-fund-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-tobacco-and-e-cigarette-products-enforcement-amendment-bill-2026
-  title: Tobacco and E-Cigarette Products (Enforcement) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/tobacco%20and%20e-cigarette%20products%20(enforcement)%20amendment%20bill%202026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/tobacco-and-e-cigarette-products-enforcement-amendment-bill-2026/b_as-introduced-in-ha/tobacco-enforcement-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-supreme-court-vexatious-litigants-amendment-bill-2026
-  title: Supreme Court (Vexatious Litigants) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/supreme%20court%20(vexatious%20litigants)%20amendment%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/supreme-court-vexatious-litigants-amendment-bill-2026/b_as-introduced-in-lc/supreme-litigants-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-supply-bill-2026
-  title: Supply Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/supply%20bill%202026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/supply-bill-2026/b_as-introduced-in-ha/supply-bill-2026.un.pdf
-  initials: null
-- id: sa-statutes-amendment-state-sponsors-of-terrorism-bill-2026
-  title: Statutes Amendment (State Sponsors of Terrorism) Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(state%20sponsors%20of%20terrorism)%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-state-sponsors-of-terrorism-bill-2026/b_as-introduced-in-lc/statutes-of-terrorism-bill-2026.un.pdf
-  initials: null
-- id: sa-statutes-amendment-industrial-relations-portfolio-bill-2026
-  title: Statutes Amendment (Industrial Relations Portfolio) Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(industrial%20relations%20portfolio)%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-industrial-relations-portfolio-bill-2026/b_as-introduced-in-lc/statutes-relations-portfolio-bill-2026.un.pdf
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/environment-protection-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/environment-miscellaneous-amendment-bill-2026.un.pdf
   initials: null
 - id: sa-statutes-amendment-industrial-relations-portfolio-no-3-bill-2026
   title: Statutes Amendment (Industrial Relations Portfolio) (No 3) Bill 2026
@@ -592,44 +640,16 @@ passed:
   passed_other: true
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-11-12'
+  last_updated: '2026-11-24'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-industrial-relations-portfolio-no-3-bill-2026/b_as-introduced-in-lc/statutes-no-3-bill-2026.un.pdf
-  initials: null
-- id: sa-statutes-amendment-industrial-relations-portfolio-no-2-bill-2026
-  title: Statutes Amendment (Industrial Relations Portfolio) (No 2) Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(industrial%20relations%20portfolio)%20(no%202)%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-industrial-relations-portfolio-no-2-bill-2026/b_as-introduced-in-lc/statutes-no-2-bill-2026.un.pdf
-  initials: null
-- id: sa-statutes-amendment-attorney-generals-portfolio-bill-2026
-  title: Statutes Amendment (Attorney-General's Portfolio) Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(attorney-generals%20portfolio)%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-attorney-generals-portfolio-bill-2026/b_as-introduced-in-lc/statutes-attorney-generals-portfolio-bill-2026.un.pdf
   initials: null
 - id: sa-statutes-amendment-attorney-generals-portfolio-no-2-bill-2026
   title: Statutes Amendment (Attorney-General's Portfolio) (No 2) Bill 2026
@@ -640,12 +660,136 @@ passed:
   passed_other: true
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-10-15'
+  last_updated: '2026-11-12'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-attorney-generals-portfolio-no-2-bill-2026/b_as-introduced-in-lc/statutes-no-2-bill-2026.un.pdf
+  initials: null
+- id: sa-tobacco-and-e-cigarette-products-enforcement-amendment-bill-2026
+  title: Tobacco and E-Cigarette Products (Enforcement) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/tobacco%20and%20e-cigarette%20products%20(enforcement)%20amendment%20bill%202026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-10-14'
+  last_updated: '2026-11-11'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/tobacco-and-e-cigarette-products-enforcement-amendment-bill-2026/b_as-introduced-in-ha/tobacco-enforcement-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-electoral-appointments-and-expiry-of-part-13a-modifications-amendment-bill-2026
+  title: Electoral (Appointments and Expiry of Part 13A Modifications) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/electoral%20(appointments%20and%20expiry%20of%20part%2013a%20modifications)%20amendment%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-09-03'
+  last_updated: '2026-11-10'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/electoral-appointments-and-expiry-of-part-13a-modifications-amendment-bill-2026/b_as-introduced-in-lc/electoral-modifications-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-statutes-amendment-industrial-relations-portfolio-no-2-bill-2026
+  title: Statutes Amendment (Industrial Relations Portfolio) (No 2) Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(industrial%20relations%20portfolio)%20(no%202)%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-09-03'
+  last_updated: '2026-10-29'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-industrial-relations-portfolio-no-2-bill-2026/b_as-introduced-in-lc/statutes-no-2-bill-2026.un.pdf
+  initials: null
+- id: sa-education-and-childrens-services-miscellaneous-amendment-bill-2026
+  title: Education and Children's Services (Miscellaneous) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/education%20and%20childrens%20services%20(miscellaneous)%20amendment%20bill%202026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-10-14'
+  last_updated: '2026-10-29'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/education-and-childrens-services-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/education-miscellaneous-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-work-health-and-safety-health-and-safety-fund-amendment-bill-2026
+  title: Work Health and Safety (Health and Safety Fund) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/work%20health%20and%20safety%20(health%20and%20safety%20fund)%20amendment%20bill%202026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-09-02'
+  last_updated: '2026-10-15'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/work-health-and-safety-health-and-safety-fund-amendment-bill-2026/b_as-introduced-in-ha/work-fund-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-statutes-amendment-state-sponsors-of-terrorism-bill-2026
+  title: Statutes Amendment (State Sponsors of Terrorism) Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(state%20sponsors%20of%20terrorism)%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-08-20'
+  last_updated: '2026-10-15'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-state-sponsors-of-terrorism-bill-2026/b_as-introduced-in-lc/statutes-of-terrorism-bill-2026.un.pdf
   initials: null
 - id: sa-statutes-amendment-attorney-generals-portfolio-and-related-matters-bill-2026
   title: Statutes Amendment (Attorney-General's Portfolio and Related Matters) Bill 2026
@@ -656,12 +800,56 @@ passed:
   passed_other: true
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-08-20'
+  last_updated: '2026-10-15'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-attorney-generals-portfolio-and-related-matters-bill-2026/b_as-introduced-in-lc/statutes-related-matters-bill-2026.un.pdf
+  initials: null
+- id: sa-criminal-procedure-child-protection-restraining-orders-amendment-bill-2026
+  title: Criminal Procedure (Child Protection Restraining Orders) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/criminal%20procedure%20(child%20protection%20restraining%20orders)%20amendment%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-09-03'
+  last_updated: '2026-10-15'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/criminal-procedure-child-protection-restraining-orders-amendment-bill-2026/b_as-introduced-in-lc/criminal-orders-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-local-government-transition-out-of-administration-amendment-bill-2026
+  title: Local Government (Transition Out of Administration) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/local%20government%20(transition%20out%20of%20administration)%20amendment%20bill%202026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-09-16'
+  last_updated: '2026-10-14'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/local-government-transition-out-of-administration-amendment-bill-2026/b_as-introduced-in-ha/local-administration-amendment-bill-2026.un.pdf
   initials: null
 - id: sa-stamp-duties-residential-purposes-and-residential-land-amendment-bill-2026
   title: Stamp Duties (Residential Purposes and Residential Land) Amendment Bill 2026
@@ -673,75 +861,15 @@ passed:
   failed: false
   assent: null
   introduced: null
-  last_updated: null
+  last_updated: '2026-09-16'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/stamp-duties-residential-purposes-and-residential-land-amendment-bill-2026/b_as-introduced-in-ha/stamp-land-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-roxby-downs-indenture-ratification-amendment-of-indenture-amendment-bill-2026
-  title: Roxby Downs (Indenture Ratification) (Amendment of Indenture) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/roxby%20downs%20(indenture%20ratification)%20(amendment%20of%20indenture)%20amendment%20bill%202026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/roxby-downs-indenture-ratification-amendment-of-indenture-amendment-bill-2026/b_as-introduced-in-ha/roxby-indenture-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-return-to-work-presumptive-firefighter-injuries-amendment-bill-2026
-  title: Return to Work (Presumptive Firefighter Injuries) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/return%20to%20work%20(presumptive%20firefighter%20injuries)%20amendment%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/return-to-work-presumptive-firefighter-injuries-amendment-bill-2026/b_as-introduced-in-lc/return-injuries-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-petroleum-products-regulation-emergencies-and-other-matters-amendment-bill-2026
-  title: Petroleum Products Regulation (Emergencies and Other Matters) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/petroleum%20products%20regulation%20(emergencies%20and%20other%20matters)%20amendment%20bill%202026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/petroleum-products-regulation-emergencies-and-other-matters-amendment-bill-2026/b_as-introduced-in-ha/petroleum-matters-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-northern-water-project-land-and-infrastructure-bill-2026
-  title: Northern Water Project (Land and Infrastructure) Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/northern%20water%20project%20(land%20and%20infrastructure)%20bill%202026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/northern-water-project-land-and-infrastructure-bill-2026/b_as-introduced-in-ha/northern-and-infrastructure-bill-2026.un.pdf
   initials: null
 - id: sa-national-gas-south-australia-application-of-rules-amendment-bill-2026
   title: National Gas (South Australia) (Application of Rules) Amendment Bill 2026
@@ -752,28 +880,176 @@ passed:
   passed_other: true
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-08-19'
+  last_updated: '2026-09-03'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/national-gas-south-australia-application-of-rules-amendment-bill-2026/b_as-introduced-in-ha/national-rules-amendment-bill-2026.un.pdf
   initials: null
-- id: sa-local-government-transition-out-of-administration-amendment-bill-2026
-  title: Local Government (Transition Out of Administration) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/local%20government%20(transition%20out%20of%20administration)%20amendment%20bill%202026
+- id: sa-liquor-licensing-royal-commission-recommendations-amendment-bill-2026
+  title: Liquor Licensing (Royal Commission Recommendations) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/liquor%20licensing%20(royal%20commission%20recommendations)%20amendment%20bill%202026
   origin: lower
   stage: Passed both houses
   passed_origin: true
   passed_other: true
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-08-19'
+  last_updated: '2026-09-02'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/local-government-transition-out-of-administration-amendment-bill-2026/b_as-introduced-in-ha/local-administration-amendment-bill-2026.un.pdf
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/liquor-licensing-royal-commission-recommendations-amendment-bill-2026/b_as-introduced-in-ha/liquor-recommendations-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-northern-water-project-land-and-infrastructure-bill-2026
+  title: Northern Water Project (Land and Infrastructure) Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/northern%20water%20project%20(land%20and%20infrastructure)%20bill%202026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-06-03'
+  last_updated: '2026-09-01'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/northern-water-project-land-and-infrastructure-bill-2026/b_as-introduced-in-ha/northern-and-infrastructure-bill-2026.un.pdf
+  initials: null
+- id: sa-statutes-amendment-attorney-generals-portfolio-bill-2026
+  title: Statutes Amendment (Attorney-General's Portfolio) Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(attorney-generals%20portfolio)%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-05-07'
+  last_updated: '2026-08-20'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-attorney-generals-portfolio-bill-2026/b_as-introduced-in-lc/statutes-attorney-generals-portfolio-bill-2026.un.pdf
+  initials: null
+- id: sa-burial-and-cremation-interment-rights-amendment-bill-2026
+  title: Burial and Cremation (Interment Rights) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/burial%20and%20cremation%20(interment%20rights)%20amendment%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-06-17'
+  last_updated: '2026-08-20'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/burial-and-cremation-interment-rights-amendment-bill-2026/b_as-introduced-in-lc/burial-rights-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-appropriation-bill-2026
+  title: Appropriation Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/appropriation%20bill%202026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-06-04'
+  last_updated: '2026-08-19'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/appropriation-bill-2026/b_as-introduced-in-ha/appropriation-bill-2026.un.pdf
+  initials: null
+- id: sa-statutes-amendment-industrial-relations-portfolio-bill-2026
+  title: Statutes Amendment (Industrial Relations Portfolio) Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/statutes%20amendment%20(industrial%20relations%20portfolio)%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-06-17'
+  last_updated: '2026-08-18'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/statutes-amendment-industrial-relations-portfolio-bill-2026/b_as-introduced-in-lc/statutes-relations-portfolio-bill-2026.un.pdf
+  initials: null
+- id: sa-employment-agents-bill-2026
+  title: Employment Agents Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/employment%20agents%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-05-21'
+  last_updated: '2026-06-25'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/employment-agents-bill-2026/b_as-introduced-in-lc/employment-agents-bill-2026.un.pdf
+  initials: null
+- id: sa-supreme-court-vexatious-litigants-amendment-bill-2026
+  title: Supreme Court (Vexatious Litigants) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/supreme%20court%20(vexatious%20litigants)%20amendment%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-05-21'
+  last_updated: '2026-06-17'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/supreme-court-vexatious-litigants-amendment-bill-2026/b_as-introduced-in-lc/supreme-litigants-amendment-bill-2026.un.pdf
   initials: null
 - id: sa-local-government-elections-periodic-elections-amendment-bill-2026
   title: Local Government (Elections) (Periodic Elections) Amendment Bill 2026
@@ -785,139 +1061,35 @@ passed:
   failed: false
   assent: null
   introduced: null
-  last_updated: null
+  last_updated: '2026-06-17'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/local-government-elections-periodic-elections-amendment-bill-2026/b_as-introduced-in-ha/local-elections-amendment-bill-2026.un.pdf
   initials: null
-- id: sa-liquor-licensing-royal-commission-recommendations-amendment-bill-2026
-  title: Liquor Licensing (Royal Commission Recommendations) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/liquor%20licensing%20(royal%20commission%20recommendations)%20amendment%20bill%202026
+- id: sa-supply-bill-2026
+  title: Supply Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/supply%20bill%202026
   origin: lower
   stage: Passed both houses
   passed_origin: true
   passed_other: true
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
+  introduced: '2026-05-05'
+  last_updated: '2026-06-03'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/liquor-licensing-royal-commission-recommendations-amendment-bill-2026/b_as-introduced-in-ha/liquor-recommendations-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-fair-trading-fuel-pricing-information-penalties-amendment-bill-2026
-  title: Fair Trading (Fuel Pricing Information Penalties) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/fair%20trading%20(fuel%20pricing%20information%20penalties)%20amendment%20bill%202026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/fair-trading-fuel-pricing-information-penalties-amendment-bill-2026/b_as-introduced-in-ha/fair-penalties-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-environment-protection-miscellaneous-amendment-bill-2026
-  title: Environment Protection (Miscellaneous) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/environment%20protection%20(miscellaneous)%20amendment%20bill%202026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/environment-protection-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/environment-miscellaneous-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-employment-agents-bill-2026
-  title: Employment Agents Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/employment%20agents%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/employment-agents-bill-2026/b_as-introduced-in-lc/employment-agents-bill-2026.un.pdf
-  initials: null
-- id: sa-electoral-appointments-and-expiry-of-part-13a-modifications-amendment-bill-2026
-  title: Electoral (Appointments and Expiry of Part 13A Modifications) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/electoral%20(appointments%20and%20expiry%20of%20part%2013a%20modifications)%20amendment%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/electoral-appointments-and-expiry-of-part-13a-modifications-amendment-bill-2026/b_as-introduced-in-lc/electoral-modifications-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-education-and-childrens-services-miscellaneous-amendment-bill-2026
-  title: Education and Children's Services (Miscellaneous) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/education%20and%20childrens%20services%20(miscellaneous)%20amendment%20bill%202026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/education-and-childrens-services-miscellaneous-amendment-bill-2026/b_as-introduced-in-ha/education-miscellaneous-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-criminal-procedure-child-protection-restraining-orders-amendment-bill-2026
-  title: Criminal Procedure (Child Protection Restraining Orders) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/criminal%20procedure%20(child%20protection%20restraining%20orders)%20amendment%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/criminal-procedure-child-protection-restraining-orders-amendment-bill-2026/b_as-introduced-in-lc/criminal-orders-amendment-bill-2026.un.pdf
-  initials: null
-- id: sa-burial-and-cremation-interment-rights-amendment-bill-2026
-  title: Burial and Cremation (Interment Rights) Amendment Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/burial%20and%20cremation%20(interment%20rights)%20amendment%20bill%202026
-  origin: upper
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: null
-  last_updated: null
-  introducer: null
-  type: Government
-  summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/burial-and-cremation-interment-rights-amendment-bill-2026/b_as-introduced-in-lc/burial-rights-amendment-bill-2026.un.pdf
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/supply-bill-2026/b_as-introduced-in-ha/supply-bill-2026.un.pdf
   initials: null
 - id: sa-births-deaths-and-marriages-registration-birth-certificates-amendment-bill-2026-hon-robert
   title: Births, Deaths and Marriages Registration (Birth Certificates) Amendment Bill 2026
@@ -928,16 +1100,20 @@ passed:
   passed_other: true
   failed: false
   assent: null
-  introduced: null
-  last_updated: null
-  introducer: Hon Robert Simms MLC
+  introduced: '2026-05-20'
+  last_updated: '2026-06-03'
+  introducer: Robert Simms
+  introducer_role: null
+  introducer_url: https://www.parliament.sa.gov.au/Search/Member?type=member&id=6802
+  party: Greens
+  photo: /parliament-kanban/assets/members/sa/6802.jpg
   type: Private member's
   summary: null
   pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/births-deaths-and-marriages-registration-birth-certificates-amendment-bill-2026_hon-robert-simms-mlc/b_as-introduced-in-lc/births-certificates-amendment-bill-2026.un.pdf
   initials: RS
-- id: sa-appropriation-bill-2026
-  title: Appropriation Bill 2026
-  url: https://www.legislation.sa.gov.au/lz?path=/b/current/appropriation%20bill%202026
+- id: sa-roxby-downs-indenture-ratification-amendment-of-indenture-amendment-bill-2026
+  title: Roxby Downs (Indenture Ratification) (Amendment of Indenture) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/roxby%20downs%20(indenture%20ratification)%20(amendment%20of%20indenture)%20amendment%20bill%202026
   origin: lower
   stage: Passed both houses
   passed_origin: true
@@ -945,10 +1121,74 @@ passed:
   failed: false
   assent: null
   introduced: null
-  last_updated: null
+  last_updated: '2026-06-02'
   introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
   type: Government
   summary: null
-  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/appropriation-bill-2026/b_as-introduced-in-ha/appropriation-bill-2026.un.pdf
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/roxby-downs-indenture-ratification-amendment-of-indenture-amendment-bill-2026/b_as-introduced-in-ha/roxby-indenture-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-petroleum-products-regulation-emergencies-and-other-matters-amendment-bill-2026
+  title: Petroleum Products Regulation (Emergencies and Other Matters) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/petroleum%20products%20regulation%20(emergencies%20and%20other%20matters)%20amendment%20bill%202026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-05-06'
+  last_updated: '2026-05-21'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/petroleum-products-regulation-emergencies-and-other-matters-amendment-bill-2026/b_as-introduced-in-ha/petroleum-matters-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-fair-trading-fuel-pricing-information-penalties-amendment-bill-2026
+  title: Fair Trading (Fuel Pricing Information Penalties) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/fair%20trading%20(fuel%20pricing%20information%20penalties)%20amendment%20bill%202026
+  origin: lower
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-05-06'
+  last_updated: '2026-05-21'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/fair-trading-fuel-pricing-information-penalties-amendment-bill-2026/b_as-introduced-in-ha/fair-penalties-amendment-bill-2026.un.pdf
+  initials: null
+- id: sa-return-to-work-presumptive-firefighter-injuries-amendment-bill-2026
+  title: Return to Work (Presumptive Firefighter Injuries) Amendment Bill 2026
+  url: https://www.legislation.sa.gov.au/lz?path=/b/current/return%20to%20work%20(presumptive%20firefighter%20injuries)%20amendment%20bill%202026
+  origin: upper
+  stage: Passed both houses
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: null
+  introduced: '2026-05-07'
+  last_updated: '2026-05-19'
+  introducer: null
+  introducer_role: null
+  introducer_url: null
+  party: null
+  photo: null
+  type: Government
+  summary: null
+  pdf_url: https://www.legislation.sa.gov.au/_legislation-documents/lz/b/current/return-to-work-presumptive-firefighter-injuries-amendment-bill-2026/b_as-introduced-in-lc/return-injuries-amendment-bill-2026.un.pdf
   initials: null
 failed: []

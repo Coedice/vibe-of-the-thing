@@ -5,6 +5,7 @@ progress through both houses as text, with dates."""
 import re
 
 from .common import Bill, Board, clean, latest, parse_date, slug, today
+from .members import Member, attach, party_name
 
 ROOT = "https://www.legislation.vic.gov.au"
 SEARCH = (
@@ -103,7 +104,11 @@ def to_bill(source: dict) -> Bill:
         introduced=parse_date(first[1]) if first else None,
         last_updated=latest(*dates) or parse_date((source.get("changed") or [None])[0]),
         introducer=who,
-        type="Government" if who and who.startswith("Hon ") else None,
+        # Victoria's pages call ministers "Hon"; a bill brought in by anyone else
+        # is a private member's bill
+        type=("Government" if who.startswith("Hon ") else "Private member's")
+        if who
+        else None,
     )
 
 
@@ -139,4 +144,53 @@ def fetch(get) -> Board:
         note=note,
     )
     board.bills = [to_bill(h["_source"]) for h in hits]
+    attach(board.bills, members(get))
     return board
+
+
+MEMBERS = "https://www.parliament.vic.gov.au/api/search/members"
+PHOTOS = "https://www.parliament.vic.gov.au"
+
+
+def to_member(hit: dict, current: bool) -> Member:
+    def membership(title):
+        return next(
+            (
+                m["details"][0]
+                for m in hit.get("memberships") or []
+                if m["title"] == title and m["details"]
+            ),
+            None,
+        )
+
+    image = (hit.get("image") or {}).get("src")
+    return Member(
+        name=hit["title"],
+        party=party_name(membership("Party")),
+        photo=PHOTOS + image if image and image.startswith("/") else image,
+        url=PHOTOS + hit["url"] if hit.get("url") else None,
+        current=current,
+    )
+
+
+def members(get) -> list[Member]:
+    """Sitting and former members: the 60th Parliament's ministers are former
+    members now if they left at the election."""
+    found = []
+    for status in ("current", "former"):
+        page = 1
+        while True:
+            result = get(
+                MEMBERS,
+                params={
+                    "member-status": status,
+                    "page": page,
+                    "pageSize": 100,
+                    "sortType": 2,
+                },
+            ).json()["result"]
+            found += [to_member(hit, status == "current") for hit in result["hits"]]
+            if not result["hits"] or page * 100 >= result["totalMatching"]:
+                break
+            page += 1
+    return found

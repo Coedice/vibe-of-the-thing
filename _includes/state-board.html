@@ -1,9 +1,13 @@
 {% comment %}
 A State or Territory Parliament Kanban board. include.code picks the data file
 _data/state_bills/<code>.yml, written by `python -m states` in parliament-kanban/.
+The markup matches the federal board's, so its CSS and script.js (stars, party
+and date filters, mobile tabs) work unchanged.
 {% endcomment %}
 {% assign board = site.data.state_bills[include.code] %}
 {% assign columns = "pending:Pending|passed:Passed|failed:Failed" | split: "|" %}
+{% comment %} The ACT has no royal assent: an Act is made when it's notified {% endcomment %}
+{% if include.code == "act" %}{% assign assent_word = "Notified" %}{% else %}{% assign assent_word = "Royal assent" %}{% endif %}
 <div class="page">
     {% include hero.html nav="parliament-kanban" %}
     {% include parliament-switcher.html current=include.code %}
@@ -11,6 +15,20 @@ _data/state_bills/<code>.yml, written by `python -m states` in parliament-kanban
     <details class="filters-disclosure" id="filtersDisclosure" open>
         <summary class="filters-toggle">Filters <span id="filter-summary" class="filter-count"></span></summary>
         <section class="controls-card">
+            {% if board.parties.size > 0 %}
+            <div class="control-block">
+                <div class="control-header">
+                    <h2>Parties</h2>
+                    <span class="hint">Choose a party to filter the board</span>
+                </div>
+                <div id="filters" class="pill-row">
+                    <button type="button" id="clear-filter-filter" class="pill active-filter" aria-pressed="true" onclick="filterByParty('clear-filter')">Clear filter</button>
+                    {% for party in board.parties %}
+                    <button type="button" id="{{ party | slugify }}-filter" class="pill" aria-pressed="false" onclick="filterByParty('{{ party | slugify }}')">{{ party }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
             <div class="control-block">
                 <div class="control-header">
                     <h2>Date range</h2>
@@ -31,7 +49,7 @@ _data/state_bills/<code>.yml, written by `python -m states` in parliament-kanban
             <h2>{{ board.name }}</h2>
             <p>
                 Sorted by most recent updates, starred bills float to the top.
-                From the <a href="{{ board.source_url }}" target="_blank" rel="noopener">{{ board.name }}'s own bill pages</a>, updated {{ board.updated | date: "%-d %B %Y" }}.
+                From <a href="{{ board.source_url }}" target="_blank" rel="noopener">{{ board.source_url | split: "/" | slice: 2 | first | remove: "www." }}</a>, updated {{ board.updated | date: "%-d %B %Y" }}.
                 {% if board.note %}{{ board.note }}{% endif %}
             </p>
         </div>
@@ -49,12 +67,25 @@ _data/state_bills/<code>.yml, written by `python -m states` in parliament-kanban
             <div class="column" data-column="{{ key }}">
                 <h2><span class="columnTitle">{{ parts[1] }}</span><span class="columnSize">({{ bills.size | default: 0 }})</span></h2>
                 {% for bill in bills %}
-                {% if bill.origin == "upper" %}{% assign first_house = board.upper %}{% assign second_house = board.lower %}{% else %}{% assign first_house = board.lower %}{% assign second_house = board.upper %}{% endif %}
-                <div onclick="openBill('{{ bill.id }}')" class="ticket" id="{{ bill.id }}" data-date="{{ bill.last_updated }}">
+                {% if bill.origin == "upper" %}
+                    {% assign first_house = board.upper %}{% assign second_house = board.lower %}
+                    {% assign first_class = "sen-u" %}{% assign second_class = "reps-u" %}
+                {% else %}
+                    {% assign first_house = board.lower %}{% assign second_house = board.upper %}
+                    {% assign first_class = "reps-u" %}{% assign second_class = "sen-u" %}
+                {% endif %}
+                <div onclick="openBill('{{ bill.id }}')" class="ticket {{ bill.party | slugify }}" id="{{ bill.id }}" data-date="{{ bill.last_updated }}">
                     <img class="starIcon" alt="Star" title="Star this bill" onclick="toggleStar('{{ bill.id }}')">
-                    {% if bill.initials %}
+                    {% if bill.initials or bill.photo %}
                     <div class="assignee">
-                        <span class="assigneeImage initials {{ bill.origin | default: 'lower' }}" role="img" aria-label="{{ bill.introducer }}" title="{{ bill.introducer }}">{{ bill.initials }}</span>
+                        <span class="assigneeImage initials {{ bill.origin | default: 'lower' }}" role="img" aria-label="{{ bill.introducer }}" title="{{ bill.introducer }}">{{ bill.initials }}{% if bill.photo %}<img class="assigneePhoto assigneePhoto--square" src="{{ bill.photo | relative_url }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">{% endif %}</span>
+                        {% for party in site.data.parties %}
+                            {% if bill.party == party.name and party.icon %}
+                                <a href="{{ party.url }}" onclick="childClick(event)" target="_blank" rel="noopener">
+                                    <img class="partyIcon" src="{{ party.icon }}" alt="{{ party.name }} icon" title="{{ party.name }}">
+                                </a>
+                            {% endif %}
+                        {% endfor %}
                     </div>
                     {% endif %}
                     <span class="billId">{% if bill.type == "Government" %}<img src="{{ '/parliament-kanban/assets/images/government.webp' | relative_url }}" alt="Government bill" title="Government bill">{% elsif bill.type %}<img src="{{ '/parliament-kanban/assets/images/private.webp' | relative_url }}" alt="Private member's bill" title="Private member's bill">{% endif %} {{ bill.stage }}</span>
@@ -62,13 +93,21 @@ _data/state_bills/<code>.yml, written by `python -m states` in parliament-kanban
                     {% if bill.summary %}<p>{{ bill.summary }}</p>{% endif %}
                     <h4>Info:</h4>
                     <ul>
-                        {% if bill.introducer %}<li>{% if bill.type == "Government" %}Minister{% else %}Introduced by{% endif %}: {{ bill.introducer }}</li>{% endif %}
+                        {% if bill.introducer %}<li>{% if bill.type == "Government" %}Minister{% else %}Introduced by{% endif %}: {% if bill.introducer_url %}<a href="{{ bill.introducer_url }}" onclick="childClick(event)" target="_blank" rel="noopener">{{ bill.introducer }}</a>{% else %}{{ bill.introducer }}{% endif %}{% if bill.introducer_role %} ({{ bill.introducer_role }}){% endif %}</li>{% endif %}
+                        {% if bill.party %}<li>Party: {{ bill.party }}</li>{% endif %}
                         {% if bill.type %}<li>Type: {% if bill.type == "Government" %}Government{% else %}Private member's{% endif %} bill</li>{% endif %}
                         {% if bill.introduced %}<li>Introduced: {{ bill.introduced | date: "%d/%m/%Y" }}</li>{% endif %}
                         {% if bill.last_updated %}<li>Last changed: {{ bill.last_updated | date: "%d/%m/%Y" }}</li>{% endif %}
-                        {% if bill.assent %}<li>{% if include.code == "act" %}Notified{% else %}Royal assent{% endif %}: {{ bill.assent | date: "%d/%m/%Y" }}</li>{% endif %}
+                        {% if bill.assent %}<li>{{ assent_word }}: {{ bill.assent | date: "%d/%m/%Y" }}</li>{% endif %}
                     </ul>
                     <h4>Progress:</h4>
+                    {% comment %} Like the federal board: green U lower house, red U upper house, then assent and the Act {% endcomment %}
+                    <p class="progress-diagram">
+                        <span class="{{ first_class }}" title="{{ first_house }}">U</span>{% if bill.failed and bill.passed_origin == false %}<sup>❌</sup>{% elsif bill.passed_origin %}<sup>✅</sup>{% endif %}
+                        {% if second_house %}- <span class="{{ second_class }}" title="{{ second_house }}">U</span>{% if bill.failed and bill.passed_origin %}<sup>❌</sup>{% elsif bill.passed_other %}<sup>✅</sup>{% endif %}{% endif %}
+                        {% unless include.code == "act" %}- <span title="Royal assent">👑</span>{% if bill.assent %}<sup>✅</sup>{% endif %}{% endunless %}
+                        - <span title="Act">📜</span>{% if bill.assent %}<sup>✅</sup>{% endif %}
+                    </p>
                     <ul class="progress">
                         <li>✅ Introduced in the {{ first_house }}</li>
                         {% if bill.failed %}
@@ -76,7 +115,7 @@ _data/state_bills/<code>.yml, written by `python -m states` in parliament-kanban
                         {% else %}
                         <li>{% if bill.passed_origin %}✅ Passed{% else %}☐ Pending in{% endif %} the {{ first_house }}</li>
                         {% if second_house %}<li>{% if bill.passed_other %}✅ Passed{% else %}☐ Pending in{% endif %} the {{ second_house }}</li>{% endif %}
-                        <li>{% if bill.assent %}✅{% else %}☐{% endif %} {% if include.code == "act" %}Notified{% else %}Royal assent{% endif %}</li>
+                        <li>{% if bill.assent %}✅{% else %}☐{% endif %} {{ assent_word }}</li>
                         {% endif %}
                     </ul>
                     <h4>Links:</h4>

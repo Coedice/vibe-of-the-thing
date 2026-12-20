@@ -198,6 +198,13 @@
                 // APH portraits are head and shoulders, 150 x ~224; a quarter of
                 // the way down centres the whole face in the circle.
                 object-position: 50% 25%;
+
+                // State and Territory headshots are square, some with see-through
+                // backgrounds that would show the initials behind
+                &--square {
+                    object-position: 50% 30%;
+                    background: var(--bg-soft);
+                }
             }
 
             // Lower houses green, upper houses red, as on the federal board

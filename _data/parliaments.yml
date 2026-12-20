@@ -15,7 +15,7 @@
 - code: qld
   short: QLD
   name: Queensland Parliament
-  unavailable: The Queensland Parliament website is closed for maintenance over the summer break. Its board will be added when the site is back.
+  url: /parliament-kanban/qld/
 - code: sa
   short: SA
   name: Parliament of South Australia
@@ -35,4 +35,4 @@
 - code: nt
   short: NT
   name: Legislative Assembly of the Northern Territory
-  unavailable: The NT Legislative Assembly website blocks automated access, so there is no board for it.
+  url: /parliament-kanban/nt/
