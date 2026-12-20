@@ -72,11 +72,7 @@ def normalise(report: dict) -> dict:
         if text:
             recs.append({"n": i, "text": text, "page": rec.get("page")})
 
-    when = str(report.get("date") or "")[:10] or None
-    if not when:
-        found = date_in(title) or date_in(url) or upload_month(url)
-        # "2027" in a file name is a target, not when it was written
-        when = found.isoformat() if found and found <= date.today() else None
+    when = report_date(report.get("date"), title, url)
 
     kind = report.get("kind") or kind_of(title, url, org) or "document"
     return {
@@ -97,6 +93,28 @@ def upload_month(url: str) -> date | None:
     """WordPress files live under /uploads/YYYY/MM/: an upper bound on when it was written."""
     match = re.search(r"/uploads/((?:19|20)\d\d)/(0[1-9]|1[0-2])/", url)
     return date(int(match.group(1)), int(match.group(2)), 1) if match else None
+
+
+def month_end(day: date) -> date:
+    following = date(day.year + day.month // 12, day.month % 12 + 1, 1)
+    return date.fromordinal(following.toordinal() - 1)
+
+
+def report_date(harvested, title: str, url: str) -> str | None:
+    """When a report was written. A file can't be written after it was uploaded,
+    so a harvested date past its upload month (a sitemap's last-modified, a page
+    edited years later) gives way to a date in the name, else the upload month."""
+    uploaded = upload_month(url)
+    latest = min(month_end(uploaded), date.today()) if uploaded else date.today()
+    try:
+        when = date.fromisoformat(str(harvested or "")[:10])
+    except ValueError:
+        when = None
+    if when and when <= latest:
+        return when.isoformat()
+    # "2027" in a file name is a target, not when it was written
+    found = date_in(title, latest) or date_in(url, latest) or uploaded
+    return found.isoformat() if found and found <= latest else None
 
 
 def page_id(report: dict) -> str:

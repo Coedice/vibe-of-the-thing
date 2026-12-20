@@ -206,22 +206,31 @@ def _valid(y: int, m: int, d: int) -> date | None:
     return when if 1990 <= y <= date.today().year + 1 else None
 
 
-def date_in(text: str) -> date | None:
+def date_in(text: str, before: date | None = None) -> date | None:
     """A date written into a title or file name, if there is one: "20250606",
-    "07072026", "261006" (yymmdd), "March 2026", "Oct 2024" (first of the month)."""
+    "07072026", "261006" (yymmdd), "270125" (ddmmyy, when yymmdd would be after
+    `before`), "March 2026", "Oct 2024" (first of the month). Nothing after
+    `before` (default today) counts: a file isn't dated after it was put up."""
     text = unquote(text or "")
+    before = before or date.today()
+
+    def first(*readings):
+        for y, m, d in readings:
+            if (when := _valid(int(y), int(m), int(d))) and when <= before:
+                return when
+        return None
+
     for match in re.finditer(r"(?<!\d)(\d{8})(?!\d)", text):
         s = match.group(1)
-        for y, m, d in ((s[:4], s[4:6], s[6:]), (s[4:], s[2:4], s[:2])):
-            if when := _valid(int(y), int(m), int(d)):
-                return when
+        if when := first((s[:4], s[4:6], s[6:]), (s[4:], s[2:4], s[:2])):
+            return when
     for match in re.finditer(r"(?<!\d)(\d{6})(?!\d)", text):
         s = match.group(1)
-        if when := _valid(2000 + int(s[:2]), int(s[2:4]), int(s[4:])):
+        if when := first((2000 + int(s[:2]), s[2:4], s[4:]), (2000 + int(s[4:]), s[2:4], s[:2])):
             return when
     # "2606-PC_Housing_Supply.pdf": a yymm prefix on the file name.
     match = re.search(r"/(\d{2})(\d{2})[-_][^/]*$", text)
-    if match and (when := _valid(2000 + int(match.group(1)), int(match.group(2)), 1)):
+    if match and (when := first((2000 + int(match.group(1)), match.group(2), 1))):
         return when
     match = re.search(
         r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s_-]+((?:19|20)\d\d)\b",
@@ -229,7 +238,7 @@ def date_in(text: str) -> date | None:
         re.I,
     )
     if match:
-        return _valid(int(match.group(2)), MONTHS[match.group(1).lower()], 1)
+        return first((match.group(2), MONTHS[match.group(1).lower()], 1))
     return None
 
 
