@@ -4,7 +4,7 @@ lower: Legislative Assembly
 upper: Legislative Council
 source_url: https://www.legislation.vic.gov.au/bills/in-parliament
 note: No bills are before the new Parliament yet, so this shows the bills of the last two sitting years; those still unfinished at the election have lapsed.
-updated: '2026-12-20'
+updated: '2026-12-21'
 parties:
 - Greens
 - Labor
@@ -2229,7 +2229,7 @@ failed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/aiv-puglielli/
   party: Greens
-  photo: /parliament-kanban/assets/members/vic/841aec705df6141a.jpg
+  photo: /parliament-kanban/assets/members/vic/1a6ea4bdc372e4a1.jpg
   type: Private member's
   summary: null
   pdf_url: null
