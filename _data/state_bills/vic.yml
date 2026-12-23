@@ -4,26 +4,46 @@ lower: Legislative Assembly
 upper: Legislative Council
 source_url: https://www.legislation.vic.gov.au/bills/in-parliament
 note: null
-updated: '2026-12-22'
+updated: '2026-12-23'
 parties:
 - Liberal
 pending:
-- id: vic-workplace-protection-orders-amendment-bill-2026
-  title: Workplace Protection Orders Amendment Bill 2026
-  url: https://www.legislation.vic.gov.au/bills/workplace-protection-orders-amendment-bill-2026
+- id: vic-sentencing-and-youth-justice-amendment-good-samaritans-bill-2026
+  title: Sentencing and Youth Justice Amendment (Good Samaritans) Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/sentencing-and-youth-justice-amendment-good-samaritans-bill-2026
   origin: lower
-  stage: Assembly - Passed
+  stage: Council - Introduced (passed Assembly)
   passed_origin: true
   passed_other: false
   failed: false
   assent: null
   introduced: '2026-12-21'
-  last_updated: '2026-12-22'
+  last_updated: '2026-12-24'
   introducer: James Newbury
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/4faf9643d46bc1b2.jpg
+  photo: /parliament-kanban/assets/members/vic/d5f77d68728efd6f.jpg
+  type: Government
+  summary: null
+  pdf_url: null
+  initials: JN
+- id: vic-workplace-protection-orders-amendment-bill-2026
+  title: Workplace Protection Orders Amendment Bill 2026
+  url: https://www.legislation.vic.gov.au/bills/workplace-protection-orders-amendment-bill-2026
+  origin: lower
+  stage: Council - second reading (passed Assembly)
+  passed_origin: true
+  passed_other: false
+  failed: false
+  assent: null
+  introduced: '2026-12-21'
+  last_updated: '2026-12-23'
+  introducer: James Newbury
+  introducer_role: null
+  introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
+  party: Liberal
+  photo: /parliament-kanban/assets/members/vic/d5f77d68728efd6f.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -32,18 +52,18 @@ pending:
   title: Summary Offences Amendment (Move-on Powers and Exclusion Orders) Bill 2026
   url: https://www.legislation.vic.gov.au/bills/summary-offences-amendment-move-powers-and-exclusion-orders-bill-2026
   origin: lower
-  stage: Council - Introduced (passed Assembly)
+  stage: Council - second reading (passed Assembly)
   passed_origin: true
   passed_other: false
   failed: false
   assent: null
   introduced: '2026-12-21'
-  last_updated: '2026-12-22'
+  last_updated: '2026-12-23'
   introducer: James Newbury
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/4faf9643d46bc1b2.jpg
+  photo: /parliament-kanban/assets/members/vic/d5f77d68728efd6f.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -52,13 +72,13 @@ pending:
   title: State Taxation Acts Amendment Bill 2026
   url: https://www.legislation.vic.gov.au/bills/state-taxation-acts-amendment-bill-2026
   origin: lower
-  stage: Assembly - Passed
+  stage: Council - Introduced (passed Assembly)
   passed_origin: true
   passed_other: false
   failed: false
   assent: null
   introduced: '2026-12-21'
-  last_updated: '2026-12-22'
+  last_updated: '2026-12-23'
   introducer: Jess Wilson
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/jess-wilson/
@@ -68,42 +88,22 @@ pending:
   summary: null
   pdf_url: null
   initials: JW
-- id: vic-sentencing-and-youth-justice-amendment-good-samaritans-bill-2026
-  title: Sentencing and Youth Justice Amendment (Good Samaritans) Bill 2026
-  url: https://www.legislation.vic.gov.au/bills/sentencing-and-youth-justice-amendment-good-samaritans-bill-2026
-  origin: lower
-  stage: Assembly - second reading
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: '2026-12-21'
-  last_updated: '2026-12-22'
-  introducer: James Newbury
-  introducer_role: null
-  introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
-  party: Liberal
-  photo: /parliament-kanban/assets/members/vic/4faf9643d46bc1b2.jpg
-  type: Government
-  summary: null
-  pdf_url: null
-  initials: JN
 - id: vic-justice-legislation-amendment-adult-crime-adult-time-bill-2026
   title: Justice Legislation Amendment (Adult Crime, Adult Time) Bill 2026
   url: https://www.legislation.vic.gov.au/bills/justice-legislation-amendment-adult-crime-adult-time-bill-2026
   origin: lower
-  stage: Council - Introduced (passed Assembly)
+  stage: Council - Committee of the whole (passed Assembly)
   passed_origin: true
   passed_other: false
   failed: false
   assent: null
   introduced: '2026-12-21'
-  last_updated: '2026-12-22'
+  last_updated: '2026-12-23'
   introducer: James Newbury
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/4faf9643d46bc1b2.jpg
+  photo: /parliament-kanban/assets/members/vic/d5f77d68728efd6f.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -112,18 +112,18 @@ pending:
   title: Bail Amendment (One-Strike Bail) Bill 2026
   url: https://www.legislation.vic.gov.au/bills/bail-amendment-one-strike-bail-bill-2026
   origin: lower
-  stage: Council - Introduced (passed Assembly)
+  stage: Council - second reading (passed Assembly)
   passed_origin: true
   passed_other: false
   failed: false
   assent: null
   introduced: '2026-12-21'
-  last_updated: '2026-12-22'
+  last_updated: '2026-12-23'
   introducer: James Newbury
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/4faf9643d46bc1b2.jpg
+  photo: /parliament-kanban/assets/members/vic/d5f77d68728efd6f.jpg
   type: Government
   summary: null
   pdf_url: null

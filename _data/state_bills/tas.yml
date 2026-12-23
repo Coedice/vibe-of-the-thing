@@ -4,7 +4,7 @@ lower: House of Assembly
 upper: Legislative Council
 source_url: https://www.parliament.tas.gov.au/bills
 note: null
-updated: '2026-12-22'
+updated: '2026-12-23'
 parties:
 - Greens
 - Independent
@@ -612,6 +612,66 @@ pending:
   pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0030/96483/48-of-2025.pdf
   initials: VB
 passed:
+- id: tas-workplace-protection-order-bill-2026-53-of-2026
+  title: Workplace Protection Orders Bill 2026 (53 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/workplace-protection-order-bill-2026-53-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-23'
+  introduced: '2026-11-17'
+  last_updated: '2026-12-23'
+  introducer: Guy Barnett
+  introducer_role: Minister for Justice, Corrections and Rehabilitation
+  introducer_url: https://www.parliament.tas.gov.au/house-of-assembly/currentmembers/guy-barnett
+  party: Liberal
+  photo: /parliament-kanban/assets/members/tas/533eb09bcd27275b.jpg
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0020/115454/53-of-2026.pdf
+  initials: GB
+- id: tas-sentencing-amendment-good-character-bill-2026-28-of-2026
+  title: Sentencing Amendment (Good Character) Bill 2026 (28 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/sentencing-amendment-good-character-bill-2026-28-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-23'
+  introduced: '2026-08-18'
+  last_updated: '2026-12-23'
+  introducer: Guy Barnett
+  introducer_role: Minister for Justice, Corrections and Rehabilitation
+  introducer_url: https://www.parliament.tas.gov.au/house-of-assembly/currentmembers/guy-barnett
+  party: Liberal
+  photo: /parliament-kanban/assets/members/tas/533eb09bcd27275b.jpg
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0007/110023/28-of-2026.pdf
+  initials: GB
+- id: tas-modular-housing-finance-guarantee-bill-2026-47-of-2026
+  title: Modular Housing Finance Guarantee Bill 2026 (47 of 2026)
+  url: https://www.parliament.tas.gov.au/bills/bills2026/modular-housing-finance-guarantee-bill-2026-47-of-2026
+  origin: lower
+  stage: Royal assent
+  passed_origin: true
+  passed_other: true
+  failed: false
+  assent: '2026-12-23'
+  introduced: '2026-10-28'
+  last_updated: '2026-12-23'
+  introducer: Eric Abetz
+  introducer_role: Treasurer
+  introducer_url: https://www.parliament.tas.gov.au/house-of-assembly/currentmembers/eric-abetz
+  party: Liberal
+  photo: /parliament-kanban/assets/members/tas/b7be41d5a49aa413.jpg
+  type: Government
+  summary: null
+  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0018/113733/47-of-2026.pdf
+  initials: EA
 - id: tas-tasmanian-homes-and-housing-bill-2026-48-of-2026
   title: Tasmanian Homes and Housing Bill 2026 (48 of 2026)
   url: https://www.parliament.tas.gov.au/bills/bills2026/tasmanian-homes-and-housing-bill-2026-48-of-2026
@@ -712,66 +772,6 @@ passed:
   summary: null
   pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0021/111288/45-of-2026.pdf
   initials: RW
-- id: tas-workplace-protection-order-bill-2026-53-of-2026
-  title: Workplace Protection Orders Bill 2026 (53 of 2026)
-  url: https://www.parliament.tas.gov.au/bills/bills2026/workplace-protection-order-bill-2026-53-of-2026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: '2026-11-17'
-  last_updated: '2026-12-03'
-  introducer: Guy Barnett
-  introducer_role: Minister for Justice, Corrections and Rehabilitation
-  introducer_url: https://www.parliament.tas.gov.au/house-of-assembly/currentmembers/guy-barnett
-  party: Liberal
-  photo: /parliament-kanban/assets/members/tas/533eb09bcd27275b.jpg
-  type: Government
-  summary: null
-  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0020/115454/53-of-2026.pdf
-  initials: GB
-- id: tas-modular-housing-finance-guarantee-bill-2026-47-of-2026
-  title: Modular Housing Finance Guarantee Bill 2026 (47 of 2026)
-  url: https://www.parliament.tas.gov.au/bills/bills2026/modular-housing-finance-guarantee-bill-2026-47-of-2026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: '2026-10-28'
-  last_updated: '2026-12-03'
-  introducer: Eric Abetz
-  introducer_role: Treasurer
-  introducer_url: https://www.parliament.tas.gov.au/house-of-assembly/currentmembers/eric-abetz
-  party: Liberal
-  photo: /parliament-kanban/assets/members/tas/b7be41d5a49aa413.jpg
-  type: Government
-  summary: null
-  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0018/113733/47-of-2026.pdf
-  initials: EA
-- id: tas-sentencing-amendment-good-character-bill-2026-28-of-2026
-  title: Sentencing Amendment (Good Character) Bill 2026 (28 of 2026)
-  url: https://www.parliament.tas.gov.au/bills/bills2026/sentencing-amendment-good-character-bill-2026-28-of-2026
-  origin: lower
-  stage: Passed both houses
-  passed_origin: true
-  passed_other: true
-  failed: false
-  assent: null
-  introduced: '2026-08-18'
-  last_updated: '2026-12-02'
-  introducer: Guy Barnett
-  introducer_role: Minister for Justice, Corrections and Rehabilitation
-  introducer_url: https://www.parliament.tas.gov.au/house-of-assembly/currentmembers/guy-barnett
-  party: Liberal
-  photo: /parliament-kanban/assets/members/tas/533eb09bcd27275b.jpg
-  type: Government
-  summary: null
-  pdf_url: https://www.parliament.tas.gov.au/__data/assets/pdf_file/0007/110023/28-of-2026.pdf
-  initials: GB
 - id: tas-tasmanian-community-fund-amendment-bill-2025-55-of-2025
   title: Tasmanian Community Fund Amendment Bill 2025 (55 of 2025)
   url: https://www.parliament.tas.gov.au/bills/bills2025/tasmanian-community-fund-amendment-bill-2025-55-of-2025
