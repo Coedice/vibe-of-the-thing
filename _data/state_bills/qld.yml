@@ -4,7 +4,7 @@ lower: Legislative Assembly
 upper: null
 source_url: https://www.legislation.qld.gov.au/browse/bills
 note: The Parliament's own site is closed for maintenance, and this source lists bills introduced and Acts passed but not bills that were defeated or withdrawn, so those stay in Pending. Members' parties and photos come from Wikidata and Wikipedia.
-updated: '2026-12-23'
+updated: '2026-12-24'
 parties:
 - Greens
 - Independent
@@ -532,26 +532,6 @@ pending:
   summary: null
   pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-002
   initials: SM
-- id: qld-bill-2025-008
-  title: Crocodile Control and Conservation Bill 2025
-  url: https://www.legislation.qld.gov.au/view/html/bill.first/bill-2025-008
-  origin: lower
-  stage: Before the Assembly
-  passed_origin: false
-  passed_other: false
-  failed: false
-  assent: null
-  introduced: '2025-02-19'
-  last_updated: '2025-02-19'
-  introducer: Shane Knuth
-  introducer_role: Member for Hill
-  introducer_url: https://en.wikipedia.org/wiki/Shane_Knuth
-  party: Katter's Australian Party
-  photo: /parliament-kanban/assets/members/qld/c1f382d761f13d69.jpg
-  type: Private member's
-  summary: null
-  pdf_url: https://www.legislation.qld.gov.au/view/pdf/bill.first/bill-2025-008
-  initials: SK
 passed:
 - id: qld-bill-2026-034
   title: Industrial Relations and Other Legislation Amendment Bill 2026
