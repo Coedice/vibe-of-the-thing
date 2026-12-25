@@ -239,6 +239,75 @@ $categories: #257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17, #6a4ce2;
     }
 }
 
+/* Your own events: ink black, apart from the category palette. */
+.category-custom {
+    --event-colour: #1d2433;
+}
+
+.custom-events {
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.custom-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 8px;
+    align-items: end;
+
+    label {
+        display: grid;
+        gap: 3px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .optional {
+        color: var(--text-muted);
+        font-weight: 400;
+    }
+
+    label input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .button,
+    .hint {
+        align-self: center;
+    }
+}
+
+.custom-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+
+    li::before {
+        content: "";
+        flex: none;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #1d2433;
+    }
+
+    span {
+        flex: 1;
+    }
+}
+
 .series-label {
     font-size: 11px;
     font-weight: 700;

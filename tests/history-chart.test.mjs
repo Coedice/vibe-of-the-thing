@@ -666,3 +666,51 @@ test("every royal commission has a purpose, and links avoid dead catalogue and s
   assert.equal(at.commissionLinkText(rcs.find((c) => c.name === "Human relationships")),
     "Click to read the report's presentation in Hansard");
 });
+
+test("your events: dates as people type them", () => {
+  assert.equal(at.parseUserDate("1975"), "1975");
+  assert.equal(at.parseUserDate(" 1975-11 "), "1975-11");
+  assert.equal(at.parseUserDate("1975-11-11"), "1975-11-11");
+  assert.equal(at.parseUserDate("11/11/1975"), "1975-11-11");
+  assert.equal(at.parseUserDate("1/7/1901"), "1901-07-01");
+  assert.equal(at.parseUserDate("11/1975"), "1975-11");
+  assert.equal(at.parseUserDate("-40000"), "-40000");
+  for (const bad of ["", "May 1975", "31/02/2000", "13/1975", "1975-13", "-99999", "3000", "abc"]) {
+    assert.equal(at.parseUserDate(bad), null, bad);
+  }
+});
+
+test("your events: cleaned, links kept to http(s)", () => {
+  const e = at.cleanCustomEvent({ title: "  Grandma arrives  ", date: "2/3/1958", note: " By ship ", url: "example.com/x" });
+  assert.deepEqual({ ...e }, { title: "Grandma arrives", date: "1958-03-02", note: "By ship", url: "https://example.com/x" });
+  assert.equal(at.cleanCustomEvent({ title: "x", date: "1958", url: "javascript:alert(1)" }).url, "");
+  assert.equal(at.cleanCustomEvent({ title: "", date: "1958" }), null);
+  assert.equal(at.cleanCustomEvent({ title: "x", date: "someday" }), null);
+  assert.equal(at.cleanCustomEvent({ title: "x".repeat(200), date: "1958" }).title.length, 80);
+});
+
+test("your events travel in the link and survive odd input", () => {
+  const custom = [
+    { title: "Grandma arrives", date: "1958-03-02", note: "Café, Ελλάδα & “quotes”", url: "https://example.com/?a=1&b=2" },
+    { title: "First job", date: "1999", note: "", url: "" }
+  ];
+  const state = { from: 1901, to: 2026, lanes: ["events"], metrics: [], premierStates: [], removed: [],
+    categories: [], order: [], custom };
+  const hash = at.encodeState(state);
+  assert.match(hash, /mine=[A-Za-z0-9_-]+/);
+  const back = at.decodeState(`#${hash}`, { from: 1901, to: 2026, lanes: [], metrics: [] });
+  assert.deepEqual(JSON.parse(JSON.stringify(back.custom)), custom);
+  assert.equal(at.encodeState({ ...state, custom: [] }).includes("mine="), false);
+  for (const junk of ["!!!", "bm90IGpzb24", at.encodeCustomEvents([]).slice(0, 2), "W1siIiwiMTk1OCJdXQ"]) {
+    assert.deepEqual([...at.decodeState(`#mine=${junk}`, { from: 1901, to: 2026, lanes: [], metrics: [] }).custom], []);
+  }
+});
+
+test("your events are credited to the chart's maker in the sources", () => {
+  const data = { history, offices, metrics, portraits, handbook };
+  const base = { from: 1901, to: 2026, lanes: ["events"], metrics: [], premierStates: [], removed: [], categories: [], order: [] };
+  const label = "Events in black were added by whoever made this chart";
+  assert.ok(at.chartSources(data, { ...base, custom: [{ title: "x", date: "1958" }] }).some(([l]) => l === label));
+  assert.ok(!at.chartSources(data, { ...base, custom: [{ title: "x", date: "1850" }] }).some(([l]) => l === label));
+  assert.ok(!at.chartSources(data, { ...base, custom: [] }).some(([l]) => l === label));
+});
