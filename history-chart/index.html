@@ -54,6 +54,18 @@ scripts:
                 <span class="hint">Events to show</span>
                 <div id="categoryOptions" class="chip-row"></div>
             </div>
+            <div id="customRow" class="custom-events">
+                <span class="hint">Your events: add your own to the Events lane. They're kept in the link, so Copy link shares them and downloads include them.</span>
+                <form id="customForm" class="custom-form" novalidate>
+                    <label><span>What happened</span> <input id="customTitle" type="text" maxlength="80" required></label>
+                    <label><span>When</span> <input id="customDate" type="text" inputmode="numeric" placeholder="e.g. 11/11/1975" required></label>
+                    <label><span>Note <span class="optional">(optional)</span></span> <input id="customNote" type="text" maxlength="280"></label>
+                    <label><span>Link <span class="optional">(optional)</span></span> <input id="customUrl" type="text" inputmode="url" autocomplete="url" maxlength="500" placeholder="https://"></label>
+                    <button type="submit" class="button button-secondary">Add event</button>
+                    <span id="customStatus" class="hint" role="status" aria-live="polite"></span>
+                </form>
+                <ul id="customList" class="custom-list"></ul>
+            </div>
             <p id="removedRow" class="hint" hidden><span id="removedCount"></span> <button id="restoreRemoved" type="button" class="button button-ghost">Put them all back</button></p>
         </div>
 

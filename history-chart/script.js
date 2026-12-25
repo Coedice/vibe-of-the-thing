@@ -664,6 +664,9 @@ function chartSources(data, state) {
     items.push(["Royal commissions: Parliamentary Handbook", handbook("/resources/royal-commissions")]);
   }
   if (lanes.includes("events")) items.push(["Events: each event's Wikipedia article", wiki("History_of_Australia")]);
+  if (lanes.includes("events") && (state.custom || []).some((e) => toYear(e.date) >= state.from && toYear(e.date) <= state.to)) {
+    items.push(["Events in black were added by whoever made this chart", null]);
+  }
   if (["monarch", "gg", "pm", "premier", "parties", "wars", "events"].some((l) => lanes.includes(l)) && data.portraits) {
     items.push(["Pictures and logos: Wikimedia Commons and Wikipedia", data.portraits.source]);
   }
@@ -717,6 +720,82 @@ function formatValue(value, unit) {
   return text;
 }
 
+/* ------------------------------------------------------------------ Your events */
+
+/* Events people add themselves. They live in the link (mine=), so a shared link
+   or a downloaded image carries them, and nothing is stored anywhere else. */
+const CUSTOM_LIMITS = { title: 80, note: 280, url: 500, count: 50 };
+
+/* A date as typed: 1975, 1975-11, 1975-11-11, 11/11/1975, 11/1975, or a negative
+   year for BCE. Returns the chart's own form (YYYY, YYYY-MM, YYYY-MM-DD or -N),
+   or null when it can't be read or doesn't exist. */
+function parseUserDate(text) {
+  const value = String(text || "").trim();
+  if (/^-\d{1,5}$/.test(value)) return Number(value) >= DEEP_START ? value : null;
+  const pad = (n) => String(n).padStart(2, "0");
+  let y;
+  let m = null;
+  let d = null;
+  let match;
+  if ((match = value.match(/^(\d{4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/))) {
+    [y, m, d] = [Number(match[1]), match[2] && Number(match[2]), match[3] && Number(match[3])];
+  } else if ((match = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) {
+    [d, m, y] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  } else if ((match = value.match(/^(\d{1,2})\/(\d{4})$/))) {
+    [m, y] = [Number(match[1]), Number(match[2])];
+  } else {
+    return null;
+  }
+  if (y > Math.ceil(NOW_YEAR)) return null;
+  if (!m) return String(y);
+  if (m < 1 || m > 12) return null;
+  if (!d) return `${y}-${pad(m)}`;
+  const real = new Date(Date.UTC(y, m - 1, d));
+  if (real.getUTCMonth() !== m - 1 || real.getUTCDate() !== d) return null;
+  return `${y}-${pad(m)}-${pad(d)}`;
+}
+
+/* One added event, cleaned: a title, a date, an optional note and an optional
+   http(s) link. Returns null when there's no title or the date can't be read. */
+function cleanCustomEvent(raw) {
+  const title = String((raw && raw.title) || "").trim().slice(0, CUSTOM_LIMITS.title);
+  const date = parseUserDate(raw && raw.date);
+  if (!title || !date) return null;
+  const note = String((raw && raw.note) || "").trim().slice(0, CUSTOM_LIMITS.note);
+  let url = String((raw && raw.url) || "").trim().slice(0, CUSTOM_LIMITS.url);
+  if (url && !/^https?:\/\//i.test(url)) url = `https://${url}`;
+  try {
+    if (url && !/^https?:$/.test(new URL(url).protocol)) url = "";
+  } catch {
+    url = "";
+  }
+  return { title, date, note, url };
+}
+
+/* The list as text for the link: JSON in URL-safe base64. */
+function encodeCustomEvents(events) {
+  const rows = events.map((e) => [e.title, e.date, e.note || "", e.url || ""]);
+  const bytes = new TextEncoder().encode(JSON.stringify(rows));
+  let binary = "";
+  bytes.forEach((b) => { binary += String.fromCharCode(b); });
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/* Back from the link. Anything unreadable is dropped rather than breaking the chart. */
+function decodeCustomEvents(text) {
+  if (!text) return [];
+  try {
+    const binary = atob(String(text).replace(/-/g, "+").replace(/_/g, "/"));
+    const rows = JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0))));
+    if (!Array.isArray(rows)) return [];
+    return rows.slice(0, CUSTOM_LIMITS.count)
+      .map((r) => Array.isArray(r) && cleanCustomEvent({ title: r[0], date: r[1], note: r[2], url: r[3] }))
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
 /* ------------------------------------------------------------------ Share state */
 
 function encodeState(state) {
@@ -729,6 +808,7 @@ function encodeState(state) {
   if (state.removed.length) params.set("removed", state.removed.join(","));
   if (state.categories.join() !== DEFAULT_CATEGORIES.join()) params.set("events", state.categories.join(","));
   if (state.order && state.order.length) params.set("order", state.order.join(","));
+  if (state.custom && state.custom.length) params.set("mine", encodeCustomEvents(state.custom));
   return params.toString().replace(/%2C/g, ",");
 }
 
@@ -755,7 +835,8 @@ function decodeState(hash, defaults) {
     premierStates: [...new Set(states)].sort((a, b) => STATES.indexOf(a) - STATES.indexOf(b)),
     removed: list("removed", []),
     categories: list("events", DEFAULT_CATEGORIES),
-    order: list("order", []).filter((key) => /^[a-z0-9-]+$/.test(key))
+    order: list("order", []).filter((key) => /^[a-z0-9-]+$/.test(key)),
+    custom: decodeCustomEvents(params.get("mine"))
   };
 }
 
@@ -1299,9 +1380,11 @@ function drawTimeline(svgNode, data, state, width) {
   }
 
   function drawEvents() {
+    const mine = (state.custom || []).map((e, i) => ({ ...e, text: e.note, custom: i }));
     const events = data.history.events
       .filter((e) => state.categories.includes(e.category))
       .filter((e) => !state.removed.includes(itemId(e)))
+      .concat(mine)
       .map((e) => ({ ...e, year: toYear(e.date) }))
       .filter((e) => e.year >= state.from && e.year <= state.to)
       .sort((a, b) => a.year - b.year);
@@ -1332,9 +1415,14 @@ function drawTimeline(svgNode, data, state, width) {
       const cx = x(event.year);
       const overflow = rows[i] >= maxRows;
       const ty = top + (overflow ? maxRows - 1 : rows[i]) * LAYOUT.eventRow + LAYOUT.eventRow / 2;
-      const item = g.append("g").attr("class", `event category-${categoryIndex.get(event.category)}`)
-        .attr("data-remove", itemId(event));
-      link(item, event.source, `${event.title}, ${event.when || formatDate(event.date)}`);
+      const isMine = event.custom !== undefined;
+      const item = g.append("g")
+        .attr("class", isMine ? "event category-custom" : `event category-${categoryIndex.get(event.category)}`)
+        .attr("data-remove", isMine ? `mine-${event.custom}` : itemId(event));
+      const label = `${event.title}, ${event.when || formatDate(event.date)}`;
+      if (!isMine) link(item, event.source, label);
+      else if (event.url) item.attr("data-href", event.url).attr("tabindex", 0).attr("role", "link").attr("aria-label", label);
+      else item.attr("tabindex", 0).attr("aria-label", label);
       stems.append("line").attr("x1", cx).attr("x2", cx).attr("y1", top).attr("y2", ty)
         .attr("class", "event-stem");
       item.append("circle").attr("cx", cx).attr("cy", ty).attr("r", 4.5).attr("class", "event-dot");
@@ -1343,8 +1431,13 @@ function drawTimeline(svgNode, data, state, width) {
           .attr("text-anchor", flipped[i] ? "end" : "start").attr("class", "event-label")
           .text(event.title);
       }
-      tip(item, event.title, [event.when || formatDate(event.date), event.text, "Click to read more on Wikipedia"],
-        eventPicture(data.portraits, event), { tag: categoryName.get(event.category) });
+      if (isMine) {
+        tip(item, event.title, [formatDate(event.date), event.note, event.url && "Click to open your link"],
+          null, { tag: "Your event" });
+      } else {
+        tip(item, event.title, [event.when || formatDate(event.date), event.text, "Click to read more on Wikipedia"],
+          eventPicture(data.portraits, event), { tag: categoryName.get(event.category) });
+      }
     });
     laneRows.push({ id: "events", top, height });
     y += height + LAYOUT.laneGap;
@@ -1481,7 +1574,9 @@ function drawTimeline(svgNode, data, state, width) {
       line += 1;
       cursor = 12;
     }
-    const a = footer.append("a").attr("href", url).attr("target", "_blank").attr("rel", "noopener");
+    const a = url
+      ? footer.append("a").attr("href", url).attr("target", "_blank").attr("rel", "noopener")
+      : footer;
     a.append("text").attr("x", cursor).attr("y", lineY(line)).text(label + (i < sources.length - 1 ? ";" : "."));
     cursor += w;
   });
@@ -1710,12 +1805,70 @@ document.addEventListener("DOMContentLoaded", async () => {
       input.checked = state.premierStates.includes(input.value);
     });
     document.getElementById("premierRow").hidden = !state.lanes.includes("premier");
+    renderCustomList();
     const removedRow = document.getElementById("removedRow");
     removedRow.hidden = !state.removed.length;
     document.getElementById("removedCount").textContent = state.removed.length === 1
       ? "1 event or war removed from the chart."
       : `${state.removed.length} events and wars removed from the chart.`;
   }
+
+  /* Your events: the form adds one, the list shows them with a remove button. */
+  const customList = document.getElementById("customList");
+  const customStatus = document.getElementById("customStatus");
+  function renderCustomList() {
+    customList.textContent = "";
+    (state.custom || []).forEach((event, i) => {
+      const li = document.createElement("li");
+      const text = document.createElement("span");
+      text.textContent = `${event.title}, ${formatDate(event.date)}`;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "button button-ghost";
+      remove.dataset.mine = String(i);
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", `Remove ${event.title}`);
+      li.append(text, remove);
+      customList.appendChild(li);
+    });
+  }
+  function removeCustom(index) {
+    update({ custom: state.custom.filter((_, i) => i !== index) });
+  }
+  customList.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-mine]");
+    if (button) removeCustom(Number(button.dataset.mine));
+  });
+  document.getElementById("customForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const field = (id) => document.getElementById(id);
+    const raw = { title: field("customTitle").value, date: field("customDate").value,
+      note: field("customNote").value, url: field("customUrl").value };
+    if (!raw.title.trim()) {
+      customStatus.textContent = "Give it a name.";
+      return field("customTitle").focus();
+    }
+    const added = cleanCustomEvent(raw);
+    if (!added) {
+      customStatus.textContent = "Couldn't read that date. Try 1975, 11/1975, 11/11/1975 or -40000.";
+      return field("customDate").focus();
+    }
+    if ((state.custom || []).length >= CUSTOM_LIMITS.count) {
+      customStatus.textContent = `That's the most a link can hold (${CUSTOM_LIMITS.count}).`;
+      return null;
+    }
+    const year = toYear(added.date);
+    const changes = { custom: [...(state.custom || []), added] };
+    if (!state.lanes.includes("events")) changes.lanes = [...state.lanes, "events"];
+    /* Widen the view if the new event is outside it, so it shows straight away. */
+    if (year < state.from) changes.from = Math.floor(year);
+    if (year > state.to) changes.to = Math.ceil(year);
+    update(changes);
+    customStatus.textContent = `Added ${added.title}.`;
+    ["customTitle", "customDate", "customNote", "customUrl"].forEach((id) => { field(id).value = ""; });
+    field("customTitle").focus();
+    return null;
+  });
 
   function update(changes = {}) {
     state = { ...state, ...changes };
@@ -2035,16 +2188,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     clearTimeout(hideTimer);
     removeButton.hidden = true;
     tooltip.hidden = true;
-    update({ removed: [...new Set([...state.removed, id])] });
+    if (/^mine-\d+$/.test(id)) return removeCustom(Number(id.slice(5)));
+    return update({ removed: [...new Set([...state.removed, id])] });
   };
   svgNode.addEventListener("click", (event) => {
     const mark = event.target.closest("[data-href]");
     if (mark) window.open(mark.dataset.href, "_blank", "noopener");
   });
   svgNode.addEventListener("keydown", (event) => {
-    const mark = event.target.closest("[data-href]");
+    const mark = event.target.closest("[data-href], [data-remove]");
     if (!mark) return;
-    if (event.key === "Enter" || event.key === " ") {
+    if ((event.key === "Enter" || event.key === " ") && mark.dataset.href) {
       event.preventDefault();
       window.open(mark.dataset.href, "_blank", "noopener");
     } else if ((event.key === "Delete" || event.key === "Backspace") && mark.dataset.remove) {
