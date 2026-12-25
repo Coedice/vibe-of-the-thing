@@ -4,7 +4,7 @@ lower: Legislative Assembly
 upper: null
 source_url: https://www.legislation.qld.gov.au/browse/bills
 note: The Parliament's own site is closed for maintenance, and this source lists bills introduced and Acts passed but not bills that were defeated or withdrawn, so those stay in Pending. Members' parties and photos come from Wikidata and Wikipedia.
-updated: '2026-12-24'
+updated: '2026-12-25'
 parties:
 - Greens
 - Independent
