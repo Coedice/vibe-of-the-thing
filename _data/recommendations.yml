@@ -16168,6 +16168,18 @@ reports:
   recommendations: []
 - think_tank: Superpower Institute
   slug: superpower
+  source_url: https://www.superpowerinstitute.com.au/resource/file-a8c79df910bb49f883401a4889eade0fbd424f23-pdf/Critical Minerals List and Strategic Materials List review 2026.pdf
+  page_url: https://www.superpowerinstitute.com.au/work/critical-minerals-list-and-strategic-materials-list-review-2026
+  title: Add DR-grade iron ore to the Critical Minerals List
+  kind: report
+  date: '2026-12-21'
+  pages: 7
+  recommendations:
+  - text: 'Summary The Superpower Institute recommends that: 1.​ Direct reduction (DR)-grade iron ore, defined as magnetite concentrate or pellets of at least 67 per cent iron with low silica and alumina, be added to the Critical Minerals List. 2.​ Alternatively, if the review finds it does not fully meet the supply-chain vulnerability criterion, it be added to the Strategic Materials List.'
+    page: 3
+    rule: sentence
+- think_tank: Superpower Institute
+  slug: superpower
   source_url: https://www.superpowerinstitute.com.au/resource/file-54056b1734e77031cb7f72c97bc9eba943585961-pdf/TSI_WA-Green-Iron-Roadmap_Report.pdf
   page_url: https://www.superpowerinstitute.com.au/work/western-australia-green-iron-roadmap
   title: 'Western Australia Green Iron Roadmap: Turning ambition into action'
@@ -17215,6 +17227,129 @@ reports:
   recommendations: []
 - think_tank: Centre for Independent Studies
   slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2026/06/CIS-Submission-on-Housing-Supply-to-PC.pdf
+  page_url: https://www.cis.org.au/submission/response-to-the-productivity-commissions-interim-report-on-housing-supply-regulation/
+  title: CIS Submission on Housing Supply to PC
+  kind: submission
+  date: '2026-09-21'
+  pages: 16
+  recommendations:
+  - text: Nevertheless, the federal government should provide assistance, education and encouragement. 2.1 Incentive payments The New Homes Bonus is a simple and direct method of encouraging and assisting states to build more homes.
+    page: 4
+    rule: sentence
+  - text: The Commonwealth government should stop funding AHURI and NHSAC and reallocate their funding to a housing research centre with a significant modelling capacity committed to public education.
+    page: 7
+    rule: sentence
+  - text: Other states should follow this approach (perhaps an appropriate policy for NCP payments).
+    page: 10
+    rule: sentence
+  - text: The NSW government needs to start applying graduated remedies to laggard councils.
+    page: 10
+    rule: sentence
+  - text: Central governments should also weigh the preferences of those who like high-density living.
+    page: 15
+    rule: sentence
+  - text: Accordingly, central governments should over-ride local restrictions.
+    page: 16
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2026/09/Response-to-the-Productivity-Commissions-interim-report-on-housing-supply-regulation.pdf
+  page_url: https://www.cis.org.au/submission/response-to-the-productivity-commissions-interim-report-on-housing-supply-regulation/
+  title: Response to the Productivity Commission’s interim report on housing supply regulation
+  kind: submission
+  date: '2026-09-21'
+  pages: 9
+  recommendations:
+  - text: 'As the Grattan Institute (2022 p19) argues: The Federal Government should offer incentive payments based on clear and achievable targets'
+    page: 5
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2026/08/IA159-civic-failure.pdf
+  page_url: https://www.cis.org.au/publication/antisemitism-civic-failure-and-the-limits-of-fragmented-policy/
+  title: Antisemitism, Civic Failure and the Limits of Fragmented Policy
+  kind: policy brief
+  date: '2026-08-05'
+  pages: 4
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2026/07/Submission-to-Inquiry-into-the-Factors-Driving-Educational-Attainment-CIS.pdf
+  page_url: https://www.cis.org.au/submission/submission-to-the-house-of-representatives-standing-committee-on-education-inquiry-into-the-factors-driving-educational-attainment/
+  title: Submission to the House of Representatives Standing Committee on Education Inquiry into the Factors Driving Educational Attainment
+  kind: submission
+  date: '2026-07-22'
+  pages: 11
+  recommendations:
+  - text: Following the WA example, state and territory senior certification options should include a requirement for students to have demonstrated a minimum literacy and numeracy standard equivalent to Year 9 NAPLAN.
+    page: 1
+    rule: numbered
+  - text: The Australian Curriculum should be progressively reviewed to ensure it is sufficiently detailed, coherent and builds ambitious knowledge across years to support teachers to design evidenceinformed teaching and learning programs.
+    page: 1
+    rule: numbered
+  - text: Australian governments should invest in curriculum support and professional development resources to enable more schools to prevent students falling behind through higher quality whole-class instruction.
+    page: 1
+    rule: numbered
+  - text: Commission AERO or a similar body to develop a repertoire of screening tools for all year levels that are most predictive of success in the domain (reading or maths) as well as more detailed diagnostic assessments for students flagged through initial screening.
+    page: 1
+    rule: numbered
+  - text: Education ministers should work to streamline and strengthen pathways for schoolbased research by including wider mutual recognition of research application processes to reduce duplication, clearer timeframes for review, and prioritising grants for rigorous intervention research that uses quantitative and criterion-linked measures.
+    page: 1
+    rule: numbered
+  - text: Commission AERO or a similar body to conduct a desktop review of intervention programs deemed promising based on existing literature and practice, and use it to form the basis for randomised controlled trials and efficacy studies in Australian schools.
+    page: 1
+    rule: numbered
+  - text: The Australian Government should work with Education Ministers from the states and territories to develop and administer a regular national teacher survey on student behaviour, including measures of classroom disruption, school climate, and the impact of student behaviour on teaching and learning.
+    page: 1
+    rule: numbered
+  - text: The Australian Government should direct the Australian Curriculum, Assessment and Reporting Authority (ACARA) to develop and implement a national behaviour curriculum that explicitly teaches behavioural expectations and clearly defines what positive behaviour looks like.
+    page: 1
+    rule: numbered
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2022/04/CIS-Submission-on-Housing-to-PC-Productivity-Inquiry.pdf
+  page_url: https://www.cis.org.au/submission/submission-to-the-productivity-commission-inquiry-into-housing-supply-regulation/
+  title: CIS Submission on Housing to PC Productivity Inquiry
+  kind: submission
+  date: '2026-06-30'
+  pages: 14
+  recommendations:
+  - text: As a community, Australia needs to be more accepting of high-density housing. We have been too resistant to change and the resulting lack of urban infill has made housing too expensive. We have placed too much weight on preservation of old structures and the interests of old, wealthy homeowners and not enough weight on the interests of renters and future generations of home buyers. This change in attitude requires a public education campaign. The Productivity Commission is ideally placed to take a leading role in that. It is not the Commission’s role to call for a change in values.
+    page: 11
+    rule: numbered
+  - text: 'Decisions on land use are primarily the responsibility of state and (to a lesser extent) local governments. They need to stop saying ‘no’ and start saying ‘yes’. Primarily, that requires a change in attitude, as discussed in Recommendation 1. That said, processes can be made less hostile to development. More specific recommendations, which vary in their applicability from state to state, include:'
+    page: 11
+    rule: numbered
+  - text: As recommended by the recent Federal Parliamentary Inquiry into housing, the Commonwealth government should encourage better decision-making by lower levels of government with financial grants. For example, it could replace some existing unconditional grants and infrastructure spending
+    page: 11
+    rule: numbered
+  - text: State and Territory land authorities need to release more land. This is most clearly a problem in the Australian Capital Territory where the Suburban Land Agency abuses its monopoly position for revenue-raising purposes (Stanhope and Ahmed, 2021).
+    page: 12
+    rule: numbered
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2026/06/Submission-to-Inquiry-into-Treasury-Laws-Amendment-Bill-2026.pdf
+  page_url: https://www.cis.org.au/submission/submission-to-the-inquiry-into-the-treasury-laws-amendment-tax-reform-no-1-bill-2026-and-a-related-bill/
+  title: Submission to the inquiry into the Treasury Laws Amendment (Tax Reform No. 1) Bill 2026 and a related bill
+  kind: submission
+  date: '2026-06-14'
+  pages: 14
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2026/05/AP107-Pre-budget-roundtable.pdf
+  page_url: https://www.cis.org.au/publication/stop-spending-start-fixing-a-blunt-critique-of-australias-broken-budget/
+  title: 'Stop Spending, Start Fixing: A blunt critique of Australia''s broken budget'
+  kind: submission
+  date: '2026-05-06'
+  pages: 24
+  recommendations:
+  - text: Overall, government must avoid making the Reserve Bank’s task harder, aim for tighter or at least non-stimulatory fiscal settings, and focus on long-term fiscal sustainability rather than short-term demand support.
+    page: 8
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2026/06/CIS-Interim-Submission-to-Royal-Commission-on-Antisemitism-and-Social-Cohesion.pdf
   page_url: https://www.cis.org.au/submission/interim-submission-to-the-royal-commission-into-antisemitism-and-social-cohesion/
   title: Interim submission to the Royal Commission into Antisemitism and Social Cohesion
@@ -17224,6 +17359,24 @@ reports:
   recommendations:
   - text: We urge the Commission to examine how this dynamic has operated within universities, where Jewish students have encountered environments in which Zionism is equated with racism and open intellectual inquiry has been chilled.
     page: 3
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2026/02/PP62-Heritage-Paper.pdf
+  page_url: https://www.cis.org.au/publication/reform-of-heritage-legislation/
+  title: Reform of Heritage Legislation
+  kind: report
+  date: '2026-02-25'
+  pages: 20
+  recommendations:
+  - text: SGS (p17, Appendix F.4) recommends that “For valuing an individual asset, the appropriate catchment is the area in which there are no other substitutable/similar heritage assets”.
+    page: 6
+    rule: sentence
+  - text: Councils should be free to modify the listing based on a simple majority vote of councillors, requiring whatever extra information they judge to be necessary.
+    page: 10
+    rule: sentence
+  - text: So councils should be free to consider them jointly.
+    page: 10
     rule: sentence
 - think_tank: Centre for Independent Studies
   slug: cis
@@ -17266,6 +17419,21 @@ reports:
   recommendations: []
 - think_tank: Centre for Independent Studies
   slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2025/11/AP93-Cashflow-Tax-for-Australia.pdf
+  page_url: https://www.cis.org.au/publication/the-unworkable-solution-an-economic-assessment-of-a-cashflow-tax-for-australia/
+  title: 'The Unworkable Solution: Analysis of a Cashflow Tax for Australia'
+  kind: report
+  date: '2025-11-05'
+  pages: 16
+  recommendations:
+  - text: Policymakers must choose between a simpler R-base that is conceptually neat but fragile at the boundary, or an R+F-base that is more comprehensive, but harder to operate.
+    page: 8
+    rule: sentence
+  - text: For the tax to work as advertised the authorities must be able to distinguish between normal returns and rents.
+    page: 12
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2026/01/CIS-Submission-to-AEMCs-ISP-Jurisdictional-Policies-Consultation-Paper.pdf
   page_url: https://www.cis.org.au/submission/submission-to-aemcs-treatment-of-policies-and-costs-in-the-isp-consultation-paper/
   title: Submission to AEMC’s Treatment of policies and costs in the ISP Consultation Paper
@@ -17285,6 +17453,15 @@ reports:
   - text: Governments should maintain a consistent safety floor supported by risk-based inspection, enforcement, and transparency about incidents and breaches.
     page: 6
     rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2025/11/CIS-Submission-to-Warracknabeal-Energy-Park-Inquiry.pdf
+  page_url: https://www.cis.org.au/submission/submission-to-the-warracknabeal-energy-park-inquiry/
+  title: Submission to the Warracknabeal Energy Park Inquiry
+  kind: submission
+  date: '2025-09-30'
+  pages: 8
+  recommendations: []
 - think_tank: Centre for Independent Studies
   slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2026/01/Submission-to-INSLM.pdf
@@ -17395,6 +17572,15 @@ reports:
     rule: sentence
 - think_tank: Centre for Independent Studies
   slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2025/09/CIS-Submission-to-the-Senate-Inquiry-on-Information-Integrity-on-Climate-Change-and-Energy.pdf
+  page_url: https://www.cis.org.au/submission/submission-to-the-senate-inquiry-on-information-integrity/
+  title: Submission to the Senate Inquiry on Information Integrity
+  kind: submission
+  date: '2025-09-12'
+  pages: 4
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2025/09/CIS-Submission-to-VNI-West-SSI-Application.pdf
   page_url: https://www.cis.org.au/submission/submission-to-vni-west-state-significant-infrastructure-application/
   title: Submission to VNI West State Significant Infrastructure Application
@@ -17402,6 +17588,48 @@ reports:
   date: '2025-08-18'
   pages: 7
   recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2025/08/AP87-Economic-Reform-Roundtable.pdf
+  page_url: https://www.cis.org.au/publication/our-prosperity-is-slipping-away-submission-to-economic-reform-roundtable/
+  title: 'Our Prosperity is Slipping: Submission to Economic Reform Roundtable'
+  kind: submission
+  date: '2025-08-17'
+  pages: 16
+  recommendations:
+  - text: Second, the government must finish the job on teacher training and teaching practice.
+    page: 12
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2025/08/AP86-productivity-CORE.pdf
+  page_url: https://www.cis.org.au/publication/addressing-australias-productivity-problem-core-blueprint-to-unshackle-productivity/
+  title: Addressing Australia's Productivity Problem. Blueprint to Unshackle Growth
+  kind: policy brief
+  date: '2025-08-13'
+  pages: 20
+  recommendations:
+  - text: For this reason, we consider Australia’s governments should legislate to introduce a Charter of Regulatory Effectiveness (CORE).
+    page: 5
+    rule: sentence
+  - text: The most important point is that schools should provide the foundation in terms of literacy, numeracy, and scientific understanding of the world on which later training and work experience can build.
+    page: 8
+    rule: sentence
+  - text: He recommends that fiscal rules should be reinvigorated including a program of rolling expenditure reviews.
+    page: 9
+    rule: sentence
+  - text: 7 However, governments should undertake activities that would not otherwise occur, (such as non-commercial research and development) and ensure that the results of this work are made easily available to the public.
+    page: 11
+    rule: sentence
+  - text: Policies to increase the capacity to innovate Governments should provide for basic research that would not otherwise be undertaken and disseminate the results.
+    page: 12
+    rule: sentence
+  - text: Schools must provide strong core capabilities in literacy, numeracy, and science, and adopt effective teaching methods to lift student performance.
+    page: 16
+    rule: sentence
+  - text: Governments should also invest in non-commercial research and make public sector data and research results widely accessible to spur privatesector innovation.
+    page: 17
+    rule: sentence
 - think_tank: Centre for Independent Studies
   slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2025/07/CIS-submission-to-NSW-Heritage-review.pdf
@@ -17474,6 +17702,27 @@ reports:
   - text: We urge AEMO to revise its approach to scenario development by ensuring policy assumptions are treated as variables to be tested rather than fixed outcomes.
     page: 1
     rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2024/03/CIS-Submission-Superannuation-and-Housing.pdf
+  page_url: https://www.cis.org.au/publication/super-for-housing/
+  title: CIS Submission Superannuation and Housing
+  kind: submission
+  date: '2025-03-12'
+  pages: 16
+  recommendations:
+  - text: Governments should be actively considering ways to ameliorate this shock and make it less likely to recur in future.
+    page: 14
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2025/03/1997_Paper.pdf
+  page_url: https://www.cis.org.au/publication/super-for-housing/
+  title: 1997 Paper
+  kind: report
+  date: '2025-03-12'
+  pages: 41
+  recommendations: []
 - think_tank: Centre for Independent Studies
   slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2025/11/GenCost-2024-25-Submission.pdf
@@ -17551,6 +17800,15 @@ reports:
   recommendations: []
 - think_tank: Centre for Independent Studies
   slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2024/10/Fabians-Aug2024.pdf
+  page_url: https://www.cis.org.au/publication/land-use-restrictions-and-the-australian-housing-policy-debate/
+  title: Land Use Restrictions and the Australian Housing Policy Debate
+  kind: policy brief
+  date: '2024-10-15'
+  pages: 4
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2025/09/CIS-Submission-to-Senate-Inquiry-re-Government-Policy-in-the-ISP.pdf
   page_url: https://www.cis.org.au/submission/submission-to-select-committee-on-energy-planning-and-regulation-in-australia-regarding-government-policy-in-the-integrated-system-plan/
   title: Submission to Select Committee on Energy Planning and Regulation in Australia regarding Government Policy in the Integrated System Plan
@@ -17572,12 +17830,81 @@ reports:
     rule: section
 - think_tank: Centre for Independent Studies
   slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2025/11/CIS-Submission-to-the-Independent-Review-of-Education-in-Tasmania-final.pdf
+  page_url: https://www.cis.org.au/submission/submission-to-the-independent-review-of-education-in-tasmania/
+  title: Submission to the Independent Review of Education in Tasmania
+  kind: submission
+  date: '2024-10-04'
+  pages: 22
+  recommendations:
+  - text: The Tasmanian government to develop, or partner with relevant experts to develop, resources suitable for helping schools to develop a behaviour curriculum.
+    page: 3
+    rule: numbered
+  - text: The Tasmanian government to take a clear position on the topic of what evidence-based teaching looks like, which is the use of explicit teaching frameworks based on the science of learning.
+    page: 3
+    rule: numbered
+  - text: The Tasmanian government should work with schools to surface high-quality and relevant curriculum teaching resources that utilise explicit models of teaching (or partner with other providers if this is not possible) and make these available to all schools.
+    page: 3
+    rule: numbered
+  - text: To complement and build on the work done in literacy, the Tasmanian government should make maths and numeracy a key focus of further reforms.
+    page: 3
+    rule: numbered
+  - text: Invest in curriculum support and professional development resources to enable more schools to prevent students falling behind, with a more consistent and evidence-based approach to Tier 1 instruction.
+    page: 3
+    rule: numbered
+  - text: Develop a repertoire of screening tools for all year levels that are most predictive of success in the domain (reading or maths) as well as more detailed diagnostic assessment for students flagged through initial screening.
+    page: 3
+    rule: numbered
+  - text: Develop and research a numeracy screening tool for Foundation and Year 1 students based on CIS number sense research.
+    page: 3
+    rule: numbered
+  - text: Conduct a desktop review of interventions deemed promising based on existing literature and practice in Australia and overseas, and use it to form the basis for randomised controlled trials and efficacy studies in Australian schools. The findings should be used to inform planning for scale.
+    page: 3
+    rule: numbered
+  - text: The Tasmanian government should move towards a pilot program of MTSS that embeds all the enabling factors discussed above, and where pilot schools are selected carefully on the basis of capacity as well as need. Findings from research in pilot schools are then used to create a playbook for effective MTSS delivery.
+    page: 4
+    rule: numbered
+  - text: Both NAPLAN and PAT data should be monitored to see whether students are catching up, keeping up or moving up.
+    page: 4
+    rule: numbered
+  - text: DECYP and its schools should conduct an annual behaviour survey of students and teachers and report on this at both the school level at regular intervals and annually at the state level in annual reports.
+    page: 4
+    rule: numbered
+  - text: Based on the WA model of Year 9 NAPLAN or OLNA being a prerequisite for senior secondary certification, Tasmania should implement a similar model.
+    page: 4
+    rule: numbered
+  - text: School-level accountability should occur through schools setting their own strategic plans that contain localised targets, but schools should also be responsive to their communities by reporting publicly to their communities at regular intervals e.g. every three years.
+    page: 4
+    rule: numbered
+  - text: DECYP should also report statewide or regional figures in the areas covered above, such as by reporting the proportion of schools meeting their goals, on track to meeting their goals or making insufficient progress.
+    page: 4
+    rule: numbered
+- think_tank: Centre for Independent Studies
+  slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2024/06/Submission-to-AER-review-of-CBA-and-RIT-guidelines.pdf
   page_url: https://www.cis.org.au/submission/submission-to-aers-cost-benefit-analysis-and-rit-application-guidelines-draft-amendments/
   title: Submission to AER’s Cost Benefit Analysis and RIT Application Guidelines Draft Amendments
   kind: submission
   date: '2024-09-20'
   pages: 7
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2016/08/op148.pdf
+  page_url: https://www.cis.org.au/publication/where-to-now-the-road-ahead-for-indigenous-policy/
+  title: 'Homeland Truths: The Unspoken Epidemic of Violence in Indigenous Communities, CIS Occasional Paper 148'
+  kind: working paper
+  date: '2024-07-31'
+  pages: 32
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2021/01/pp34.pdf
+  page_url: https://www.cis.org.au/publication/where-to-now-the-road-ahead-for-indigenous-policy/
+  title: 'Worlds Apart: Remote Indigenous disadvantage in the context of wider Australia, CIS Policy Paper 34'
+  kind: working paper
+  date: '2024-07-31'
+  pages: 20
   recommendations: []
 - think_tank: Centre for Independent Studies
   slug: cis
@@ -17719,25 +18046,145 @@ reports:
     rule: sentence
 - think_tank: Centre for Independent Studies
   slug: cis
-  source_url: https://www.cis.org.au/wp-content/uploads/2022/04/CIS-Submission-on-Housing-to-PC-Productivity-Inquiry.pdf
-  page_url: https://www.cis.org.au/submission/submission-to-the-productivity-commission-inquiry-into-australias-productivity-performance/
-  title: 'Australia’s Productivity Performance: Productivity Commission submission'
+  source_url: https://www.cis.org.au/wp-content/uploads/2023/06/AP49-covid-burden.pdf
+  page_url: https://www.cis.org.au/publication/covids-cohort-of-losers-the-intergenerational-burden-of-the-governments-coronavirus-response/
+  title: 'Cohort of losers: generational burden of government Covid response'
   kind: submission
-  date: '2022-03-23'
-  pages: 14
+  date: '2023-06-12'
+  pages: 20
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2023/02/AP43_Alice-Han_Dealing-with-Digital-Yuan-compressed.pdf
+  page_url: https://www.cis.org.au/publication/dealing-with-the-digital-yuan-policy-choices-facing-australia/
+  title: Dealing with the Yuan. Policy choices facing Australia
+  kind: policy brief
+  date: '2023-02-15'
+  pages: 20
   recommendations:
-  - text: As a community, Australia needs to be more accepting of high-density housing. We have been too resistant to change and the resulting lack of urban infill has made housing too expensive. We have placed too much weight on preservation of old structures and the interests of old, wealthy homeowners and not enough weight on the interests of renters and future generations of home buyers. This change in attitude requires a public education campaign. The Productivity Commission is ideally placed to take a leading role in that. It is not the Commission’s role to call for a change in values.
+  - text: Australian policymakers should study these dynamics and evaluate best-practice approaches to navigating relations with China in the field of financial technology.
+    page: 6
+    rule: sentence
+  - text: Moreover, Australian policymakers should be more concerned about the capabilities of e-CNY in monitoring and manipulating financial data and access.
+    page: 17
+    rule: sentence
+  - text: Finally, Australian policymakers should work actively with other central banks including China’s to explore, shape and develop best practices for enhancing the interoperability of global transactions and settlement.
+    page: 17
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2022/11/pp47-Tunny-Wages-2.pdf
+  page_url: https://www.cis.org.au/publication/wages-growth-in-australia-evidence-and-policy-evaluation/
+  title: 'Wages Growth in Australia: Evidence and policy evaluation'
+  kind: policy brief
+  date: '2022-11-23'
+  pages: 16
+  recommendations:
+  - text: Governments should adopt a cautious approach in any policy making directed at boosting wages, as there is a high risk they would do more harm than good.
+    page: 13
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2021/11/ap29.pdf
+  page_url: https://www.cis.org.au/publication/failing-to-teach-the-teacher-an-analysis-of-mathematics-initial-teacher-education/
+  title: 'Initial Teacher Education: analysis of its use in teaching mathematics'
+  kind: report
+  date: '2021-11-24'
+  pages: 40
+  recommendations:
+  - text: Policymakers must ensure that evidencebased practices are included in ITE for prospective mathematics teachers An effective Primary ITE programme would provide a graduate teacher with at least one unit dedicated to explicit instruction in the context of mathematics, and provide the tools to design and deliver curriculum and explicit instruction lessons that manage cognitive load and embed knowledge in students’ long-term memories using strategies that are aligned with current evidence.
+    page: 6
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2021/08/ap24.pdf
+  page_url: https://www.cis.org.au/publication/why-inquiry-based-approaches-harm-students-learning/
+  title: Inquiry Based Learning Approaches Harm Student Learning
+  kind: submission
+  date: '2021-08-10'
+  pages: 15
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2021/07/ap23-snapshot.pdf
+  page_url: https://www.cis.org.au/publication/writing-matters-reversing-a-legacy-of-policy-failure-in-australian-education/
+  title: 'Writing skills matter: reversing education policy failure'
+  kind: policy brief
+  date: '2021-07-27'
+  pages: 3
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/app/uploads/2016/04/policy-autumn-2016.pdf
+  page_url: https://www.cis.org.au/publication/indigenous-suicide-finding-a-catalyst-for-action/
+  title: https://www.cis.org.au/app/uploads/2016/04/policy-autumn-2016.pdf
+  kind: policy brief
+  date: '2021-05-05'
+  pages: 64
+  recommendations:
+  - text: "\aThe corporate sector needs to focus on outcomes not activities in helping Indigenous Australians."
+    page: 3
+    rule: sentence
+  - text: It is tempting to argue that government should get out of the way and not try to ‘help’ Indigenous economic development. However, there is a role for government to play in supporting Indigenous businesses, particularly when it comes to creating a climate conducive to business through regulatory reform.
+    page: 9
+    rule: sentence
+  - text: The corporate sector needs to focus on outcomes not activities when helping Indigenous Australians, argues Nyunggai Warren Mundine W hen I was first appointed as Chair of the Prime Minister’s Indigenous Advisory Council in September 2013, I lost count of the number of people who wanted to tell me about ‘this great Indigenous program that’s really making a difference’.
+    page: 13
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2021/03/ap19-1.pdf
+  page_url: https://www.cis.org.au/publication/implications-of-the-retirement-income-review-public-advocacy-of-private-profligacy/
+  title: 'Retirement Income Review: implications'
+  kind: report
+  date: '2021-03-16'
+  pages: 24
+  recommendations:
+  - text: Government should not define acceptable living standards for the final third its citizens’ lives, and such prescription is unnecessary.
     page: 11
-    rule: numbered
-  - text: 'Decisions on land use are primarily the responsibility of state and (to a lesser extent) local governments. They need to stop saying ‘no’ and start saying ‘yes’. Primarily, that requires a change in attitude, as discussed in Recommendation 1. That said, processes can be made less hostile to development. More specific recommendations, which vary in their applicability from state to state, include:'
-    page: 11
-    rule: numbered
-  - text: As recommended by the recent Federal Parliamentary Inquiry into housing, the Commonwealth government should encourage better decision-making by lower levels of government with financial grants. For example, it could replace some existing unconditional grants and infrastructure spending
-    page: 11
-    rule: numbered
-  - text: State and Territory land authorities need to release more land. This is most clearly a problem in the Australian Capital Territory where the Suburban Land Agency abuses its monopoly position for revenue-raising purposes (Stanhope and Ahmed, 2021).
-    page: 12
-    rule: numbered
+    rule: sentence
+  - text: 12 As 2020 reminded us, life is uncertain.¶¶ Households should be prudent, and governments should pursue policies that are robust against shocks.
+    page: 18
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2020/12/ap18.pdf
+  page_url: https://www.cis.org.au/publication/victims-of-failure-how-the-covid-19-policy-response-let-down-australians/
+  title: 'Victims of failure: how the Covid-19 policy response let down Australians'
+  kind: submission
+  date: '2020-12-08'
+  pages: 37
+  recommendations:
+  - text: It is often assumed those who criticise the response to the pandemic are implying the government should have ‘done nothing’ and ‘let the virus run free’ — this is an oversimplification.
+    page: 7
+    rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2020/10/ap16.pdf
+  page_url: https://www.cis.org.au/publication/the-end-of-monetary-policy/
+  title: The End of Monetary Policy?
+  kind: policy brief
+  date: '2020-10-28'
+  pages: 24
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2020/05/pp28.pdf
+  page_url: https://www.cis.org.au/publication/pain-without-gain-why-school-closures-are-bad-policy/
+  title: 'Pain without gain: why school closures are bad policy'
+  kind: policy brief
+  date: '2020-05-24'
+  pages: 18
+  recommendations:
+  - text: '10 The educational, medical, and economic evidence all point towards the same conclusion: schools should not have closed and should now completely re-open as soon as possible.'
+    page: 14
+    rule: sentence
+  - text: The Victorian, Tasmanian, and ACT governments should consider fast-tracking their current timetables for going back to full-time face-toface learning for all students.
+    page: 14
+    rule: sentence
+  - text: State and territory governments must be held accountable for their decisions.
+    page: 14
+    rule: sentence
 - think_tank: Centre for Independent Studies
   slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2020/01/Centre-for-Independent-Studies-Submission-to-NSW-Curriculum-Review.pdf
@@ -17764,6 +18211,24 @@ reports:
     rule: numbered
 - think_tank: Centre for Independent Studies
   slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2019/09/Measurement-and-outcome-based-funding-in-New-South-Wales-schools-CIS.pdf
+  page_url: https://www.cis.org.au/publication/inquiry-into-measurement-and-outcome-based-funding-in-new-south-wales-schools/
+  title: Inquiry into measurement and outcome-based funding in NSW schools
+  kind: submission
+  date: '2019-08-31'
+  pages: 16
+  recommendations:
+  - text: NSW schools should be more closely aligned with the national curriculum, including in schoolbased and external assessments.
+    page: 2
+    rule: section
+  - text: HSC results should be made publicly transparent for each school, similar to the way NAPLAN results are displayed on the MySchool website, to enable greater transparency of outcomes and help parents to choose the best possible school for their child. School funding should be conditional on this greater transparency of outcomes.
+    page: 2
+    rule: section
+  - text: The NAPLAN tests should be continually improved to gain better quality data for measuring outcomes. Any future review of NAPLAN (whether by ACARA or an external body) should investigate raising the National Minimum Standards.
+    page: 2
+    rule: section
+- think_tank: Centre for Independent Studies
+  slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2018/09/Submission-to-the-Independent-Review-of-the-Australian-Public-Service.pdf
   page_url: https://www.cis.org.au/submission/submission-to-the-independent-review-of-the-australian-public-service/
   title: Submission to the Independent Review of the Australian Public Service
@@ -17786,6 +18251,60 @@ reports:
   - text: Government should where possible increase competition in providing public services by involving the private sector.
     page: 23
     rule: sentence
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2018/06/pp6.pdf
+  page_url: https://www.cis.org.au/publication/what-the-gonski-2-review-got-wrong/
+  title: What the Gonski 2.0 Review got wrong
+  kind: report
+  date: '2018-06-17'
+  pages: 16
+  recommendations:
+  - text: Strengthen the development of the general capabilities, and raise their status within curriculum delivery, by using learning progressions to support clear and structured approaches to their teaching, assessment, reporting and integration with learning areas. The Review’s call for schools to embrace and impart what are often referred to as ‘21st century skills’ or ‘general capabilities’ is a common refrain. It is based on the idea that schools must be ‘future-focused’ and prepare students to be successful in an as yet undefined employment market.
+    page: 6
+    rule: numbered
+  - text: Embed a focus on individual student achievement through continuous learning progress in the policies and practices of all schools and systems, with the expectation that each student should achieve at least one year’s growth throughout each year of schooling.
+    page: 6
+    rule: numbered
+  - text: Develop a new online and on demand student learning assessment tool based on the Australian Curriculum learning progressions. The title of the Review — Through Growth to Achievement — indicates the importance placed by the panel on ensuring growth in student learning. Thinking about growth in learning, as opposed to absolute measures of achievement, is an important distinction. The Review is critical of what it perceives as the current ‘lock step’ movement of students through the curriculum; and acknowledges the wide variation in student ability in each classroom and the difficulty of catering for this variation in classroom teaching.
+    page: 6
+    rule: numbered
+  - text: Establish an independent institution to coordinate the strategic development of a national research and evidence base through the sourcing and generating of research, and the synthesising and promotion of educational evidence that can be easily accessed and implemented to improve student outcomes. The recommendation to establish a national education research and evidence institute is likely to be implemented, although the Coalition federal government has not yet made a specific announcement or funding commitment.
+    page: 6
+    rule: numbered
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2017/12/op161.pdf
+  page_url: https://www.cis.org.au/publication/from-reform-to-retreat-30-years-of-australian-fiscal-policy/
+  title: 'From Reform to Retreat: 30 Years of Australian Fiscal Policy'
+  kind: policy brief
+  date: '2017-12-10'
+  pages: 48
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2017/11/rr35-snapshot.pdf
+  page_url: https://www.cis.org.au/publication/risky-business-the-problems-of-indigenous-business-policy/
+  title: 'Risky business: the problems of Indigenous business policy'
+  kind: policy brief
+  date: '2017-11-29'
+  pages: 4
+  recommendations:
+  - text: "\aHalt the acceleration of the IPP’s 3% procurement target, to eliminate perverse incentives that may see the policy taken advantage of by businesses that are not genuinely Indigenous."
+    page: 3
+    rule: section
+  - text: "\aConsider using incentives in tenders to encourage positive behaviour (i.e. greater weighting given to businesses that employ or sub-contract to Indigenous people)."
+    page: 3
+    rule: section
+  - text: "\aIncrease the availability of IPP data by publishing a full list of contracts awarded under the policy. This will allow for greater clarity around the use of the IPP."
+    page: 3
+    rule: section
+  - text: "\aAbandon the use of the dollar value conversion to help departments to achieve targets, as it can allow for figures to be significantly exaggerated."
+    page: 3
+    rule: section
+  - text: "\aImplement tiers in the policy that render companies ineligible for preferential consideration once they have reached a certain capacity."
+    page: 3
+    rule: section
 - think_tank: Centre for Independent Studies
   slug: cis
   source_url: https://www.cis.org.au/wp-content/uploads/2017/07/Competition-in-human-services-PC-inquiry-CIS-submission-2017-07-14.pdf
@@ -17842,6 +18361,24 @@ reports:
   kind: submission
   date: '2017-04-19'
   pages: 14
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2017/04/budget-discussion-paper-submission-003.pdf
+  page_url: https://www.cis.org.au/publication/comments-on-better-budgeting-discussion-paper/
+  title: Comments on ‘Better Budgeting Discussion Paper’
+  kind: submission
+  date: '2017-04-13'
+  pages: 5
+  recommendations: []
+- think_tank: Centre for Independent Studies
+  slug: cis
+  source_url: https://www.cis.org.au/wp-content/uploads/2017/02/rr23-snapshot-Copy.pdf
+  page_url: https://www.cis.org.au/publication/report-card-on-state-finances/
+  title: Report Card on State Finances
+  kind: report
+  date: '2017-02-19'
+  pages: 4
   recommendations: []
 - think_tank: Centre for Independent Studies
   slug: cis
@@ -33283,6 +33820,21 @@ reports:
     rule: sentence
 - think_tank: People with Disability Australia
   slug: pwd
+  source_url: https://pwd.org.au/wp-content/uploads/2026/12/NCC-PWDA-and-PDA-Background-Paper-Final-1.pdf
+  page_url: null
+  title: 'National Construction Code proposals: What they could mean for people with disability'
+  kind: report
+  date: '2026-12-23'
+  pages: 8
+  recommendations:
+  - text: The Government needs to consider costs for people who rent, buy or own homes, and for the services they rely on.
+    page: 7
+    rule: sentence
+  - text: The Government needs to consider whether the proposed changes would increase the number of homes that people with disability can afford, access and live in safely.
+    page: 7
+    rule: sentence
+- think_tank: People with Disability Australia
+  slug: pwd
   source_url: https://pwd.org.au/wp-content/uploads/2026/12/2026-Annual-Member-Survey.pdf
   page_url: null
   title: 2026 Annual Member Survey
@@ -38951,7 +39503,7 @@ reports:
   page_url: null
   title: SB Senate Community Affairs References Committee-Inquiry into New…
   kind: submission
-  date: '2019-11-20'
+  date: '2019-09-30'
   pages: 37
   recommendations:
   - text: Establish a Senate inquiry into the adequacy of the income support system for people with disability. The Terms of Reference for the inquiry should be designed with people with disability, and should include a review of the current approach and definitions within the impairment tables, debt recovery processes, and ways in which people with disability can be supported to gain entry into open employment, without being punished through the withdrawal of payments.
@@ -39382,60 +39934,6 @@ reports:
     rule: sentence
 - think_tank: People with Disability Australia
   slug: pwd
-  source_url: https://pwd.org.au/wp-content/uploads/2018/11/ACDA_DSS_NDAP_REVIEW_FINAL_290616.pdf
-  page_url: null
-  title: PDF
-  kind: report
-  date: '2018-11-08'
-  pages: 33
-  recommendations:
-  - text: upholding and progressing the human rights of people with disability
-    page: 5
-    rule: section
-  - text: being responsive and inclusive of all disability types and geographic locations as well as diverse groups, including Aboriginal and Torres Strait Islander people with disability, women with disability, children and young people with disability, older people with disability, people from Culturally and Linguistically Diverse (CALD) /Non English Speaking Backgrounds (NESB) with disability and people with disability from LGBTIQA communities
-    page: 5
-    rule: section
-  - text: interconnections with both the NDIS, the NDS and other national reform agendas
-    page: 5
-    rule: section
-  - text: a nationally consistent data collection system that provides the evidence base and benchmarks for progress in achieving human rights as well as emerging human rights issues
-    page: 5
-    rule: section
-  - text: a consistent and equitable funding model that recognises and is commensurate with the critical role that independent advocacy performs in advancing the human rights of all people with disability.
-    page: 5
-    rule: section
-  - text: share information and resources, strategise and collaborate on key human rights issues and outcomes for people with disability, including across Australian jurisdictions, and particularly for systemic and legal advocacy matters
-    page: 6
-    rule: section
-  - text: share issues and expertise, develop strategic approaches and provide specific training and support on the provision of independent advocacy support to specific population groups of people with disability, those living in rural, regional and remote areas, and those in socially isolated situations
-    page: 6
-    rule: section
-  - text: share and examine the qualitative and quantitative data from NDAP and other program sources to strengthen the human rights evidence base and identify emerging human rights issues
-    page: 6
-    rule: section
-  - text: prepare regular report cards for governments and other stakeholders, on the status of human rights for people with disability
-    page: 6
-    rule: section
-  - text: 'establish collaborative working relationships with a wide range of organisations and sectors focused on achieving human rights outcomes. 3.5 that a non-government advocacy sector support structure must be genuinely co-designed with DPOs and independent advocacy organisations. 3.6 Significantly invest in independent advocacy to:'
-    page: 6
-    rule: section
-  - text: match increased advocacy demand in the NDIS environment
-    page: 6
-    rule: section
-  - text: progress NDS and broader reform outcomes
-    page: 6
-    rule: section
-  - text: 'address funding shifts to the Commonwealth:'
-    page: 6
-    rule: section
-  - text: State and Territory representation and independent advocacy funding provided to the Commonwealth must be retained and allocated for this same purpose within a reformed NDAP
-    page: 6
-    rule: section
-  - text: enhance quality and safeguarding. 3.7 that a reformed NDAP needs to resource the independent advocacy sector to build expertise and competencies to deliver advocacy support that is individualised and ‘fit-for-purpose’, that focuses on cross disability advocacy and that fosters collaboration and the sharing of expertise. This should also be built into the NDAP Quality Assurance process.
-    page: 6
-    rule: section
-- think_tank: People with Disability Australia
-  slug: pwd
   source_url: https://pwd.org.au/wp-content/uploads/2018/11/sub11_PWDA_BudgetRepair_Bill_2016.pdf
   page_url: null
   title: PDF
@@ -39661,6 +40159,60 @@ reports:
     rule: numbered
 - think_tank: People with Disability Australia
   slug: pwd
+  source_url: https://pwd.org.au/wp-content/uploads/2018/11/ACDA_DSS_NDAP_REVIEW_FINAL_290616.pdf
+  page_url: null
+  title: PDF
+  kind: report
+  date: '2016-06-29'
+  pages: 33
+  recommendations:
+  - text: upholding and progressing the human rights of people with disability
+    page: 5
+    rule: section
+  - text: being responsive and inclusive of all disability types and geographic locations as well as diverse groups, including Aboriginal and Torres Strait Islander people with disability, women with disability, children and young people with disability, older people with disability, people from Culturally and Linguistically Diverse (CALD) /Non English Speaking Backgrounds (NESB) with disability and people with disability from LGBTIQA communities
+    page: 5
+    rule: section
+  - text: interconnections with both the NDIS, the NDS and other national reform agendas
+    page: 5
+    rule: section
+  - text: a nationally consistent data collection system that provides the evidence base and benchmarks for progress in achieving human rights as well as emerging human rights issues
+    page: 5
+    rule: section
+  - text: a consistent and equitable funding model that recognises and is commensurate with the critical role that independent advocacy performs in advancing the human rights of all people with disability.
+    page: 5
+    rule: section
+  - text: share information and resources, strategise and collaborate on key human rights issues and outcomes for people with disability, including across Australian jurisdictions, and particularly for systemic and legal advocacy matters
+    page: 6
+    rule: section
+  - text: share issues and expertise, develop strategic approaches and provide specific training and support on the provision of independent advocacy support to specific population groups of people with disability, those living in rural, regional and remote areas, and those in socially isolated situations
+    page: 6
+    rule: section
+  - text: share and examine the qualitative and quantitative data from NDAP and other program sources to strengthen the human rights evidence base and identify emerging human rights issues
+    page: 6
+    rule: section
+  - text: prepare regular report cards for governments and other stakeholders, on the status of human rights for people with disability
+    page: 6
+    rule: section
+  - text: 'establish collaborative working relationships with a wide range of organisations and sectors focused on achieving human rights outcomes. 3.5 that a non-government advocacy sector support structure must be genuinely co-designed with DPOs and independent advocacy organisations. 3.6 Significantly invest in independent advocacy to:'
+    page: 6
+    rule: section
+  - text: match increased advocacy demand in the NDIS environment
+    page: 6
+    rule: section
+  - text: progress NDS and broader reform outcomes
+    page: 6
+    rule: section
+  - text: 'address funding shifts to the Commonwealth:'
+    page: 6
+    rule: section
+  - text: State and Territory representation and independent advocacy funding provided to the Commonwealth must be retained and allocated for this same purpose within a reformed NDAP
+    page: 6
+    rule: section
+  - text: enhance quality and safeguarding. 3.7 that a reformed NDAP needs to resource the independent advocacy sector to build expertise and competencies to deliver advocacy support that is individualised and ‘fit-for-purpose’, that focuses on cross disability advocacy and that fosters collaboration and the sharing of expertise. This should also be built into the NDAP Quality Assurance process.
+    page: 6
+    rule: section
+- think_tank: People with Disability Australia
+  slug: pwd
   source_url: https://pwd.org.au/wp-content/uploads/2021/01/150720-PWDA-Submission-to-Inquiry-into-Autism-Finalv2.pdf
   page_url: null
   title: PWDA-Submission-to-Inquiry-into-Autism-Finalv2
@@ -39721,6 +40273,36 @@ reports:
     rule: numbered
   - text: The Australian Government develops a national advertising campaign to tackle discrimination and attitudes toward people with disability at work and encourage employers to consider employing people with disability in newly flexible work environments.
     page: 9
+    rule: numbered
+- think_tank: Safe and Equal
+  slug: safe-and-equal
+  source_url: https://safeandequal.org.au/wp-content/uploads/Statewide-Program-Evaluation-Report-2022-2026.pdf
+  page_url: null
+  title: Statewide-Program-Evaluation-Report-2022-2026
+  kind: report
+  date: '2026-12-22'
+  pages: 105
+  recommendations:
+  - text: The Prevention Team should retain the current formulation of the Statewide Program’s goal, purpose and activities, as these will continue to serve Safe and Equal and Victoria’s prevention community well over the next five years. That said, the Team should continue to utilise different processes and mechanisms both within and around the Program, to support the Program’s continuous improvement via adaptions, refinements or additions to core learning and support offerings.
+    page: 15
+    rule: numbered
+  - text: The Prevention Team should continue the model for PiP events during non-PreventX years comprising one PiP Prevention Pitch in Melbourne; one PiP event for an identified (non-metropolitan) region in Victoria, in partnership with the recognised prevention leader/s for the region concerned; and one PiP in Person or PiP in Conversation event in metropolitan Melbourne. The Prevention Team should also build on the successes of PreventX 2026 for PreventX 2028, especially in ‘baking in’ access and inclusion considerations for the conference structure and formats, and pushing prevention thinking and practice to ‘where next.’
+    page: 15
+    rule: numbered
+  - text: Safe and Equal should continue to support the Prevention Team in working across its programs, and in collaborating and connecting in learning about the prevention workforce and what it needs to develop.
+    page: 15
+    rule: numbered
+  - text: Safe and Equal must ensure that the next iteration of the Statewide Program is supported by fit-forpurpose evaluation processes that also bring with them opportunities for evaluative learning (or learning about evaluation) along the way. As the next funding round will take the initiative to a decade’s worth of delivery, Safe and Equal could also consider resourcing processes to help determine the Program’s longerterm impact on the prevention workforce and system, perhaps by incorporating a retrospective component that reaches back to 2021–2022 into the fit-for-purpose evaluation for 2026–2031.
+    page: 15
+    rule: numbered
+  - text: The Prevention Team should continue to deepen and/or build relationships with organisations that are part of Victoria’s prevention system, especially those that are community-led, so that everyone is brought along to more inclusive, intersectional and gender transformative practices. This will mean focused care and attention on the part of the Prevention Team to nurture an authentic and equitable relationship with Djirra, via leveraging Safe and Equal’s and Djirra’s strategic partnership for mutual capability building that has been in place since 2022.
+    page: 16
+    rule: numbered
+  - text: The Prevention Team should continue to vigilantly monitor and gather information from a wide range of sources about the contexts in which practitioners, organisations and stakeholders do the work of primary prevention, to utilise for Statewide Program delivery as well as broader workforce strategy and advocacy. Contexts include the shifting nature of government agendas; fluctuating political commitment to primary prevention at all levels of government; social policy claw backs; program funding uncertainties; and community (and global) backlash against progressive social change movements in general.
+    page: 16
+    rule: numbered
+  - text: Safe and Equal should continue to be resolute in its role as the leading statewide provider of prevention workforce development, and its function as leader in workforce strategy and advocate for the workforce. The movement to end family and gender-based violence requires a capable, connected, experienced, diverse, learning and maturing workforce, which means that Victoria’s prevention workforce is worth valuing, championing and defending in and of itself.
+    page: 16
     rule: numbered
 - think_tank: Safe and Equal
   slug: safe-and-equal
@@ -55396,6 +55978,24 @@ reports:
   recommendations: []
 - think_tank: ANU Crawford School of Public Policy
   slug: anu-crawford
+  source_url: https://crawford.anu.edu.au/sites/default/files/2026-12/47_2025_Das_Ghate_Halder_Mazumder_Sengupta_Singh_Revised_Dec2026.pdf
+  page_url: https://crawford.anu.edu.au/cama/research/monetary-policy-and-informal-labor-markets
+  title: '47/2025: Monetary Policy and Informal Labor Markets Revised in December 2026'
+  kind: policy brief
+  date: '2025-08-11'
+  pages: 89
+  recommendations: []
+- think_tank: ANU Crawford School of Public Policy
+  slug: anu-crawford
+  source_url: https://crawford.anu.edu.au/sites/default/files/2026-12/47a_2025_Das_Ghate_Halder_Mazumder_Sengupta_Singh_Original_Aug2025.pdf
+  page_url: https://crawford.anu.edu.au/cama/research/monetary-policy-and-informal-labor-markets
+  title: '47a/2025: Monetary Policy and Informal Labor Markets Original in August 2025'
+  kind: policy brief
+  date: '2025-08-11'
+  pages: 67
+  recommendations: []
+- think_tank: ANU Crawford School of Public Policy
+  slug: anu-crawford
   source_url: https://crawford.anu.edu.au/sites/default/files/2025-08/46_2025_teKaat_Raabe_Tian.pdf
   page_url: https://crawford.anu.edu.au/cama/research/greening-thy-neighbour-how-us-inflation-reduction-act-drives-climate-finance-globally
   title: '46/2025: Greening thy Neighbour: How the US Inflation Reduction Act Drives Climate Finance Globally'
@@ -70963,15 +71563,6 @@ reports:
   recommendations: []
 - think_tank: Harm Reduction Australia
   slug: hra
-  source_url: https://www.harmreductionaustralia.org.au/wp-content/uploads/2025/01/2024-National-AOD-Data-Report-–-Annual-Overview-of-Drug-Issues-in-Australia_270125.pdf
-  page_url: null
-  title: 2024 National AOD Data Report – Annual Overview of Drug Issues in Australia 270125
-  kind: report
-  date: '2027-01-25'
-  pages: 54
-  recommendations: []
-- think_tank: Harm Reduction Australia
-  slug: hra
   source_url: https://www.harmreductionaustralia.org.au/wp-content/uploads/2026/09/HRA-PTA_Digital-Duty-of-Care-Submission_SEP2026.pdf
   page_url: https://www.harmreductionaustralia.org.au/is-the-government-about-to-make-harm-reduction-a-dirty-word/
   title: HRA-PTA Digital Duty of Care Submission SEP2026
@@ -71397,6 +71988,15 @@ reports:
   title: HRA 2024 National AOD Data Report 28.01.25
   kind: report
   date: '2025-01-28'
+  pages: 54
+  recommendations: []
+- think_tank: Harm Reduction Australia
+  slug: hra
+  source_url: https://www.harmreductionaustralia.org.au/wp-content/uploads/2025/01/2024-National-AOD-Data-Report-–-Annual-Overview-of-Drug-Issues-in-Australia_270125.pdf
+  page_url: null
+  title: 2024 National AOD Data Report – Annual Overview of Drug Issues in Australia 270125
+  kind: report
+  date: '2025-01-27'
   pages: 54
   recommendations: []
 - think_tank: Harm Reduction Australia
