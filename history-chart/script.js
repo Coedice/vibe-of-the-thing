@@ -1301,8 +1301,8 @@ function drawTimeline(svgNode, data, state, width) {
       bandLane("monarch", "Monarch", data.history.monarchs.map((m) => ({
         ...m, wiki: data.portraits && data.portraits.monarchs[m.name]
       })), (t, i) => (house(t) ? house(t).colour : neutral(t, i)), (t) => (house(t) ? house(t).text : dark()),
-      termTip("Monarch", (term) => house(term)
-        && `${house(term).name}${term.house_note ? ` (${term.house_note})` : ""}`),
+      termTip("Monarch", (term) => [house(term)
+        && `${house(term).name}${term.house_note ? ` (${term.house_note})` : ""}`, term.accession]),
       null, undefined, undefined, null, { row: houseKey() });
     } else if (key === "gg") {
       const style = (term) => ggStyle(data.history, term);

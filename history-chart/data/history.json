@@ -882,68 +882,79 @@
    "name": "George III",
    "start": "1788-01-26",
    "end": "1820-01-29",
-   "house": "Hanover"
+   "house": "Hanover",
+   "accession": "Came to the throne in 1760 on the death of his grandfather, George II"
   },
   {
    "name": "George IV",
    "start": "1820-01-29",
    "end": "1830-06-26",
-   "house": "Hanover"
+   "house": "Hanover",
+   "accession": "Came to the throne on the death of his father, George III, having ruled as Prince Regent since 1811"
   },
   {
    "name": "William IV",
    "start": "1830-06-26",
    "end": "1837-06-20",
-   "house": "Hanover"
+   "house": "Hanover",
+   "accession": "Came to the throne on the death of his brother, George IV"
   },
   {
    "name": "Victoria",
    "start": "1837-06-20",
    "end": "1901-01-22",
-   "house": "Hanover"
+   "house": "Hanover",
+   "accession": "Came to the throne on the death of her uncle, William IV"
   },
   {
    "name": "Edward VII",
    "start": "1901-01-22",
    "end": "1910-05-06",
-   "house": "Saxe-Coburg and Gotha"
+   "house": "Saxe-Coburg and Gotha",
+   "accession": "Came to the throne on the death of his mother, Victoria"
   },
   {
    "name": "George V",
    "start": "1910-05-06",
    "end": "1917-07-17",
-   "house": "Saxe-Coburg and Gotha"
+   "house": "Saxe-Coburg and Gotha",
+   "accession": "Came to the throne on the death of his father, Edward VII"
   },
   {
    "name": "George V",
    "start": "1917-07-17",
    "end": "1936-01-20",
    "house": "Windsor",
+   "accession": "Came to the throne on the death of his father, Edward VII",
    "house_note": "renamed from Saxe-Coburg and Gotha by royal proclamation, 17 July 1917"
   },
   {
    "name": "Edward VIII",
    "start": "1936-01-20",
    "end": "1936-12-11",
-   "house": "Windsor"
+   "house": "Windsor",
+   "accession": "Came to the throne on the death of his father, George V; abdicated after 326 days"
   },
   {
    "name": "George VI",
    "start": "1936-12-11",
    "end": "1952-02-06",
-   "house": "Windsor"
+   "house": "Windsor",
+   "accession": "Came to the throne on the abdication of his brother, Edward VIII"
   },
   {
    "name": "Elizabeth II",
    "start": "1952-02-06",
    "end": "2022-09-08",
-   "house": "Windsor"
+   "house": "Windsor",
+   "accession": "Came to the throne on the death of her father, George VI"
   },
   {
    "name": "Charles III",
    "start": "2022-09-08",
    "end": null,
-   "house": "Windsor"
+   "house": "Windsor",
+   "accession": "Came to the throne on the death of his mother, Elizabeth II"
   }
  ],
  "parties": [
