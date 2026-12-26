@@ -850,19 +850,41 @@ const LAYOUT = {
   laneGap: 10,
   eventRow: 18,
   panel: 130,
-  panelGap: 28
+  panelGap: 40
 };
 
 /* Colour keys drawn in the chart: swatch width and text size. */
 const KEY_SWATCH = 16;
 const KEY_TEXT = 10;
 
-/* Break a label into lines of at most `width` characters, at spaces. */
-function wrapWords(text, width) {
+/* Text width in pixels: measured with a canvas in the browser, estimated elsewhere. */
+let measureContext = null;
+function textWidth(text, size = 11, weight = 400) {
+  if (measureContext === null && typeof document !== "undefined" && document.createElement) {
+    const canvas = document.createElement("canvas");
+    measureContext = (canvas.getContext && canvas.getContext("2d")) || false;
+  }
+  if (measureContext) {
+    measureContext.font = `${weight} ${size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+    return measureContext.measureText(String(text)).width;
+  }
+  return String(text).length * size * (weight >= 600 ? 0.6 : 0.56);
+}
+
+/* Row labels down the left: titles 12px semibold, subtitles 11px. */
+const TITLE_FONT = [12, 600];
+const SUB_FONT = [11, 400];
+/* Space between a label and a graph's axis numbers, and the numbers and the plot. */
+const LABEL_GAP = 10;
+const TICK_GAP = 6;
+
+/* Break text into lines no wider than `maxWidth` pixels, at spaces. A single word
+   wider than that gets a line to itself (labelGutter makes room for it). */
+function wrapToWidth(text, maxWidth, [size, weight] = SUB_FONT, measure = textWidth) {
   const lines = [];
-  for (const word of String(text).split(" ")) {
+  for (const word of String(text || "").split(" ").filter(Boolean)) {
     const last = lines[lines.length - 1];
-    if (last !== undefined && (last + " " + word).length <= width) {
+    if (last !== undefined && measure(`${last} ${word}`, size, weight) <= maxWidth) {
       lines[lines.length - 1] = `${last} ${word}`;
     } else {
       lines.push(word);
@@ -871,18 +893,22 @@ function wrapWords(text, width) {
   return lines;
 }
 
-/* Text width in pixels: measured with a canvas in the browser, estimated elsewhere. */
-let measureContext = null;
-function textWidth(text, size = 11) {
-  if (measureContext === null && typeof document !== "undefined" && document.createElement) {
-    const canvas = document.createElement("canvas");
-    measureContext = (canvas.getContext && canvas.getContext("2d")) || false;
+/* Width of the label column left of the plot. Each row is { title, sub, ticks }:
+   a lane's title and subtitle must fit on a line each; a graph's may wrap at
+   spaces, but its longest word plus its axis numbers must fit. Never narrower
+   than `min`; past `max` labels wrap (and a lane's subtitle may wrap) instead. */
+function labelGutter(rows, measure = textWidth, min = LAYOUT.gutter, max = 220) {
+  let need = min;
+  for (const row of rows) {
+    const words = (text, font) => String(text || "").split(" ").map((w) => measure(w, ...font));
+    const tickWidth = Math.max(0, ...(row.ticks || []).map((t) => measure(t, 10)));
+    const text = row.ticks
+      ? Math.max(0, ...words(row.title, TITLE_FONT), ...words(row.sub, SUB_FONT))
+      : Math.max(measure(row.title || "", ...TITLE_FONT), measure(row.sub || "", ...SUB_FONT));
+    const axis = row.ticks ? tickWidth + TICK_GAP : 0;
+    need = Math.max(need, Math.ceil(12 + text + LABEL_GAP + axis));
   }
-  if (measureContext) {
-    measureContext.font = `${size}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
-    return measureContext.measureText(String(text)).width;
-  }
-  return String(text).length * size * 0.56;
+  return Math.min(Math.max(min, need), Math.max(min, max));
 }
 
 /* The best label that fits a band `width` pixels wide: the full name, then the
@@ -942,7 +968,22 @@ function bandPath(x, y, w, h, roundLeft, roundRight, radius = BAND_RADIUS) {
 function drawTimeline(svgNode, data, state, width) {
   const svg = d3.select(svgNode);
   svg.selectAll("*").remove();
-  const x0 = LAYOUT.gutter;
+  /* Each graph's scale first: its axis numbers set how wide the label column is. */
+  const panels = panelsFor(data.metrics.metrics, state.metrics);
+  const scales = new Map(panels.map((panel) => {
+    const allPoints = panel.series.flatMap((s) => s.data);
+    const visible = allPoints.filter((p) => p[0] >= state.from && p[0] <= state.to);
+    if (!visible.length) return [panel.id, { allPoints, visible, ticks: [] }];
+    let [low, high] = d3.extent(visible, (p) => p[1]);
+    if (low > 0 && low < high * 0.4) low = 0;
+    if (low === high) high = low + 1;
+    const domain = d3.scaleLinear().domain([low, high]).nice(4).domain();
+    const ticks = d3.scaleLinear().domain(domain).ticks(4);
+    return [panel.id, { allPoints, visible, low, high, domain, ticks }];
+  }));
+  const x0 = labelGutter(panels.map((p) => ({ title: p.name, sub: p.unit,
+    ticks: scales.get(p.id).ticks.map((t) => t.toLocaleString("en-AU")) })), textWidth, LAYOUT.gutter,
+  Math.min(220, Math.round(width * 0.28)));
   const x1 = width - LAYOUT.right;
   const x = timeScale(state.from, state.to, x0, x1);
   const inView = (start, end) => end > state.from && start < state.to;
@@ -968,14 +1009,22 @@ function drawTimeline(svgNode, data, state, width) {
   defs.append("clipPath").attr("id", "plot-clip")
     .append("rect").attr("x", x0).attr("y", 0).attr("width", x1 - x0).attr("height", 10000);
 
+  /* A lane's name (and a note under it), centred on the lane, wrapped to the label
+     column so it never runs into the bars. */
   function laneLabel(text, top, height, sub) {
     const g = root.append("g").attr("class", "lane-label");
-    g.append("text").attr("x", 12).attr("y", top + height / 2).attr("dy", sub ? "-0.2em" : "0.35em")
-      .text(text);
-    if (sub) {
-      g.append("text").attr("class", "lane-sub").attr("x", 12).attr("y", top + height / 2)
-        .attr("dy", "1.1em").text(sub);
-    }
+    const room = x0 - 12 - LABEL_GAP;
+    const lines = [...wrapToWidth(text, room, TITLE_FONT).map((t) => [t, false]),
+      ...wrapToWidth(sub, room, SUB_FONT).map((t) => [t, true])];
+    /* Line spacing: 14px between title lines, 13px between note lines, 15px from
+       the title to the note (as the lanes have always had). */
+    const offsets = lines.map((_, i) => (i === 0 ? 0 : lines[i][1] && !lines[i - 1][1] ? 15 : lines[i][1] ? 13 : 14))
+      .map((step, i, steps) => steps.slice(0, i + 1).reduce((a, b) => a + b, 0));
+    const first = top + height / 2 - offsets[offsets.length - 1] / 2;
+    lines.forEach(([line, isSub], i) => {
+      g.append("text").attr("class", isSub ? "lane-sub" : null).attr("x", 12)
+        .attr("y", first + offsets[i]).attr("dy", "0.35em").text(line);
+    });
   }
 
   /* One swatch: a colour block, or "Aa" in the text colour for keys about text. */
@@ -1470,21 +1519,22 @@ function drawTimeline(svgNode, data, state, width) {
   }
 
   /* Metric panels: one per chosen metric, each with its own axis. */
-  const panels = panelsFor(data.metrics.metrics, state.metrics);
   const panelRows = [];
   let lastWasPanel = false;
   function drawPanel(panel) {
     if (!lastWasPanel) y += 8;
     const top = y;
     const height = LAYOUT.panel;
-    const allPoints = panel.series.flatMap((s) => s.data);
-    const visible = allPoints.filter((p) => p[0] >= state.from && p[0] <= state.to);
+    const { allPoints, visible, low, high, domain, ticks } = scales.get(panel.id);
     const g = root.append("g").attr("class", "panel");
-    const titleLines = wrapWords(panel.name, 18);
+    /* The title and unit wrap to the room left of this graph's axis numbers. */
+    const tickWidth = Math.max(0, ...ticks.map((t) => textWidth(t.toLocaleString("en-AU"), 10)));
+    const room = x0 - 12 - LABEL_GAP - (ticks.length ? tickWidth + TICK_GAP : 0);
+    const titleLines = wrapToWidth(panel.name, room, TITLE_FONT);
     titleLines.forEach((line, i) => {
       g.append("text").attr("class", "panel-title").attr("x", 12).attr("y", top + 12 + i * 14).text(line);
     });
-    wrapWords(panel.unit, 22).forEach((line, i) => {
+    wrapToWidth(panel.unit, room, SUB_FONT).forEach((line, i) => {
       g.append("text").attr("class", "lane-sub").attr("x", 12)
         .attr("y", top + 13 + titleLines.length * 14 + i * 13).text(line);
     });
@@ -1495,15 +1545,12 @@ function drawTimeline(svgNode, data, state, width) {
       y += height + LAYOUT.panelGap;
       return;
     }
-    let [low, high] = d3.extent(visible, (p) => p[1]);
-    if (low > 0 && low < high * 0.4) low = 0;
-    if (low === high) high = low + 1;
-    const yScale = d3.scaleLinear().domain([low, high]).nice(4).range([top + height, top]);
+    const yScale = d3.scaleLinear().domain(domain).range([top + height, top]);
 
     const grid = g.append("g").attr("class", "grid");
-    yScale.ticks(4).forEach((tick) => {
+    ticks.forEach((tick) => {
       grid.append("line").attr("x1", x0).attr("x2", x1).attr("y1", yScale(tick)).attr("y2", yScale(tick));
-      grid.append("text").attr("x", x0 - 6).attr("y", yScale(tick)).attr("dy", "0.32em")
+      grid.append("text").attr("x", x0 - TICK_GAP).attr("y", yScale(tick)).attr("dy", "0.32em")
         .attr("text-anchor", "end").text(tick.toLocaleString("en-AU"));
     });
     if (low < 0 && high > 0) {
@@ -1555,7 +1602,20 @@ function drawTimeline(svgNode, data, state, width) {
       drawLane(key);
       if (y > before) lastWasPanel = false;
     }
-    if (y > before) rows.push({ key, top: before, bottom: y });
+    if (y > before) rows.push({ key, top: before, bottom: y, panel: key.startsWith("metric-") });
+  });
+
+  /* A rule across the chart wherever a graph meets the row before it, halfway
+     between the two, so it's clear where one graph ends and the next begins. */
+  const dividers = root.insert("g", ":first-child").attr("class", "row-dividers");
+  rows.forEach((row, i) => {
+    const prev = rows[i - 1];
+    if (!prev || !(row.panel || prev.panel)) return;
+    const prevEnd = prev.bottom - (prev.panel ? LAYOUT.panelGap : LAYOUT.laneGap);
+    const start = row.top + (row.panel && !prev.panel ? 8 : 0);
+    const dy = Math.round((prevEnd + start) / 2) + 0.5;
+    dividers.append("line").attr("x1", 12).attr("x2", x1).attr("y1", dy).attr("y2", dy)
+      .attr("stroke", "#d5dae2").attr("stroke-width", 1);
   });
 
   const bottom = y;

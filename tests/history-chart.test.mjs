@@ -72,9 +72,33 @@ test("partiesIn lists each party once and tells reused names apart", () => {
     "today's party keeps the name, an older one gets its year in front");
 });
 
-test("wrapWords breaks long labels at spaces", () => {
-  assert.deepEqual([...at.wrapWords("Life expectancy at birth", 18)], ["Life expectancy at", "birth"]);
-  assert.deepEqual([...at.wrapWords("Inflation", 18)], ["Inflation"]);
+test("wrapToWidth breaks labels at spaces by measured width", () => {
+  const measure = (text) => text.length * 7;
+  assert.deepEqual([...at.wrapToWidth("Human Development Index", 110, [12, 600], measure)],
+    ["Human", "Development", "Index"]);
+  assert.deepEqual([...at.wrapToWidth("Human Development Index", 130, [12, 600], measure)],
+    ["Human Development", "Index"]);
+  assert.deepEqual([...at.wrapToWidth("Life expectancy at birth", 120, [12, 600], measure)],
+    ["Life expectancy", "at birth"]);
+  assert.deepEqual([...at.wrapToWidth("Inflation", 130, [12, 600], measure)], ["Inflation"]);
+  assert.deepEqual([...at.wrapToWidth("", 130)], []);
+});
+
+test("labelGutter leaves room for every label and its axis numbers", () => {
+  const measure = (text, size = 11) => String(text).length * size * 0.6;
+  /* Nothing long: the usual width. */
+  assert.equal(at.labelGutter([{ title: "Population", sub: "million people", ticks: ["0", "10", "20"] }], measure), 150);
+  /* A long word plus wide axis numbers widens the column so neither overlaps. */
+  const wide = at.labelGutter([{ title: "Greenhouse gas emissions", sub: "million tonnes CO2-e a year",
+    ticks: ["400,000,000"] }], measure);
+  assert.ok(wide > 150);
+  const room = wide - 12 - 10 - measure("400,000,000", 10) - 6;
+  assert.ok(measure("Greenhouse", 12) <= room && measure("million", 11) <= room);
+  /* Lanes keep their title and note on one line each. */
+  const lane = at.labelGutter([{ title: "Royal commissions", sub: "letters patent to final report and beyond" }], measure);
+  assert.ok(lane >= 12 + measure("letters patent to final report and beyond", 11) + 10 || lane === 220);
+  /* Capped: past the max, labels wrap instead. */
+  assert.equal(at.labelGutter([{ title: "x".repeat(80) }], measure, 150, 200), 200);
 });
 
 test("packRows puts overlapping spans on separate rows", () => {
