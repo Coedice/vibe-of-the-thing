@@ -911,9 +911,15 @@
   {
    "name": "George V",
    "start": "1910-05-06",
+   "end": "1917-07-17",
+   "house": "Saxe-Coburg and Gotha"
+  },
+  {
+   "name": "George V",
+   "start": "1917-07-17",
    "end": "1936-01-20",
    "house": "Windsor",
-   "house_note": "Saxe-Coburg and Gotha until he renamed it Windsor in 1917"
+   "house_note": "renamed from Saxe-Coburg and Gotha by royal proclamation, 17 July 1917"
   },
   {
    "name": "Edward VIII",
