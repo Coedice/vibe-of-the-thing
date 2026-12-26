@@ -752,9 +752,21 @@ test("one person's change of party or house joins into one bar", () => {
   const hughes = terms.map((t, i) => [t, joins[i]]).filter(([t]) => t.name === "Billy Hughes").map(([, j]) => j);
   assert.deepEqual(JSON.parse(JSON.stringify(hughes)), [
     { before: false, after: true }, { before: true, after: true }, { before: true, after: false }]);
-  /* Lyons and Menzies kept their party when the ministry changed: separate boxes. */
+  /* Lyons and Menzies kept their party when the ministry changed: not a colour join... */
   const lyons = terms.findIndex((t) => t.name === "Joseph Lyons");
   assert.equal(joins[lyons].after, false);
+  /* ...but one box each, with the name once. */
+  const merged = at.mergeSamePerson(terms, colour);
+  const boxes = (name) => merged.filter((t) => t.name === name);
+  assert.equal(boxes("Joseph Lyons").length, 1);
+  assert.equal(boxes("Joseph Lyons")[0].start, "1932-01-06");
+  assert.equal(boxes("Joseph Lyons")[0].end, "1939-04-07");
+  assert.equal(boxes("Joseph Lyons")[0].parts.length, 2);
+  assert.equal(boxes("Robert Menzies").length, 2, "1939-41 merged; 1949-66 is a separate stint");
+  assert.equal(boxes("Billy Hughes").length, 3, "Hughes changed party: still three segments");
+  assert.equal(merged.length, terms.length - 2, "only Lyons and Menzies merge");
+  assert.equal(at.mergeSamePerson(history.monarchs, (m) => at.houseOf(history, m).colour)
+    .filter((m) => m.name === "George V").length, 2, "George V's two houses stay two segments");
   /* Different people never join, even back to back. */
   const barton = terms.findIndex((t) => t.name === "Edmund Barton");
   assert.equal(joins[barton].after, false);
