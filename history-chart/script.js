@@ -953,6 +953,25 @@ function samePersonJoins(terms, colourOf = () => null) {
   return terms.map((term, i) => ({ before: joined(terms[i - 1], term, i - 1), after: joined(term, terms[i + 1], i) }));
 }
 
+/* Back-to-back terms of one person in the same colour (Lyons and Menzies moving
+   in or out of coalition) become one term, so the bar shows the name once. The
+   original terms are kept on it as `parts` for the hover details. */
+function mergeSamePerson(terms, colourOf = () => null) {
+  const merged = [];
+  terms.forEach((term, i) => {
+    const last = merged[merged.length - 1];
+    if (last && last.name === term.name && (last.wiki || last.name) === (term.wiki || term.name)
+      && last.end && last.end === term.start && last.colourKey === colourOf(term, i)) {
+      last.end = term.end;
+      last.parts.push(term);
+    } else {
+      merged.push({ ...term, parts: [term], colourKey: colourOf(term, i) });
+    }
+  });
+  // eslint-disable-next-line no-unused-vars
+  return merged.map(({ colourKey, ...term }) => (term.parts.length > 1 ? term : term.parts[0]));
+}
+
 /* A bar's outline with its left and right corners rounded or square. */
 function bandPath(x, y, w, h, roundLeft, roundRight, radius = BAND_RADIUS) {
   const r = Math.max(0, Math.min(radius, w / 2, h / 2));
@@ -1074,7 +1093,7 @@ function drawTimeline(svgNode, data, state, width) {
       }
       return text;
     };
-    const visible = terms.filter((t) => inView(...span(t)));
+    const visible = mergeSamePerson(terms.filter((t) => inView(...span(t))), colour);
     if (!visible.length) return;
     const laneTop = y;
     const extra = header ? header.height : 0;
@@ -1096,7 +1115,10 @@ function drawTimeline(svgNode, data, state, width) {
       const item = g.append("g").attr("class", "band");
       item.append("path").attr("d", bandPath(left, top, w, LAYOUT.band, !joins[i].before, !joins[i].after))
         .attr("fill", colour(term, i));
-      tip(item, term.name, tipFor(term), portraitFor(data.portraits, term.wiki), extraFor(term));
+      /* A merged box lists each of the terms it covers. */
+      const parts = term.parts && term.parts.length > 1 ? term.parts.map((t) =>
+        `${formatDate(t.start)} to ${t.end ? formatDate(t.end) : "now"}${t.coalition ? ", in coalition" : ""}`) : [];
+      tip(item, term.name, [...tipFor(term), ...parts], portraitFor(data.portraits, term.wiki), extraFor(term));
       if (term.wiki) link(item, term.wiki, `${term.name}, ${tipFor(term)[0]}`);
       const label = fitLabel(term.name, w, textWidth, id !== "monarch", LAYOUT.band);
       if (label && label.vertical) {
