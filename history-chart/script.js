@@ -915,6 +915,30 @@ function fitLabel(name, width, measure = textWidth, shorten = true, height = 0) 
   return null;
 }
 
+/* Corner radius of the bars in band lanes (monarchs, PMs, premiers and so on). */
+const BAND_RADIUS = 5;
+
+/* For each term, whether it joins the term before and the term after: the same
+   person carrying straight on in a new colour, like Hughes changing party or
+   George V renaming his house. Joined segments are drawn as one bar. */
+function samePersonJoins(terms, colourOf = () => null) {
+  const joined = (a, b, i) => Boolean(a && b && a.name === b.name && (a.wiki || a.name) === (b.wiki || b.name)
+    && a.end && a.end === b.start && colourOf(a, i) !== colourOf(b, i + 1));
+  return terms.map((term, i) => ({ before: joined(terms[i - 1], term, i - 1), after: joined(term, terms[i + 1], i) }));
+}
+
+/* A bar's outline with its left and right corners rounded or square. */
+function bandPath(x, y, w, h, roundLeft, roundRight, radius = BAND_RADIUS) {
+  const r = Math.max(0, Math.min(radius, w / 2, h / 2));
+  const left = roundLeft ? r : 0;
+  const right = roundRight ? r : 0;
+  const arc = (rad, ex, ey) => (rad ? `A${rad},${rad} 0 0 1 ${ex},${ey}` : "");
+  return `M${x + left},${y}H${x + w - right}${arc(right, x + w, y + right)}`
+    + `V${y + h - right}${arc(right, x + w - right, y + h)}`
+    + `H${x + left}${arc(left, x, y + h - left)}`
+    + `V${y + left}${arc(left, x + left, y)}Z`;
+}
+
 function drawTimeline(svgNode, data, state, width) {
   const svg = d3.select(svgNode);
   svg.selectAll("*").remove();
@@ -1013,14 +1037,16 @@ function drawTimeline(svgNode, data, state, width) {
     if (header) header.draw(laneTop);
     const top = laneTop + extra;
     const g = root.append("g").attr("class", `lane lane-${id}`).attr("clip-path", "url(#plot-clip)");
+    const joins = samePersonJoins(visible, colour);
     visible.forEach((term, i) => {
       const [start, end] = span(term);
       const left = clampX(start);
       const right = clampX(end);
-      const w = Math.max(1, right - left - 1);
+      /* A 1px gap between people; none inside one person's run of colours. */
+      const w = joins[i].after ? Math.max(1, right - left) : Math.max(1, right - left - 1);
       const item = g.append("g").attr("class", "band");
-      item.append("rect").attr("x", left).attr("y", top).attr("width", w).attr("height", LAYOUT.band)
-        .attr("rx", 3).attr("fill", colour(term, i));
+      item.append("path").attr("d", bandPath(left, top, w, LAYOUT.band, !joins[i].before, !joins[i].after))
+        .attr("fill", colour(term, i));
       tip(item, term.name, tipFor(term), portraitFor(data.portraits, term.wiki), extraFor(term));
       if (term.wiki) link(item, term.wiki, `${term.name}, ${tipFor(term)[0]}`);
       const label = fitLabel(term.name, w, textWidth, id !== "monarch", LAYOUT.band);
@@ -1234,7 +1260,7 @@ function drawTimeline(svgNode, data, state, width) {
       const cy = centre(party.id);
       const item = g.append("g").attr("class", "party");
       item.append("rect").attr("x", left).attr("y", cy - bar / 2).attr("width", w).attr("height", bar)
-        .attr("rx", 3).attr("fill", party.colour);
+        .attr("rx", BAND_RADIUS).attr("fill", party.colour);
       const when = `${formatDate(party.start)} to ${party.end ? formatDate(party.end) : "now"}`;
       const shown = names.get(party.id);
       tip(item, shown, [when, party.text, ...partyStory(party, data.history.parties, data.history.party_links),
@@ -1320,7 +1346,7 @@ function drawTimeline(svgNode, data, state, width) {
       const item = g.append("g").attr("class", "war").attr("data-remove", itemId(war));
       link(item, war.source, `${war.title}, ${warWhen(war)}`);
       item.append("rect").attr("x", left).attr("y", ty + 3).attr("width", Math.max(3, right - left))
-        .attr("height", rowHeight - 8).attr("rx", 3).attr("fill", warShade(war));
+        .attr("height", rowHeight - 8).attr("rx", BAND_RADIUS).attr("fill", warShade(war));
       const where = place[i];
       const label = item.append("text")
         .attr("x", where === "left" ? left - 4 : where === "right" ? left + Math.max(3, right - left) + 4 : left + 6)

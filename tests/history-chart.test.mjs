@@ -720,3 +720,35 @@ test("your events are credited to the chart's maker in the sources", () => {
   assert.ok(!at.chartSources(data, { ...base, custom: [{ title: "x", date: "1850" }] }).some(([l]) => l === label));
   assert.ok(!at.chartSources(data, { ...base, custom: [] }).some(([l]) => l === label));
 });
+
+test("one person's change of party or house joins into one bar", () => {
+  const terms = offices.prime_ministers.terms;
+  const colour = (t) => t.colour;
+  const joins = at.samePersonJoins(terms, colour);
+  const hughes = terms.map((t, i) => [t, joins[i]]).filter(([t]) => t.name === "Billy Hughes").map(([, j]) => j);
+  assert.deepEqual(JSON.parse(JSON.stringify(hughes)), [
+    { before: false, after: true }, { before: true, after: true }, { before: true, after: false }]);
+  /* Lyons and Menzies kept their party when the ministry changed: separate boxes. */
+  const lyons = terms.findIndex((t) => t.name === "Joseph Lyons");
+  assert.equal(joins[lyons].after, false);
+  /* Different people never join, even back to back. */
+  const barton = terms.findIndex((t) => t.name === "Edmund Barton");
+  assert.equal(joins[barton].after, false);
+  const monarchs = history.monarchs;
+  const houseColour = (m) => at.houseOf(history, m).colour;
+  const mj = at.samePersonJoins(monarchs, houseColour);
+  const gv = monarchs.findIndex((m) => m.name === "George V");
+  assert.equal(mj[gv].after, true);
+  assert.equal(mj[gv + 1].before, true);
+  assert.equal(mj[gv - 1].after, false, "Edward VII to George V is a new reign");
+});
+
+test("bandPath rounds only the outer corners, clamped to the bar", () => {
+  const both = at.bandPath(0, 0, 100, 32, true, true);
+  assert.equal((both.match(/A/g) || []).length, 4);
+  const leftOnly = at.bandPath(0, 0, 100, 32, true, false);
+  assert.equal((leftOnly.match(/A/g) || []).length, 2);
+  assert.ok(leftOnly.includes("H100V32"), "right side is square");
+  assert.ok(at.bandPath(0, 0, 4, 32, true, true).startsWith("M2,0"), "radius at most half the width");
+  assert.equal((at.bandPath(0, 0, 50, 32, false, false).match(/A/g) || []).length, 0);
+});
