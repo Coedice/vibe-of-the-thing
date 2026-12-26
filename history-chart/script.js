@@ -911,6 +911,21 @@ function labelGutter(rows, measure = textWidth, min = LAYOUT.gutter, max = 220) 
   return Math.min(Math.max(min, need), Math.max(min, max));
 }
 
+/* Width right of the plot: room for the graphs' axis numbers, repeated on that
+   side, plus a margin to the chart's edge. Every row shares it, so the time axis
+   lines up from top to bottom. */
+function rightGutter(tickLists, measure = textWidth, min = LAYOUT.right) {
+  const widest = Math.max(0, ...tickLists.flat().map((t) => measure(t, 10)));
+  return widest ? Math.max(min, Math.ceil(TICK_GAP + widest + 12)) : min;
+}
+
+/* Which rows get a rule above them: a graph straight after another graph. Not
+   the first graph after a lane, and not graphs with lanes between them. Rows
+   are { panel } in the order they're drawn (readers can drag them around). */
+function graphDividers(rows) {
+  return rows.map((row, i) => i > 0 && Boolean(row.panel) && Boolean(rows[i - 1].panel));
+}
+
 /* The best label that fits a band `width` pixels wide: the full name, then the
    surname, each at shrinking sizes down to 7px, then the surname squeezed by up to a
    quarter, then (given the box's height) the surname set vertically. Returns
@@ -1003,7 +1018,8 @@ function drawTimeline(svgNode, data, state, width) {
   const x0 = labelGutter(panels.map((p) => ({ title: p.name, sub: p.unit,
     ticks: scales.get(p.id).ticks.map((t) => t.toLocaleString("en-AU")) })), textWidth, LAYOUT.gutter,
   Math.min(220, Math.round(width * 0.28)));
-  const x1 = width - LAYOUT.right;
+  const tickLabels = panels.map((p) => scales.get(p.id).ticks.map((t) => t.toLocaleString("en-AU")));
+  const x1 = width - rightGutter(tickLabels);
   const x = timeScale(state.from, state.to, x0, x1);
   const inView = (start, end) => end > state.from && start < state.to;
   const clampX = (year) => x(Math.max(state.from, Math.min(state.to, year)));
@@ -1572,6 +1588,9 @@ function drawTimeline(svgNode, data, state, width) {
     const grid = g.append("g").attr("class", "grid");
     ticks.forEach((tick) => {
       grid.append("line").attr("x1", x0).attr("x2", x1).attr("y1", yScale(tick)).attr("y2", yScale(tick));
+      /* The axis numbers on both sides, so a reading at either end is easy. */
+      grid.append("text").attr("x", x1 + TICK_GAP).attr("y", yScale(tick)).attr("dy", "0.32em")
+        .attr("text-anchor", "start").attr("class", "tick-right").text(tick.toLocaleString("en-AU"));
       grid.append("text").attr("x", x0 - TICK_GAP).attr("y", yScale(tick)).attr("dy", "0.32em")
         .attr("text-anchor", "end").text(tick.toLocaleString("en-AU"));
     });
@@ -1603,8 +1622,10 @@ function drawTimeline(svgNode, data, state, width) {
         if (k > 0 && label.y - labels[k - 1].y < 13) label.y = labels[k - 1].y + 13;
       });
       labels.forEach((label) => {
-        g.append("text").attr("class", "series-label").attr("x", Math.min(label.x + 6, x1 - 4))
-          .attr("text-anchor", label.x + 50 > x1 ? "end" : "start")
+        /* Inside the plot, clear of the axis numbers on the right. */
+        const fits = label.x + 6 + textWidth(label.text) <= x1 - 4;
+        g.append("text").attr("class", "series-label").attr("x", fits ? label.x + 6 : x1 - 4)
+          .attr("text-anchor", fits ? "start" : "end")
           .attr("y", label.y).attr("dy", "0.35em").text(label.text);
       });
     }
@@ -1627,16 +1648,15 @@ function drawTimeline(svgNode, data, state, width) {
     if (y > before) rows.push({ key, top: before, bottom: y, panel: key.startsWith("metric-") });
   });
 
-  /* A rule across the chart wherever a graph meets the row before it, halfway
-     between the two, so it's clear where one graph ends and the next begins. */
+  /* A rule across the chart between two graphs in a row, halfway between them,
+     so it's clear where one ends and the next begins. */
   const dividers = root.insert("g", ":first-child").attr("class", "row-dividers");
+  const ruled = graphDividers(rows);
   rows.forEach((row, i) => {
+    if (!ruled[i]) return;
     const prev = rows[i - 1];
-    if (!prev || !(row.panel || prev.panel)) return;
-    const prevEnd = prev.bottom - (prev.panel ? LAYOUT.panelGap : LAYOUT.laneGap);
-    const start = row.top + (row.panel && !prev.panel ? 8 : 0);
-    const dy = Math.round((prevEnd + start) / 2) + 0.5;
-    dividers.append("line").attr("x1", 12).attr("x2", x1).attr("y1", dy).attr("y2", dy)
+    const dy = Math.round((prev.bottom - LAYOUT.panelGap + row.top) / 2) + 0.5;
+    dividers.append("line").attr("x1", 12).attr("x2", width - 12).attr("y1", dy).attr("y2", dy)
       .attr("stroke", "#d5dae2").attr("stroke-width", 1);
   });
 
