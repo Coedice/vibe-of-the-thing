@@ -508,6 +508,12 @@ test("monarchs carry their royal house", () => {
   assert.equal(house("Victoria"), "House of Hanover");
   assert.equal(house("Edward VII"), "House of Saxe-Coburg and Gotha");
   assert.equal(house("Charles III"), "House of Windsor");
+  /* George V renamed his house in 1917, so his reign is split like Hughes's. */
+  const georgeV = history.monarchs.filter((m) => m.name === "George V");
+  assert.deepEqual(georgeV.map((m) => at.houseOf(history, m).name),
+    ["House of Saxe-Coburg and Gotha", "House of Windsor"]);
+  assert.equal(at.termAt(history.monarchs, at.toYear("1915-01-01")).house, "Saxe-Coburg and Gotha");
+  assert.equal(at.termAt(history.monarchs, at.toYear("1920-01-01")).house, "Windsor");
   assert.ok(!history.events.some((e) => e.title === "Labor parties form"));
 });
 

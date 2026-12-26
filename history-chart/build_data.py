@@ -2233,8 +2233,10 @@ def build_handbook(offices: dict, history: dict) -> dict:
             day(h["DateStart"])
             for h in handbook(f"HistoricalInformation/OfficeHolders?officeType={code}")
         }
-        for term in ours:
-            if term["start"] >= "1901" and term["start"] not in theirs:
+        for prev, term in zip([None, *ours], ours):
+            # A reign split by a house rename (George V, 1917) isn't a new reign.
+            continued = prev is not None and prev["name"] == term["name"]
+            if term["start"] >= "1901" and term["start"] not in theirs and not continued:
                 log(
                     f"  Handbook has no {kind} starting {term['start']} ({term['name']})"
                 )
