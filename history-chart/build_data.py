@@ -1661,7 +1661,7 @@ NO_PICTURE: set[str] = set()
 WAR_IMAGES = {
     "Frontier wars": "Australian Aboriginal Flag.svg",
     "Sudan": "Suakin and defences, January 1885.png",
-    "Boer War": "South Africa late19thC map.png",
+    "Second Boer War": "South Africa late19thC map.png",
     "First World War": "Map Europe alliances 1914-en.svg",
     "Second World War": "Second world war asia 1937-1942 map en6.png",
     "Korean War": "Flag of the United Nations.svg",

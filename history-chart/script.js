@@ -855,7 +855,9 @@ function shortId(text) {
 
 /* The id kept in the state (and the link) when an event or war is removed. */
 function removeId(item) {
-  return shortId(itemId(item));
+  /* A renamed item keeps the id of its old title (link_title), so links that
+     removed it still do. */
+  return shortId(itemId({ title: item.link_title || item.title }));
 }
 
 const codeList = (ids, table) => ids.map((id) => table[id] || `_${id}`).join(".");
