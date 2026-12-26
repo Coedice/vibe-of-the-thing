@@ -531,6 +531,12 @@ test("Governors-General are coloured by birthplace and list their background", (
   assert.ok([...at.ggDetails(history, term("Peter Hollingworth")).roles].includes("Clergy"));
 });
 
+test("the Boer War is the Second Boer War, and old links that removed it still work", () => {
+  const war = history.wars.find((w) => w.title === "Second Boer War");
+  assert.ok(war);
+  assert.equal(at.removeId(war), at.removeId({ title: "Boer War" }));
+});
+
 test("every monarch says how they came to the throne", () => {
   for (const m of history.monarchs) assert.match(m.accession || "", /^Came to the throne /, m.name);
   assert.match(history.monarchs.find((m) => m.name === "George VI").accession, /abdication of his brother, Edward VIII/);
