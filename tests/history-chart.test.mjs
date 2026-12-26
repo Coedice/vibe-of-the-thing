@@ -788,3 +788,20 @@ test("bandPath rounds only the outer corners, clamped to the bar", () => {
   assert.ok(at.bandPath(0, 0, 4, 32, true, true).startsWith("M2,0"), "radius at most half the width");
   assert.equal((at.bandPath(0, 0, 50, 32, false, false).match(/A/g) || []).length, 0);
 });
+
+test("rules go only between graphs that sit next to each other", () => {
+  const rows = (...kinds) => kinds.map((k) => ({ panel: k === "g" }));
+  assert.deepEqual([...at.graphDividers(rows("l", "l", "g", "g", "g"))], [false, false, false, true, true]);
+  /* Dragged into graph, lane, graph: no rules at all. */
+  assert.deepEqual([...at.graphDividers(rows("g", "l", "g"))], [false, false, false]);
+  assert.deepEqual([...at.graphDividers(rows("g", "g", "l", "g", "g"))], [false, true, false, false, true]);
+  assert.deepEqual([...at.graphDividers([])], []);
+});
+
+test("rightGutter fits the widest axis number with a margin to the edge", () => {
+  const measure = (text, size = 10) => String(text).length * size * 0.6;
+  assert.equal(at.rightGutter([], measure), 24, "no graphs: the usual margin");
+  const g = at.rightGutter([["0", "10"], ["0", "100,000"]], measure);
+  assert.ok(g >= 6 + measure("100,000") + 12);
+  assert.equal(at.rightGutter([["1"]], measure), 24, "never narrower than the usual margin");
+});
