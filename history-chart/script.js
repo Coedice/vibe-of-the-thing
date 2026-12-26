@@ -492,9 +492,11 @@ function ggNumber(term, numbers) {
 /* A Governor-General's birthplace and background, for the tooltip. */
 function ggDetails(history, term) {
   const profile = history.gg_profiles && history.gg_profiles[term.name];
-  if (!profile) return { born: null, roles: [] };
+  if (!profile) return { born: null, note: null, roles: [] };
   return {
     born: `Born in ${profile.born}`,
+    /* Anything a birthplace alone would mislead about, like arriving as a child. */
+    note: profile.note || null,
     roles: profile.roles.map((role) => history.gg_roles[role])
   };
 }
@@ -652,7 +654,7 @@ function chartSources(data, state) {
   }
   if (lanes.includes("parties")) items.push(["Party history: each party's Wikipedia article", wiki("List_of_political_parties_in_Australia")]);
   if (lanes.includes("wars")) {
-    const shown = data.history.wars.filter((w) => !state.removed.includes(itemId(w))
+    const shown = data.history.wars.filter((w) => !state.removed.includes(removeId(w))
       && toYear(w.end) >= state.from && toYear(w.start) <= state.to);
     const keys = [...new Set(shown.flatMap((w) => w.casualty_sources || []))];
     if (shown.length) items.push(["Wars: Australian War Memorial", "https://www.awm.gov.au/articles/atwar"]);
@@ -774,7 +776,12 @@ function cleanCustomEvent(raw) {
 
 /* The list as text for the link: JSON in URL-safe base64. */
 function encodeCustomEvents(events) {
-  const rows = events.map((e) => [e.title, e.date, e.note || "", e.url || ""]);
+  /* Trailing empty fields are left off to keep the link short. */
+  const rows = events.map((e) => {
+    const row = [e.title, e.date, e.note || "", e.url || ""];
+    while (row.length > 2 && !row[row.length - 1]) row.pop();
+    return row;
+  });
   const bytes = new TextEncoder().encode(JSON.stringify(rows));
   let binary = "";
   bytes.forEach((b) => { binary += String.fromCharCode(b); });
@@ -798,45 +805,142 @@ function decodeCustomEvents(text) {
 
 /* ------------------------------------------------------------------ Share state */
 
-function encodeState(state) {
-  const params = new URLSearchParams();
-  params.set("from", String(Math.round(state.from)));
-  params.set("to", String(Math.round(state.to)));
-  params.set("lanes", state.lanes.join(","));
-  params.set("metrics", state.metrics.join(","));
-  if (state.lanes.includes("premier")) params.set("states", state.premierStates.join(","));
-  if (state.removed.length) params.set("removed", state.removed.join(","));
-  if (state.categories.join() !== DEFAULT_CATEGORIES.join()) params.set("events", state.categories.join(","));
-  if (state.order && state.order.length) params.set("order", state.order.join(","));
-  if (state.custom && state.custom.length) params.set("mine", encodeCustomEvents(state.custom));
-  return params.toString().replace(/%2C/g, ",");
+/* Short codes for the link. Each is fixed here, never derived from a list's order,
+   so adding a lane, graph or category later can't change what an old link means.
+   Lanes and states are one character (written run together); graphs and event
+   categories are two (written with dots, so an id missing from the table can go
+   in whole, after a "_"). */
+const LANE_CODES = {
+  monarch: "m", gg: "g", pm: "p", premier: "r", court: "c", parties: "y", elections: "e", wars: "w",
+  commissions: "k", events: "v"
+};
+const STATE_CODES = { NSW: "N", VIC: "V", QLD: "Q", SA: "S", WA: "W", TAS: "T", NT: "D", ACT: "A" };
+const METRIC_CODES = {
+  population: "po", "life-expectancy": "le", fertility: "fe", "infant-mortality": "im", "net-migration": "nm",
+  hdi: "hd", inflation: "in", unemployment: "un", wages: "wa", "gdp-growth": "gg", "union-membership": "um",
+  "home-ownership": "ho", "voter-turnout": "vt", emissions: "em", "women-in-parliament": "wp", gini: "gi",
+  "cash-rate": "cr", "gdp-per-person": "gp", "budget-balance": "bb", payments: "pa", "net-debt": "nd", receipts: "re"
+};
+const CATEGORY_CODES = {
+  "deep-time": "dt", "first-nations": "fn", exploration: "ex", colonies: "co", migration: "mi", nationhood: "na",
+  voting: "vo", law: "la", war: "wr", economy: "ec", work: "wk", building: "bu", disasters: "ds", disease: "di",
+  culture: "cu"
+};
+/* The view a bare link opens. */
+const SHARE_DEFAULTS = {
+  from: PRESETS[DEFAULT_PRESET].from, to: Math.ceil(NOW_YEAR), lanes: DEFAULT_LANES, metrics: DEFAULT_METRICS
+};
+
+const invert = (table) => Object.fromEntries(Object.entries(table).map(([k, v]) => [v, k]));
+const LANE_IDS = invert(LANE_CODES);
+const STATE_IDS = invert(STATE_CODES);
+const METRIC_IDS = invert(METRIC_CODES);
+const CATEGORY_IDS = invert(CATEGORY_CODES);
+
+/* The code tables, for the tests (constants aren't visible outside the script). */
+// eslint-disable-next-line no-unused-vars
+function shareTables() {
+  return { LANE_CODES, STATE_CODES, METRIC_CODES, CATEGORY_CODES, LANES, STATES };
 }
+
+/* A removed event or war in the link: four characters from a hash of its id. */
+function shortId(text) {
+  let h = 0x811c9dc5;
+  for (const ch of String(text)) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(36).padStart(7, "0").slice(-4);
+}
+
+/* The id kept in the state (and the link) when an event or war is removed. */
+function removeId(item) {
+  return shortId(itemId(item));
+}
+
+const codeList = (ids, table) => ids.map((id) => table[id] || `_${id}`).join(".");
+const idList = (text, table) => String(text).split(".").filter(Boolean)
+  .map((code) => (code.startsWith("_") ? code.slice(1) : table[code])).filter(Boolean);
+const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+
+/* A row of the chart in the saved order: a lane's code, a state's for a premiers
+   row, a graph's for a graph. */
+function rowCode(key) {
+  if (key.startsWith("premier-")) return STATE_CODES[key.slice(8).toUpperCase()] || `_${key}`;
+  if (key.startsWith("metric-")) return METRIC_CODES[key.slice(7)] || `_${key}`;
+  return LANE_CODES[key] || `_${key}`;
+}
+function rowKey(code) {
+  if (code.startsWith("_")) return code.slice(1);
+  if (STATE_IDS[code]) return `premier-${STATE_IDS[code].toLowerCase()}`;
+  if (METRIC_IDS[code]) return `metric-${METRIC_IDS[code]}`;
+  return LANE_IDS[code] || null;
+}
+
+/* The state as a short link: one-letter keys, coded values, and nothing that's
+   the same as the default view, so the default is the bare address. */
+function encodeState(state, defaults = SHARE_DEFAULTS) {
+  const parts = [];
+  const put = (key, value) => parts.push(`${key}=${value}`);
+  if (Math.round(state.from) !== Math.round(defaults.from)) put("f", Math.round(state.from));
+  if (Math.round(state.to) !== Math.round(defaults.to)) put("t", Math.round(state.to));
+  if (!sameSet(state.lanes, defaults.lanes)) {
+    put("l", LANES.filter((l) => state.lanes.includes(l.id)).map((l) => LANE_CODES[l.id]).join(""));
+  }
+  if (!sameSet(state.metrics, defaults.metrics)) put("g", codeList(state.metrics, METRIC_CODES));
+  if (state.lanes.includes("premier") && state.premierStates.length) {
+    put("s", STATES.filter((c) => state.premierStates.includes(c)).map((c) => STATE_CODES[c]).join(""));
+  }
+  if (state.removed.length) put("r", state.removed.join("."));
+  if (!sameSet(state.categories || DEFAULT_CATEGORIES, DEFAULT_CATEGORIES)) {
+    put("c", codeList(state.categories, CATEGORY_CODES));
+  }
+  if (state.order && state.order.length) put("o", state.order.map(rowCode).join("."));
+  if (state.custom && state.custom.length) put("e", encodeCustomEvents(state.custom));
+  return parts.join("&");
+}
+
+/* Links made before the short form: whole ids, comma lists. */
+const LEGACY_KEYS = ["from", "to", "lanes", "metrics", "states", "state", "removed", "events", "order", "mine"];
 
 function decodeState(hash, defaults) {
   const params = new URLSearchParams(String(hash || "").replace(/^#/, ""));
-  const list = (key, fallback) => (params.has(key)
-    ? params.get(key).split(",").filter(Boolean)
-    : fallback);
-  const number = (key, fallback) => {
-    const value = Number(params.get(key));
-    return params.has(key) && Number.isFinite(value) ? value : fallback;
+  const legacy = LEGACY_KEYS.some((key) => params.has(key));
+  const raw = (short, long) => params.get(legacy ? long : short);
+  const has = (short, long) => params.has(legacy ? long : short);
+  const list = (short, long, table, fallback) => {
+    if (!has(short, long)) return fallback;
+    if (legacy) return raw(short, long).split(",").filter(Boolean);
+    return idList(raw(short, long), table);
   };
-  const lanes = list("lanes", defaults.lanes);
+  const number = (short, long, fallback) => {
+    const value = Number(raw(short, long));
+    return has(short, long) && Number.isFinite(value) ? value : fallback;
+  };
+  const chars = (short, ids) => [...String(raw(short) || "")].map((c) => ids[c]).filter(Boolean);
+  const lanes = legacy ? list("l", "lanes", null, defaults.lanes) : (params.has("l") ? chars("l", LANE_IDS) : defaults.lanes);
   /* Older links named one state as "state". */
-  const states = list("states", params.has("state") ? [params.get("state")] : DEFAULT_PREMIER_STATES)
-    .filter((code) => STATES.includes(code));
-  const from = Math.max(DEEP_START, number("from", defaults.from));
-  const to = Math.min(Math.ceil(NOW_YEAR), number("to", defaults.to));
+  const states = legacy
+    ? list("s", "states", null, params.has("state") ? [params.get("state")] : DEFAULT_PREMIER_STATES)
+    : chars("s", STATE_IDS);
+  const from = Math.max(DEEP_START, number("f", "from", defaults.from));
+  const to = Math.min(Math.ceil(NOW_YEAR), number("t", "to", defaults.to));
+  /* Old links named removed events by their whole id; the state keeps the short one. */
+  const removed = legacy ? list("r", "removed", null, []).map(shortId)
+    : String(params.get("r") || "").split(".").filter((id) => /^[a-z0-9]{4}$/.test(id));
+  const order = legacy ? list("o", "order", null, [])
+    : String(params.get("o") || "").split(".").filter(Boolean).map(rowKey).filter(Boolean);
   return {
     from: from < to ? from : defaults.from,
     to: from < to ? to : defaults.to,
     lanes: lanes.filter((id) => LANES.some((l) => l.id === id)),
-    metrics: list("metrics", defaults.metrics),
-    premierStates: [...new Set(states)].sort((a, b) => STATES.indexOf(a) - STATES.indexOf(b)),
-    removed: list("removed", []),
-    categories: list("events", DEFAULT_CATEGORIES),
-    order: list("order", []).filter((key) => /^[a-z0-9-]+$/.test(key)),
-    custom: decodeCustomEvents(params.get("mine"))
+    metrics: list("g", "metrics", METRIC_IDS, defaults.metrics),
+    premierStates: [...new Set(states.filter((code) => STATES.includes(code)))]
+      .sort((a, b) => STATES.indexOf(a) - STATES.indexOf(b)),
+    removed,
+    categories: list("c", "events", CATEGORY_IDS, DEFAULT_CATEGORIES),
+    order: order.filter((key) => /^[a-z0-9-]+$/.test(key)),
+    custom: decodeCustomEvents(raw("e", "mine"))
   };
 }
 
@@ -1167,7 +1271,7 @@ function drawTimeline(svgNode, data, state, width) {
     term.party && `${term.party}${term.coalition ? ", in coalition" : ""}`,
     `${formatDate(term.start)} to ${term.end ? formatDate(term.end) : "now"}`,
     duration(term),
-    more(term)
+    ...[].concat(more(term))
   ];
   const partyFill = (term) => partyColour(term);
   const partyText = (term) => textOn(partyColour(term));
@@ -1206,7 +1310,7 @@ function drawTimeline(svgNode, data, state, width) {
         data.offices.governors_general.terms,
         (t, i) => (style(t) ? style(t).fill : neutral(t, i)), (t) => (style(t) ? style(t).text : dark()),
         termTip((term) => ggNumber(term, data.handbook && data.handbook.gg_numbers) || "Governor-General",
-          (term) => ggDetails(data.history, term).born),
+          (term) => [ggDetails(data.history, term).born, ggDetails(data.history, term).note]),
         null, (term) => ({ chips: ggDetails(data.history, term).roles }),
         (term) => (style(term) ? style(term).outline || null : null), null, { row: ggKey() });
     } else if (key === "pm") {
@@ -1408,7 +1512,7 @@ function drawTimeline(svgNode, data, state, width) {
 
   function drawWars() {
     const wars = data.history.wars
-      .filter((w) => !state.removed.includes(itemId(w)))
+      .filter((w) => !state.removed.includes(removeId(w)))
       .filter((w) => inView(toYear(w.start), toYear(w.end)));
     if (!wars.length) return;
     const spans = wars.map((w) => [clampX(toYear(w.start)), clampX(toYear(w.end))]);
@@ -1430,7 +1534,7 @@ function drawTimeline(svgNode, data, state, width) {
     wars.forEach((war, i) => {
       const [left, right] = spans[i];
       const ty = top + rows[i] * rowHeight;
-      const item = g.append("g").attr("class", "war").attr("data-remove", itemId(war));
+      const item = g.append("g").attr("class", "war").attr("data-remove", removeId(war));
       link(item, war.source, `${war.title}, ${warWhen(war)}`);
       item.append("rect").attr("x", left).attr("y", ty + 3).attr("width", Math.max(3, right - left))
         .attr("height", rowHeight - 8).attr("rx", BAND_RADIUS).attr("fill", warShade(war));
@@ -1496,7 +1600,7 @@ function drawTimeline(svgNode, data, state, width) {
     const mine = (state.custom || []).map((e, i) => ({ ...e, text: e.note, custom: i }));
     const events = data.history.events
       .filter((e) => state.categories.includes(e.category))
-      .filter((e) => !state.removed.includes(itemId(e)))
+      .filter((e) => !state.removed.includes(removeId(e)))
       .concat(mine)
       .map((e) => ({ ...e, year: toYear(e.date) }))
       .filter((e) => e.year >= state.from && e.year <= state.to)
@@ -1531,7 +1635,7 @@ function drawTimeline(svgNode, data, state, width) {
       const isMine = event.custom !== undefined;
       const item = g.append("g")
         .attr("class", isMine ? "event category-custom" : `event category-${categoryIndex.get(event.category)}`)
-        .attr("data-remove", isMine ? `mine-${event.custom}` : itemId(event));
+        .attr("data-remove", isMine ? `mine-${event.custom}` : removeId(event));
       const label = `${event.title}, ${event.when || formatDate(event.date)}`;
       if (!isMine) link(item, event.source, label);
       else if (event.url) item.attr("data-href", event.url).attr("tabindex", 0).attr("role", "link").attr("aria-label", label);
@@ -1762,7 +1866,7 @@ function snapshot(data, state, year) {
     add(`${leaderTitle(code)} of ${code}`, premier && `${premier.name} (${premier.party})`);
   });
   if (on("wars")) {
-    const wars = data.history.wars.filter((w) => !state.removed.includes(itemId(w))
+    const wars = data.history.wars.filter((w) => !state.removed.includes(removeId(w))
       && year >= toYear(w.start) && year < toYear(w.end));
     add("At war", wars.map((w) => w.title).join(", "));
   }
@@ -1855,6 +1959,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     metrics: DEFAULT_METRICS
   };
   let state = decodeState(window.location.hash, defaults);
+  /* Old long links (and any other form) are rewritten in the short form at once. */
+  const rewritten = encodeState(state, defaults);
+  if (window.location.hash.replace(/^#/, "") !== rewritten) {
+    window.history.replaceState(null, "", rewritten ? `#${rewritten}` : window.location.pathname + window.location.search);
+  }
   let layout = null;
 
   const svgNode = document.getElementById("timelineSvg");
@@ -2000,7 +2109,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function update(changes = {}) {
     state = { ...state, ...changes };
-    window.history.replaceState(null, "", `#${encodeState(state)}`);
+    /* The default view is the bare address, with no "#" at all. */
+    const hash = encodeState(state, defaults);
+    window.history.replaceState(null, "", hash ? `#${hash}` : window.location.pathname + window.location.search);
     syncControls();
     render();
   }

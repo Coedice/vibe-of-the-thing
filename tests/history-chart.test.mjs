@@ -110,15 +110,15 @@ test("share state round-trips and rejects nonsense", () => {
   const defaults = { from: 1895, to: 2027, lanes: ["pm"], metrics: ["unemployment"] };
   const state = {
     from: -65000, to: 2000, lanes: ["pm", "events", "premier"], metrics: ["inflation", "population"],
-    premierStates: ["NSW", "QLD"], removed: ["eureka-stockade"], categories: ["culture", "war"]
+    premierStates: ["NSW", "QLD"], removed: [at.shortId("eureka-stockade")], categories: ["culture", "war"]
   };
   const back = at.decodeState(`#${at.encodeState(state)}`, defaults);
   assert.equal(back.from, -65000);
   assert.equal(back.to, 2000);
-  assert.deepEqual([...back.lanes], state.lanes);
+  assert.deepEqual([...back.lanes].sort(), [...state.lanes].sort());
   assert.deepEqual([...back.metrics], state.metrics);
   assert.deepEqual([...back.premierStates], ["NSW", "QLD"]);
-  assert.deepEqual([...back.removed], ["eureka-stockade"]);
+  assert.deepEqual([...back.removed], [at.shortId("eureka-stockade")]);
   assert.deepEqual([...back.categories], ["culture", "war"]);
   assert.ok(!("shade" in back), "graph shading is gone");
   const bad = at.decodeState("#from=3000&to=1000&lanes=pm,bogus&state=XX", defaults);
@@ -265,6 +265,9 @@ test("Governors-General, wars and most events have pictures", () => {
 test("event and war ids are unique, so removing one removes only it", () => {
   const ids = [...history.events, ...history.wars].map(at.itemId);
   assert.equal(new Set(ids).size, ids.length);
+  const short = [...history.events, ...history.wars].map(at.removeId);
+  assert.equal(new Set(short).size, short.length, "the short ids in links are unique too");
+  short.forEach((id) => assert.match(id, /^[a-z0-9]{4}$/));
 });
 
 test("1909 Liberals and National Labor are named and coloured as asked", () => {
@@ -406,7 +409,7 @@ test("the chart's sources follow what's on it", () => {
   assert.ok(wars.some((l) => l.startsWith("Frontier wars: University of Newcastle")));
   assert.ok(!wars.some((l) => /Wikipedia$/.test(l) && !l.startsWith("Pictures")), "wars cite no encyclopedia");
   const removed = at.chartSources(data, { ...base, lanes: ["wars"], metrics: [],
-    removed: [at.itemId(history.wars.find((w) => w.title === "Frontier wars"))] }).map(([l]) => l);
+    removed: [at.removeId(history.wars.find((w) => w.title === "Frontier wars"))] }).map(([l]) => l);
   assert.ok(!removed.some((l) => l.startsWith("Frontier wars")), "a removed war's source goes too");
   assert.ok(labels(["premier"], []).includes("Premiers of Victoria: Wikipedia"));
   assert.ok(labels([], ["population"]).some((l) => l.startsWith("Population: ABS")));
@@ -424,7 +427,7 @@ test("the hover readout only lists what's on the chart", () => {
   assert.deepEqual(keys(["pm"]), ["Prime Minister"], "monarchs, GGs and wars off");
   assert.deepEqual(keys([]), []);
   const war = history.wars.find((w) => w.title === "Second World War");
-  assert.ok(!at.snapshot(data, { ...base, lanes: ["wars"], removed: [at.itemId(war)] }, 1942.5)
+  assert.ok(!at.snapshot(data, { ...base, lanes: ["wars"], removed: [at.removeId(war)] }, 1942.5)
     .some(([, v]) => v.includes("Second World War")), "a removed war stays out");
 });
 
@@ -521,7 +524,9 @@ test("Governors-General are coloured by birthplace and list their background", (
   assert.equal(at.ggStyle(history, term("Lord Hopetoun")).text, "#C8102E");
   assert.equal(at.ggStyle(history, term("Lord Hopetoun")).outline, "#ffffff", "red on blue needs a white outline");
   assert.equal(at.ggStyle(history, term("Paul Hasluck")).outline, undefined);
-  assert.equal(at.ggDetails(history, term("Ninian Stephen")).born, "Born in Oxford, England");
+  assert.equal(at.ggDetails(history, term("Ninian Stephen")).born, "Born in Nettlebed, England");
+  assert.equal(at.ggDetails(history, term("Ninian Stephen")).note, "In Australia from age 16");
+  assert.equal(at.ggDetails(history, term("Isaac Isaacs")).note, null, "a note only where one is needed");
   assert.ok([...at.ggDetails(history, term("Henry Duke of Gloucester")).roles].includes("Royal"));
   assert.ok([...at.ggDetails(history, term("Peter Hollingworth")).roles].includes("Clergy"));
 });
@@ -727,10 +732,13 @@ test("your events travel in the link and survive odd input", () => {
   const state = { from: 1901, to: 2026, lanes: ["events"], metrics: [], premierStates: [], removed: [],
     categories: [], order: [], custom };
   const hash = at.encodeState(state);
-  assert.match(hash, /mine=[A-Za-z0-9_-]+/);
+  assert.match(hash, /(^|&)e=[A-Za-z0-9_-]+/);
   const back = at.decodeState(`#${hash}`, { from: 1901, to: 2026, lanes: [], metrics: [] });
   assert.deepEqual(JSON.parse(JSON.stringify(back.custom)), custom);
-  assert.equal(at.encodeState({ ...state, custom: [] }).includes("mine="), false);
+  assert.equal(at.encodeState({ ...state, custom: [] }).includes("e="), false);
+  /* Links from before the short form still carry their events. */
+  const oldLink = `#lanes=events&mine=${at.encodeCustomEvents(custom)}`;
+  assert.deepEqual(JSON.parse(JSON.stringify(at.decodeState(oldLink, { from: 1901, to: 2026, lanes: [], metrics: [] }).custom)), custom);
   for (const junk of ["!!!", "bm90IGpzb24", at.encodeCustomEvents([]).slice(0, 2), "W1siIiwiMTk1OCJdXQ"]) {
     assert.deepEqual([...at.decodeState(`#mine=${junk}`, { from: 1901, to: 2026, lanes: [], metrics: [] }).custom], []);
   }
@@ -804,4 +812,56 @@ test("rightGutter fits the widest axis number with a margin to the edge", () => 
   const g = at.rightGutter([["0", "10"], ["0", "100,000"]], measure);
   assert.ok(g >= 6 + measure("100,000") + 12);
   assert.equal(at.rightGutter([["1"]], measure), 24, "never narrower than the usual margin");
+});
+
+
+test("share links are short, omit defaults, and old links still open", () => {
+  const D = { from: 1901, to: 2026, lanes: ["monarch", "pm", "elections", "wars", "events"], metrics: ["population"] };
+  const base = { ...D, premierStates: [], removed: [], categories: [...at.decodeState("", D).categories], order: [], custom: [] };
+  assert.equal(at.encodeState(base, D), "", "the default view is the bare address");
+  const states = [
+    { ...base, from: 1788 },
+    { ...base, from: -65000, to: 1950, lanes: ["pm", "premier", "court"], premierStates: ["WA", "NSW"] },
+    { ...base, metrics: [], lanes: [] },
+    { ...base, metrics: ["hdi", "life-expectancy", "net-debt"], categories: ["war", "culture"] },
+    { ...base, removed: [at.removeId(history.wars[0]), at.removeId(history.events[3])] },
+    { ...base, lanes: ["pm", "premier"], premierStates: ["VIC"], metrics: ["inflation"],
+      order: ["metric-inflation", "premier-vic", "pm"] },
+    { ...base, custom: [{ title: "Me", date: "1990", note: "", url: "" }] }
+  ];
+  for (const state of states) {
+    const hash = at.encodeState(state, D);
+    assert.match(hash, /^[A-Za-z0-9=&._-]*$/, `nothing that needs escaping: ${hash}`);
+    const back = JSON.parse(JSON.stringify(at.decodeState(`#${hash}`, D)));
+    const want = JSON.parse(JSON.stringify({ ...state, premierStates: [...state.premierStates].sort(
+      (a, b) => ["NSW", "VIC", "QLD", "SA", "WA", "TAS", "NT", "ACT"].indexOf(a) - ["NSW", "VIC", "QLD", "SA", "WA", "TAS", "NT", "ACT"].indexOf(b)) }));
+    for (const key of Object.keys(want)) {
+      const norm = (v) => (Array.isArray(v) && key !== "order" && key !== "custom" ? [...v].sort() : v);
+      assert.deepEqual(norm(back[key]), norm(want[key]), `${key} via ${hash}`);
+    }
+  }
+  /* An old long-form link opens the same view as its short form. */
+  const old = "#from=1788&to=1950&lanes=pm,premier,wars&metrics=hdi,inflation&states=VIC,WA"
+    + "&removed=eureka-stockade&events=war,culture&order=wars,metric-hdi,pm";
+  const fromOld = at.decodeState(old, D);
+  const fromNew = at.decodeState(`#${at.encodeState(fromOld, D)}`, D);
+  assert.deepEqual(JSON.parse(JSON.stringify(fromNew)), JSON.parse(JSON.stringify(fromOld)));
+  assert.deepEqual([...fromOld.removed], [at.shortId("eureka-stockade")]);
+  assert.ok(at.encodeState(fromOld, D).length < old.length / 2);
+});
+
+test("every lane, graph, state and category has its own fixed code", () => {
+  const tables = at.shareTables();
+  const codes = (table) => Object.values(table);
+  for (const [name, table] of [["lanes", tables.LANE_CODES], ["states", tables.STATE_CODES], ["graphs", tables.METRIC_CODES],
+    ["categories", tables.CATEGORY_CODES]]) {
+    assert.equal(new Set(codes(table)).size, codes(table).length, `${name} codes are unique`);
+  }
+  tables.LANES.forEach((l) => assert.match(tables.LANE_CODES[l.id] || "", /^[a-z]$/, l.id));
+  tables.STATES.forEach((s) => assert.match(tables.STATE_CODES[s] || "", /^[A-Z]$/, s));
+  new Set(metrics.metrics.map((m) => m.panel || m.id)).forEach((id) => assert.match(tables.METRIC_CODES[id] || "", /^[a-z]{2}$/, id));
+  history.categories.forEach((c) => assert.match(tables.CATEGORY_CODES[c.id] || "", /^[a-z]{2}$/, c.id));
+  /* Row codes in the saved order never clash: lanes 1 lowercase, states 1 uppercase, graphs 2. */
+  const rowCodes = [...codes(tables.LANE_CODES), ...codes(tables.STATE_CODES), ...codes(tables.METRIC_CODES)];
+  assert.equal(new Set(rowCodes).size, rowCodes.length);
 });
