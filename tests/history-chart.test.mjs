@@ -531,6 +531,11 @@ test("Governors-General are coloured by birthplace and list their background", (
   assert.ok([...at.ggDetails(history, term("Peter Hollingworth")).roles].includes("Clergy"));
 });
 
+test("every monarch says how they came to the throne", () => {
+  for (const m of history.monarchs) assert.match(m.accession || "", /^Came to the throne /, m.name);
+  assert.match(history.monarchs.find((m) => m.name === "George VI").accession, /abdication of his brother, Edward VIII/);
+});
+
 test("monarchs carry their royal house", () => {
   history.monarchs.forEach((m) => assert.ok(at.houseOf(history, m), m.name));
   const house = (name) => at.houseOf(history, history.monarchs.find((m) => m.name === name)).name;
