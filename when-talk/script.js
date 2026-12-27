@@ -1,4 +1,4 @@
-/* APH live minutes, mirrored every minute in sitting hours by mirror/fetch.py on public-things */
+/* APH live minutes, mirrored every minute in sitting hours by mirror/fetch.py on the relay server */
 const url = "https://130.162.198.184/vott/minutes.json";
 const formValues = [
   "bill",

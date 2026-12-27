@@ -2,7 +2,7 @@ name: Update state bill data
 
 # Bills from the State and Territory parliaments (parliament-kanban/states).
 # WA, Tasmania and the ACT refuse GitHub's addresses, so their pages
-# come through the public-things relay (token in VOTT_RELAY_TOKEN).
+# come through the relay server (token in VOTT_RELAY_TOKEN).
 
 on:
   schedule:

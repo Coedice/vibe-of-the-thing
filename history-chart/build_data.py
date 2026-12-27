@@ -889,8 +889,8 @@ def metric(
 
 
 # The AEC turns this server away for every page, so its turnout table is read
-# from the Internet Archive's copy (`id_` gives the page as captured; Gavin
-# approved this on 2026-12-19). Move the timestamp on for a newer capture.
+# from the Internet Archive's copy (`id_` gives the page as captured).
+# Move the timestamp on for a newer capture.
 ARCHIVE = "https://web.archive.org/web/{}id_/{}"
 AEC_TURNOUT = "https://www.aec.gov.au/Elections/federal_elections/voter-turnout.htm"
 AEC_TURNOUT_CAPTURE = "20261214105558"

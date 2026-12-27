@@ -1,11 +1,11 @@
-"""Fetch through the public-things relay for sites that refuse GitHub.
+"""Fetch through the relay server for sites that refuse GitHub.
 
-Six sites turn away GitHub Actions' addresses but answer public-things, so in CI
+Six sites turn away GitHub Actions' addresses but answer the relay server, so in CI
 (where VOTT_RELAY_TOKEN is set) their requests go through a small nginx relay
 there: /vott/relay/<site>/<path>. It only forwards GET to these hosts, needs the
 token, is rate limited and stores nothing. Without the token (running locally)
 everything is fetched directly. The host list must match the relay's map in
-/etc/nginx/conf.d/vott-relay.conf on public-things.
+/etc/nginx/conf.d/vott-relay.conf on the relay server.
 """
 
 import os

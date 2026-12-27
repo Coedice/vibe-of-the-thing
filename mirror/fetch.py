@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mirror the data Vibe of the Thing needs from sites that block cloud runners.
 
-Runs on public-things (Oracle Cloud, Melbourne) from systemd timers and writes into
+Runs on the relay server from systemd timers and writes into
 /var/www/vott, which nginx serves read-only at https://130.162.198.184/vott/.
 
   fetch.py minutes   APH live minutes for both chambers -> minutes.json (When Talk)
@@ -27,8 +27,7 @@ MINUTES = {
     "house": "https://www.aph.gov.au/Parliamentary_Business/Chamber_documents/Live_Minutes?fullscreen=1",
     "federationChamber": "https://www.aph.gov.au/Parliamentary_Business/Chamber_documents/Live_Federation_Chamber_Minutes?fullscreen=1",
 }
-# APH's firewall refuses non-browser clients, so the minutes are fetched as a browser
-# (agreed with Gavin, 2026-12-15). Kept light: once a minute, sitting hours only.
+# APH's firewall refuses non-browser clients, so the minutes are fetched as a browser. Kept light: once a minute, sitting hours only.
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0"
 PBO_URL = os.environ.get(
     "PBO_URL",

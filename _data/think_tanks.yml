@@ -102,7 +102,7 @@ think_tanks:
     type: wp_media
     root: https://australiainstitute.org.au
     note: Cloudflare returns 403 for every page, the feed, the sitemaps and the
-      WP API, to GitHub runners and jethro-server, in plain HTTP and the browser
+      WP API, to GitHub runners and a cloud server, in plain HTTP and the browser
       (checked 2026-12). Kept in case the block lifts.
 - name: Accountability Round Table
   slug: accountability-rt
@@ -231,7 +231,7 @@ think_tanks:
   source:
     type: wp_media
     note: Every path, robots.txt included, returns 403 to GitHub runners and
-      jethro-server, in plain HTTP and the browser (checked 2026-12). Kept in
+      a cloud server, in plain HTTP and the browser (checked 2026-12). Kept in
       case the block lifts.
 - name: Business Council of Co-operatives and Mutuals
   slug: bccm
@@ -440,7 +440,7 @@ think_tanks:
     - assets.nationbuilder.com
     - blueprintinstitute.s3.ap-southeast-2.amazonaws.com
     note: The sitemap is reachable but every page it lists, and the feed and WP
-      API, return a Cloudflare 403 to GitHub runners and jethro-server, in plain
+      API, return a Cloudflare 403 to GitHub runners and a cloud server, in plain
       HTTP and the browser (checked 2026-12). Kept in case the block lifts.
 - name: Harm Reduction Australia
   slug: hra

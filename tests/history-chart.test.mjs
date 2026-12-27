@@ -579,7 +579,7 @@ test("High Court Chief Justices run end to end, numbered from Griffith", () => {
   assert.equal(portraits.pages["Harry Gibbs"].author, "High Court of Australia");
 });
 
-test("the High Court's phases are Gavin's eight, and overlap the right Chief Justices", () => {
+test("the High Court's phases are the eight eras, and overlap the right Chief Justices", () => {
   const phases = history.court_phases;
   assert.deepEqual(phases.map((p) => p.name), ["Foundational", "Engineers generation", "Dixonian legalism",
     "Mason revolution", "Post-Mason transition", "Return to legalism", "Institutional and collegial period",

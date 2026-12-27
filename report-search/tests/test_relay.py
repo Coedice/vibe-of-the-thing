@@ -1,4 +1,4 @@
-"""Which requests go through the public-things relay."""
+"""Which requests go through the relay server."""
 
 import unittest
 

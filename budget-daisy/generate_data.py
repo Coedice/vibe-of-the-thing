@@ -9,7 +9,7 @@ import requests
 import yaml
 
 # PBO refuses connections from GitHub's runners, so CI reads the copy that
-# mirror/fetch.py keeps on public-things (refreshed every 2 hours). The source
+# mirror/fetch.py keeps on the relay server (refreshed every 2 hours). The source
 # file it mirrors is listed at MIRROR_SOURCE_URL.
 MIRROR_URL = "https://130.162.198.184/vott/pbo/historical-fiscal-data.xlsx"
 MIRROR_SOURCE_URL = "https://130.162.198.184/vott/pbo/source.txt"

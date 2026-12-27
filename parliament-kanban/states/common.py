@@ -1,7 +1,7 @@
 """Shared pieces for the State and Territory boards.
 
 Each parliament module has a `fetch(get) -> Board` that reads that parliament's
-own bills pages. `get(url)` is an HTTP GET that goes through the public-things
+own bills pages. `get(url)` is an HTTP GET that goes through the relay server
 relay for parliaments that refuse GitHub's addresses (see RELAYED), when
 VOTT_RELAY_TOKEN is set; otherwise it fetches directly.
 """
@@ -22,7 +22,7 @@ DATA = ROOT / "_data" / "state_bills"
 
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
 
-# Must match the relay's host map in /etc/nginx/conf.d/vott-relay.conf on public-things.
+# Must match the relay's host map in /etc/nginx/conf.d/vott-relay.conf on the relay server.
 RELAY = "https://130.162.198.184/vott/relay/"
 RELAYED = {
     "www.parliament.wa.gov.au": "wa",
