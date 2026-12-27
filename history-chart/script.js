@@ -1228,6 +1228,13 @@ function drawTimeline(svgNode, data, state, width) {
     const top = laneTop + extra;
     const g = root.append("g").attr("class", `lane lane-${id}`).attr("clip-path", "url(#plot-clip)");
     const joins = samePersonJoins(visible, colour);
+    /* A run of joined segments (one person in several colours) is labelled
+       once, measured across the whole run and starting at its left edge. */
+    const runRight = visible.map(() => null);
+    for (let i = visible.length - 1; i >= 0; i--) {
+      runRight[i] = joins[i].after ? runRight[i + 1] : clampX(span(visible[i])[1]);
+    }
+    const runLabels = [];
     visible.forEach((term, i) => {
       const [start, end] = span(term);
       const left = clampX(start);
@@ -1242,6 +1249,30 @@ function drawTimeline(svgNode, data, state, width) {
         `${formatDate(t.start)} to ${t.end ? formatDate(t.end) : "now"}${t.coalition ? ", in coalition" : ""}`) : [];
       tip(item, term.name, [...tipFor(term), ...parts], portraitFor(data.portraits, term.wiki), extraFor(term));
       if (term.wiki) link(item, term.wiki, `${term.name}, ${tipFor(term)[0]}`);
+      if (joins[i].before) return;
+      if (joins[i].after) {
+        runLabels.push({ term, i, left, w: Math.max(1, runRight[i] - left - 1), item });
+        return;
+      }
+      drawLabel(term, i, left, w, item);
+    });
+    /* Run labels go on top, so the later segments of the run don't cover them. */
+    runLabels.forEach(({ term, i, left, w, item }) => {
+      const before = item.selectAll("text").size();
+      drawLabel(term, i, left, w, item);
+      if (item.selectAll("text").size() === before) return;
+      item.raise();
+      /* A name that runs on into the next colour gets a faint halo in the
+         opposite shade, so it stays readable on both. */
+      const text = item.select("text");
+      const firstRight = clampX(span(term)[1]);
+      if (!text.attr("stroke") && text.node().getBBox().x + text.node().getBBox().width > firstRight) {
+        const light = d3.hsl(d3.color(textColour(term, i))).l > 0.5;
+        text.attr("stroke", light ? "rgba(0, 0, 0, 0.45)" : "rgba(255, 255, 255, 0.7)").attr("stroke-width", 2.5)
+          .attr("stroke-linejoin", "round").attr("paint-order", "stroke");
+      }
+    });
+    function drawLabel(term, i, left, w, item) {
       const label = fitLabel(term.name, w, textWidth, id !== "monarch", LAYOUT.band);
       if (label && label.vertical) {
         const cx = left + w / 2;
@@ -1261,7 +1292,7 @@ function drawTimeline(svgNode, data, state, width) {
         outline(text, term);
         if (label.squeeze) text.attr("textLength", label.squeeze).attr("lengthAdjust", "spacingAndGlyphs");
       }
-    });
+    }
     laneRows.push({ id, top: laneTop, height });
     y += height + LAYOUT.laneGap;
   }
