@@ -79,7 +79,7 @@
     children:
     - name: Housing
       budget: 162000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 10000000.0
   - name: Recreation and culture
     children:
@@ -238,7 +238,7 @@
     children:
     - name: Housing
       budget: 181000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 9000000.0
   - name: Recreation and culture
     children:
@@ -397,7 +397,7 @@
     children:
     - name: Housing
       budget: 170000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 11000000.0
   - name: Recreation and culture
     children:
@@ -555,7 +555,7 @@
     children:
     - name: Housing
       budget: 164000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 11000000.0
   - name: Recreation and culture
     children:
@@ -713,7 +713,7 @@
     children:
     - name: Housing
       budget: 179000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 16000000.0
   - name: Recreation and culture
     children:
@@ -870,7 +870,7 @@
     children:
     - name: Housing
       budget: 193000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 15000000.0
   - name: Recreation and culture
     children:
@@ -1027,7 +1027,7 @@
     children:
     - name: Housing
       budget: 214000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 18000000.0
   - name: Recreation and culture
     children:
@@ -1186,7 +1186,7 @@
     children:
     - name: Housing
       budget: 77000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 26000000.0
   - name: Recreation and culture
     children:
@@ -1347,7 +1347,7 @@
     children:
     - name: Housing
       budget: 79000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 10000000.0
     - name: Environment protection
       budget: 0.0
@@ -1521,7 +1521,7 @@
     children:
     - name: Housing
       budget: 337000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 130000000.0
     - name: Environment protection
       budget: 0.0
@@ -1695,7 +1695,7 @@
     children:
     - name: Housing
       budget: 703000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 363000000.0
     - name: Environment protection
       budget: 1000000.0
@@ -1869,7 +1869,7 @@
     children:
     - name: Housing
       budget: 551000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 375000000.0
     - name: Environment protection
       budget: 3000000.0
@@ -2044,7 +2044,7 @@
     children:
     - name: Housing
       budget: 531000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 238000000.0
     - name: Environment protection
       budget: 2000000.0
@@ -2218,7 +2218,7 @@
     children:
     - name: Housing
       budget: 520000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 152000000.0
     - name: Environment protection
       budget: 1000000.0
@@ -2392,7 +2392,7 @@
     children:
     - name: Housing
       budget: 395000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 101000000.0
     - name: Environment protection
       budget: 3000000.0
@@ -2565,7 +2565,7 @@
     children:
     - name: Housing
       budget: 241000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 103000000.0
     - name: Environment protection
       budget: 4000000.0
@@ -2739,7 +2739,7 @@
     children:
     - name: Housing
       budget: 337000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 78000000.0
     - name: Environment protection
       budget: 6000000.0
@@ -2911,7 +2911,7 @@
     children:
     - name: Housing
       budget: 438000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 38866666.666666664
     - name: Environment protection
       budget: 5133333.333333334
@@ -3086,7 +3086,7 @@
     children:
     - name: Housing
       budget: 690000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 90972972.97297297
     - name: Environment protection
       budget: 11027027.027027028
@@ -3260,7 +3260,7 @@
     children:
     - name: Housing
       budget: 979000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 93280000.0
     - name: Environment protection
       budget: 12719999.999999998
@@ -3435,7 +3435,7 @@
     children:
     - name: Housing
       budget: 1287000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 20000000.0
     - name: Environment protection
       budget: 35000000.0
@@ -3609,7 +3609,7 @@
     children:
     - name: Housing
       budget: 1351000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 48000000.0
     - name: Environment protection
       budget: 31000000.0
@@ -3783,7 +3783,7 @@
     children:
     - name: Housing
       budget: 1500000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 105000000.0
     - name: Environment protection
       budget: 32000000.0
@@ -3958,7 +3958,7 @@
     children:
     - name: Housing
       budget: 1269000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 43000000.0
     - name: Environment protection
       budget: 39000000.0
@@ -4135,7 +4135,7 @@
     children:
     - name: Housing
       budget: 952000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 23000000.0
     - name: Environment protection
       budget: 35000000.0
@@ -4309,7 +4309,7 @@
     children:
     - name: Housing
       budget: 1290000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 40000000.0
     - name: Environment protection
       budget: 46000000.0
@@ -4484,7 +4484,7 @@
     children:
     - name: Housing
       budget: 1227000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 21000000.0
     - name: Environment protection
       budget: 52000000.0
@@ -4661,7 +4661,7 @@
     children:
     - name: Housing
       budget: 1145000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 26000000.0
     - name: Environment protection
       budget: 64000000.0
@@ -4838,7 +4838,7 @@
     children:
     - name: Housing
       budget: 1076000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 335000000.0
     - name: Environment protection
       budget: 63000000.0
@@ -5016,7 +5016,7 @@
     children:
     - name: Housing
       budget: 1091000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 101000000.0
     - name: Environment protection
       budget: 73000000.0
@@ -5193,7 +5193,7 @@
     children:
     - name: Housing
       budget: 1095000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 48000000.0
     - name: Environment protection
       budget: 87000000.0
@@ -5372,7 +5372,7 @@
     children:
     - name: Housing
       budget: 1099000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 77000000.0
     - name: Environment protection
       budget: 131000000.0
@@ -5550,7 +5550,7 @@
     children:
     - name: Housing
       budget: 954000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 71000000.0
     - name: Environment protection
       budget: 113000000.0
@@ -5730,7 +5730,7 @@
     children:
     - name: Housing
       budget: 770974114.4414169
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 62612443.233424164
     - name: Environment protection
       budget: 194378928.24704814
@@ -5909,7 +5909,7 @@
     children:
     - name: Housing
       budget: 883209323.3082707
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 37774736.84210526
     - name: Environment protection
       budget: 274316541.3533835
@@ -6103,7 +6103,7 @@
     children:
     - name: Housing
       budget: 1239000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 53000000.0
     - name: Environment protection
       budget: 555000000.0
@@ -6299,7 +6299,7 @@
     children:
     - name: Housing
       budget: 1323000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 50000000.0
     - name: Environment protection
       budget: 390000000.0
@@ -6499,7 +6499,7 @@
     children:
     - name: Housing
       budget: 1619000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 188000000.0
     - name: Environment protection
       budget: 403000000.0
@@ -6699,7 +6699,7 @@
     children:
     - name: Housing
       budget: 1381000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 113000000.0
     - name: Environment protection
       budget: 268000000.0
@@ -6898,7 +6898,7 @@
     children:
     - name: Housing
       budget: 1247000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 138000000.0
     - name: Environment protection
       budget: 250000000.0
@@ -7095,7 +7095,7 @@
     children:
     - name: Housing
       budget: 1432000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 192000000.0
     - name: Environment protection
       budget: 388000000.0
@@ -7292,7 +7292,7 @@
     children:
     - name: Housing
       budget: 1634000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 175000000.0
     - name: Environment protection
       budget: 439000000.0
@@ -7485,7 +7485,7 @@
     children:
     - name: Housing
       budget: 1679000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 151000000.0
     - name: Environment protection
       budget: 1079000000.0
@@ -7671,7 +7671,7 @@
     children:
     - name: Housing
       budget: 1646000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 164000000.0
     - name: Environment protection
       budget: 1100000000.0
@@ -7845,7 +7845,7 @@
     children:
     - name: Housing
       budget: 3430000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 139000000.0
     - name: Environment protection
       budget: 1511000000.0
@@ -8016,7 +8016,7 @@
     children:
     - name: Housing
       budget: 7944000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 263000000.0
     - name: Environment protection
       budget: 822000000.0
@@ -8187,7 +8187,7 @@
     children:
     - name: Housing
       budget: 4352000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 354000000.0
     - name: Environment protection
       budget: 837000000.0
@@ -8357,7 +8357,7 @@
     children:
     - name: Housing
       budget: 3387000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 595000000.0
     - name: Environment protection
       budget: 2197000000.0
@@ -8527,7 +8527,7 @@
     children:
     - name: Housing
       budget: 2844000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 531000000.0
     - name: Environment protection
       budget: 3391000000.0
@@ -8696,7 +8696,7 @@
     children:
     - name: Housing
       budget: 3221000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 620000000.0
     - name: Environment protection
       budget: 4515000000.0
@@ -8866,7 +8866,7 @@
     children:
     - name: Housing
       budget: 3269000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 679000000.0
     - name: Environment protection
       budget: 887000000.0
@@ -9038,7 +9038,7 @@
     children:
     - name: Housing
       budget: 3192000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 663000000.0
     - name: Environment protection
       budget: 886000000.0
@@ -9207,7 +9207,7 @@
     children:
     - name: Housing
       budget: 3094000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 533000000.0
     - name: Environment protection
       budget: 998000000.0
@@ -9377,7 +9377,7 @@
     children:
     - name: Housing
       budget: 3293000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 786000000.0
     - name: Environment protection
       budget: 1325000000.0
@@ -9548,7 +9548,7 @@
     children:
     - name: Housing
       budget: 2819000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 1065000000.0
     - name: Environment protection
       budget: 1131000000.0
@@ -9717,7 +9717,7 @@
     children:
     - name: Housing
       budget: 2752000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 1292000000.0
     - name: Environment protection
       budget: 1288000000.0
@@ -9887,7 +9887,7 @@
     children:
     - name: Housing
       budget: 3642000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 1176000000.0
     - name: Environment protection
       budget: 1473000000.0
@@ -10056,7 +10056,7 @@
     children:
     - name: Housing
       budget: 4154000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 1337000000.0
     - name: Environment protection
       budget: 1542000000.0
@@ -10227,7 +10227,7 @@
     children:
     - name: Housing
       budget: 4994000000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 1518000000.0
     - name: Environment protection
       budget: 1840000000.0
@@ -10396,7 +10396,7 @@
     children:
     - name: Housing
       budget: 3978537000.0
-    - name: Urban and regional development
+    - name: UrAYn and regional development
       budget: 1430150000.0
     - name: Environment protection
       budget: 1573633000.0
@@ -10488,846 +10488,984 @@
   - name: General public services
     children:
     - name: Legislative and executive affairs
-      budget: 2335000000.0
+      budget: 2406000000.0
     - name: Financial and fiscal affairs
-      budget: 10364000000.0
+      budget: 10764000000.0
     - name: Foreign affairs and economic aid
-      budget: 8760000000.0
+      budget: 7488000000.0
     - name: General research
-      budget: 4775000000.0
+      budget: 4346000000.0
     - name: General services
-      budget: 1240000000.0
+      budget: 1748000000.0
     - name: Government superannuation benefits
-      budget: 5578000000.0
+      budget: 6136000000.0
   - name: Defence
-    budget: 49344000000.0
+    budget: 47785000000.0
   - name: Public order and safety
     children:
     - name: Courts and legal services
-      budget: 1811000000.0
+      budget: 1944000000.0
     - name: Other public order and safety
-      budget: 6967000000.0
+      budget: 6573000000.0
   - name: Education
     children:
     - name: Higher education
-      budget: 11515000000.0
+      budget: 11399000000.0
     - name: Vocational and other education
-      budget: 2638000000.0
+      budget: 2325000000.0
     - name: Schools
       children:
       - name: Non-government schools
-        budget: 19370000000.0
+        budget: 19372000000.0
       - name: Government schools
-        budget: 11712000000.0
+        budget: 11699000000.0
     - name: School education - specific funding
-      budget: 956000000.0
+      budget: 905000000.0
     - name: Student assistance
-      budget: 16972000000.0
+      budget: 4848000000.0
     - name: General administration
-      budget: 340000000.0
+      budget: 354000000.0
   - name: Health
     children:
     - name: Medical services and benefits
-      budget: 42027000000.0
+      budget: 41957000000.0
     - name: Pharmaceutical benefits and services
-      budget: 22036000000.0
+      budget: 21414000000.0
     - name: National healthcare specific purpose payment
       children:
       - name: Hospital services
-        budget: 1180000000.0
+        budget: 1092000000.0
     - name: Assistance to the States for public hospitals
-      budget: 30221000000.0
+      budget: 30217000000.0
     - name: Health services
-      budget: 15152000000.0
+      budget: 31259000000.0
     - name: General administration
-      budget: 5105000000.0
+      budget: 4946000000.0
     - name: Aboriginal and Torres Strait Islander health
-      budget: 1345000000.0
+      budget: 1363000000.0
   - name: Social security and welfare
     children:
     - name: Assistance to the aged
-      budget: 102448000000.0
+      budget: 101767000000.0
     - name: Assistance to veterans and dependants
-      budget: 10724000000.0
+      budget: 22016000000.0
     - name: Assistance to people with disabilities
-      budget: 85606000000.0
+      budget: 86338000000.0
     - name: Assistance to families with children
-      budget: 48873000000.0
+      budget: 48193000000.0
     - name: Assistance to the unemployed and the sick
-      budget: 16458000000.0
+      budget: 16728000000.0
     - name: Other welfare programmes
-      budget: 1760000000.0
+      budget: 1703000000.0
     - name: Assistance for Indigenous Australians nec
-      budget: 3386000000.0
+      budget: 3031000000.0
     - name: General administration
-      budget: 5646000000.0
+      budget: 5704000000.0
   - name: Housing and community amenities
     children:
     - name: Housing
-      budget: 12039000000.0
-    - name: Urban and regional development
-      budget: 3521000000.0
+      budget: 3297000000.0
+    - name: UrAYn and regional development
+      budget: 2821000000.0
     - name: Environment protection
-      budget: 2562000000.0
+      budget: 2211000000.0
   - name: Recreation and culture
     children:
     - name: Broadcasting
-      budget: 1781000000.0
+      budget: 1792000000.0
     - name: Arts and cultural heritage
-      budget: 2348000000.0
+      budget: 2531000000.0
     - name: Sport and recreation
-      budget: 937000000.0
+      budget: 809000000.0
     - name: National estate and parks
-      budget: 793000000.0
+      budget: 834000000.0
   - name: Fuel and energy
-    budget: 16437000000.0
+    budget: 14954000000.0
   - name: Agriculture, forestry and fishing
     children:
     - name: Wool industry
-      budget: 62000000.0
+      budget: 46000000.0
     - name: Grains industry
-      budget: 292000000.0
+      budget: 269000000.0
     - name: Dairy industry
-      budget: 58000000.0
+      budget: 60000000.0
     - name: Cattle, sheep and pig industry
-      budget: 272000000.0
+      budget: 261000000.0
     - name: Fishing, horticulture and other agriculture
-      budget: 630000000.0
+      budget: 521000000.0
     - name: General assistance not allocated to specific industries
-      budget: 50000000.0
+      budget: 46000000.0
     - name: Rural assistance
-      budget: 394000000.0
+      budget: 299000000.0
     - name: Natural resources development
-      budget: 1313000000.0
+      budget: 849000000.0
     - name: General administration
-      budget: 1391000000.0
+      budget: 1449000000.0
   - name: Mining, manufacturing and construction
-    budget: 5866000000.0
+    budget: 4937000000.0
   - name: Transport and communication
     children:
     - name: Communication
-      budget: 1922000000.0
+      budget: 1723000000.0
     - name: Rail transport
-      budget: 4112000000.0
+      budget: 4245000000.0
     - name: Air transport
-      budget: 488000000.0
+      budget: 412000000.0
     - name: Road transport
-      budget: 8568000000.0
+      budget: 8957000000.0
     - name: Sea transport
-      budget: 509000000.0
+      budget: 499000000.0
     - name: Other transport and communication
-      budget: 381000000.0
+      budget: 407000000.0
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
-      budget: 197000000.0
+      budget: 196000000.0
     - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
-        budget: 2599000000.0
+        budget: 2113000000.0
       - name: Labour market assistance to job seekers and industry
-        budget: 2395000000.0
+        budget: 2268000000.0
       - name: Industrial relations
-        budget: 1111000000.0
-      budget: 6104000000.0
+        budget: 1044000000.0
     - name: Immigration
-      budget: 3963000000.0
+      budget: 3758000000.0
     - name: Other economic affairs nec
-      budget: 3799000000.0
+      budget: 3516000000.0
   - name: Other purposes
     children:
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
-        budget: 23940000000.0
+        budget: 23868000000.0
     - name: Nominal superannuation interest
-      budget: 14241000000.0
+      budget: 14250000000.0
     - name: General purpose inter-government transactions
       children:
       - name: General revenue assistance - States and Territories
-        budget: 96280000000.0
+        budget: 97288000000.0
       - name: Local government assistance
-        budget: 1102000000.0
+        budget: 2649000000.0
     - name: Natural disaster relief
-      budget: 1506000000.0
+      budget: 7071000000.0
     - name: Contingency reserve
-      budget: -1747000000.0
+      budget: 0.0
 2025-26:
   name: Australian Government Budget
   children:
   - name: General public services
     children:
     - name: Legislative and executive affairs
-      budget: 1895000000.0
+      budget: 2105000000.0
     - name: Financial and fiscal affairs
-      budget: 10428000000.0
+      budget: 10270000000.0
     - name: Foreign affairs and economic aid
-      budget: 7878000000.0
+      budget: 10168000000.0
     - name: General research
-      budget: 4527000000.0
+      budget: 4557000000.0
     - name: General services
-      budget: 1287000000.0
+      budget: 1915000000.0
     - name: Government superannuation benefits
-      budget: 5403000000.0
+      budget: 5944000000.0
   - name: Defence
-    budget: 51483000000.0
+    budget: 52854000000.0
   - name: Public order and safety
     children:
     - name: Courts and legal services
-      budget: 2003000000.0
+      budget: 2156000000.0
     - name: Other public order and safety
-      budget: 7142000000.0
+      budget: 7444000000.0
   - name: Education
     children:
     - name: Higher education
-      budget: 12139000000.0
+      budget: 12040000000.0
     - name: Vocational and other education
-      budget: 2671000000.0
+      budget: 2749000000.0
     - name: Schools
       children:
       - name: Non-government schools
-        budget: 19975000000.0
+        budget: 20568000000.0
       - name: Government schools
-        budget: 12233000000.0
+        budget: 12440000000.0
+      budget: 33009000000.0
     - name: School education - specific funding
-      budget: 874000000.0
+      budget: 945000000.0
     - name: Student assistance
-      budget: 5794000000.0
+      budget: 15880000000.0
     - name: General administration
-      budget: 344000000.0
+      budget: 352000000.0
   - name: Health
     children:
     - name: Medical services and benefits
-      budget: 44832000000.0
+      budget: 44768000000.0
     - name: Pharmaceutical benefits and services
-      budget: 22586000000.0
+      budget: 23318000000.0
     - name: National healthcare specific purpose payment
       children:
       - name: Hospital services
-        budget: 1226000000.0
+        budget: 1220000000.0
     - name: Assistance to the States for public hospitals
-      budget: 33928000000.0
+      budget: 33925000000.0
     - name: Health services
-      budget: 15422000000.0
+      budget: 16796000000.0
     - name: General administration
-      budget: 5425000000.0
+      budget: 5691000000.0
     - name: Aboriginal and Torres Strait Islander health
-      budget: 1383000000.0
+      budget: 1297000000.0
   - name: Social security and welfare
     children:
     - name: Assistance to the aged
-      budget: 109463000000.0
+      budget: 109975000000.0
     - name: Assistance to veterans and dependants
-      budget: 10301000000.0
+      budget: 13431000000.0
     - name: Assistance to people with disabilities
-      budget: 90884000000.0
+      budget: 93358000000.0
     - name: Assistance to families with children
-      budget: 52486000000.0
+      budget: 51750000000.0
     - name: Assistance to the unemployed and the sick
-      budget: 16955000000.0
+      budget: 17641000000.0
     - name: Other welfare programmes
-      budget: 1927000000.0
+      budget: 1801000000.0
     - name: Assistance for Indigenous Australians nec
-      budget: 3460000000.0
+      budget: 3938000000.0
     - name: General administration
-      budget: 5489000000.0
+      budget: 5912000000.0
   - name: Housing and community amenities
     children:
     - name: Housing
-      budget: 4402000000.0
-    - name: Urban and regional development
-      budget: 2062000000.0
+      budget: 4374000000.0
+    - name: UrAYn and regional development
+      budget: 2056000000.0
     - name: Environment protection
-      budget: 2488000000.0
+      budget: 2401000000.0
   - name: Recreation and culture
     children:
     - name: Broadcasting
-      budget: 1834000000.0
+      budget: 1857000000.0
     - name: Arts and cultural heritage
-      budget: 2085000000.0
+      budget: 2329000000.0
     - name: Sport and recreation
-      budget: 1140000000.0
+      budget: 939000000.0
     - name: National estate and parks
-      budget: 809000000.0
+      budget: 859000000.0
   - name: Fuel and energy
-    budget: 19237000000.0
+    budget: 19160000000.0
   - name: Agriculture, forestry and fishing
     children:
     - name: Wool industry
-      budget: 62000000.0
+      budget: 56000000.0
     - name: Grains industry
-      budget: 305000000.0
+      budget: 329000000.0
     - name: Dairy industry
-      budget: 58000000.0
+      budget: 59000000.0
     - name: Cattle, sheep and pig industry
-      budget: 279000000.0
+      budget: 314000000.0
     - name: Fishing, horticulture and other agriculture
-      budget: 590000000.0
+      budget: 613000000.0
     - name: General assistance not allocated to specific industries
-      budget: 54000000.0
+      budget: 53000000.0
     - name: Rural assistance
-      budget: 413000000.0
+      budget: 443000000.0
     - name: Natural resources development
-      budget: 1265000000.0
-    - name: General administration
-      budget: 1400000000.0
+      budget: 1299000000.0
   - name: Mining, manufacturing and construction
-    budget: 5522000000.0
+    budget: 5358000000.0
   - name: Transport and communication
     children:
     - name: Communication
-      budget: 1945000000.0
+      budget: 1223000000.0
     - name: Rail transport
-      budget: 3086000000.0
+      budget: 5031000000.0
     - name: Air transport
-      budget: 479000000.0
+      budget: 534000000.0
     - name: Road transport
-      budget: 10135000000.0
+      budget: 9138000000.0
     - name: Sea transport
-      budget: 563000000.0
+      budget: 646000000.0
     - name: Other transport and communication
-      budget: 349000000.0
+      budget: 357000000.0
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
-      budget: 206000000.0
+      budget: 198000000.0
     - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
-        budget: 2261000000.0
+        budget: 2476000000.0
       - name: Labour market assistance to job seekers and industry
-        budget: 2502000000.0
+        budget: 2559000000.0
       - name: Industrial relations
-        budget: 1091000000.0
+        budget: 1088000000.0
     - name: Immigration
-      budget: 3895000000.0
+      budget: 4536000000.0
     - name: Other economic affairs nec
-      budget: 3603000000.0
+      budget: 3811000000.0
   - name: Other purposes
     children:
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
-        budget: 28429000000.0
+        budget: 27629000000.0
     - name: Nominal superannuation interest
-      budget: 15198000000.0
+      budget: 14803000000.0
     - name: General purpose inter-government transactions
-      children:
-      - name: General revenue assistance - States and Territories
-        budget: 100625000000.0
-      - name: Local government assistance
-        budget: 3738000000.0
+      budget: 107887000000.0
     - name: Natural disaster relief
-      budget: 874000000.0
+      budget: 2936000000.0
     - name: Contingency reserve
-      budget: 842000000.0
+      budget: -4045000000.0
 2026-27:
   name: Australian Government Budget
   children:
   - name: General public services
     children:
     - name: Legislative and executive affairs
-      budget: 1803000000.0
+      budget: 1978000000.0
     - name: Financial and fiscal affairs
-      budget: 10353000000.0
+      budget: 10437000000.0
     - name: Foreign affairs and economic aid
-      budget: 8352000000.0
+      budget: 8326000000.0
     - name: General research
-      budget: 4259000000.0
+      budget: 4470000000.0
     - name: General services
-      budget: 1300000000.0
+      budget: 1379000000.0
     - name: Government superannuation benefits
-      budget: 5627000000.0
+      budget: 5909000000.0
   - name: Defence
-    budget: 52567000000.0
+    budget: 52055000000.0
   - name: Public order and safety
     children:
     - name: Courts and legal services
-      budget: 1925000000.0
+      budget: 2228000000.0
     - name: Other public order and safety
-      budget: 6120000000.0
+      budget: 7481000000.0
   - name: Education
     children:
     - name: Higher education
-      budget: 12531000000.0
+      budget: 12657000000.0
     - name: Vocational and other education
-      budget: 2743000000.0
+      budget: 2902000000.0
     - name: Schools
       children:
       - name: Non-government schools
-        budget: 20808000000.0
+        budget: 21437000000.0
       - name: Government schools
-        budget: 12801000000.0
+        budget: 12970000000.0
+      budget: 34408000000.0
     - name: School education - specific funding
-      budget: 841000000.0
+      budget: 936000000.0
     - name: Student assistance
-      budget: 6114000000.0
+      budget: 6095000000.0
     - name: General administration
-      budget: 320000000.0
+      budget: 351000000.0
   - name: Health
     children:
     - name: Medical services and benefits
-      budget: 47291000000.0
+      budget: 47199000000.0
     - name: Pharmaceutical benefits and services
-      budget: 22591000000.0
+      budget: 24636000000.0
     - name: National healthcare specific purpose payment
       children:
       - name: Hospital services
-        budget: 1237000000.0
+        budget: 1559000000.0
     - name: Assistance to the States for public hospitals
-      budget: 34247000000.0
+      budget: 37498000000.0
     - name: Health services
-      budget: 14530000000.0
+      budget: 19106000000.0
     - name: General administration
-      budget: 4697000000.0
+      budget: 5490000000.0
     - name: Aboriginal and Torres Strait Islander health
-      budget: 1309000000.0
+      budget: 1431000000.0
   - name: Social security and welfare
     children:
     - name: Assistance to the aged
-      budget: 114444000000.0
+      budget: 115601000000.0
     - name: Assistance to veterans and dependants
-      budget: 9422000000.0
+      budget: 11366000000.0
     - name: Assistance to people with disabilities
-      budget: 95037000000.0
+      budget: 98143000000.0
     - name: Assistance to families with children
-      budget: 53486000000.0
+      budget: 53863000000.0
     - name: Assistance to the unemployed and the sick
-      budget: 17257000000.0
+      budget: 18304000000.0
     - name: Other welfare programmes
-      budget: 1812000000.0
+      budget: 1853000000.0
     - name: Assistance for Indigenous Australians nec
-      budget: 3357000000.0
+      budget: 3540000000.0
     - name: General administration
-      budget: 4621000000.0
+      budget: 6067000000.0
   - name: Housing and community amenities
     children:
     - name: Housing
-      budget: 4066000000.0
-    - name: Urban and regional development
-      budget: 1088000000.0
+      budget: 7213000000.0
+    - name: UrAYn and regional development
+      budget: 1614000000.0
     - name: Environment protection
-      budget: 1866000000.0
+      budget: 2627000000.0
   - name: Recreation and culture
     children:
     - name: Broadcasting
-      budget: 1867000000.0
+      budget: 1897000000.0
     - name: Arts and cultural heritage
-      budget: 2085000000.0
+      budget: 2344000000.0
     - name: Sport and recreation
-      budget: 993000000.0
+      budget: 1229000000.0
     - name: National estate and parks
-      budget: 764000000.0
+      budget: 821000000.0
   - name: Fuel and energy
-    budget: 15079000000.0
+    budget: 15207000000.0
   - name: Agriculture, forestry and fishing
     children:
     - name: Wool industry
       budget: 73000000.0
     - name: Grains industry
-      budget: 318000000.0
+      budget: 387000000.0
     - name: Dairy industry
       budget: 58000000.0
     - name: Cattle, sheep and pig industry
-      budget: 277000000.0
+      budget: 326000000.0
     - name: Fishing, horticulture and other agriculture
-      budget: 531000000.0
+      budget: 551000000.0
     - name: General assistance not allocated to specific industries
-      budget: 50000000.0
+      budget: 65000000.0
     - name: Rural assistance
-      budget: 379000000.0
+      budget: 434000000.0
     - name: Natural resources development
-      budget: 1181000000.0
-    - name: General administration
-      budget: 1284000000.0
+      budget: 1336000000.0
   - name: Mining, manufacturing and construction
-    budget: 5511000000.0
+    budget: 5563000000.0
   - name: Transport and communication
     children:
     - name: Communication
-      budget: 1810000000.0
+      budget: 1268000000.0
     - name: Rail transport
-      budget: 2805000000.0
+      budget: 2708000000.0
     - name: Air transport
-      budget: 384000000.0
+      budget: 426000000.0
     - name: Road transport
-      budget: 10552000000.0
+      budget: 9935000000.0
     - name: Sea transport
-      budget: 543000000.0
+      budget: 654000000.0
     - name: Other transport and communication
-      budget: 285000000.0
+      budget: 348000000.0
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
-      budget: 194000000.0
+      budget: 189000000.0
     - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
-        budget: 1875000000.0
+        budget: 1873000000.0
       - name: Labour market assistance to job seekers and industry
-        budget: 2572000000.0
+        budget: 2817000000.0
       - name: Industrial relations
-        budget: 1074000000.0
+        budget: 1077000000.0
     - name: Immigration
-      budget: 3452000000.0
+      budget: 3993000000.0
     - name: Other economic affairs nec
-      budget: 3469000000.0
+      budget: 3825000000.0
   - name: Other purposes
     children:
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
-        budget: 33091000000.0
+        budget: 31886000000.0
     - name: Nominal superannuation interest
-      budget: 15685000000.0
+      budget: 15884000000.0
     - name: General purpose inter-government transactions
-      children:
-      - name: General revenue assistance - States and Territories
-        budget: 106358000000.0
-      - name: Local government assistance
-        budget: 3588000000.0
+      budget: 111062000000.0
     - name: Natural disaster relief
-      budget: 612000000.0
+      budget: 865000000.0
     - name: Contingency reserve
-      budget: 6972000000.0
+      budget: 3925000000.0
 2027-28:
   name: Australian Government Budget
   children:
   - name: General public services
     children:
     - name: Legislative and executive affairs
-      budget: 2060000000.0
+      budget: 2119000000.0
     - name: Financial and fiscal affairs
-      budget: 9849000000.0
+      budget: 9740000000.0
     - name: Foreign affairs and economic aid
-      budget: 8965000000.0
+      budget: 9187000000.0
     - name: General research
-      budget: 4330000000.0
+      budget: 4326000000.0
     - name: General services
-      budget: 1360000000.0
+      budget: 1387000000.0
     - name: Government superannuation benefits
-      budget: 5938000000.0
+      budget: 6038000000.0
   - name: Defence
-    budget: 56487000000.0
+    budget: 53840000000.0
   - name: Public order and safety
     children:
     - name: Courts and legal services
-      budget: 1961000000.0
+      budget: 2050000000.0
     - name: Other public order and safety
-      budget: 5869000000.0
+      budget: 6355000000.0
   - name: Education
     children:
     - name: Higher education
-      budget: 12985000000.0
+      budget: 13108000000.0
     - name: Vocational and other education
-      budget: 2723000000.0
+      budget: 2830000000.0
     - name: Schools
       children:
       - name: Non-government schools
-        budget: 21648000000.0
+        budget: 22411000000.0
       - name: Government schools
-        budget: 13356000000.0
-      budget: 35003000000.0
+        budget: 13461000000.0
     - name: School education - specific funding
-      budget: 832000000.0
+      budget: 867000000.0
     - name: Student assistance
-      budget: 6544000000.0
+      budget: 6530000000.0
     - name: General administration
-      budget: 308000000.0
+      budget: 327000000.0
   - name: Health
     children:
     - name: Medical services and benefits
-      budget: 49408000000.0
+      budget: 48101000000.0
     - name: Pharmaceutical benefits and services
-      budget: 22593000000.0
+      budget: 24885000000.0
     - name: National healthcare specific purpose payment
       children:
       - name: Hospital services
-        budget: 1266000000.0
+        budget: 1323000000.0
     - name: Assistance to the States for public hospitals
-      budget: 36471000000.0
+      budget: 40508000000.0
     - name: Health services
-      budget: 14744000000.0
+      budget: 19216000000.0
     - name: General administration
-      budget: 4658000000.0
+      budget: 5054000000.0
     - name: Aboriginal and Torres Strait Islander health
-      budget: 1283000000.0
+      budget: 1343000000.0
   - name: Social security and welfare
     children:
     - name: Assistance to the aged
-      budget: 118849000000.0
+      budget: 119668000000.0
     - name: Assistance to veterans and dependants
-      budget: 9971000000.0
+      budget: 12374000000.0
     - name: Assistance to people with disabilities
-      budget: 100309000000.0
+      budget: 98768000000.0
     - name: Assistance to families with children
-      budget: 54077000000.0
+      budget: 55186000000.0
     - name: Assistance to the unemployed and the sick
-      budget: 16788000000.0
+      budget: 17864000000.0
     - name: Other welfare programmes
-      budget: 1711000000.0
+      budget: 2198000000.0
     - name: Assistance for Indigenous Australians nec
-      budget: 3241000000.0
+      budget: 3446000000.0
     - name: General administration
-      budget: 4585000000.0
+      budget: 5655000000.0
   - name: Housing and community amenities
     children:
     - name: Housing
-      budget: 3742000000.0
-    - name: Urban and regional development
-      budget: 474000000.0
+      budget: 5401000000.0
+    - name: UrAYn and regional development
+      budget: 912000000.0
     - name: Environment protection
-      budget: 1345000000.0
+      budget: 1888000000.0
   - name: Recreation and culture
     children:
     - name: Broadcasting
-      budget: 1886000000.0
+      budget: 1909000000.0
     - name: Arts and cultural heritage
-      budget: 2095000000.0
+      budget: 2325000000.0
     - name: Sport and recreation
-      budget: 1221000000.0
+      budget: 1402000000.0
     - name: National estate and parks
-      budget: 771000000.0
+      budget: 839000000.0
   - name: Fuel and energy
-    budget: 16213000000.0
+    budget: 17586000000.0
   - name: Agriculture, forestry and fishing
     children:
     - name: Wool industry
       budget: 79000000.0
     - name: Grains industry
-      budget: 330000000.0
+      budget: 394000000.0
     - name: Dairy industry
       budget: 57000000.0
     - name: Cattle, sheep and pig industry
-      budget: 279000000.0
+      budget: 311000000.0
     - name: Fishing, horticulture and other agriculture
-      budget: 478000000.0
+      budget: 487000000.0
     - name: General assistance not allocated to specific industries
-      budget: 51000000.0
+      budget: 50000000.0
     - name: Rural assistance
-      budget: 384000000.0
+      budget: 427000000.0
     - name: Natural resources development
-      budget: 571000000.0
-    - name: General administration
-      budget: 1283000000.0
+      budget: 742000000.0
   - name: Mining, manufacturing and construction
-    budget: 5947000000.0
+    budget: 5895000000.0
   - name: Transport and communication
     children:
     - name: Communication
-      budget: 1776000000.0
+      budget: 1042000000.0
     - name: Rail transport
-      budget: 3187000000.0
+      budget: 2536000000.0
     - name: Air transport
-      budget: 298000000.0
+      budget: 325000000.0
     - name: Road transport
-      budget: 10225000000.0
+      budget: 10525000000.0
     - name: Sea transport
-      budget: 546000000.0
+      budget: 589000000.0
     - name: Other transport and communication
-      budget: 287000000.0
+      budget: 304000000.0
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
-      budget: 194000000.0
+      budget: 182000000.0
     - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
-        budget: 1787000000.0
+        budget: 1653000000.0
       - name: Labour market assistance to job seekers and industry
-        budget: 2524000000.0
+        budget: 2688000000.0
       - name: Industrial relations
-        budget: 1085000000.0
-      budget: 5397000000.0
+        budget: 1065000000.0
     - name: Immigration
-      budget: 3341000000.0
+      budget: 3313000000.0
     - name: Other economic affairs nec
-      budget: 3332000000.0
+      budget: 3647000000.0
   - name: Other purposes
     children:
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
-        budget: 37501000000.0
+        budget: 36921000000.0
     - name: Nominal superannuation interest
-      budget: 16084000000.0
+      budget: 16336000000.0
     - name: General purpose inter-government transactions
-      children:
-      - name: General revenue assistance - States and Territories
-        budget: 111960000000.0
-      - name: Local government assistance
-        budget: 3724000000.0
+      budget: 118998000000.0
     - name: Natural disaster relief
-      budget: 338000000.0
+      budget: 631000000.0
     - name: Contingency reserve
-      budget: 12385000000.0
+      budget: 10552000000.0
 2028-29:
   name: Australian Government Budget
   children:
   - name: General public services
     children:
     - name: Legislative and executive affairs
-      budget: 1704000000.0
+      budget: 1769000000.0
     - name: Financial and fiscal affairs
-      budget: 9997000000.0
+      budget: 10188000000.0
     - name: Foreign affairs and economic aid
-      budget: 8951000000.0
+      budget: 8947000000.0
     - name: General research
-      budget: 4425000000.0
+      budget: 4385000000.0
     - name: General services
-      budget: 1443000000.0
+      budget: 1448000000.0
     - name: Government superannuation benefits
-      budget: 6308000000.0
+      budget: 6174000000.0
   - name: Defence
-    budget: 61238000000.0
+    budget: 58790000000.0
   - name: Public order and safety
     children:
     - name: Courts and legal services
-      budget: 1974000000.0
+      budget: 2033000000.0
     - name: Other public order and safety
-      budget: 5842000000.0
+      budget: 6319000000.0
   - name: Education
     children:
     - name: Higher education
-      budget: 13494000000.0
+      budget: 13616000000.0
     - name: Vocational and other education
-      budget: 2407000000.0
+      budget: 2459000000.0
     - name: Schools
       children:
       - name: Non-government schools
-        budget: 22509000000.0
+        budget: 23449000000.0
       - name: Government schools
-        budget: 14000000000.0
+        budget: 14023000000.0
+      budget: 37471000000.0
     - name: School education - specific funding
-      budget: 813000000.0
+      budget: 802000000.0
     - name: Student assistance
-      budget: 6873000000.0
+      budget: 6889000000.0
     - name: General administration
-      budget: 302000000.0
+      budget: 315000000.0
   - name: Health
     children:
     - name: Medical services and benefits
-      budget: 51231000000.0
+      budget: 49186000000.0
     - name: Pharmaceutical benefits and services
-      budget: 22728000000.0
+      budget: 25310000000.0
     - name: National healthcare specific purpose payment
       children:
       - name: Hospital services
-        budget: 1161000000.0
+        budget: 1221000000.0
     - name: Assistance to the States for public hospitals
-      budget: 38841000000.0
+      budget: 43743000000.0
     - name: Health services
-      budget: 14835000000.0
+      budget: 18926000000.0
     - name: General administration
-      budget: 4695000000.0
+      budget: 4977000000.0
     - name: Aboriginal and Torres Strait Islander health
-      budget: 1275000000.0
+      budget: 1285000000.0
   - name: Social security and welfare
     children:
     - name: Assistance to the aged
-      budget: 125076000000.0
+      budget: 125355000000.0
     - name: Assistance to veterans and dependants
-      budget: 9940000000.0
+      budget: 14093000000.0
     - name: Assistance to people with disabilities
-      budget: 106568000000.0
+      budget: 100942000000.0
     - name: Assistance to families with children
-      budget: 55129000000.0
+      budget: 56979000000.0
     - name: Assistance to the unemployed and the sick
-      budget: 17565000000.0
+      budget: 17662000000.0
     - name: Other welfare programmes
-      budget: 1714000000.0
+      budget: 2197000000.0
     - name: Assistance for Indigenous Australians nec
-      budget: 3031000000.0
+      budget: 3169000000.0
     - name: General administration
-      budget: 4589000000.0
+      budget: 4805000000.0
   - name: Housing and community amenities
     children:
     - name: Housing
-      budget: 3527000000.0
-    - name: Urban and regional development
-      budget: 414000000.0
+      budget: 5176000000.0
+    - name: UrAYn and regional development
+      budget: 1193000000.0
     - name: Environment protection
-      budget: 1185000000.0
+      budget: 1359000000.0
   - name: Recreation and culture
     children:
     - name: Broadcasting
-      budget: 1925000000.0
+      budget: 1940000000.0
     - name: Arts and cultural heritage
-      budget: 2127000000.0
+      budget: 2278000000.0
     - name: Sport and recreation
-      budget: 1539000000.0
+      budget: 1396000000.0
     - name: National estate and parks
-      budget: 788000000.0
+      budget: 845000000.0
   - name: Fuel and energy
-    budget: 18273000000.0
+    budget: 16723000000.0
   - name: Agriculture, forestry and fishing
     children:
     - name: Wool industry
       budget: 84000000.0
     - name: Grains industry
-      budget: 340000000.0
+      budget: 421000000.0
     - name: Dairy industry
-      budget: 58000000.0
+      budget: 57000000.0
     - name: Cattle, sheep and pig industry
-      budget: 274000000.0
+      budget: 301000000.0
     - name: Fishing, horticulture and other agriculture
-      budget: 424000000.0
+      budget: 401000000.0
     - name: General assistance not allocated to specific industries
-      budget: 52000000.0
+      budget: 51000000.0
     - name: Rural assistance
-      budget: 333000000.0
+      budget: 358000000.0
     - name: Natural resources development
-      budget: 304000000.0
-    - name: General administration
-      budget: 1287000000.0
+      budget: 446000000.0
   - name: Mining, manufacturing and construction
-    budget: 6663000000.0
+    budget: 5309000000.0
   - name: Transport and communication
     children:
     - name: Communication
-      budget: 1767000000.0
+      budget: 967000000.0
     - name: Rail transport
-      budget: 3420000000.0
+      budget: 2922000000.0
     - name: Air transport
-      budget: 297000000.0
+      budget: 350000000.0
     - name: Road transport
-      budget: 10180000000.0
+      budget: 10004000000.0
     - name: Sea transport
-      budget: 551000000.0
+      budget: 593000000.0
     - name: Other transport and communication
-      budget: 269000000.0
+      budget: 282000000.0
   - name: Other economic affairs
     children:
     - name: Tourism and area promotion
-      budget: 192000000.0
+      budget: 179000000.0
     - name: Labour and employment affairs
       children:
       - name: Vocational and industry training
-        budget: 1832000000.0
+        budget: 1681000000.0
       - name: Labour market assistance to job seekers and industry
-        budget: 2601000000.0
+        budget: 2720000000.0
       - name: Industrial relations
-        budget: 1075000000.0
+        budget: 1047000000.0
     - name: Immigration
-      budget: 3311000000.0
+      budget: 3246000000.0
     - name: Other economic affairs nec
-      budget: 3274000000.0
+      budget: 3437000000.0
   - name: Other purposes
     children:
     - name: Public debt interest
       children:
       - name: Interest on Commonwealth Government's behalf
-        budget: 41715000000.0
+        budget: 41865000000.0
     - name: Nominal superannuation interest
-      budget: 16517000000.0
+      budget: 16708000000.0
     - name: General purpose inter-government transactions
-      children:
-      - name: General revenue assistance - States and Territories
-        budget: 117513000000.0
-      - name: Local government assistance
-        budget: 3863000000.0
-      budget: 121377000000.0
+      budget: 124964000000.0
     - name: Natural disaster relief
-      budget: 126000000.0
+      budget: 178000000.0
     - name: Contingency reserve
-      budget: 20639000000.0
+      budget: 13640000000.0
+2029-30:
+  name: Australian Government Budget
+  children:
+  - name: General public services
+    children:
+    - name: Legislative and executive affairs
+      budget: 1777000000.0
+    - name: Financial and fiscal affairs
+      budget: 9766000000.0
+    - name: Foreign affairs and economic aid
+      budget: 8650000000.0
+    - name: General research
+      budget: 4139000000.0
+    - name: General services
+      budget: 1490000000.0
+    - name: Government superannuation benefits
+      budget: 6331000000.0
+  - name: Defence
+    budget: 61860000000.0
+  - name: Public order and safety
+    children:
+    - name: Courts and legal services
+      budget: 2072000000.0
+    - name: Other public order and safety
+      budget: 6291000000.0
+  - name: Education
+    children:
+    - name: Higher education
+      budget: 14198000000.0
+    - name: Vocational and other education
+      budget: 2121000000.0
+    - name: Schools
+      children:
+      - name: Non-government schools
+        budget: 24544000000.0
+      - name: Government schools
+        budget: 14733000000.0
+    - name: School education - specific funding
+      budget: 740000000.0
+    - name: Student assistance
+      budget: 7263000000.0
+    - name: General administration
+      budget: 318000000.0
+  - name: Health
+    children:
+    - name: Medical services and benefits
+      budget: 50578000000.0
+    - name: Pharmaceutical benefits and services
+      budget: 24840000000.0
+    - name: National healthcare specific purpose payment
+      children:
+      - name: Hospital services
+        budget: 1235000000.0
+    - name: Assistance to the States for public hospitals
+      budget: 47205000000.0
+    - name: Health services
+      budget: 18701000000.0
+    - name: General administration
+      budget: 5037000000.0
+    - name: Aboriginal and Torres Strait Islander health
+      budget: 1320000000.0
+  - name: Social security and welfare
+    children:
+    - name: Assistance to the aged
+      budget: 130325000000.0
+    - name: Assistance to veterans and dependants
+      budget: 14405000000.0
+    - name: Assistance to people with disabilities
+      budget: 103356000000.0
+    - name: Assistance to families with children
+      budget: 58794000000.0
+    - name: Assistance to the unemployed and the sick
+      budget: 18069000000.0
+    - name: Other welfare programmes
+      budget: 2205000000.0
+    - name: Assistance for Indigenous Australians nec
+      budget: 3121000000.0
+    - name: General administration
+      budget: 4722000000.0
+  - name: Housing and community amenities
+    children:
+    - name: Housing
+      budget: 5867000000.0
+    - name: UrAYn and regional development
+      budget: 686000000.0
+    - name: Environment protection
+      budget: 1277000000.0
+  - name: Recreation and culture
+    children:
+    - name: Broadcasting
+      budget: 1971000000.0
+    - name: Arts and cultural heritage
+      budget: 2309000000.0
+    - name: Sport and recreation
+      budget: 1490000000.0
+    - name: National estate and parks
+      budget: 838000000.0
+  - name: Fuel and energy
+    budget: 17256000000.0
+  - name: Agriculture, forestry and fishing
+    children:
+    - name: Wool industry
+      budget: 84000000.0
+    - name: Grains industry
+      budget: 423000000.0
+    - name: Dairy industry
+      budget: 57000000.0
+    - name: Cattle, sheep and pig industry
+      budget: 289000000.0
+    - name: Fishing, horticulture and other agriculture
+      budget: 403000000.0
+    - name: General assistance not allocated to specific industries
+      budget: 52000000.0
+    - name: Rural assistance
+      budget: 278000000.0
+    - name: Natural resources development
+      budget: 338000000.0
+  - name: Mining, manufacturing and construction
+    budget: 5624000000.0
+  - name: Transport and communication
+    children:
+    - name: Communication
+      budget: 949000000.0
+    - name: Rail transport
+      budget: 3922000000.0
+    - name: Air transport
+      budget: 292000000.0
+    - name: Road transport
+      budget: 7246000000.0
+    - name: Sea transport
+      budget: 548000000.0
+    - name: Other transport and communication
+      budget: 260000000.0
+  - name: Other economic affairs
+    children:
+    - name: Tourism and area promotion
+      budget: 183000000.0
+    - name: Labour and employment affairs
+      children:
+      - name: Vocational and industry training
+        budget: 1674000000.0
+      - name: Labour market assistance to job seekers and industry
+        budget: 2698000000.0
+      - name: Industrial relations
+        budget: 1053000000.0
+    - name: Immigration
+      budget: 3300000000.0
+    - name: Other economic affairs nec
+      budget: 3438000000.0
+  - name: Other purposes
+    children:
+    - name: Public debt interest
+      children:
+      - name: Interest on Commonwealth Government's behalf
+        budget: 46873000000.0
+    - name: Nominal superannuation interest
+      budget: 17092000000.0
+    - name: General purpose inter-government transactions
+      budget: 130674000000.0
+    - name: Natural disaster relief
+      budget: 129000000.0
+    - name: Contingency reserve
+      budget: 22434000000.0

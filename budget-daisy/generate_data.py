@@ -13,7 +13,7 @@ import yaml
 # file it mirrors is listed at MIRROR_SOURCE_URL.
 MIRROR_URL = "https://130.162.198.184/vott/pbo/historical-fiscal-data.xlsx"
 MIRROR_SOURCE_URL = "https://130.162.198.184/vott/pbo/source.txt"
-EXCEL_URL = "https://www.pbo.gov.au/sites/default/files/2025-04/PBO%20Historical%20fiscal%20data%20-%202025-26%20Budget%20update.xlsx"
+EXCEL_URL = "https://www.pbo.gov.au/sites/default/files/2026-07/PBO%20-%20Historical%20Fiscal%20Data%20-%202026-27%20Budget.xlsx"
 BUDGET_SHEET_NAME = "Table 7"
 REVENUE_SHEET_NAME = "Table 6"
 START_DATA_ROW = 4  # 0-based index, row 5 in Excel
@@ -23,10 +23,13 @@ def should_exclude(name: str, unit: str = None) -> bool:
     for excluded_phrases in [
         "Total",
         "total",
-        "(underlying basis)",
     ]:
         if excluded_phrases in name:
             return True
+    # The underlying-basis rows repeat their parent. The 2026-27 Budget file
+    # spells one "(underlying AYsis)", so match the start of the word only.
+    if "(underlying " in name:
+        return True
 
     if unit is not None and unit.strip().upper() == "ASL":
         return True

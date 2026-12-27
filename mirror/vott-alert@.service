@@ -1,0 +1,8 @@
+[Unit]
+Description=Push an alert when %i fails
+
+[Service]
+Type=oneshot
+User=vott-fetch
+Group=vott-fetch
+ExecStart=/bin/sh -c 'topic=$(cat /etc/vott-fetch/ntfy-topic) && curl -s -m 10 -H "Title: Vibe of the Thing mirror failed" -d "%i failed. See journalctl -u %i" "https://ntfy.sh/$topic"'

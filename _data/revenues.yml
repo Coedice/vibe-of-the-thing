@@ -17,8 +17,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 17788638.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -50,8 +48,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 19370306.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -83,8 +79,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 18211516.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -116,8 +110,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 17599060.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -149,8 +141,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 17998970.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -182,8 +172,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 19297324.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -215,8 +203,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 23290704.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -248,8 +234,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 21688134.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -281,8 +265,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 23186330.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -314,8 +296,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 25960888.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -347,8 +327,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 29420272.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -380,8 +358,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 31106070.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -413,8 +389,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 29956140.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -446,8 +420,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 29754508.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -479,8 +451,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 33868206.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -512,8 +482,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 31220574.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -545,8 +513,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 26448624.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -578,8 +544,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 34853940.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -611,8 +575,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 43149118.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -644,8 +606,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 63619812.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -677,8 +637,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 55260718.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -710,8 +668,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 65744258.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -743,8 +699,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 71501568.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -776,8 +730,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 74385562.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -809,8 +761,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 78397756.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -842,8 +792,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 87104956.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -875,8 +823,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 82893460.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -908,8 +854,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 82117142.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -941,8 +885,6 @@
         budget: 0.0
     - name: Indirect taxation receipts
       children:
-      - name: Customs and Excise
-        budget: 83548782.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -976,8 +918,6 @@
       children:
       - name: Sales tax
         budget: 6945708.0
-      - name: Customs and Excise
-        budget: 56590146.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -1011,8 +951,6 @@
       children:
       - name: Sales tax
         budget: 16850134.0
-      - name: Customs and Excise
-        budget: 56811592.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -1046,8 +984,6 @@
       children:
       - name: Sales tax
         budget: 18738552.0
-      - name: Customs and Excise
-        budget: 65984886.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -1081,8 +1017,6 @@
       children:
       - name: Sales tax
         budget: 17391378.0
-      - name: Customs and Excise
-        budget: 68509684.0
       - name: Primary production taxes
         budget: 2507914.0
       - name: Other taxes
@@ -1116,8 +1050,6 @@
       children:
       - name: Sales tax
         budget: 17108152.0
-      - name: Customs and Excise
-        budget: 75738972.0
       - name: Primary production taxes
         budget: 1596708.0
       - name: Other taxes
@@ -1151,8 +1083,6 @@
       children:
       - name: Sales tax
         budget: 18864966.0
-      - name: Customs and Excise
-        budget: 82875434.0
       - name: Primary production taxes
         budget: 2301448.0
       - name: Other taxes
@@ -1186,8 +1116,6 @@
       children:
       - name: Sales tax
         budget: 16016853.999999998
-      - name: Customs and Excise
-        budget: 85986064.0
       - name: Primary production taxes
         budget: 121224.0
       - name: Other taxes
@@ -1221,8 +1149,6 @@
       children:
       - name: Sales tax
         budget: 16047771.999999998
-      - name: Customs and Excise
-        budget: 96766010.0
       - name: Primary production taxes
         budget: 161096.0
       - name: Other taxes
@@ -1256,8 +1182,6 @@
       children:
       - name: Sales tax
         budget: 18616668.0
-      - name: Customs and Excise
-        budget: 95264730.0
       - name: Primary production taxes
         budget: 3766736.0
       - name: Other taxes
@@ -1291,8 +1215,6 @@
       children:
       - name: Sales tax
         budget: 24392350.0
-      - name: Customs and Excise
-        budget: 107649812.0
       - name: Primary production taxes
         budget: 5140862.0
       - name: Other taxes
@@ -1326,8 +1248,6 @@
       children:
       - name: Sales tax
         budget: 39585360.0
-      - name: Customs and Excise
-        budget: 107559566.0
       - name: Primary production taxes
         budget: 3165748.0
       - name: Other taxes
@@ -1363,8 +1283,6 @@
       children:
       - name: Sales tax
         budget: 53660170.0
-      - name: Customs and Excise
-        budget: 113561616.0
       - name: Primary production taxes
         budget: 3475302.0
       - name: Other taxes
@@ -1400,8 +1318,6 @@
       children:
       - name: Sales tax
         budget: 57692510.0
-      - name: Customs and Excise
-        budget: 129756239.99999999
       - name: Primary production taxes
         budget: 3580652.0
       - name: Other taxes
@@ -1437,8 +1353,6 @@
       children:
       - name: Sales tax
         budget: 55817382.0
-      - name: Customs and Excise
-        budget: 134582832.0
       - name: Primary production taxes
         budget: 4050220.0000000005
       - name: Other taxes
@@ -1474,8 +1388,6 @@
       children:
       - name: Sales tax
         budget: 59343604.0
-      - name: Customs and Excise
-        budget: 134353342.0
       - name: Primary production taxes
         budget: 4141934.0
       - name: Other taxes
@@ -1513,8 +1425,6 @@
       children:
       - name: Sales tax
         budget: 67200350.0
-      - name: Customs and Excise
-        budget: 155921288.0
       - name: Primary production taxes
         budget: 4097985.9999999995
       - name: Other taxes
@@ -1552,8 +1462,6 @@
       children:
       - name: Sales tax
         budget: 72529170.0
-      - name: Customs and Excise
-        budget: 204492778.0
       - name: Primary production taxes
         budget: 37662270.0
       - name: Other taxes
@@ -1591,8 +1499,6 @@
       children:
       - name: Sales tax
         budget: 69457158.0
-      - name: Customs and Excise
-        budget: 231209280.0
       - name: Primary production taxes
         budget: 17828878.0
       - name: Other taxes
@@ -1630,8 +1536,6 @@
       children:
       - name: Sales tax
         budget: 78058552.0
-      - name: Customs and Excise
-        budget: 252398430.0
       - name: Primary production taxes
         budget: 38658142.0
       - name: Other taxes
@@ -1669,8 +1573,6 @@
       children:
       - name: Sales tax
         budget: 84849160.0
-      - name: Customs and Excise
-        budget: 287765218.0
       - name: Primary production taxes
         budget: 28145162.0
       - name: Other taxes
@@ -1708,8 +1610,6 @@
       children:
       - name: Sales tax
         budget: 114346202.0
-      - name: Customs and Excise
-        budget: 330006996.0
       - name: Primary production taxes
         budget: 335455206.0
       - name: Other taxes
@@ -1747,8 +1647,6 @@
       children:
       - name: Sales tax
         budget: 190917438.0
-      - name: Customs and Excise
-        budget: 427833870.0
       - name: Primary production taxes
         budget: 40791574.0
       - name: Other taxes
@@ -1786,8 +1684,6 @@
       children:
       - name: Sales tax
         budget: 178134490.0
-      - name: Customs and Excise
-        budget: 367648360.0
       - name: Primary production taxes
         budget: 98294346.0
       - name: Other taxes
@@ -1823,8 +1719,6 @@
       children:
       - name: Sales tax
         budget: 191377118.0
-      - name: Customs and Excise
-        budget: 440434198.0
       - name: Primary production taxes
         budget: 3341250.0
       - name: Other taxes
@@ -1860,8 +1754,6 @@
       children:
       - name: Sales tax
         budget: 200891970.0
-      - name: Customs and Excise
-        budget: 488805446.0
       - name: Primary production taxes
         budget: 12305618.0
       - name: Other taxes
@@ -1897,8 +1789,6 @@
       children:
       - name: Sales tax
         budget: 220001758.0
-      - name: Customs and Excise
-        budget: 511542688.0
       - name: Primary production taxes
         budget: 11647142.0
       - name: Other taxes
@@ -1934,8 +1824,6 @@
       children:
       - name: Sales tax
         budget: 251502704.0
-      - name: Customs and Excise
-        budget: 572073308.0
       - name: Primary production taxes
         budget: 9976008.0
       - name: Other taxes
@@ -1971,8 +1859,6 @@
       children:
       - name: Sales tax
         budget: 275555048.0
-      - name: Customs and Excise
-        budget: 608729288.0
       - name: Primary production taxes
         budget: 16679486.0
       - name: Other taxes
@@ -2008,8 +1894,6 @@
       children:
       - name: Sales tax
         budget: 287233232.0
-      - name: Customs and Excise
-        budget: 617828996.0
       - name: Primary production taxes
         budget: 7191966.0
       - name: Other taxes
@@ -2045,8 +1929,6 @@
       children:
       - name: Sales tax
         budget: 328370000.0
-      - name: Customs and Excise
-        budget: 672984000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2083,8 +1965,6 @@
       children:
       - name: Sales tax
         budget: 346080000.0
-      - name: Customs and Excise
-        budget: 716826000.0
       - name: Primary production taxes
         budget: 6092000.0
       - name: Other taxes
@@ -2121,8 +2001,6 @@
       children:
       - name: Sales tax
         budget: 297648000.0
-      - name: Customs and Excise
-        budget: 701535000.0
       - name: Primary production taxes
         budget: 8930000.0
       - name: Other taxes
@@ -2159,8 +2037,6 @@
       children:
       - name: Sales tax
         budget: 313062000.0
-      - name: Customs and Excise
-        budget: 758939000.0
       - name: Primary production taxes
         budget: 10149000.0
       - name: Other taxes
@@ -2197,8 +2073,6 @@
       children:
       - name: Sales tax
         budget: 325189000.0
-      - name: Customs and Excise
-        budget: 814961000.0
       - name: Primary production taxes
         budget: 11004000.0
       - name: Other taxes
@@ -2235,8 +2109,6 @@
       children:
       - name: Sales tax
         budget: 362857000.0
-      - name: Customs and Excise
-        budget: 899642000.0
       - name: Primary production taxes
         budget: 19515000.0
       - name: Other taxes
@@ -2273,8 +2145,6 @@
       children:
       - name: Sales tax
         budget: 370005000.0
-      - name: Customs and Excise
-        budget: 1022799000.0
       - name: Primary production taxes
         budget: 28833000.0
       - name: Other taxes
@@ -2311,8 +2181,6 @@
       children:
       - name: Sales tax
         budget: 380657000.0
-      - name: Customs and Excise
-        budget: 1081317000.0
       - name: Primary production taxes
         budget: 30764000.0
       - name: Other taxes
@@ -2349,8 +2217,6 @@
       children:
       - name: Sales tax
         budget: 416626000.0
-      - name: Customs and Excise
-        budget: 1167389000.0
       - name: Primary production taxes
         budget: 31650000.0
       - name: Other taxes
@@ -2387,8 +2253,6 @@
       children:
       - name: Sales tax
         budget: 493910000.0
-      - name: Customs and Excise
-        budget: 1248795000.0
       - name: Primary production taxes
         budget: 33406999.999999996
       - name: Other taxes
@@ -2427,8 +2291,6 @@
       children:
       - name: Sales tax
         budget: 567359000.0
-      - name: Customs and Excise
-        budget: 1354199000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2463,8 +2325,6 @@
       children:
       - name: Sales tax
         budget: 633159000.0
-      - name: Customs and Excise
-        budget: 1519032000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2499,8 +2359,6 @@
       children:
       - name: Sales tax
         budget: 682801000.0
-      - name: Customs and Excise
-        budget: 1679885000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2535,8 +2393,6 @@
       children:
       - name: Sales tax
         budget: 765000000.0
-      - name: Customs and Excise
-        budget: 1781900000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2571,8 +2427,6 @@
       children:
       - name: Sales tax
         budget: 969000000.0
-      - name: Customs and Excise
-        budget: 2159100000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2607,8 +2461,6 @@
       children:
       - name: Sales tax
         budget: 1154000000.0
-      - name: Customs and Excise
-        budget: 2569500000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2643,8 +2495,6 @@
       children:
       - name: Sales tax
         budget: 1408000000.0
-      - name: Customs and Excise
-        budget: 3375600000.0000005
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2679,8 +2529,6 @@
       children:
       - name: Sales tax
         budget: 1650000000.0
-      - name: Customs and Excise
-        budget: 3759300000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2715,8 +2563,6 @@
       children:
       - name: Sales tax
         budget: 1758000000.0
-      - name: Customs and Excise
-        budget: 3965800000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2751,8 +2597,6 @@
       children:
       - name: Sales tax
         budget: 1770000000.0
-      - name: Customs and Excise
-        budget: 5301600000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2788,8 +2632,6 @@
       children:
       - name: Sales tax
         budget: 1865000000.0
-      - name: Customs and Excise
-        budget: 6593800000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2825,8 +2667,6 @@
       children:
       - name: Sales tax
         budget: 2102000000.0
-      - name: Customs and Excise
-        budget: 7717600000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2858,8 +2698,6 @@
       children:
       - name: Sales tax
         budget: 2854000000.0
-      - name: Customs and Excise
-        budget: 8150000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2891,8 +2729,6 @@
       children:
       - name: Sales tax
         budget: 3490000000.0
-      - name: Customs and Excise
-        budget: 8908000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2928,8 +2764,6 @@
       children:
       - name: Sales tax
         budget: 4165000000.0
-      - name: Customs and Excise
-        budget: 10129000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -2965,8 +2799,6 @@
       children:
       - name: Sales tax
         budget: 4966000000.0
-      - name: Customs and Excise
-        budget: 11541000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3006,8 +2838,6 @@
       children:
       - name: Sales tax
         budget: 5728000000.0
-      - name: Customs and Excise
-        budget: 12544000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3047,8 +2877,6 @@
       children:
       - name: Sales tax
         budget: 6348000000.0
-      - name: Customs and Excise
-        budget: 12574000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3090,8 +2918,6 @@
       children:
       - name: Sales tax
         budget: 7547000000.0
-      - name: Customs and Excise
-        budget: 13350000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3133,8 +2959,6 @@
       children:
       - name: Sales tax
         budget: 9402000000.0
-      - name: Customs and Excise
-        budget: 12405000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3178,8 +3002,6 @@
       children:
       - name: Sales tax
         budget: 10132000000.0
-      - name: Customs and Excise
-        budget: 13849000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3223,8 +3045,6 @@
       children:
       - name: Sales tax
         budget: 9365000000.0
-      - name: Customs and Excise
-        budget: 13685000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3268,8 +3088,6 @@
       children:
       - name: Sales tax
         budget: 9113000000.0
-      - name: Customs and Excise
-        budget: 12780000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3313,8 +3131,6 @@
       children:
       - name: Sales tax
         budget: 9252000000.0
-      - name: Customs and Excise
-        budget: 13008000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3358,8 +3174,6 @@
       children:
       - name: Sales tax
         budget: 10414000000.0
-      - name: Customs and Excise
-        budget: 14040000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3403,8 +3217,6 @@
       children:
       - name: Sales tax
         budget: 11624000000.0
-      - name: Customs and Excise
-        budget: 15474000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3448,8 +3260,6 @@
       children:
       - name: Sales tax
         budget: 12955000000.0
-      - name: Customs and Excise
-        budget: 15973000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3493,8 +3303,6 @@
       children:
       - name: Sales tax
         budget: 13308000000.0
-      - name: Customs and Excise
-        budget: 16580000000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3536,8 +3344,6 @@
       children:
       - name: Sales tax
         budget: 14085000000.0
-      - name: Customs and Excise
-        budget: 17210900000.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3580,8 +3386,6 @@
       children:
       - name: Sales tax
         budget: 15162000000.0
-      - name: Customs and Excise
-        budget: 17252818022.16
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3623,8 +3427,6 @@
       children:
       - name: Sales tax
         budget: 15532000000.0
-      - name: Customs and Excise
-        budget: 17849122424.0
       - name: Primary production taxes
         budget: 0.0
       - name: Other taxes
@@ -3664,8 +3466,6 @@
         budget: 23776832112.0
       - name: Sales tax
         budget: 1929000000.0
-      - name: Customs and Excise
-        budget: 23601000000.0
       - name: Primary production taxes
         budget: 451000000.0
       - name: Other taxes
@@ -3705,8 +3505,6 @@
         budget: 26897788000.0
       - name: Sales tax
         budget: 785000000.0
-      - name: Customs and Excise
-        budget: 24241000000.0
       - name: Primary production taxes
         budget: 550000000.0
       - name: Other taxes
@@ -3746,8 +3544,6 @@
         budget: 30698866000.0
       - name: Sales tax
         budget: 858000000.0
-      - name: Customs and Excise
-        budget: 25715000000.0
       - name: Primary production taxes
         budget: 586000000.0
       - name: Other taxes
@@ -3789,8 +3585,6 @@
         budget: 704000000.0
       - name: Luxury car tax
         budget: 335000000.0
-      - name: Customs and Excise
-        budget: 26117000000.0
       - name: Primary production taxes
         budget: 603000000.0
       - name: Other taxes
@@ -3834,8 +3628,6 @@
         budget: 682000000.0
       - name: Luxury car tax
         budget: 298000000.0
-      - name: Customs and Excise
-        budget: 26900000000.0
       - name: Primary production taxes
         budget: 584000000.0
       - name: Other taxes
@@ -3879,8 +3671,6 @@
         budget: 656038409.96
       - name: Luxury car tax
         budget: 322428176.33
-      - name: Customs and Excise
-        budget: 26301584828.22
       - name: Primary production taxes
         budget: 610067000.0
       - name: Other taxes
@@ -3924,8 +3714,6 @@
         budget: 650000000.0
       - name: Luxury car tax
         budget: 364000000.0
-      - name: Customs and Excise
-        budget: 27812000000.0
       - name: Primary production taxes
         budget: 608000000.0
       - name: Other taxes
@@ -3969,8 +3757,6 @@
         budget: 665000000.0
       - name: Luxury car tax
         budget: 452000000.0
-      - name: Customs and Excise
-        budget: 29288000000.0
       - name: Primary production taxes
         budget: 611000000.0
       - name: Other taxes
@@ -4014,8 +3800,6 @@
         budget: 693000000.0
       - name: Luxury car tax
         budget: 393000000.0
-      - name: Customs and Excise
-        budget: 30188000000.0
       - name: Primary production taxes
         budget: 620000000.0
       - name: Other taxes
@@ -4059,8 +3843,6 @@
         budget: 733000000.0
       - name: Luxury car tax
         budget: 472000000.0
-      - name: Customs and Excise
-        budget: 29780000000.0
       - name: Primary production taxes
         budget: 395000000.0
       - name: Other taxes
@@ -4104,8 +3886,6 @@
         budget: 722000000.0
       - name: Luxury car tax
         budget: 483000000.0
-      - name: Customs and Excise
-        budget: 31184000000.0
       - name: Primary production taxes
         budget: 445000000.0
       - name: Other taxes
@@ -4149,8 +3929,6 @@
         budget: 708000000.0
       - name: Luxury car tax
         budget: 435000000.0
-      - name: Customs and Excise
-        budget: 32540000000.0
       - name: Primary production taxes
         budget: 421000000.0
       - name: Other taxes
@@ -4194,8 +3972,28 @@
         budget: 725000000.0
       - name: Luxury car tax
         budget: 434000000.0
-      - name: Customs and Excise
-        budget: 33555000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 7660000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 5990000000.0
+          - name: Diesel
+            budget: 8594000000.0
+          - name: Other fuel products
+            budget: 3466000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2257000000.0
+          - name: Spirits
+            budget: 1931000000.0
+          - name: Other alcoholic beverages
+            budget: 944000000.0
+        - name: Other customs duty
+          budget: 2713000000.0
       - name: Primary production taxes
         budget: 463000000.0
       - name: Other taxes
@@ -4239,8 +4037,28 @@
         budget: 766000000.0
       - name: Luxury car tax
         budget: 464000000.0
-      - name: Customs and Excise
-        budget: 35321000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 8498000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 6053000000.0
+          - name: Diesel
+            budget: 8940000000.0
+          - name: Other fuel products
+            budget: 3624000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2348000000.0
+          - name: Spirits
+            budget: 1909000000.0
+          - name: Other alcoholic beverages
+            budget: 927000000.0
+        - name: Other customs duty
+          budget: 3022000000.0
       - name: Primary production taxes
         budget: 495000000.0
       - name: Other taxes
@@ -4284,8 +4102,28 @@
         budget: 792000000.0
       - name: Luxury car tax
         budget: 520000000.0
-      - name: Customs and Excise
-        budget: 34566000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 8848000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 6035000000.0
+          - name: Diesel
+            budget: 8908000000.0
+          - name: Other fuel products
+            budget: 2885000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2310000000.0
+          - name: Spirits
+            budget: 1996000000.0
+          - name: Other alcoholic beverages
+            budget: 899000000.0
+        - name: Other customs duty
+          budget: 2685000000.0
       - name: Primary production taxes
         budget: 515000000.0
       - name: Other taxes
@@ -4329,8 +4167,28 @@
         budget: 854000000.0
       - name: Luxury car tax
         budget: 602000000.0
-      - name: Customs and Excise
-        budget: 35425000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 9816000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 6150000000.0
+          - name: Diesel
+            budget: 9726000000.0
+          - name: Other fuel products
+            budget: 2115000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2373000000.0
+          - name: Spirits
+            budget: 2068000000.0
+          - name: Other alcoholic beverages
+            budget: 912000000.0
+        - name: Other customs duty
+          budget: 2265000000.0
       - name: Primary production taxes
         budget: 517000000.0
       - name: Other taxes
@@ -4374,8 +4232,28 @@
         budget: 842000000.0
       - name: Luxury car tax
         budget: 664000000.0
-      - name: Customs and Excise
-        budget: 35837000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 10453000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 6174000000.0
+          - name: Diesel
+            budget: 10341000000.0
+          - name: Other fuel products
+            budget: 1948000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2375000000.0
+          - name: Spirits
+            budget: 2057000000.0
+          - name: Other alcoholic beverages
+            budget: 919000000.0
+        - name: Other customs duty
+          budget: 1570000000.0
       - name: Primary production taxes
         budget: 547000000.0
       - name: Other taxes
@@ -4419,8 +4297,28 @@
         budget: 894000000.0
       - name: Luxury car tax
         budget: 695000000.0
-      - name: Customs and Excise
-        budget: 38356000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 11879000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 6098000000.0
+          - name: Diesel
+            budget: 11127000000.0
+          - name: Other fuel products
+            budget: 2109000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2451000000.0
+          - name: Spirits
+            budget: 2207000000.0
+          - name: Other alcoholic beverages
+            budget: 962000000.0
+        - name: Other customs duty
+          budget: 1523000000.0
       - name: Primary production taxes
         budget: 555000000.0
       - name: Other taxes
@@ -4464,8 +4362,28 @@
         budget: 982000000.0
       - name: Luxury car tax
         budget: 675000000.0
-      - name: Customs and Excise
-        budget: 39227000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 12130000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 6028000000.0
+          - name: Diesel
+            budget: 11584000000.0
+          - name: Other fuel products
+            budget: 2174000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2478000000.0
+          - name: Spirits
+            budget: 2392000000.0
+          - name: Other alcoholic beverages
+            budget: 993000000.0
+        - name: Other customs duty
+          budget: 1448000000.0
       - name: Primary production taxes
         budget: 556000000.0
       - name: Other taxes
@@ -4509,8 +4427,28 @@
         budget: 959000000.0
       - name: Luxury car tax
         budget: 570000000.0
-      - name: Customs and Excise
-        budget: 43147000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 16270000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 5734000000.0
+          - name: Diesel
+            budget: 12046000000.0
+          - name: Other fuel products
+            budget: 1923000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2455000000.0
+          - name: Spirits
+            budget: 2648000000.0
+          - name: Other alcoholic beverages
+            budget: 1059000000.0
+        - name: Other customs duty
+          budget: 1012000000.0
       - name: Primary production taxes
         budget: 469000000.0
       - name: Other taxes
@@ -4554,8 +4492,28 @@
         budget: 1119000000.0
       - name: Luxury car tax
         budget: 914000000.0
-      - name: Customs and Excise
-        budget: 42582000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 14264000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 5985000000.0
+          - name: Diesel
+            budget: 12740000000.0
+          - name: Other fuel products
+            budget: 1580000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2543000000.0
+          - name: Spirits
+            budget: 3160000000.0
+          - name: Other alcoholic beverages
+            budget: 1301000000.0
+        - name: Other customs duty
+          budget: 1009000000.0
       - name: Primary production taxes
         budget: 525000000.0
       - name: Other taxes
@@ -4600,8 +4558,28 @@
         budget: 1100000000.0
       - name: Luxury car tax
         budget: 960000000.0
-      - name: Customs and Excise
-        budget: 39126000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 12604000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 5015000000.0
+          - name: Diesel
+            budget: 11744000000.0
+          - name: Other fuel products
+            budget: 1521000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2461000000.0
+          - name: Spirits
+            budget: 3213000000.0
+          - name: Other alcoholic beverages
+            budget: 1456000000.0
+        - name: Other customs duty
+          budget: 1112000000.0
       - name: Primary production taxes
         budget: 626000000.0
       - name: Other taxes
@@ -4646,8 +4624,28 @@
         budget: 1107000000.0
       - name: Luxury car tax
         budget: 1143000000.0
-      - name: Customs and Excise
-        budget: 43029000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 12596000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 5680000000.0
+          - name: Diesel
+            budget: 13091000000.0
+          - name: Other fuel products
+            budget: 2722000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2543000000.0
+          - name: Spirits
+            budget: 3348000000.0
+          - name: Other alcoholic beverages
+            budget: 1610000000.0
+        - name: Other customs duty
+          budget: 1439000000.0
       - name: Primary production taxes
         budget: 666000000.0
       - name: Other taxes
@@ -4691,8 +4689,29 @@
         budget: 1091185906.26
       - name: Luxury car tax
         budget: 1252742270.2600002
-      - name: Customs and Excise
-        budget: 43513513286.31004
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 9729713004.420002
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 6940568770.171849
+          - name: Diesel
+            budget: 16092184403.072578
+          - name: Other fuel products
+            budget: 1999076309.6883783
+          budget: 25031829482.932804
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2599326547.589683
+          - name: Spirits
+            budget: 3207712747.2645693
+          - name: Other alcoholic beverages
+            budget: 1685650903.3829792
+        - name: Other customs duty
+          budget: 1259000000.0
       - name: Primary production taxes
         budget: 637326000.0
       - name: Other taxes
@@ -4715,41 +4734,62 @@
       - name: Individuals and other withholding taxes
         children:
         - name: Gross other individuals
-          budget: 80500000000.0
+          budget: 81707000000.0
         - name: Net income tax
-          budget: 254400000000.0
+          budget: 256604000000.0
+        budget: 338312000000.0
       - name: Company tax
-        budget: 133500000000.0
+        budget: 138762000000.0
       - name: Fringe benefits tax
-        budget: 4950000000.0
+        budget: 4927000000.0
       - name: Resource rent taxes
-        budget: 1450000000.0
+        budget: 1420000000.0
       - name: Superannuation taxes
-        budget: 22810000000.0
+        budget: 25700000000.0
       - name: Other income tax and withholding tax
         budget: 0.0
     - name: Indirect taxation receipts
       children:
       - name: Goods and services tax
-        budget: 89400000000.0
+        budget: 90322000000.0
       - name: Wine equalisation tax
-        budget: 1110000000.0
+        budget: 1134000000.0
       - name: Luxury car tax
-        budget: 1170000000.0
-      - name: Customs and Excise
-        budget: 43110000000.0
+        budget: 1088000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 7767000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 7306000000.0
+          - name: Diesel
+            budget: 17262000000.0
+          - name: Other fuel products
+            budget: 1731000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2729000000.0
+          - name: Spirits
+            budget: 3320000000.0
+          - name: Other alcoholic beverages
+            budget: 1789000000.0
+        - name: Other customs duty
+          budget: 1284000000.0
       - name: Primary production taxes
-        budget: 735000000.0
+        budget: 664000000.0
       - name: Other taxes
-        budget: 12108000000.0
+        budget: 12325000000.0
   - name: Non-taxation receipts
     children:
     - name: Dividends
-      budget: 7380000000.0
+      budget: 7262000000.0
     - name: Interest received
-      budget: 9520000000.0
+      budget: 10545000000.0
     - name: Other non-taxation receipts
-      budget: 41780000000.0
+      budget: 41301000000.0
 2025-26:
   name: Australian Government Budget
   children:
@@ -4760,41 +4800,61 @@
       - name: Individuals and other withholding taxes
         children:
         - name: Gross other individuals
-          budget: 79900000000.0
+          budget: 89300000000.0
         - name: Net income tax
-          budget: 269800000000.0
+          budget: 274900000000.0
       - name: Company tax
-        budget: 140400000000.0
+        budget: 148500000000.0
       - name: Fringe benefits tax
-        budget: 5080000000.0
+        budget: 5310000000.0
       - name: Resource rent taxes
-        budget: 1950000000.0
+        budget: 1400000000.0
       - name: Superannuation taxes
-        budget: 25560000000.0
+        budget: 33060000000.0
       - name: Other income tax and withholding tax
         budget: 0.0
     - name: Indirect taxation receipts
       children:
       - name: Goods and services tax
-        budget: 94234000000.0
+        budget: 96341000000.0
       - name: Wine equalisation tax
-        budget: 1200000000.0
+        budget: 1110000000.0
       - name: Luxury car tax
-        budget: 1200000000.0
-      - name: Customs and Excise
-        budget: 43800000000.0
+        budget: 1150000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 4130000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 6400000000.0
+          - name: Diesel
+            budget: 15110000000.0
+          - name: Other fuel products
+            budget: 1500000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2710000000.0
+          - name: Spirits
+            budget: 3270000000.0
+          - name: Other alcoholic beverages
+            budget: 1840000000.0
+        - name: Other customs duty
+          budget: -30000000.0
       - name: Primary production taxes
-        budget: 669000000.0
+        budget: 673000000.0
       - name: Other taxes
-        budget: 12293000000.0
+        budget: 12855000000.0
   - name: Non-taxation receipts
     children:
     - name: Dividends
-      budget: 7416000000.0
+      budget: 7630000000.0
     - name: Interest received
-      budget: 9389000000.0
+      budget: 9329000000.0
     - name: Other non-taxation receipts
-      budget: 42461000000.0
+      budget: 43283000000.0
 2026-27:
   name: Australian Government Budget
   children:
@@ -4805,41 +4865,61 @@
       - name: Individuals and other withholding taxes
         children:
         - name: Gross other individuals
-          budget: 84900000000.0
+          budget: 94100000000.0
         - name: Net income tax
-          budget: 285100000000.0
+          budget: 288300000000.0
       - name: Company tax
-        budget: 144500000000.0
+        budget: 154000000000.0
       - name: Fringe benefits tax
-        budget: 5110000000.0
+        budget: 5580000000.0
       - name: Resource rent taxes
-        budget: 1800000000.0
+        budget: 1900000000.0
       - name: Superannuation taxes
-        budget: 26110000000.0
+        budget: 31560000000.0
       - name: Other income tax and withholding tax
         budget: 0.0
     - name: Indirect taxation receipts
       children:
       - name: Goods and services tax
-        budget: 99309000000.0
+        budget: 103249000000.0
       - name: Wine equalisation tax
-        budget: 1240000000.0
+        budget: 1160000000.0
       - name: Luxury car tax
-        budget: 1270000000.0
-      - name: Customs and Excise
-        budget: 44990000000.0
+        budget: 1130000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 3560000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 7600000000.0
+          - name: Diesel
+            budget: 18560000000.0
+          - name: Other fuel products
+            budget: 1720000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2810000000.0
+          - name: Spirits
+            budget: 3300000000.0
+          - name: Other alcoholic beverages
+            budget: 1920000000.0
+        - name: Other customs duty
+          budget: 1120000000.0
       - name: Primary production taxes
-        budget: 684000000.0
+        budget: 671000000.0
       - name: Other taxes
-        budget: 12543000000.0
+        budget: 14861000000.0
   - name: Non-taxation receipts
     children:
     - name: Dividends
-      budget: 7766000000.0
+      budget: 7768000000.0
     - name: Interest received
-      budget: 8939000000.0
+      budget: 9636000000.0
     - name: Other non-taxation receipts
-      budget: 41710000000.0
+      budget: 43592000000.0
 2027-28:
   name: Australian Government Budget
   children:
@@ -4850,41 +4930,61 @@
       - name: Individuals and other withholding taxes
         children:
         - name: Gross other individuals
-          budget: 90700000000.0
+          budget: 97200000000.0
         - name: Net income tax
-          budget: 302400000000.0
+          budget: 301800000000.0
       - name: Company tax
-        budget: 144000000000.0
+        budget: 151700000000.0
       - name: Fringe benefits tax
-        budget: 5220000000.0
+        budget: 5820000000.0
       - name: Resource rent taxes
-        budget: 1650000000.0
+        budget: 1750000000.0
       - name: Superannuation taxes
-        budget: 26110000000.0
+        budget: 31210000000.0
       - name: Other income tax and withholding tax
         budget: 0.0
     - name: Indirect taxation receipts
       children:
       - name: Goods and services tax
-        budget: 104868000000.0
+        budget: 107868000000.0
       - name: Wine equalisation tax
-        budget: 1300000000.0
+        budget: 1200000000.0
       - name: Luxury car tax
-        budget: 1330000000.0
-      - name: Customs and Excise
-        budget: 44940000000.0
+        budget: 1070000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 3020000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 7800000000.0
+          - name: Diesel
+            budget: 19560000000.0
+          - name: Other fuel products
+            budget: 1740000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2890000000.0
+          - name: Spirits
+            budget: 3330000000.0
+          - name: Other alcoholic beverages
+            budget: 1990000000.0
+        - name: Other customs duty
+          budget: 700000000.0
       - name: Primary production taxes
-        budget: 691000000.0
+        budget: 710000000.0
       - name: Other taxes
-        budget: 12729000000.0
+        budget: 15604000000.0
   - name: Non-taxation receipts
     children:
     - name: Dividends
-      budget: 8212000000.0
+      budget: 8304000000.0
     - name: Interest received
-      budget: 9798000000.0
+      budget: 9696000000.0
     - name: Other non-taxation receipts
-      budget: 43430000000.0
+      budget: 47905000000.0
 2028-29:
   name: Australian Government Budget
   children:
@@ -4895,38 +4995,123 @@
       - name: Individuals and other withholding taxes
         children:
         - name: Gross other individuals
-          budget: 97700000000.0
+          budget: 102300000000.0
         - name: Net income tax
-          budget: 322600000000.0
+          budget: 317300000000.0
       - name: Company tax
-        budget: 149300000000.0
+        budget: 148700000000.0
       - name: Fringe benefits tax
-        budget: 5440000000.0
+        budget: 6140000000.0
       - name: Resource rent taxes
-        budget: 1450000000.0
+        budget: 1550000000.0
       - name: Superannuation taxes
-        budget: 28860000000.0
+        budget: 32310000000.0
       - name: Other income tax and withholding tax
         budget: 0.0
     - name: Indirect taxation receipts
       children:
       - name: Goods and services tax
-        budget: 110481000000.0
+        budget: 114263000000.0
       - name: Wine equalisation tax
-        budget: 1350000000.0
+        budget: 1240000000.0
       - name: Luxury car tax
-        budget: 1400000000.0
-      - name: Customs and Excise
-        budget: 45930000000.0
+        budget: 1120000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 2530000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 7950000000.0
+          - name: Diesel
+            budget: 20460000000.0
+          - name: Other fuel products
+            budget: 1780000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 2990000000.0
+          - name: Spirits
+            budget: 3360000000.0
+          - name: Other alcoholic beverages
+            budget: 2070000000.0
+        - name: Other customs duty
+          budget: 230000000.0
       - name: Primary production taxes
-        budget: 712000000.0
+        budget: 737000000.0
       - name: Other taxes
-        budget: 13044000000.0
+        budget: 15868000000.0
   - name: Non-taxation receipts
     children:
     - name: Dividends
-      budget: 8946000000.0
+      budget: 9098000000.0
     - name: Interest received
-      budget: 10109000000.0
+      budget: 10056000000.0
     - name: Other non-taxation receipts
-      budget: 43518000000.0
+      budget: 46331000000.0
+2029-30:
+  name: Australian Government Budget
+  children:
+  - name: Taxation receipts
+    children:
+    - name: Income taxation receipts
+      children:
+      - name: Individuals and other withholding taxes
+        children:
+        - name: Gross other individuals
+          budget: 114300000000.0
+        - name: Net income tax
+          budget: 336000000000.0
+      - name: Company tax
+        budget: 151600000000.0
+      - name: Fringe benefits tax
+        budget: 6590000000.0
+      - name: Resource rent taxes
+        budget: 1250000000.0
+      - name: Superannuation taxes
+        budget: 34560000000.0
+      - name: Other income tax and withholding tax
+        budget: 0.0
+    - name: Indirect taxation receipts
+      children:
+      - name: Goods and services tax
+        budget: 120191000000.0
+      - name: Wine equalisation tax
+        budget: 1290000000.0
+      - name: Luxury car tax
+        budget: 1160000000.0
+      - name: Excise and customs duty by product
+        children:
+        - name: Tobacco
+          budget: 2140000000.0
+        - name: Fuel
+          children:
+          - name: Petrol
+            budget: 8050000000.0
+          - name: Diesel
+            budget: 21360000000.0
+          - name: Other fuel products
+            budget: 1830000000.0
+        - name: Alcohol
+          children:
+          - name: Beer
+            budget: 3100000000.0
+          - name: Spirits
+            budget: 3380000000.0
+          - name: Other alcoholic beverages
+            budget: 2150000000.0
+        - name: Other customs duty
+          budget: 290000000.0
+      - name: Primary production taxes
+        budget: 727000000.0
+      - name: Other taxes
+        budget: 16273000000.0
+  - name: Non-taxation receipts
+    children:
+    - name: Dividends
+      budget: 9868000000.0
+    - name: Interest received
+      budget: 10538000000.0
+    - name: Other non-taxation receipts
+      budget: 48147000000.0
