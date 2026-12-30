@@ -4,7 +4,7 @@ lower: Legislative Assembly
 upper: Legislative Council
 source_url: https://www.legislation.vic.gov.au/bills/in-parliament
 note: null
-updated: '2026-12-29'
+updated: '2026-12-30'
 parties:
 - Liberal
 pending:
@@ -23,7 +23,7 @@ pending:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/a86eb96a7205023a.jpg
+  photo: /parliament-kanban/assets/members/vic/fe77d1177d2e10d8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -63,7 +63,7 @@ pending:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/a86eb96a7205023a.jpg
+  photo: /parliament-kanban/assets/members/vic/fe77d1177d2e10d8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -84,7 +84,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/a86eb96a7205023a.jpg
+  photo: /parliament-kanban/assets/members/vic/fe77d1177d2e10d8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -104,7 +104,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/a86eb96a7205023a.jpg
+  photo: /parliament-kanban/assets/members/vic/fe77d1177d2e10d8.jpg
   type: Government
   summary: null
   pdf_url: null
@@ -124,7 +124,7 @@ passed:
   introducer_role: null
   introducer_url: https://www.parliament.vic.gov.au/members/james-newbury/
   party: Liberal
-  photo: /parliament-kanban/assets/members/vic/a86eb96a7205023a.jpg
+  photo: /parliament-kanban/assets/members/vic/fe77d1177d2e10d8.jpg
   type: Government
   summary: null
   pdf_url: null
