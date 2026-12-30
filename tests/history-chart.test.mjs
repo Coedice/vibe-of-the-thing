@@ -946,3 +946,10 @@ test("colourUnder finds the colours a name sits on", () => {
   /* Touching an edge, or less than a pixel over it, isn't sitting on it. */
   assert.deepEqual([...at.colourUnder(run, [45.5, 90])], [2]);
 });
+
+test("textOn reads rgb() colours as well as hex", () => {
+  assert.equal(at.textOn("#ffffff"), "#1d2433");
+  assert.equal(at.textOn("#000000"), "#ffffff");
+  assert.equal(at.textOn("rgb(63, 44, 23)"), "#ffffff");
+  assert.equal(at.textOn("rgb(228, 216, 197)"), "#1d2433");
+});

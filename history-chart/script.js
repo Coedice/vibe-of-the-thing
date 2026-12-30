@@ -242,8 +242,12 @@ function partyColour(term) {
 }
 
 /* Dark or light text, whichever reads better on a fill. */
-function textOn(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+/* Takes "#rrggbb" or "rgb(r, g, b)" (the war shades are the second). */
+function textOn(colour) {
+  const channels = String(colour).startsWith("#")
+    ? [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16))
+    : String(colour).match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+  const [r, g, b] = channels.map((c) => c / 255)
     .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return luminance > 0.25 ? "#1d2433" : "#ffffff";
