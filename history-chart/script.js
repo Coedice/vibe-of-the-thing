@@ -2271,6 +2271,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderCustomList();
     const removedRow = document.getElementById("removedRow");
     removedRow.hidden = !state.removed.length;
+    /* What the folded sections hold, shown on their toggles. */
+    const lanesOn = LANES.filter((l) => state.lanes.includes(l.id)).length;
+    document.getElementById("laneSummary").textContent = `${lanesOn} on`;
+    document.getElementById("metricSummary").textContent = state.metrics.length ? `${state.metrics.length} on` : "none";
     document.getElementById("removedCount").textContent = state.removed.length === 1
       ? "1 event or war removed from the chart."
       : `${state.removed.length} events and wars removed from the chart.`;
@@ -2676,8 +2680,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   /* Touch on the chart. A swipe up or down scrolls the page as usual. A sideways
      swipe moves along the timeline and two fingers pinch to zoom. Hold still for a
      moment and the hover line follows the finger without the page moving; it stays
-     where it's let go. A tap on a mark shows its details, a second tap opens it,
-     and a tap on empty space clears the line. */
+     where it's let go. A tap on a mark shows its details, with a button to open
+     it, and a tap on empty space clears the line. */
   function attachTouch() {
     const fingers = new Map();
     let gesture = null;
@@ -2758,8 +2762,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (gesture.mode === "pending" && event.type === "pointerup") tap(gesture.target);
       gesture = null;
     };
-    /* A tap on a mark shows it, a second tap opens it, and a tap elsewhere clears
-       the readout. `target` is where the finger landed: with the finger's events
+    /* A tap on a mark shows it (its readout has the button that opens it), and a
+       tap elsewhere clears the readout. `target` is where the finger landed: with the finger's events
        sent to the svg, the click that follows would only name the svg. */
     const tap = (target) => {
       if (!target.isConnected) return;
@@ -2769,13 +2773,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
       }
       const mark = target.closest("[data-tip]");
-      if (!mark) {
-        closeReadout();
-      } else if (shownMark === Number(mark.dataset.tip) && mark.dataset.href) {
-        window.open(mark.dataset.href, "_blank", "noopener");
-      } else {
-        showMark(mark);
-      }
+      if (mark) showMark(mark);
+      else closeReadout();
     };
     svgNode.addEventListener("pointerup", lift);
     svgNode.addEventListener("pointercancel", lift);
@@ -2949,6 +2948,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     setTimeout(() => {
       status.textContent = "";
     }, 3000);
+  });
+
+  /* Phones: open and close the Lanes and Graphs settings. */
+  document.querySelectorAll(".collapse-toggle").forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      document.getElementById(toggle.getAttribute("aria-controls")).classList.toggle("open", open);
+      toggle.querySelector(".collapse-word").textContent = open ? "Hide" : "Show";
+    });
   });
 
   document.querySelectorAll("[data-preset]").forEach((button) => {
