@@ -44,7 +44,9 @@ scripts:
         <div class="control-block">
             <div class="control-header">
                 <h2>Lanes</h2>
+                <button type="button" class="collapse-toggle" aria-expanded="false" aria-controls="laneBody"><span id="laneSummary" class="collapse-summary"></span> <span class="collapse-word">Show</span></button>
             </div>
+            <div id="laneBody" class="collapse-body">
             <div id="laneOptions" class="chip-row"></div>
             <div id="premierRow" hidden>
                 <span class="hint">Premiers and Chief Ministers</span>
@@ -67,14 +69,18 @@ scripts:
                 <ul id="customList" class="custom-list"></ul>
             </div>
             <p id="removedRow" class="hint" hidden><span id="removedCount"></span> <button id="restoreRemoved" type="button" class="button button-ghost">Put them all back</button></p>
+            </div>
         </div>
 
         <div class="control-block">
             <div class="control-header">
                 <h2>Graphs</h2>
                 <span class="hint">Each graph has its own scale. Pick as many as you like.</span>
+                <button type="button" class="collapse-toggle" aria-expanded="false" aria-controls="metricBody"><span id="metricSummary" class="collapse-summary"></span> <span class="collapse-word">Show</span></button>
             </div>
+            <div id="metricBody" class="collapse-body">
             <div id="metricOptions"></div>
+            </div>
         </div>
     </section>
 

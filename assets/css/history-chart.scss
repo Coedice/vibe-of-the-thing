@@ -783,3 +783,53 @@ $categories: #257de0, #f47230, #00b894, #f2a600, #ee7fac, #008a17, #6a4ce2;
     gap: 8px;
     margin-top: 10px;
 }
+
+/* Phones: the Lanes and Graphs settings fold away (closed to start with), so the
+   chart isn't a long scroll down. Wider screens show them open, with no toggle. */
+.collapse-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.collapse-toggle {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .control-header:has(.collapse-toggle) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+
+        .hint {
+            flex-basis: 100%;
+            order: 1;
+        }
+    }
+
+    .collapse-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .collapse-summary {
+        color: var(--text-muted);
+    }
+
+    .collapse-body:not(.open),
+    .control-header:has([aria-expanded="false"]) .hint {
+        display: none;
+    }
+}
