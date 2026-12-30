@@ -119,6 +119,96 @@ function isCompressed(from) {
   return from < 1500;
 }
 
+/* ------------------------------------------------------------------ Phones */
+
+/* Narrower than this, the chart goes compact: each row's name sits on a line above
+   it and the plot takes the whole width, so the full span fits with no sideways
+   scrolling. */
+const COMPACT_WIDTH = 720;
+/* Height of the name line above each row in the compact chart. */
+const LABEL_ROW = 20;
+/* Touch: how long to hold before the hover line follows the finger, how far a
+   finger may drift and still count as held or tapped, and the narrowest span
+   (in years) a pinch can zoom to. */
+const HOLD_MS = 350;
+const TOUCH_SLOP = 8;
+const MIN_SPAN = 3;
+
+function isCompact(width) {
+  return width < COMPACT_WIDTH;
+}
+
+/* What one finger is doing, from how far it has moved: still "pending" (it may
+   yet be a tap or a hold), or a sideways "pan" or an up-and-down "scroll". */
+function classifyTouch(dx, dy, slop = TOUCH_SLOP) {
+  if (Math.hypot(dx, dy) <= slop) return "pending";
+  return Math.abs(dx) > Math.abs(dy) ? "pan" : "scroll";
+}
+
+/* How two fingers have moved the chart's pixels since they landed: p moves to
+   k * p + shift. Fingers almost one above the other only pan. */
+function pinchTransform([a0, b0], [a, b]) {
+  const mid0 = (a0 + b0) / 2;
+  const mid = (a + b) / 2;
+  const k = Math.abs(b0 - a0) < 30 ? 1 : Math.max(0.05, Math.abs(b - a) / Math.abs(b0 - a0));
+  return { k, shift: mid - k * mid0 };
+}
+
+/* The span the view moves to when a pan or pinch maps pixel p to k * p + shift.
+   `scale` is the time scale the gesture started on; `lo` and `hi` are the
+   earliest and latest years the chart can show. The view slides back inside
+   them rather than shrinking, and never gets narrower than `minSpan` years. */
+function gestureRange(scale, x0, x1, k, shift, lo, hi, minSpan = MIN_SPAN) {
+  let left = (x0 - shift) / k;
+  let right = (x1 - shift) / k;
+  const edgeL = scale(lo);
+  const edgeR = scale(hi);
+  if (right - left >= edgeR - edgeL) return { from: lo, to: hi };
+  if (left < edgeL) {
+    right += edgeL - left;
+    left = edgeL;
+  }
+  if (right > edgeR) {
+    left -= right - edgeR;
+    right = edgeR;
+  }
+  let from = Math.max(lo, scale.invert(left));
+  let to = Math.min(hi, scale.invert(right));
+  if (to - from < minSpan) {
+    const mid = Math.min(hi - minSpan / 2, Math.max(lo + minSpan / 2, (from + to) / 2));
+    from = mid - minSpan / 2;
+    to = mid + minSpan / 2;
+  }
+  return { from, to };
+}
+
+/* Dragging the overview strip's window. `scale` maps every year the chart can
+   show onto the strip; `part` is "move", "left" or "right" (an edge); `dx` is how
+   far the finger has gone. Returns the new { from, to }. */
+function overviewDrag(scale, part, from, to, dx, minSpan = MIN_SPAN) {
+  const [lo, hi] = scale.domain().length ? [scale.domain()[0], scale.domain()[scale.domain().length - 1]] : [from, to];
+  const edgeL = scale(lo);
+  const edgeR = scale(hi);
+  let left = scale(from);
+  let right = scale(to);
+  if (part === "move") {
+    const shift = Math.max(edgeL - left, Math.min(edgeR - right, dx));
+    left += shift;
+    right += shift;
+  } else if (part === "left") {
+    left = Math.max(edgeL, Math.min(right - 6, left + dx));
+  } else {
+    right = Math.min(edgeR, Math.max(left + 6, right + dx));
+  }
+  let a = Math.max(lo, scale.invert(left));
+  let b = Math.min(hi, scale.invert(right));
+  if (b - a < minSpan) {
+    if (part === "left") a = b - minSpan;
+    else b = a + minSpan;
+  }
+  return { from: Math.max(lo, a), to: Math.min(hi, b) };
+}
+
 /* Axis ticks: years in the normal part, "years ago" labels in the compressed part. */
 function axisTicks(from, to, width) {
   const ticks = [];
@@ -1105,7 +1195,8 @@ function bandPath(x, y, w, h, roundLeft, roundRight, radius = BAND_RADIUS) {
     + `V${y + left}${arc(left, x + left, y)}Z`;
 }
 
-function drawTimeline(svgNode, data, state, width) {
+/* `compact` lays the chart out for a phone (see COMPACT_WIDTH). */
+function drawTimeline(svgNode, data, state, width, { compact = false } = {}) {
   const svg = d3.select(svgNode);
   svg.selectAll("*").remove();
   /* Each graph's scale first: its axis numbers set how wide the label column is. */
@@ -1121,11 +1212,13 @@ function drawTimeline(svgNode, data, state, width) {
     const ticks = d3.scaleLinear().domain(domain).ticks(4);
     return [panel.id, { allPoints, visible, low, high, domain, ticks }];
   }));
-  const x0 = labelGutter(panels.map((p) => ({ title: p.name, sub: p.unit,
+  /* Compact: names go above the rows and graph numbers inside the plot, so the
+     plot runs from edge to edge. */
+  const x0 = compact ? 12 : labelGutter(panels.map((p) => ({ title: p.name, sub: p.unit,
     ticks: scales.get(p.id).ticks.map((t) => t.toLocaleString("en-AU")) })), textWidth, LAYOUT.gutter,
   Math.min(220, Math.round(width * 0.28)));
   const tickLabels = panels.map((p) => scales.get(p.id).ticks.map((t) => t.toLocaleString("en-AU")));
-  const x1 = width - rightGutter(tickLabels);
+  const x1 = compact ? width - 12 : width - rightGutter(tickLabels);
   const x = timeScale(state.from, state.to, x0, x1);
   const inView = (start, end) => end > state.from && start < state.to;
   const clampX = (year) => x(Math.max(state.from, Math.min(state.to, year)));
@@ -1154,6 +1247,16 @@ function drawTimeline(svgNode, data, state, width) {
      column so it never runs into the bars. */
   function laneLabel(text, top, height, sub) {
     const g = root.append("g").attr("class", "lane-label");
+    if (compact) {
+      /* One line above the row: the name, then its note if there's room. */
+      const ly = top - LABEL_ROW / 2 - 1;
+      g.append("text").attr("x", 12).attr("y", ly).attr("dy", "0.35em").text(text);
+      const after = 12 + textWidth(text, ...TITLE_FONT) + 8;
+      if (sub && after + textWidth(sub, ...SUB_FONT) <= width - 12) {
+        g.append("text").attr("class", "lane-sub").attr("x", after).attr("y", ly).attr("dy", "0.35em").text(sub);
+      }
+      return;
+    }
     const room = x0 - 12 - LABEL_GAP;
     const lines = [...wrapToWidth(text, room, TITLE_FONT).map((t) => [t, false]),
       ...wrapToWidth(sub, room, SUB_FONT).map((t) => [t, true])];
@@ -1454,23 +1557,38 @@ function drawTimeline(svgNode, data, state, width) {
     const pitch = 18;
     const bar = 12;
     const top = y;
-    const height = Math.max(rows * pitch, 96);
+    let height = compact ? rows * pitch : Math.max(rows * pitch, 96);
     laneLabel("Party history", top, Math.min(height, 40), "splits, mergers, renames");
-    /* A key in the gutter. */
+    /* A key in the gutter, or (compact) in rows under the bars. */
     const key = root.append("g").attr("class", "party-key");
+    let kx = x0;
+    let krow = 0;
     [["merger", "merged or rejoined"], ["split", "split off"], ["rename", "renamed"], ["revival", "revived"]]
       .forEach(([type, text], i) => {
-        const ky = top + 44 + i * 16;
-        if (type === "rename") {
-          key.append("rect").attr("x", 12).attr("y", ky - 5).attr("width", 22).attr("height", 10).attr("rx", 2)
-            .attr("fill", "#9aa3b2");
-          key.append("line").attr("class", "party-rename").attr("x1", 23).attr("x2", 23).attr("y1", ky - 5).attr("y2", ky + 5);
-        } else {
-          key.append("line").attr("class", `party-link party-${type}`).attr("x1", 12).attr("x2", 32).attr("y1", ky).attr("y2", ky)
-            .attr("marker-end", "url(#party-arrow)");
+        let sx = 12;
+        let ky = top + 44 + i * 16;
+        if (compact) {
+          const w = 28 + textWidth(text) + 14;
+          if (kx > x0 && kx + w > x1) {
+            kx = x0;
+            krow += 1;
+          }
+          sx = kx;
+          ky = top + height + 10 + krow * 16;
+          kx += w;
         }
-        key.append("text").attr("class", "lane-sub").attr("x", 40).attr("y", ky).attr("dy", "0.35em").text(text);
+        if (type === "rename") {
+          key.append("rect").attr("x", sx).attr("y", ky - 5).attr("width", 22).attr("height", 10).attr("rx", 2)
+            .attr("fill", "#9aa3b2");
+          key.append("line").attr("class", "party-rename").attr("x1", sx + 11).attr("x2", sx + 11)
+            .attr("y1", ky - 5).attr("y2", ky + 5);
+        } else {
+          key.append("line").attr("class", `party-link party-${type}`).attr("x1", sx).attr("x2", sx + 20)
+            .attr("y1", ky).attr("y2", ky).attr("marker-end", "url(#party-arrow)");
+        }
+        key.append("text").attr("class", "lane-sub").attr("x", sx + 28).attr("y", ky).attr("dy", "0.35em").text(text);
       });
+    if (compact) height += 10 + (krow + 1) * 16;
     const centre = (id) => top + row.get(id) * pitch + pitch / 2;
     const names = partyNames(all, data.history.party_links);
     const linkLayer = root.append("g").attr("class", "party-links").attr("clip-path", "url(#plot-clip)");
@@ -1698,7 +1816,6 @@ function drawTimeline(svgNode, data, state, width) {
   const panelRows = [];
   let lastWasPanel = false;
   function drawPanel(panel) {
-    if (!lastWasPanel) y += 8;
     const top = y;
     const height = LAYOUT.panel;
     const { allPoints, visible, low, high, domain, ticks } = scales.get(panel.id);
@@ -1706,14 +1823,18 @@ function drawTimeline(svgNode, data, state, width) {
     /* The title and unit wrap to the room left of this graph's axis numbers. */
     const tickWidth = Math.max(0, ...ticks.map((t) => textWidth(t.toLocaleString("en-AU"), 10)));
     const room = x0 - 12 - LABEL_GAP - (ticks.length ? tickWidth + TICK_GAP : 0);
-    const titleLines = wrapToWidth(panel.name, room, TITLE_FONT);
-    titleLines.forEach((line, i) => {
-      g.append("text").attr("class", "panel-title").attr("x", 12).attr("y", top + 12 + i * 14).text(line);
-    });
-    wrapToWidth(panel.unit, room, SUB_FONT).forEach((line, i) => {
-      g.append("text").attr("class", "lane-sub").attr("x", 12)
-        .attr("y", top + 13 + titleLines.length * 14 + i * 13).text(line);
-    });
+    if (compact) {
+      laneLabel(panel.name, top, 0, panel.unit);
+    } else {
+      const titleLines = wrapToWidth(panel.name, room, TITLE_FONT);
+      titleLines.forEach((line, i) => {
+        g.append("text").attr("class", "panel-title").attr("x", 12).attr("y", top + 12 + i * 14).text(line);
+      });
+      wrapToWidth(panel.unit, room, SUB_FONT).forEach((line, i) => {
+        g.append("text").attr("class", "lane-sub").attr("x", 12)
+          .attr("y", top + 13 + titleLines.length * 14 + i * 13).text(line);
+      });
+    }
     if (!visible.length) {
       g.append("text").attr("class", "panel-empty").attr("x", x0 + 8).attr("y", top + height / 2)
         .text(`No data in this range. The series starts in ${Math.floor(allPoints[0][0])}.`);
@@ -1726,6 +1847,12 @@ function drawTimeline(svgNode, data, state, width) {
     const grid = g.append("g").attr("class", "grid");
     ticks.forEach((tick) => {
       grid.append("line").attr("x1", x0).attr("x2", x1).attr("y1", yScale(tick)).attr("y2", yScale(tick));
+      if (compact) {
+        /* No room beside the plot: the number sits just under its line, at the left. */
+        grid.append("text").attr("x", x0 + 2).attr("y", yScale(tick) + 11).attr("text-anchor", "start")
+          .attr("class", "tick-inside").text(tick.toLocaleString("en-AU"));
+        return;
+      }
       /* The axis numbers on both sides, so a reading at either end is easy. */
       grid.append("text").attr("x", x1 + TICK_GAP).attr("y", yScale(tick)).attr("dy", "0.32em")
         .attr("text-anchor", "start").attr("class", "tick-right").text(tick.toLocaleString("en-AU"));
@@ -1776,14 +1903,23 @@ function drawTimeline(svgNode, data, state, width) {
   const rows = [];
   rowKeys(state, panels).forEach((key) => {
     const before = y;
+    /* A little space above the first graph after the lanes. */
+    if (key.startsWith("metric-") && !lastWasPanel) y += 8;
+    /* Compact: a line for the row's name above it (taken back if nothing drew). */
+    if (compact) y += LABEL_ROW;
+    const start = y;
     if (key.startsWith("metric-")) {
       drawPanel(panels.find((p) => `metric-${p.id}` === key));
       lastWasPanel = true;
     } else {
       drawLane(key);
-      if (y > before) lastWasPanel = false;
+      if (y > start) lastWasPanel = false;
     }
-    if (y > before) rows.push({ key, top: before, bottom: y, panel: key.startsWith("metric-") });
+    if (y === start) y = before;
+    /* `nameY`: the middle of a compact row's name line, where its grip goes. */
+    if (y > before) {
+      rows.push({ key, top: before, bottom: y, panel: key.startsWith("metric-"), nameY: start - LABEL_ROW / 2 - 1 });
+    }
   });
 
   /* A rule across the chart between two graphs in a row, halfway between them,
@@ -1843,14 +1979,23 @@ function drawTimeline(svgNode, data, state, width) {
     const a = url
       ? footer.append("a").attr("href", url).attr("target", "_blank").attr("rel", "noopener")
       : footer;
-    a.append("text").attr("x", cursor).attr("y", lineY(line)).text(label + (i < sources.length - 1 ? ";" : "."));
-    cursor += w;
+    const text = label + (i < sources.length - 1 ? ";" : ".");
+    /* A source too long for a whole line (on a phone) wraps onto lines of its own. */
+    const pieces = w > width - 24 ? wrapToWidth(text, width - 24, [size, 400]) : [text];
+    pieces.forEach((piece, k) => {
+      if (k > 0) {
+        line += 1;
+        cursor = 12;
+      }
+      a.append("text").attr("x", cursor).attr("y", lineY(line)).text(piece);
+    });
+    cursor += pieces.length > 1 ? textWidth(`${pieces[pieces.length - 1]} `, size) : w;
   });
 
   const height = lineY(line) + 12;
   svg.attr("width", width).attr("height", height).attr("viewBox", `0 0 ${width} ${height}`);
 
-  return { x, x0, x1, top: LAYOUT.axis, bottom, panelRows, laneRows, rows, height, tips };
+  return { x, x0, x1, top: LAYOUT.axis, bottom, panelRows, laneRows, rows, height, tips, compact };
 }
 
 /* Whether an election was called early, from how long the outgoing House had left
@@ -2151,119 +2296,309 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function render() {
-    const width = Math.max(720, chartEl.clientWidth);
-    layout = drawTimeline(svgNode, data, state, width);
+    const compact = isCompact(chartEl.clientWidth);
+    const width = compact ? chartEl.clientWidth : Math.max(COMPACT_WIDTH, chartEl.clientWidth);
+    chartEl.classList.toggle("compact", compact);
+    layout = drawTimeline(svgNode, data, state, width, { compact });
+    /* Marks are numbered afresh on each draw, so a shown mark is gone. */
+    if (shownMark !== null) closeReadout();
     attachHover();
     attachBrush();
     attachReorder();
+    drawOverview(compact);
+    /* A hover line placed by touch stays put through a pan or zoom. */
+    if (pinnedYear !== null) {
+      if (pinnedYear >= state.from && pinnedYear <= state.to) placeLine(pinnedYear);
+      else closeReadout();
+    }
+  }
+
+  /* The earliest and latest years the chart can show. */
+  const LIMITS = [DEEP_START, defaults.to];
+
+  /* While a finger pans or zooms, the chart is redrawn once a frame without
+     touching the link; the link catches up when the finger lifts. */
+  let pendingRange = null;
+  let frame = 0;
+  function preview(range) {
+    pendingRange = range;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      state = { ...state, ...pendingRange };
+      syncControls();
+      render();
+    });
+  }
+  function commitRange() {
+    if (frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (pendingRange) state = { ...state, ...pendingRange };
+    }
+    pendingRange = null;
+    /* Whole years, as the link and the year boxes have them. */
+    const from = Math.round(state.from);
+    update({ from, to: Math.max(from + 1, Math.round(state.to)) });
+  }
+
+  /* The strip above a compact chart: the whole of time, with a window on the part in
+     view. Drag the window to move it, or its edges to zoom. */
+  const overview = document.getElementById("timelineOverview");
+  const touchHint = document.getElementById("touchHint");
+  let overviewScale = null;
+  function drawOverview(compact) {
+    /* An svg has no `hidden` property, only the attribute. */
+    overview.toggleAttribute("hidden", !compact);
+    touchHint.hidden = !compact;
+    if (!compact) return;
+    const w = chartEl.clientWidth;
+    const h = 40;
+    overviewScale = timeScale(LIMITS[0], LIMITS[1], 12, w - 12);
+    const g = d3.select(overview).attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`);
+    g.selectAll("*").remove();
+    const track = 18;
+    g.append("rect").attr("class", "overview-track").attr("x", 12).attr("y", track).attr("width", w - 24)
+      .attr("height", 12).attr("rx", 3);
+    /* Prime ministers' party colours, so the strip has landmarks. */
+    data.offices.prime_ministers.terms.forEach((term) => {
+      const [a, b] = span(term);
+      const left = overviewScale(a);
+      g.append("rect").attr("x", left).attr("y", track).attr("width", Math.max(0.5, overviewScale(b) - left))
+        .attr("height", 12).attr("fill", partyColour(term));
+    });
+    [[-63000, "Deep time"], [1788, "1788"], [1901, "1901"], [1950, "1950"], [2000, "2000"]].forEach(([year, text]) => {
+      g.append("text").attr("class", "overview-tick").attr("x", overviewScale(year)).attr("y", 11)
+        .attr("text-anchor", year < 0 ? "start" : "middle").text(text);
+    });
+    const left = overviewScale(state.from);
+    const right = Math.max(left + 8, overviewScale(state.to));
+    g.append("rect").attr("class", "overview-window").attr("x", left - 2).attr("y", track - 4)
+      .attr("width", right - left + 4).attr("height", 20).attr("rx", 4);
+    [left - 2, right + 2].forEach((ex) => {
+      g.append("line").attr("class", "overview-edge").attr("x1", ex).attr("x2", ex)
+        .attr("y1", track - 1).attr("y2", track + 13);
+    });
+  }
+  let overviewGrab = null;
+  overview.addEventListener("pointerdown", (event) => {
+    if (!overviewScale) return;
+    event.preventDefault();
+    overview.setPointerCapture(event.pointerId);
+    const [px] = d3.pointer(event, overview);
+    const left = overviewScale(state.from);
+    const right = overviewScale(state.to);
+    let part = "move";
+    if (right - left >= 28 && Math.abs(px - left) <= 14) part = "left";
+    else if (right - left >= 28 && Math.abs(px - right) <= 14) part = "right";
+    else if (px < left - 14 || px > right + 14) {
+      /* Outside the window: the window jumps there first. */
+      state = { ...state, ...overviewDrag(overviewScale, "move", state.from, state.to, px - (left + right) / 2) };
+      render();
+    }
+    overviewGrab = { part, x: px, from: state.from, to: state.to };
+  });
+  overview.addEventListener("pointermove", (event) => {
+    if (!overviewGrab) return;
+    const [px] = d3.pointer(event, overview);
+    preview(overviewDrag(overviewScale, overviewGrab.part, overviewGrab.from, overviewGrab.to, px - overviewGrab.x));
+  });
+  const letGoOverview = () => {
+    if (!overviewGrab) return;
+    overviewGrab = null;
+    commitRange();
+  };
+  overview.addEventListener("pointerup", letGoOverview);
+  overview.addEventListener("pointercancel", letGoOverview);
+
+  /* The readout. With a mouse it follows the pointer; with touch it's docked to the
+     bottom of the screen, so a finger never covers it. */
+  let crosshair = null;
+  let pinnedYear = null;
+  let shownMark = null;
+  const yearAt = (px) => {
+    let a = state.from;
+    let b = state.to;
+    for (let i = 0; i < 50; i += 1) {
+      const mid = (a + b) / 2;
+      if (layout.x(mid) < px) a = mid; else b = mid;
+    }
+    return Math.max(state.from, Math.min(state.to, (a + b) / 2));
+  };
+  function dock(on) {
+    tooltip.classList.toggle("docked", on);
+    if (on) {
+      tooltip.style.left = "";
+      tooltip.style.top = "";
+    }
+  }
+  function closeReadout() {
+    pinnedYear = null;
+    shownMark = null;
+    if (crosshair) crosshair.style("display", "none");
+    tooltip.hidden = true;
+    dock(false);
+  }
+  /* The docked readout's own controls: close, and for a mark, open or remove it. */
+  function readoutActions(mark) {
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "readout-close";
+    close.setAttribute("aria-label", "Close");
+    close.textContent = "×";
+    close.addEventListener("click", closeReadout);
+    tooltip.prepend(close);
+    if (!mark) return;
+    const row = document.createElement("div");
+    row.className = "readout-actions";
+    if (mark.dataset.href) {
+      const open = document.createElement("a");
+      open.className = "button button-secondary";
+      open.href = mark.dataset.href;
+      open.target = "_blank";
+      open.rel = "noopener";
+      open.textContent = /wikipedia\.org/.test(mark.dataset.href) ? "Open on Wikipedia" : "Open link";
+      row.appendChild(open);
+    }
+    if (mark.dataset.remove) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "button button-ghost";
+      remove.textContent = "Remove from chart";
+      const id = mark.dataset.remove;
+      remove.addEventListener("click", () => removeItem(id));
+      row.appendChild(remove);
+    }
+    if (row.childNodes.length) tooltip.appendChild(row);
+  }
+  /* Touch: the line at `year`, and what was going on then, in the docked readout. */
+  function placeLine(year) {
+    pinnedYear = year;
+    shownMark = null;
+    const px = layout.x(year);
+    crosshair.attr("x1", px).attr("x2", px).style("display", null);
+    fillReadout(null, year);
+    dock(true);
+    readoutActions(null);
+    tooltip.hidden = false;
+  }
+  /* Touch: a tapped mark's details in the docked readout. */
+  function showMark(mark) {
+    pinnedYear = null;
+    shownMark = Number(mark.dataset.tip);
+    crosshair.style("display", "none");
+    fillReadout(mark, null, true);
+    dock(true);
+    readoutActions(mark);
+    tooltip.hidden = false;
+  }
+
+  /* Fill the readout with a mark's details, or with what was going on in `year`.
+     `touch` drops the "click to read more" line: the docked readout has a button. */
+  function fillReadout(mark, year, touch = false) {
+    tooltip.innerHTML = "";
+    const heading = document.createElement("strong");
+    tooltip.appendChild(heading);
+    tooltip.classList.remove("has-portrait");
+    if (mark) {
+      const detail = layout.tips[Number(mark.dataset.tip)];
+      heading.textContent = detail.heading;
+      if (detail.tag) {
+        const tag = document.createElement("em");
+        tag.className = `tooltip-tag${detail.tagKind ? ` tag-${detail.tagKind}` : ""}`;
+        tag.textContent = detail.tag;
+        heading.prepend(tag);
+      }
+      const body = document.createElement("div");
+      /* The "click to read more" line goes last, after any stats or seat bars. */
+      const last = detail.lines.length && /^Click/.test(detail.lines[detail.lines.length - 1])
+        ? detail.lines[detail.lines.length - 1] : null;
+      detail.lines.filter((line) => line !== last).forEach((line) => {
+        const row = document.createElement("div");
+        row.textContent = line;
+        body.appendChild(row);
+      });
+      if (detail.stats) {
+        const stats = document.createElement("dl");
+        stats.className = "tooltip-stats";
+        detail.stats.forEach(([label, value]) => {
+          const dt = document.createElement("dt");
+          dt.textContent = label;
+          const dd = document.createElement("dd");
+          dd.textContent = value;
+          stats.append(dt, dd);
+        });
+        body.appendChild(stats);
+      }
+      (detail.bars || []).forEach((bar) => body.appendChild(seatBarElement(bar)));
+      if (detail.chips && detail.chips.length) {
+        const chips = document.createElement("div");
+        chips.className = "tooltip-chips";
+        detail.chips.forEach((label) => {
+          const chip = document.createElement("span");
+          chip.textContent = label;
+          chips.appendChild(chip);
+        });
+        body.appendChild(chips);
+      }
+      if (last && !touch) {
+        const row = document.createElement("div");
+        row.className = "tooltip-click";
+        row.textContent = last;
+        body.appendChild(row);
+      }
+      if (detail.image) {
+        tooltip.classList.add("has-portrait");
+        const img = document.createElement("img");
+        img.src = `${base}${detail.image.src}`;
+        img.alt = "";
+        img.width = detail.image.wide ? 96 : 64;
+        img.height = detail.image.wide || detail.image.logo ? 64 : 80;
+        if (detail.image.wide) img.className = detail.image.contain ? "wide contain" : "wide";
+        if (detail.image.logo) img.className = "logo";
+        const credit = document.createElement("small");
+        credit.className = "portrait-credit";
+        credit.textContent = `${detail.image.logo ? "Logo" : "Picture"}: ${detail.image.credit}`;
+        const wrap = document.createElement("div");
+        wrap.className = "tooltip-person";
+        wrap.append(img, body);
+        tooltip.append(wrap, credit);
+      } else {
+        tooltip.append(...body.childNodes);
+      }
+    } else {
+      heading.textContent = year < 1500 ? formatYear(year) : String(Math.floor(year));
+      snapshot(data, state, year).forEach(([key, value]) => {
+        const row = document.createElement("div");
+        const label = document.createElement("span");
+        label.textContent = key;
+        row.append(label, ` ${value}`);
+        tooltip.appendChild(row);
+      });
+    }
   }
 
   function attachHover() {
     const svg = d3.select(svgNode);
     const hover = svg.append("g").attr("class", "hover-layer");
-    const crosshair = hover.append("line").attr("class", "crosshair")
+    crosshair = hover.append("line").attr("class", "crosshair")
       .attr("y1", layout.top).attr("y2", layout.bottom).style("display", "none");
-    const invert = (px) => {
-      const lo = state.from;
-      const hi = state.to;
-      let a = lo;
-      let b = hi;
-      for (let i = 0; i < 50; i += 1) {
-        const mid = (a + b) / 2;
-        if (layout.x(mid) < px) a = mid; else b = mid;
-      }
-      return Math.max(lo, Math.min(hi, (a + b) / 2));
-    };
     svg.on("pointermove", (event) => {
+      /* Touch has its own handling (attachTouch). */
+      if (event.pointerType === "touch") return;
       const [px, py] = d3.pointer(event, svgNode);
       if (px < layout.x0 || px > layout.x1 || py < layout.top || py > layout.bottom) {
         crosshair.style("display", "none");
         tooltip.hidden = true;
         return;
       }
-      const year = invert(px);
+      const year = yearAt(px);
       crosshair.attr("x1", px).attr("x2", px).style("display", null);
       const mark = event.target.closest && event.target.closest("[data-tip]");
-      tooltip.innerHTML = "";
-      const heading = document.createElement("strong");
-      tooltip.appendChild(heading);
-      tooltip.classList.remove("has-portrait");
-      if (mark) {
-        const detail = layout.tips[Number(mark.dataset.tip)];
-        heading.textContent = detail.heading;
-        if (detail.tag) {
-          const tag = document.createElement("em");
-          tag.className = `tooltip-tag${detail.tagKind ? ` tag-${detail.tagKind}` : ""}`;
-          tag.textContent = detail.tag;
-          heading.prepend(tag);
-        }
-        const body = document.createElement("div");
-        /* The "click to read more" line goes last, after any stats or seat bars. */
-        const last = detail.lines.length && /^Click/.test(detail.lines[detail.lines.length - 1])
-          ? detail.lines[detail.lines.length - 1] : null;
-        detail.lines.filter((line) => line !== last).forEach((line) => {
-          const row = document.createElement("div");
-          row.textContent = line;
-          body.appendChild(row);
-        });
-        if (detail.stats) {
-          const stats = document.createElement("dl");
-          stats.className = "tooltip-stats";
-          detail.stats.forEach(([label, value]) => {
-            const dt = document.createElement("dt");
-            dt.textContent = label;
-            const dd = document.createElement("dd");
-            dd.textContent = value;
-            stats.append(dt, dd);
-          });
-          body.appendChild(stats);
-        }
-        (detail.bars || []).forEach((bar) => body.appendChild(seatBarElement(bar)));
-        if (detail.chips && detail.chips.length) {
-          const chips = document.createElement("div");
-          chips.className = "tooltip-chips";
-          detail.chips.forEach((label) => {
-            const chip = document.createElement("span");
-            chip.textContent = label;
-            chips.appendChild(chip);
-          });
-          body.appendChild(chips);
-        }
-        if (last) {
-          const row = document.createElement("div");
-          row.className = "tooltip-click";
-          row.textContent = last;
-          body.appendChild(row);
-        }
-        if (detail.image) {
-          tooltip.classList.add("has-portrait");
-          const img = document.createElement("img");
-          img.src = `${base}${detail.image.src}`;
-          img.alt = "";
-          img.width = detail.image.wide ? 96 : 64;
-          img.height = detail.image.wide || detail.image.logo ? 64 : 80;
-          if (detail.image.wide) img.className = detail.image.contain ? "wide contain" : "wide";
-          if (detail.image.logo) img.className = "logo";
-          const credit = document.createElement("small");
-          credit.className = "portrait-credit";
-          credit.textContent = `${detail.image.logo ? "Logo" : "Picture"}: ${detail.image.credit}`;
-          const wrap = document.createElement("div");
-          wrap.className = "tooltip-person";
-          wrap.append(img, body);
-          tooltip.append(wrap, credit);
-        } else {
-          tooltip.append(...body.childNodes);
-        }
-      } else {
-        heading.textContent = year < 1500 ? formatYear(year) : String(Math.floor(year));
-        snapshot(data, state, year).forEach(([key, value]) => {
-          const row = document.createElement("div");
-          const label = document.createElement("span");
-          label.textContent = key;
-          row.append(label, ` ${value}`);
-          tooltip.appendChild(row);
-        });
-      }
+      pinnedYear = null;
+      shownMark = null;
+      dock(false);
+      fillReadout(mark, year);
       tooltip.hidden = false;
       /* Placed against the window, not the chart, so a short chart (one lane, say)
          can't clip it. It flips left near the right edge and above the cursor
@@ -2273,15 +2608,143 @@ document.addEventListener("DOMContentLoaded", async () => {
       const below = event.clientY + 12 + tooltip.offsetHeight <= window.innerHeight - 8;
       tooltip.style.top = `${below ? event.clientY + 12 : Math.max(8, event.clientY - tooltip.offsetHeight - 12)}px`;
     });
-    svg.on("pointerleave", () => {
+    svg.on("pointerleave", (event) => {
+      if (event.pointerType === "touch" || tooltip.classList.contains("docked")) return;
       crosshair.style("display", "none");
       tooltip.hidden = true;
     });
-    /* A tooltip fixed to the window would float off its mark on scroll. */
-    window.addEventListener("scroll", () => {
-      tooltip.hidden = true;
-    }, { passive: true });
   }
+  /* A tooltip fixed to the window would float off its mark on scroll (the docked
+     one stays). Added once, not on every draw. */
+  window.addEventListener("scroll", () => {
+    if (!tooltip.classList.contains("docked")) tooltip.hidden = true;
+  }, { passive: true });
+
+  /* Whether the last press was a finger: a tapped mark then shows before it opens. */
+  let lastTouch = false;
+  svgNode.addEventListener("pointerdown", (event) => {
+    lastTouch = event.pointerType === "touch";
+  }, true);
+
+  /* Touch on the chart. A swipe up or down scrolls the page as usual. A sideways
+     swipe moves along the timeline and two fingers pinch to zoom. Hold still for a
+     moment and the hover line follows the finger without the page moving; it stays
+     where it's let go. A tap on a mark shows its details, a second tap opens it,
+     and a tap on empty space clears the line. */
+  function attachTouch() {
+    const fingers = new Map();
+    let gesture = null;
+    let suppressClick = false;
+    const svgX = (event) => d3.pointer(event, svgNode)[0];
+    const begin = (mode) => {
+      gesture.mode = mode;
+      clearTimeout(gesture.timer);
+      /* The chart is redrawn as it pans, so the finger's own element goes; the
+         svg itself keeps getting the finger's moves. */
+      if (mode === "pan" || mode === "pinch") {
+        fingers.forEach((_, id) => {
+          try {
+            svgNode.setPointerCapture(id);
+          } catch {
+            /* That finger has lifted already. */
+          }
+        });
+      }
+    };
+    const scrubAt = (event) => {
+      placeLine(yearAt(Math.max(layout.x0, Math.min(layout.x1, svgX(event)))));
+    };
+    svgNode.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch") return;
+      if (event.target.closest(".row-handle, .brush")) return;
+      suppressClick = false;
+      fingers.set(event.pointerId, svgX(event));
+      if (fingers.size === 2 && gesture && gesture.mode !== "scroll") {
+        gesture.starts = [...fingers.values()];
+        gesture.scale = layout.x.copy();
+        gesture.x0 = layout.x0;
+        gesture.x1 = layout.x1;
+        begin("pinch");
+        return;
+      }
+      if (fingers.size > 1) return;
+      gesture = { mode: "pending", sx: event.clientX, sy: event.clientY, startX: svgX(event),
+        scale: layout.x.copy(), x0: layout.x0, x1: layout.x1, last: event };
+      gesture.timer = setTimeout(() => {
+        if (!gesture || gesture.mode !== "pending") return;
+        begin("scrub");
+        suppressClick = true;
+        if (navigator.vibrate) navigator.vibrate(10);
+        scrubAt(gesture.last);
+      }, HOLD_MS);
+    });
+    svgNode.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "touch" || !gesture || !fingers.has(event.pointerId)) return;
+      fingers.set(event.pointerId, svgX(event));
+      gesture.last = event;
+      if (gesture.mode === "pending") {
+        const kind = classifyTouch(event.clientX - gesture.sx, event.clientY - gesture.sy);
+        if (kind === "pending") return;
+        begin(kind);
+      }
+      if (gesture.mode === "scrub") {
+        scrubAt(event);
+      } else if (gesture.mode === "pan") {
+        preview(gestureRange(gesture.scale, gesture.x0, gesture.x1, 1, svgX(event) - gesture.startX, ...LIMITS));
+      } else if (gesture.mode === "pinch" && fingers.size >= 2) {
+        const { k, shift } = pinchTransform(gesture.starts, [...fingers.values()].slice(0, 2));
+        preview(gestureRange(gesture.scale, gesture.x0, gesture.x1, k, shift, ...LIMITS));
+      }
+    });
+    const lift = (event) => {
+      if (event.pointerType !== "touch" || !fingers.has(event.pointerId)) return;
+      fingers.delete(event.pointerId);
+      if (!gesture) return;
+      if (event.type === "pointercancel" && gesture.mode !== "pan" && gesture.mode !== "pinch") {
+        /* The page took the swipe as a scroll. */
+        clearTimeout(gesture.timer);
+        gesture.mode = "scroll";
+      }
+      if (fingers.size) return;
+      clearTimeout(gesture.timer);
+      if (gesture.mode === "pan" || gesture.mode === "pinch") {
+        suppressClick = true;
+        commitRange();
+      }
+      gesture = null;
+    };
+    svgNode.addEventListener("pointerup", lift);
+    svgNode.addEventListener("pointercancel", lift);
+    /* The page mustn't scroll under a held line, a pan or a pinch, and once a swipe
+       is under way only a touch event can stop it. */
+    svgNode.addEventListener("touchmove", (event) => {
+      if (gesture && ["scrub", "pan", "pinch"].includes(gesture.mode) && event.cancelable) event.preventDefault();
+    }, { passive: false });
+    /* A long press would otherwise bring up the browser's menu. */
+    svgNode.addEventListener("contextmenu", (event) => {
+      if (lastTouch) event.preventDefault();
+    });
+    /* Taps arrive as clicks. This runs first (capture), so a tapped mark shows its
+       details instead of opening. */
+    svgNode.addEventListener("click", (event) => {
+      if (!lastTouch) return;
+      if (event.target.closest("a")) return;
+      event.stopImmediatePropagation();
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
+      const mark = event.target.closest("[data-tip]");
+      if (!mark) {
+        closeReadout();
+      } else if (shownMark === Number(mark.dataset.tip) && mark.dataset.href) {
+        window.open(mark.dataset.href, "_blank", "noopener");
+      } else {
+        showMark(mark);
+      }
+    }, true);
+  }
+  attachTouch();
 
   /* A chamber's seats as one bar split by party, with a mark at a majority. */
   function seatBarElement(bar) {
@@ -2326,9 +2789,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     layout.rows.forEach((row) => {
       const handle = handles.append("g").attr("class", "row-handle")
         .attr("aria-label", "Drag to move this row");
-      handle.append("rect").attr("x", 0).attr("y", row.top).attr("width", layout.x0 - 12)
-        .attr("height", Math.max(12, row.bottom - row.top - 6));
-      handle.append("text").attr("class", "row-grip").attr("x", 2).attr("y", row.top + 11).text("⋮⋮");
+      if (layout.compact) {
+        /* Only the grip, so a swipe on a row's name still scrolls the page. */
+        handle.append("rect").attr("x", 0).attr("y", row.nameY - 12).attr("width", 12).attr("height", 24);
+        handle.append("text").attr("class", "row-grip").attr("x", 1).attr("y", row.nameY).attr("dy", "0.35em")
+          .text("⋮⋮");
+      } else {
+        handle.append("rect").attr("x", 0).attr("y", row.top).attr("width", layout.x0 - 12)
+          .attr("height", Math.max(12, row.bottom - row.top - 6));
+        handle.append("text").attr("class", "row-grip").attr("x", 2).attr("y", row.top + 11).text("⋮⋮");
+      }
       handle.call(d3.drag()
         .on("start", () => handle.classed("dragging", true))
         .on("drag", (event) => {
@@ -2383,13 +2853,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  document.getElementById("exportSvg").addEventListener("click", () => {
+  /* Downloads are always the full-width chart, even from a phone: it's drawn wide
+     for a moment, copied, and put back before the screen repaints. */
+  function wideSvg() {
+    if (!layout.compact) return exportableSvg(svgNode, exportTitle());
+    drawTimeline(svgNode, data, state, 1200);
     const text = exportableSvg(svgNode, exportTitle());
+    render();
+    return text;
+  }
+
+  document.getElementById("exportSvg").addEventListener("click", () => {
+    const text = wideSvg();
     download(new Blob([text], { type: "image/svg+xml" }), "history-chart.svg");
   });
 
   document.getElementById("exportPng").addEventListener("click", () => {
-    const text = exportableSvg(svgNode, exportTitle());
+    const text = wideSvg();
     const image = new Image();
     const url = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }));
     image.onload = () => {

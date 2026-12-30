@@ -88,6 +88,8 @@ scripts:
                 <span id="copyStatus" class="hint" role="status" aria-live="polite"></span>
             </div>
         </div>
+        <p id="touchHint" class="hint touch-hint" hidden>Swipe sideways to move along, pinch to zoom, or hold your finger still to place the line. Drag the box in the strip to jump.</p>
+        <svg id="timelineOverview" class="timeline-overview" role="slider" aria-label="Part of the timeline in view" hidden></svg>
         <div id="timelineChart" class="timeline-chart" data-base="{{ '/history-chart/' | relative_url }}">
             <svg id="timelineSvg" role="img" aria-label="Timeline of Australian history"></svg>
             <div id="timelineTooltip" class="timeline-tooltip" hidden></div>

@@ -876,3 +876,64 @@ test("every lane, graph, state and category has its own fixed code", () => {
   const rowCodes = [...codes(tables.LANE_CODES), ...codes(tables.STATE_CODES), ...codes(tables.METRIC_CODES)];
   assert.equal(new Set(rowCodes).size, rowCodes.length);
 });
+
+/* A linear scale like d3's, for the gesture helpers: years `lo`..`hi` over pixels `a`..`b`. */
+function linear(lo, hi, a, b) {
+  const scale = (year) => a + ((year - lo) / (hi - lo)) * (b - a);
+  scale.invert = (px) => lo + ((px - a) / (b - a)) * (hi - lo);
+  scale.domain = () => [lo, hi];
+  return scale;
+}
+
+test("the chart goes compact below 720 pixels", () => {
+  assert.equal(at.isCompact(310), true);
+  assert.equal(at.isCompact(719), true);
+  assert.equal(at.isCompact(720), false);
+});
+
+test("classifyTouch waits out small drifts, then calls a pan or a scroll", () => {
+  assert.equal(at.classifyTouch(3, 4), "pending");
+  assert.equal(at.classifyTouch(20, 5), "pan");
+  assert.equal(at.classifyTouch(-20, 5), "pan");
+  assert.equal(at.classifyTouch(5, 20), "scroll");
+  assert.equal(at.classifyTouch(4, -30), "scroll");
+});
+
+test("pinchTransform keeps both fingers' points under them", () => {
+  const { k, shift } = at.pinchTransform([100, 200], [50, 250]);
+  assert.equal(k, 2);
+  assert.equal(k * 100 + shift, 50);
+  assert.equal(k * 200 + shift, 250);
+  /* Fingers nearly one above the other only pan. */
+  assert.deepEqual({ ...at.pinchTransform([100, 110], [130, 140]) }, { k: 1, shift: 30 });
+});
+
+test("gestureRange pans, zooms and stays inside the years the chart has", () => {
+  const scale = linear(1900, 2000, 0, 100);
+  /* A finger moving 10 pixels right shows 10 years earlier. */
+  assert.deepEqual({ ...at.gestureRange(scale, 0, 100, 1, 10, 1800, 2026) }, { from: 1890, to: 1990 });
+  /* Spreading the fingers to twice the gap halves the span about its middle. */
+  const zoomed = at.gestureRange(scale, 0, 100, 2, -50, 1800, 2026);
+  assert.deepEqual({ ...zoomed }, { from: 1925, to: 1975 });
+  /* Past the end, the view slides back instead of shrinking. */
+  assert.deepEqual({ ...at.gestureRange(scale, 0, 100, 1, -60, 1800, 2026) }, { from: 1926, to: 2026 });
+  assert.deepEqual({ ...at.gestureRange(scale, 0, 100, 1, 200, 1850, 2026) }, { from: 1850, to: 1950 });
+  /* Zooming out past everything shows everything. */
+  assert.deepEqual({ ...at.gestureRange(scale, 0, 100, 0.1, 45, 1800, 2026) }, { from: 1800, to: 2026 });
+  /* And never narrower than the minimum span. */
+  const tight = at.gestureRange(scale, 0, 100, 100, -4950, 1800, 2026);
+  assert.ok(Math.abs(tight.to - tight.from - 3) < 1e-9);
+});
+
+test("overviewDrag moves the window or one edge, inside the strip", () => {
+  const scale = linear(1800, 2000, 0, 200);
+  assert.deepEqual({ ...at.overviewDrag(scale, "move", 1900, 1950, 20) }, { from: 1920, to: 1970 });
+  /* The window stops at the strip's ends. */
+  assert.deepEqual({ ...at.overviewDrag(scale, "move", 1900, 1950, 500) }, { from: 1950, to: 2000 });
+  assert.deepEqual({ ...at.overviewDrag(scale, "move", 1900, 1950, -500) }, { from: 1800, to: 1850 });
+  assert.deepEqual({ ...at.overviewDrag(scale, "left", 1900, 1950, -30) }, { from: 1870, to: 1950 });
+  assert.deepEqual({ ...at.overviewDrag(scale, "right", 1900, 1950, 25) }, { from: 1900, to: 1975 });
+  /* An edge can't cross the other. */
+  const squeezed = at.overviewDrag(scale, "left", 1900, 1950, 100);
+  assert.ok(squeezed.from < squeezed.to);
+});
