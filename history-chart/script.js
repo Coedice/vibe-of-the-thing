@@ -1283,9 +1283,8 @@ function drawTimeline(svgNode, data, state, width) {
         outline(text, term);
         if (label.squeeze) text.attr("textLength", label.squeeze).attr("lengthAdjust", "spacingAndGlyphs");
       } else if (label) {
-        /* Wide boxes read from the left like a list; smaller ones centre the name so
-           both margins match. */
-        const tx = label.size === 11 && w > 60 ? left + 4 : left + (w - label.width) / 2;
+        /* Every name is centred in its box, the same in every lane. */
+        const tx = left + (w - label.width) / 2;
         const text = item.append("text").attr("x", tx).attr("y", top + LAYOUT.band / 2)
           .attr("dy", "0.35em").attr("fill", textColour(term, i)).style("font-size", `${label.size}px`)
           .text(label.text);
@@ -1396,8 +1395,8 @@ function drawTimeline(svgNode, data, state, width) {
         .attr("fill", i % 2 ? "#e3d6bd" : "#efe6d3");
       const text = phaseLabel(phase, w - 8, (label) => textWidth(label, 10));
       if (text) {
-        item.append("text").attr("x", left + 4).attr("y", top + 7).attr("dy", "0.35em")
-          .attr("class", "phase-label").text(text);
+        item.append("text").attr("x", left + w / 2).attr("y", top + 7).attr("dy", "0.35em")
+          .attr("text-anchor", "middle").attr("class", "phase-label").text(text);
       }
       tip(item, phase.name, [`${ordinal(phases.indexOf(phase) + 1)} phase of the High Court`,
         phaseYears(phase), phase.text], null, { tag: "Jurisprudence" });
@@ -1495,6 +1494,8 @@ function drawTimeline(svgNode, data, state, width) {
       const nextStart = Math.min(...visible.filter((o) => row.get(o.id) === row.get(party.id) && toYear(o.start) >= end)
         .map((o) => clampX(toYear(o.start))), x1);
       if (label && label.size >= 8 && !label.squeeze) {
+        /* Left, unlike the person lanes: links land partway along these bars, and a
+           centred name ends up under their dots and arrows. */
         item.append("text").attr("class", "party-label").attr("x", left + 4).attr("y", cy).attr("dy", "0.35em")
           .attr("fill", textOn(party.colour)).style("font-size", `${Math.min(label.size, 10)}px`).text(label.text);
       } else if (left + w + 4 + textWidth(shown, 10) < nextStart - 4) {
