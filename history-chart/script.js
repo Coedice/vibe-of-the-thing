@@ -1736,11 +1736,12 @@ function drawTimeline(svgNode, data, state, width, { compact = false } = {}) {
         .attr("y", ty + rowHeight / 2 - 1).attr("dy", "0.35em").attr("text-anchor", where === "left" ? "end" : "start")
         .attr("class", "war-label").text(war.title);
       if (where === "inside") {
-        /* Set as styles, which beat the stylesheet's dark text. On a dark bar the
-           name is white with a black outline, so it reads on the bar and off it. */
+        /* Set as styles, which beat the stylesheet's dark text. A name over its bar
+           is whichever of white and black is further from the bar's colour, with an
+           outline in the other, so it reads on the bar and off it. */
         const light = textOn(warShade(war)) === "#ffffff";
-        label.classed("war-label-inside", true).style("fill", light ? "#ffffff" : "#1d2433")
-          .style("stroke", light ? "#000000" : "none").style("stroke-width", light ? "2.5px" : null)
+        label.classed("war-label-inside", true).style("fill", light ? "#ffffff" : "#000000")
+          .style("stroke", light ? "#000000" : "#ffffff").style("stroke-width", "2.5px")
           .style("stroke-linejoin", "round");
       }
       const picture = portraitFor(data.portraits, war.source, true);
