@@ -1399,6 +1399,14 @@ function drawTimeline(svgNode, data, state, width, { compact = false } = {}) {
         outline(text, visible[j]);
         return;
       }
+      /* Across colours that all take the same text colour (white on green and on
+         purple, say): that colour, no halo. Not for Governors-General, whose text
+         colours carry meaning of their own. */
+      const inks = new Set(under.map((k) => textColour(visible[run[k]], run[k])));
+      if (id !== "gg" && inks.size === 1) {
+        text.attr("fill", [...inks][0]);
+        return;
+      }
       /* A name across two colours gets a faint halo in the opposite shade, so it
          stays readable on both. */
       if (!text.attr("stroke") && under.length > 1) {
