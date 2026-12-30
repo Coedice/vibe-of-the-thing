@@ -1722,7 +1722,14 @@ function drawTimeline(svgNode, data, state, width, { compact = false } = {}) {
         .attr("x", where === "left" ? left - 4 : where === "right" ? left + Math.max(3, right - left) + 4 : left + 6)
         .attr("y", ty + rowHeight / 2 - 1).attr("dy", "0.35em").attr("text-anchor", where === "left" ? "end" : "start")
         .attr("class", "war-label").text(war.title);
-      if (where === "inside") label.classed("war-label-inside", true).attr("fill", textOn(warShade(war)));
+      if (where === "inside") {
+        /* Set as styles, which beat the stylesheet's dark text. On a dark bar the
+           name is white with a black outline, so it reads on the bar and off it. */
+        const light = textOn(warShade(war)) === "#ffffff";
+        label.classed("war-label-inside", true).style("fill", light ? "#ffffff" : "#1d2433")
+          .style("stroke", light ? "#000000" : "none").style("stroke-width", light ? "2.5px" : null)
+          .style("stroke-linejoin", "round");
+      }
       const picture = portraitFor(data.portraits, war.source, true);
       tip(item, war.title, [warWhen(war), war.text, "Click to read more on Wikipedia"],
         picture && { ...picture, contain: true }, { stats: warCasualties(war) });
