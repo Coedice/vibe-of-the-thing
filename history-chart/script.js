@@ -2490,7 +2490,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     tooltip.hidden = true;
     dock(false);
   }
-  /* The docked readout's own controls: close, and for a mark, open or remove it. */
+  /* The docked readout's own controls: close, and for a mark, open it. (No removing
+     marks by touch: too fiddly on a phone, so it's left to a mouse or keyboard.) */
   function readoutActions(mark) {
     const close = document.createElement("button");
     close.type = "button";
@@ -2510,15 +2511,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       open.rel = "noopener";
       open.textContent = /wikipedia\.org/.test(mark.dataset.href) ? "Open on Wikipedia" : "Open link";
       row.appendChild(open);
-    }
-    if (mark.dataset.remove) {
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.className = "button button-ghost";
-      remove.textContent = "Remove from chart";
-      const id = mark.dataset.remove;
-      remove.addEventListener("click", () => removeItem(id));
-      row.appendChild(remove);
     }
     if (row.childNodes.length) tooltip.appendChild(row);
   }
@@ -3028,6 +3020,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     hideTimer = setTimeout(() => { removeButton.hidden = true; }, 600);
   };
   svgNode.addEventListener("pointerover", (event) => {
+    /* Not for a finger, nor on the phone layout. */
+    if (event.pointerType === "touch" || layout.compact) return;
     const mark = event.target.closest("[data-remove]");
     if (!mark) return;
     keepRemove();
