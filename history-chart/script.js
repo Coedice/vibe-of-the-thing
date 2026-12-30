@@ -142,7 +142,8 @@ function isCompact(width) {
    yet be a tap or a hold), or a sideways "pan" or an up-and-down "scroll". */
 function classifyTouch(dx, dy, slop = TOUCH_SLOP) {
   if (Math.hypot(dx, dy) <= slop) return "pending";
-  return Math.abs(dx) > Math.abs(dy) ? "pan" : "scroll";
+  /* Clearly sideways, so a thumb's curve while scrolling stays a scroll. */
+  return Math.abs(dx) > 1.5 * Math.abs(dy) ? "pan" : "scroll";
 }
 
 /* How two fingers have moved the chart's pixels since they landed: p moves to
@@ -2672,22 +2673,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   function attachTouch() {
     const fingers = new Map();
     let gesture = null;
-    let suppressClick = false;
     const svgX = (event) => d3.pointer(event, svgNode)[0];
     const begin = (mode) => {
       gesture.mode = mode;
       clearTimeout(gesture.timer);
-      /* The chart is redrawn as it pans, so the finger's own element goes; the
-         svg itself keeps getting the finger's moves. */
-      if (mode === "pan" || mode === "pinch") {
-        fingers.forEach((_, id) => {
-          try {
-            svgNode.setPointerCapture(id);
-          } catch {
-            /* That finger has lifted already. */
-          }
-        });
-      }
     };
     const scrubAt = (event) => {
       placeLine(yearAt(Math.max(layout.x0, Math.min(layout.x1, svgX(event)))));
@@ -2695,7 +2684,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     svgNode.addEventListener("pointerdown", (event) => {
       if (event.pointerType !== "touch") return;
       if (event.target.closest(".row-handle, .brush")) return;
-      suppressClick = false;
+      /* A first finger starts afresh: a finger whose lift never arrived (Safari
+         loses it if the chart redrew under it) mustn't turn this into a pinch. */
+      if (event.isPrimary) {
+        if (gesture) clearTimeout(gesture.timer);
+        fingers.clear();
+        gesture = null;
+      }
+      /* The svg itself gets the rest of this finger's events, so a redraw (a pan
+         redraws every frame) can't take them away with the element it landed on. */
+      try {
+        svgNode.setPointerCapture(event.pointerId);
+      } catch {
+        /* Lifted already. */
+      }
       fingers.set(event.pointerId, svgX(event));
       if (fingers.size === 2 && gesture && gesture.mode !== "scroll") {
         gesture.starts = [...fingers.values()];
@@ -2707,11 +2709,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       if (fingers.size > 1) return;
       gesture = { mode: "pending", sx: event.clientX, sy: event.clientY, startX: svgX(event),
-        scale: layout.x.copy(), x0: layout.x0, x1: layout.x1, last: event };
+        scale: layout.x.copy(), x0: layout.x0, x1: layout.x1, last: event, target: event.target };
       gesture.timer = setTimeout(() => {
         if (!gesture || gesture.mode !== "pending") return;
         begin("scrub");
-        suppressClick = true;
         if (navigator.vibrate) navigator.vibrate(10);
         scrubAt(gesture.last);
       }, HOLD_MS);
@@ -2745,11 +2746,28 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       if (fingers.size) return;
       clearTimeout(gesture.timer);
-      if (gesture.mode === "pan" || gesture.mode === "pinch") {
-        suppressClick = true;
-        commitRange();
-      }
+      if (gesture.mode === "pan" || gesture.mode === "pinch") commitRange();
+      if (gesture.mode === "pending" && event.type === "pointerup") tap(gesture.target);
       gesture = null;
+    };
+    /* A tap on a mark shows it, a second tap opens it, and a tap elsewhere clears
+       the readout. `target` is where the finger landed: with the finger's events
+       sent to the svg, the click that follows would only name the svg. */
+    const tap = (target) => {
+      if (!target.isConnected) return;
+      const link = target.closest("a");
+      if (link) {
+        window.open(link.getAttribute("href"), "_blank", "noopener");
+        return;
+      }
+      const mark = target.closest("[data-tip]");
+      if (!mark) {
+        closeReadout();
+      } else if (shownMark === Number(mark.dataset.tip) && mark.dataset.href) {
+        window.open(mark.dataset.href, "_blank", "noopener");
+      } else {
+        showMark(mark);
+      }
     };
     svgNode.addEventListener("pointerup", lift);
     svgNode.addEventListener("pointercancel", lift);
@@ -2762,24 +2780,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     svgNode.addEventListener("contextmenu", (event) => {
       if (lastTouch) event.preventDefault();
     });
-    /* Taps arrive as clicks. This runs first (capture), so a tapped mark shows its
-       details instead of opening. */
+    /* Taps are handled on lift (above), so the click a finger makes is dropped
+       before the mouse's click handler would open the mark. */
     svgNode.addEventListener("click", (event) => {
       if (!lastTouch) return;
-      if (event.target.closest("a")) return;
+      event.preventDefault();
       event.stopImmediatePropagation();
-      if (suppressClick) {
-        suppressClick = false;
-        return;
-      }
-      const mark = event.target.closest("[data-tip]");
-      if (!mark) {
-        closeReadout();
-      } else if (shownMark === Number(mark.dataset.tip) && mark.dataset.href) {
-        window.open(mark.dataset.href, "_blank", "noopener");
-      } else {
-        showMark(mark);
-      }
     }, true);
   }
   attachTouch();
@@ -3025,10 +3031,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   removeButton.addEventListener("pointerenter", keepRemove);
   removeButton.addEventListener("pointerleave", hideRemoveSoon);
   removeButton.addEventListener("click", () => removeTarget && removeItem(removeTarget));
+  /* Only a change of width needs a redraw. A phone's address bar showing and hiding
+     as the page scrolls changes the height alone, and a redraw then, under a finger,
+     would take away the element the finger landed on. */
   let resizeTimer = null;
+  let drawnWidth = chartEl.clientWidth;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(render, 150);
+    resizeTimer = setTimeout(() => {
+      if (chartEl.clientWidth === drawnWidth) return;
+      drawnWidth = chartEl.clientWidth;
+      render();
+    }, 150);
   });
   window.addEventListener("hashchange", () => {
     state = decodeState(window.location.hash, defaults);

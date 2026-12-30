@@ -953,3 +953,9 @@ test("textOn reads rgb() colours as well as hex", () => {
   assert.equal(at.textOn("rgb(63, 44, 23)"), "#ffffff");
   assert.equal(at.textOn("rgb(228, 216, 197)"), "#1d2433");
 });
+
+test("classifyTouch calls a pan only when the swipe is clearly sideways", () => {
+  /* A thumb scrolling up drifts sideways on its curve: still a scroll. */
+  assert.equal(at.classifyTouch(9, -8), "scroll");
+  assert.equal(at.classifyTouch(16, 10), "pan");
+});
