@@ -1184,6 +1184,12 @@ function mergeSamePerson(terms, colourOf = () => null) {
 }
 
 /* A bar's outline with its left and right corners rounded or square. */
+/* Which of a run's colours, as [left, right] pixel ranges, a name spanning
+   `edges` sits over (by index). A sliver under a pixel doesn't count. */
+function colourUnder(ranges, [left, right]) {
+  return ranges.map(([a, b], k) => (Math.min(b, right) - Math.max(a, left) >= 1 ? k : -1)).filter((k) => k >= 0);
+}
+
 function bandPath(x, y, w, h, roundLeft, roundRight, radius = BAND_RADIUS) {
   const r = Math.max(0, Math.min(radius, w / 2, h / 2));
   const left = roundLeft ? r : 0;
@@ -1365,11 +1371,32 @@ function drawTimeline(svgNode, data, state, width, { compact = false } = {}) {
       drawLabel(term, i, left, w, item);
       if (item.selectAll("text").size() === before) return;
       item.raise();
-      /* A name that runs on into the next colour gets a faint halo in the
-         opposite shade, so it stays readable on both. */
       const text = item.select("text");
-      const firstRight = clampX(span(term)[1]);
-      if (!text.attr("stroke") && text.node().getBBox().x + text.node().getBBox().width > firstRight) {
+      /* The name's left and right edges. A vertical name's box is measured before
+         its rotation, so its height is how wide it is across the band. */
+      const box = text.node().getBBox();
+      const edges = text.attr("transform")
+        ? [Number(text.attr("x")) - box.height / 2, Number(text.attr("x")) + box.height / 2]
+        : [box.x, box.x + box.width];
+      /* The colours of the run, from this segment to the run's last. */
+      const run = [];
+      for (let j = i; j < visible.length; j++) {
+        run.push(j);
+        if (!joins[j].after) break;
+      }
+      const under = colourUnder(run.map((j) => [clampX(span(visible[j])[0]), clampX(span(visible[j])[1])]), edges);
+      if (under.length === 1 && run[under[0]] !== i) {
+        /* Wholly on a later colour: that colour's text colour (and outline), as if
+           the name were in its own box there. */
+        const j = run[under[0]];
+        text.attr("fill", textColour(visible[j], j)).attr("stroke", null).attr("stroke-width", null)
+          .attr("stroke-linejoin", null).attr("paint-order", null);
+        outline(text, visible[j]);
+        return;
+      }
+      /* A name across two colours gets a faint halo in the opposite shade, so it
+         stays readable on both. */
+      if (!text.attr("stroke") && under.length > 1) {
         const light = d3.hsl(d3.color(textColour(term, i))).l > 0.5;
         text.attr("stroke", light ? "rgba(0, 0, 0, 0.45)" : "rgba(255, 255, 255, 0.7)").attr("stroke-width", 2.5)
           .attr("stroke-linejoin", "round").attr("paint-order", "stroke");

@@ -937,3 +937,12 @@ test("overviewDrag moves the window or one edge, inside the strip", () => {
   const squeezed = at.overviewDrag(scale, "left", 1900, 1950, 100);
   assert.ok(squeezed.from < squeezed.to);
 });
+
+test("colourUnder finds the colours a name sits on", () => {
+  const run = [[0, 40], [40, 45], [45, 120]];
+  assert.deepEqual([...at.colourUnder(run, [60, 100])], [2]);
+  assert.deepEqual([...at.colourUnder(run, [30, 80])], [0, 1, 2]);
+  assert.deepEqual([...at.colourUnder(run, [5, 39])], [0]);
+  /* Touching an edge, or less than a pixel over it, isn't sitting on it. */
+  assert.deepEqual([...at.colourUnder(run, [45.5, 90])], [2]);
+});
